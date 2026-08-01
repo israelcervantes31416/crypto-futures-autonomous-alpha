@@ -11,7 +11,7 @@ from alpha_engine.portfolio import SELECTION_FLOORS, SLEEVES, WEIGHTS
 from alpha_engine.b24_data import derive_daily
 from alpha_engine.b10_data import derive_b10_daily
 from alpha_engine.lineage_002 import CANDIDATE as LINEAGE_002_CANDIDATE
-from alpha_engine.lineage_002_selection import build_validation_context
+from alpha_engine.lineage_002_selection import _check, build_validation_context
 
 
 def _synthetic_panel(days: int = 80) -> dict[str, np.ndarray]:
@@ -85,6 +85,10 @@ class MultiHorizonTests(unittest.TestCase):
             all(int(row["campaign_entry_day_ms"]) >= start for row in ledger)
         )
 
+    def test_undefined_selection_metric_fails_floor_without_exception(self) -> None:
+        self.assertFalse(_check(None, {"op": "<=", "value": 0.35}))
+        self.assertFalse(_check(float("nan"), {"op": ">=", "value": 0.75}))
+
     def test_frozen_portfolio_contract_is_deterministic(self) -> None:
         self.assertAlmostEqual(sum(WEIGHTS.values()), 1.0)
         self.assertEqual(set(WEIGHTS), set(SLEEVES))
@@ -134,8 +138,10 @@ class MultiHorizonTests(unittest.TestCase):
             validation_path = root / "validation.npz"
             output_path = root / "context.npz"
             train_days = np.arange(100, dtype=np.int64) * 86_400_000
-            validation_days = np.arange(100, 110, dtype=np.int64) * 86_400_000
-            clean_start = int(validation_days[5])
+            validation_cache_days = np.arange(90, 110, dtype=np.int64) * 86_400_000
+            validation_source_start = int(validation_cache_days[10])
+            validation_source_end = int(validation_cache_days[-1] + 86_400_000)
+            clean_start = int(validation_cache_days[15])
             np.savez_compressed(
                 train_path,
                 day_ms=train_days,
@@ -145,15 +151,17 @@ class MultiHorizonTests(unittest.TestCase):
             )
             np.savez_compressed(
                 validation_path,
-                day_ms=validation_days,
+                day_ms=validation_cache_days,
                 symbols=np.asarray(["A", "B"]),
-                membership=np.ones((10, 2), dtype=np.bool_),
-                close=np.ones((10, 2)),
+                membership=np.ones((20, 2), dtype=np.bool_),
+                close=np.ones((20, 2)),
             )
             result = build_validation_context(
                 train_cache=train_path,
                 validation_cache=validation_path,
                 output=output_path,
+                validation_source_start_ms=validation_source_start,
+                validation_source_end_ms_exclusive=validation_source_end,
                 clean_selection_start_ms=clean_start,
             )
             with np.load(output_path, allow_pickle=False) as context:
@@ -163,6 +171,8 @@ class MultiHorizonTests(unittest.TestCase):
                 self.assertEqual(int(context["trade_start_ms"]), clean_start)
             self.assertEqual(result["warmup_days"], 90)
             self.assertEqual(result["validation_days"], 10)
+            self.assertEqual(result["validation_cache_rows"], 20)
+            self.assertEqual(result["validation_source_warmup_rows_discarded"], 10)
             self.assertEqual(result["overlap_warmup_days"], 5)
             self.assertEqual(result["economic_days"], 5)
             self.assertEqual(

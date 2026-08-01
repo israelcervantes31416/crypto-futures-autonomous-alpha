@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "freeze_id": "M03-LINEAGE-002-PRESELECTION-20260801-001",
-  "created_utc": "2026-08-01T22:22:24Z",
+  "freeze_id": "M03-LINEAGE-002-PRESELECTION-20260801-002",
+  "created_utc": "2026-08-01T22:46:29Z",
   "mission": "MISSION_03_AUTONOMOUS_ALPHA_TO_PROFITABLE_BINANCE_FUTURES_OPERATION",
   "mission_sha256": "a3b52ded59daec264aed5b97e62aae5fc54a955e7970402b299a22b3cb995ec6",
   "authority_sha256": {
@@ -10,8 +10,12 @@
   },
   "phase_completed": "DEVELOPMENT",
   "next_phase": "SELECTION_REQUIRES_EXPLICIT_AUTHORIZATION",
-  "supersedes_freeze_sha256": "a7f5be6b8fb9ca4e32f9dcf561e2cedbfa4d05e50f971529e2cb9e19c7da0782",
-  "supersession_reason": "The prior contract counted 2025-12-08 through 2025-12-31 as economic SELECTION even though B24 VALIDATION had already exposed 2025. The candidate is unchanged; the overlapping interval is now causal signal warmup with trading and PnL disabled.",
+  "supersedes_freeze_sha256": "8631abc544266a52f3995380927e035ee649784fe07eb5909275d82b602cd706",
+  "superseded_freeze_chain_sha256": [
+    "a7f5be6b8fb9ca4e32f9dcf561e2cedbfa4d05e50f971529e2cb9e19c7da0782",
+    "8631abc544266a52f3995380927e035ee649784fe07eb5909275d82b602cd706"
+  ],
+  "supersession_reason": "The prior M03 runner assumed the first row of each sealed panel was the split boundary. The open TRAIN cache proves panels retain internal pre-split warmup (372 cache rows for 341 economic days), so a sealed one-shot could have duplicated TRAIN dates and failed after opening. The runner now slices VALIDATION by frozen source timestamps before concatenation. The candidate and economic evaluation remain unchanged.",
   "lineage_id": "M02-LINEAGE-002-IDIO-TREND",
   "candidate": {
     "candidate_id": "MH-20a93f149431",
@@ -65,6 +69,8 @@
     "b24_test_confirmation_status": "SEALED_UNOPENED",
     "b10_validation_status": "SEALED_UNOPENED_REQUIRES_SEPARATE_AUTHORIZATION",
     "b10_validation_source_period_ms": [1765152000000, 1775001600000],
+    "b10_validation_source_days": 114,
+    "b10_validation_cache_policy": "DISCARD_ALL_PANEL_ROWS_OUTSIDE_FROZEN_SOURCE_PERIOD_BEFORE_CONTEXT_CONCATENATION",
     "b10_overlap_warmup_period_ms": [1765152000000, 1767225600000],
     "b10_overlap_warmup_days": 24,
     "b10_overlap_policy": "CAUSAL_SIGNAL_WARMUP_NO_TRADING_NO_PNL",
@@ -117,8 +123,8 @@
     "alpha_engine/multi_horizon.py": "7870cd43ff332dc7b3be54cf17a1958f82c8fe8b357850a6b918709d8a733a99",
     "alpha_engine/portfolio.py": "f5806f123f08a2be74b821f4e0d6188a38109c2098fa105a1ed13863fe8e1e00",
     "alpha_engine/lineage_002.py": "05328f067ce1bb2edec8de0e9320d78df72c16530cf2cc89d3dbad8839a95589",
-    "alpha_engine/lineage_002_selection.py": "03f583c21d38ff74203efdac2b1e7f28da769fc55090ec283a88eefbf345c749",
-    "tests/test_multi_horizon.py": "69505b8b2bee9fb5ce7259c2e8ab3bb571e8a804efc5c64d7d3aadeb8833678c"
+    "alpha_engine/lineage_002_selection.py": "3e3f69d2584d9f8af5cc39d802295cff988a451d847b49e5ccc2c0dbd0773a8e",
+    "tests/test_multi_horizon.py": "9f9403f5fb6a17cda484ee05a278cb7587bcc9c8dc1908998b482be5b02f065d"
   },
   "artifact_sha256": {
     "artifacts/results/m02_lineage_002_development.json": "411c9ce131aeedef88c438bba1c077dcb66a9f37e34da37a5c46642ca6f42567",
@@ -126,8 +132,10 @@
     "local_unversioned_ledger": "5a5c812e5c255144db2121a162fc8f9fc9cb9ccc56601ac670833ec60b957c5e"
   },
   "verification": {
-    "tests": "38/38 PASS (30 economic fixtures + 8 engine tests)",
+    "tests": "39/39 PASS (30 economic fixtures + 9 engine tests)",
     "synthetic_overlap_has_zero_prestart_entries": true,
+    "synthetic_internal_panel_warmup_is_trimmed_before_concatenation": true,
+    "undefined_selection_metrics_fail_floors_without_exception": true,
     "deterministic_development_report_reproduction": true,
     "deterministic_development_ledger_reproduction": true,
     "development_sealed_files_opened": 0,

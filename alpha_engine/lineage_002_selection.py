@@ -18,6 +18,12 @@ from .portfolio import ADVERSE_COSTS
 
 FREEZE_PATH = Path("artifacts/freezes/m03_lineage_002_preselection_freeze.json")
 CONTEXT_WARMUP_DAYS = 90
+B10_VALIDATION_START_MS = int(
+    np.datetime64("2025-12-08", "ms").astype(np.int64)
+)
+B10_VALIDATION_END_MS_EXCLUSIVE = int(
+    np.datetime64("2026-04-01", "ms").astype(np.int64)
+)
 CLEAN_SELECTION_START_MS = int(np.datetime64("2026-01-01", "ms").astype(np.int64))
 
 
@@ -29,7 +35,9 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _check(value: float | int, contract: dict[str, Any]) -> bool:
+def _check(value: float | int | None, contract: dict[str, Any]) -> bool:
+    if value is None or not np.isfinite(value):
+        return False
     expected = contract["value"]
     operation = contract["op"]
     if operation == ">=":
@@ -97,6 +105,8 @@ def build_validation_context(
     train_cache: Path,
     validation_cache: Path,
     output: Path,
+    validation_source_start_ms: int = B10_VALIDATION_START_MS,
+    validation_source_end_ms_exclusive: int = B10_VALIDATION_END_MS_EXCLUSIVE,
     clean_selection_start_ms: int = CLEAN_SELECTION_START_MS,
 ) -> dict[str, object]:
     with np.load(train_cache, allow_pickle=False) as source:
@@ -105,21 +115,42 @@ def build_validation_context(
         validation = {key: source[key] for key in source.files}
     if not np.array_equal(train["symbols"], validation["symbols"]):
         raise ValueError("B10 TRAIN/VALIDATION symbols differ")
-    validation_start = int(validation["day_ms"][0])
-    validation_end_exclusive = int(validation["day_ms"][-1]) + 86_400_000
-    if not validation_start < clean_selection_start_ms < validation_end_exclusive:
+    source_rows = np.flatnonzero(
+        (validation["day_ms"] >= validation_source_start_ms)
+        & (validation["day_ms"] < validation_source_end_ms_exclusive)
+    )
+    expected_source_days = (
+        validation_source_end_ms_exclusive - validation_source_start_ms
+    ) // 86_400_000
+    expected_grid = np.arange(
+        validation_source_start_ms,
+        validation_source_end_ms_exclusive,
+        86_400_000,
+        dtype=np.int64,
+    )
+    if source_rows.size != expected_source_days or not np.array_equal(
+        validation["day_ms"][source_rows], expected_grid
+    ):
+        raise ValueError("B10 VALIDATION source grid differs from frozen split")
+    if not (
+        validation_source_start_ms
+        < clean_selection_start_ms
+        < validation_source_end_ms_exclusive
+    ):
         raise ValueError("clean selection start must be inside B10 VALIDATION")
-    available = np.flatnonzero(train["day_ms"] < validation_start)
+    available = np.flatnonzero(train["day_ms"] < validation_source_start_ms)
     if available.size < CONTEXT_WARMUP_DAYS:
         raise ValueError("insufficient causal TRAIN warmup for B10 VALIDATION")
     warmup_rows = available[-CONTEXT_WARMUP_DAYS:]
     arrays: dict[str, np.ndarray] = {
-        "day_ms": np.concatenate((train["day_ms"][warmup_rows], validation["day_ms"])),
+        "day_ms": np.concatenate(
+            (train["day_ms"][warmup_rows], validation["day_ms"][source_rows])
+        ),
         "symbols": train["symbols"].copy(),
         "membership": np.vstack(
             (
                 train["membership"][warmup_rows],
-                validation["membership"],
+                validation["membership"][source_rows],
             )
         ),
         "trade_start_ms": np.asarray(clean_selection_start_ms, dtype=np.int64),
@@ -127,29 +158,43 @@ def build_validation_context(
     for key in train:
         if key in arrays or key == "symbols":
             continue
-        arrays[key] = np.vstack((train[key][warmup_rows], validation[key]))
+        if train[key].shape[0] != train["day_ms"].size:
+            raise ValueError(f"unexpected non-daily TRAIN field: {key}")
+        if validation[key].shape[0] != validation["day_ms"].size:
+            raise ValueError(f"unexpected non-daily VALIDATION field: {key}")
+        arrays[key] = np.vstack(
+            (train[key][warmup_rows], validation[key][source_rows])
+        )
     if not np.all(np.diff(arrays["day_ms"]) == 86_400_000):
         raise ValueError("B10 selection context is not daily-contiguous")
     output.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(output, **arrays)
     return {
         "warmup_days": CONTEXT_WARMUP_DAYS,
-        "validation_start_ms": validation_start,
+        "validation_start_ms": validation_source_start_ms,
+        "validation_end_ms_exclusive": validation_source_end_ms_exclusive,
+        "validation_cache_rows": int(validation["day_ms"].size),
+        "validation_source_warmup_rows_discarded": int(
+            validation["day_ms"].size - source_rows.size
+        ),
         "economic_start_ms": clean_selection_start_ms,
         "overlap_warmup_days": int(
             np.sum(
-                (validation["day_ms"] >= validation_start)
-                & (validation["day_ms"] < clean_selection_start_ms)
+                (validation["day_ms"][source_rows] >= validation_source_start_ms)
+                & (validation["day_ms"][source_rows] < clean_selection_start_ms)
             )
         ),
         "economic_days": int(
             np.sum(
-                (validation["day_ms"] >= clean_selection_start_ms)
-                & (validation["day_ms"] < validation_end_exclusive)
+                (validation["day_ms"][source_rows] >= clean_selection_start_ms)
+                & (
+                    validation["day_ms"][source_rows]
+                    < validation_source_end_ms_exclusive
+                )
             )
         ),
         "overlap_policy": "CAUSAL_SIGNAL_WARMUP_NO_TRADING_NO_PNL",
-        "validation_days": int(validation["day_ms"].size),
+        "validation_days": int(source_rows.size),
         "context_sha256": _sha256(output),
         "train_cache_sha256": _sha256(train_cache),
         "validation_cache_sha256": _sha256(validation_cache),
@@ -191,6 +236,12 @@ def run_selection(
         train_cache=train_cache,
         validation_cache=validation_cache,
         output=context_cache,
+        validation_source_start_ms=int(
+            frozen_data["b10_validation_source_period_ms"][0]
+        ),
+        validation_source_end_ms_exclusive=int(
+            frozen_data["b10_validation_source_period_ms"][1]
+        ),
         clean_selection_start_ms=int(
             frozen_data["b10_selection_economic_start_ms"]
         ),
@@ -200,6 +251,8 @@ def run_selection(
         != int(frozen_data["b10_overlap_warmup_days"])
         or int(context["economic_days"])
         != int(frozen_data["b10_selection_economic_days"])
+        or int(context["validation_days"])
+        != int(frozen_data["b10_validation_source_days"])
     ):
         raise RuntimeError("B10 selection partition differs from freeze")
     start = int(context["economic_start_ms"])
@@ -207,7 +260,7 @@ def run_selection(
     adverse, _ = evaluate(
         context_cache, evaluation_start_ms=start, execution_config=ADVERSE_COSTS
     )
-    observed: dict[str, float | int] = {
+    observed: dict[str, float | int | None] = {
         **{
             key: baseline["metrics"][key]
             for key in (
