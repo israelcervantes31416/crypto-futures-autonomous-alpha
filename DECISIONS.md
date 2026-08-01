@@ -35,3 +35,15 @@ Los floors históricos B33 se preservan para reproducción, sin waiver. Los floo
 ## D-009 — Independencia futura
 
 `primary_agent = CODEX` e `independent_cross_agent_reproduction = PENDING`. Una implementación futura independiente recibirá especificación, contratos, fixtures e inputs congelados, no el código económico de la primera implementación.
+
+## D-010 — Orden causal en límites de barra
+
+Un cierre de barra y la apertura posterior pueden compartir timestamp de pared, pero tienen secuencia distinta: funding preevento, publicación del cierre, decisión/orden y luego apertura posterior elegible. Así `latency_bars=1` nunca usa el evento informativo como fill y sí cambia de evento cuando aumenta la latencia.
+
+## D-011 — B33 no se promueve
+
+B33-09 y B33-10 conservaron expectativa positiva en SELECTION bajo costos ADVERSE, pero fallaron floors inmutables: concentración mensual de 38.54% contra máximo 35% y 14 exits sin capacidad justificable bajo el cap de participación de 2%. No se concede waiver, no se reduce notional retrospectivamente y CONFIRMATION permanece sellada.
+
+## D-012 — Cierre económico de MISSION-01
+
+Las tres familias intradía nuevas agotaron presupuestos fijos de 32, 54 y 16 contratos usando solo DEVELOPMENT. El rank general fue negativo; los filtros extremos y funding produjeron edges pequeños e inestables que fallaron tiempo, concentración o capacidad. Continuar añadiendo parámetros tendría valor esperado negativo. Estado terminal: `NO_PASS`; no se crea misión sucesora.

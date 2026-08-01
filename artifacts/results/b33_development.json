@@ -1,0 +1,2883 @@
+{
+  "candidate_count": 12,
+  "confirmation_opened": false,
+  "engine": "independent_causal_b33_v1",
+  "scenarios": {
+    "ADVERSE": [
+      {
+        "candidate_id": "B33-01",
+        "candidate_sha256": "b3c8e1c1463df0afb33154288d7dee9fadae2d99f16f795504b291b8f1643e4a",
+        "execution": {
+          "capacity_breaches": 20,
+          "partial_entries": 25,
+          "rejected_entries": 0,
+          "requested_entries": 113
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 113,
+          "chronological_halves_pnl": [
+            1922.4750541080812,
+            9111.349454381794
+          ],
+          "expectancy": 97.64446467690155,
+          "expected_shortfall_975_daily_fraction": 0.03471912966831502,
+          "gross_loss": 30541.130078954237,
+          "gross_profit": 41574.95458744411,
+          "leave_best_day_pnl": -1184.7725800891512,
+          "leave_best_month_pnl": 876.5559438839191,
+          "leave_best_symbol_pnl": 4496.690707985834,
+          "leave_best_trade_pnl": 5728.430220783386,
+          "leave_best_week_pnl": 927.6392410330736,
+          "max_drawdown": 10898.632549916887,
+          "max_drawdown_fraction": 0.10898632549916887,
+          "max_single_month_share": 0.9205573785218841,
+          "max_single_symbol_share": 0.5924630934155336,
+          "net_pnl": 11033.824508489875,
+          "net_return_fraction": 0.11033824508489876,
+          "pnl_by_quarter": {
+            "2021-Q4": -1122.476377742679,
+            "2022-Q1": -2722.4210188043558,
+            "2022-Q2": 10026.688617661328,
+            "2022-Q3": 1190.300772362043,
+            "2022-Q4": -5954.1910956205,
+            "2023-Q1": 4537.524491104219,
+            "2023-Q2": 2032.2080588010567,
+            "2023-Q3": -39.691871880962594,
+            "2023-Q4": 3085.8829326097216
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2447.026718815384,
+            "AVAXUSDT": 756.2087859192327,
+            "BNBUSDT": -625.8724388811239,
+            "BTCUSDT": 50.41766384927418,
+            "DOGEUSDT": 1185.4491465982505,
+            "ETHUSDT": -1223.1314571235544,
+            "LINKUSDT": 893.1066676631607,
+            "LTCUSDT": -198.06577039233275,
+            "SOLUSDT": 6537.133800504042,
+            "XRPUSDT": 1211.5513915375454
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.3612775453942103,
+          "quarters_observed": 9,
+          "win_rate": 0.5132743362831859
+        }
+      },
+      {
+        "candidate_id": "B33-02",
+        "candidate_sha256": "46f570ea42e0d5d7a0a91f04db5cd372bc3913e2363a8d3b85ebd7be69e190cd",
+        "execution": {
+          "capacity_breaches": 20,
+          "partial_entries": 25,
+          "rejected_entries": 0,
+          "requested_entries": 113
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 113,
+          "chronological_halves_pnl": [
+            1922.4750541080812,
+            9111.349454381794
+          ],
+          "expectancy": 97.64446467690155,
+          "expected_shortfall_975_daily_fraction": 0.03471912966831502,
+          "gross_loss": 30541.130078954237,
+          "gross_profit": 41574.95458744411,
+          "leave_best_day_pnl": -1184.7725800891512,
+          "leave_best_month_pnl": 876.5559438839191,
+          "leave_best_symbol_pnl": 4496.690707985834,
+          "leave_best_trade_pnl": 5728.430220783386,
+          "leave_best_week_pnl": 927.6392410330736,
+          "max_drawdown": 10898.632549916887,
+          "max_drawdown_fraction": 0.10898632549916887,
+          "max_single_month_share": 0.9205573785218841,
+          "max_single_symbol_share": 0.5924630934155336,
+          "net_pnl": 11033.824508489875,
+          "net_return_fraction": 0.11033824508489876,
+          "pnl_by_quarter": {
+            "2021-Q4": -1122.476377742679,
+            "2022-Q1": -2722.4210188043558,
+            "2022-Q2": 10026.688617661328,
+            "2022-Q3": 1190.300772362043,
+            "2022-Q4": -5954.1910956205,
+            "2023-Q1": 4537.524491104219,
+            "2023-Q2": 2032.2080588010567,
+            "2023-Q3": -39.691871880962594,
+            "2023-Q4": 3085.8829326097216
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2447.026718815384,
+            "AVAXUSDT": 756.2087859192327,
+            "BNBUSDT": -625.8724388811239,
+            "BTCUSDT": 50.41766384927418,
+            "DOGEUSDT": 1185.4491465982505,
+            "ETHUSDT": -1223.1314571235544,
+            "LINKUSDT": 893.1066676631607,
+            "LTCUSDT": -198.06577039233275,
+            "SOLUSDT": 6537.133800504042,
+            "XRPUSDT": 1211.5513915375454
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.3612775453942103,
+          "quarters_observed": 9,
+          "win_rate": 0.5132743362831859
+        }
+      },
+      {
+        "candidate_id": "B33-03",
+        "candidate_sha256": "1d16f1e8d36d24bf52b2cf49017ca469843411e6ef446a67950e173de1792965",
+        "execution": {
+          "capacity_breaches": 15,
+          "partial_entries": 18,
+          "rejected_entries": 0,
+          "requested_entries": 87
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 87,
+          "chronological_halves_pnl": [
+            2149.6855939360094,
+            10038.097666258072
+          ],
+          "expectancy": 140.08946276085152,
+          "expected_shortfall_975_daily_fraction": 0.03667336803512116,
+          "gross_loss": 27721.069502669077,
+          "gross_profit": 39908.85276286316,
+          "leave_best_day_pnl": -30.813828384945737,
+          "leave_best_month_pnl": 1359.9071429255982,
+          "leave_best_symbol_pnl": 3506.2824028769264,
+          "leave_best_trade_pnl": 7319.033110815165,
+          "leave_best_week_pnl": 413.4085733659831,
+          "max_drawdown": 10811.233142943212,
+          "max_drawdown_fraction": 0.10811233142943212,
+          "max_single_month_share": 0.8884204687683342,
+          "max_single_symbol_share": 0.7123117200214232,
+          "net_pnl": 12187.78326019408,
+          "net_return_fraction": 0.12187783260194081,
+          "pnl_by_quarter": {
+            "2021-Q4": -1730.633193423526,
+            "2022-Q1": -3107.042665751421,
+            "2022-Q2": 10697.296170323856,
+            "2022-Q3": 1277.700179335719,
+            "2022-Q4": -5568.1419067123115,
+            "2023-Q1": 5590.512049779708,
+            "2023-Q2": 1522.9966025091062,
+            "2023-Q3": 76.60289622356167,
+            "2023-Q4": 3428.4931279093867
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 1795.928457343503,
+            "AVAXUSDT": 717.3322453899502,
+            "BNBUSDT": -1011.1283291062668,
+            "BTCUSDT": 50.41766384927418,
+            "DOGEUSDT": 1185.4491465982505,
+            "ETHUSDT": -1312.0921346682887,
+            "LINKUSDT": 893.1066676631607,
+            "LTCUSDT": -171.21258700079986,
+            "SOLUSDT": 8681.500857317154,
+            "XRPUSDT": 1358.481272808144
+          },
+          "positive_quarters": 6,
+          "profit_factor": 1.4396577577578888,
+          "quarters_observed": 9,
+          "win_rate": 0.4827586206896552
+        }
+      },
+      {
+        "candidate_id": "B33-04",
+        "candidate_sha256": "be5c87f773ef686bab3d96978e5e57824c7b9f45a2213764458cab74d27f34e2",
+        "execution": {
+          "capacity_breaches": 15,
+          "partial_entries": 18,
+          "rejected_entries": 0,
+          "requested_entries": 87
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 87,
+          "chronological_halves_pnl": [
+            2149.6855939360094,
+            10038.097666258072
+          ],
+          "expectancy": 140.08946276085152,
+          "expected_shortfall_975_daily_fraction": 0.03667336803512116,
+          "gross_loss": 27721.069502669077,
+          "gross_profit": 39908.85276286316,
+          "leave_best_day_pnl": -30.813828384945737,
+          "leave_best_month_pnl": 1359.9071429255982,
+          "leave_best_symbol_pnl": 3506.2824028769264,
+          "leave_best_trade_pnl": 7319.033110815165,
+          "leave_best_week_pnl": 413.4085733659831,
+          "max_drawdown": 10811.233142943212,
+          "max_drawdown_fraction": 0.10811233142943212,
+          "max_single_month_share": 0.8884204687683342,
+          "max_single_symbol_share": 0.7123117200214232,
+          "net_pnl": 12187.78326019408,
+          "net_return_fraction": 0.12187783260194081,
+          "pnl_by_quarter": {
+            "2021-Q4": -1730.633193423526,
+            "2022-Q1": -3107.042665751421,
+            "2022-Q2": 10697.296170323856,
+            "2022-Q3": 1277.700179335719,
+            "2022-Q4": -5568.1419067123115,
+            "2023-Q1": 5590.512049779708,
+            "2023-Q2": 1522.9966025091062,
+            "2023-Q3": 76.60289622356167,
+            "2023-Q4": 3428.4931279093867
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 1795.928457343503,
+            "AVAXUSDT": 717.3322453899502,
+            "BNBUSDT": -1011.1283291062668,
+            "BTCUSDT": 50.41766384927418,
+            "DOGEUSDT": 1185.4491465982505,
+            "ETHUSDT": -1312.0921346682887,
+            "LINKUSDT": 893.1066676631607,
+            "LTCUSDT": -171.21258700079986,
+            "SOLUSDT": 8681.500857317154,
+            "XRPUSDT": 1358.481272808144
+          },
+          "positive_quarters": 6,
+          "profit_factor": 1.4396577577578888,
+          "quarters_observed": 9,
+          "win_rate": 0.4827586206896552
+        }
+      },
+      {
+        "candidate_id": "B33-05",
+        "candidate_sha256": "4da9fff54777690bbe34f56d735b61d849988deb168cdb285863771abe7e2649",
+        "execution": {
+          "capacity_breaches": 18,
+          "partial_entries": 20,
+          "rejected_entries": 0,
+          "requested_entries": 114
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 114,
+          "chronological_halves_pnl": [
+            7180.455197276234,
+            9786.900955878133
+          ],
+          "expectancy": 148.83645748381025,
+          "expected_shortfall_975_daily_fraction": 0.03389835500536428,
+          "gross_loss": 30548.890865571466,
+          "gross_profit": 47516.24701872583,
+          "leave_best_day_pnl": 3644.5026522109856,
+          "leave_best_month_pnl": 2896.5937009238296,
+          "leave_best_symbol_pnl": 9482.582617451077,
+          "leave_best_trade_pnl": 12098.60600377545,
+          "leave_best_week_pnl": 1780.2604898566897,
+          "max_drawdown": 11794.405844960193,
+          "max_drawdown_fraction": 0.11794405844960193,
+          "max_single_month_share": 0.8292843225085877,
+          "max_single_symbol_share": 0.4411278615326178,
+          "net_pnl": 16967.356153154367,
+          "net_return_fraction": 0.16967356153154367,
+          "pnl_by_quarter": {
+            "2021-Q4": -1314.856455662164,
+            "2022-Q1": -1502.0856198693464,
+            "2022-Q2": 14602.842902268225,
+            "2022-Q3": -414.5564990615944,
+            "2022-Q4": -5006.837414691835,
+            "2023-Q1": 7045.089815255937,
+            "2023-Q2": 412.0512749884364,
+            "2023-Q3": -692.5324189789922,
+            "2023-Q4": 3838.240568905697
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2417.2665506632857,
+            "AVAXUSDT": 2784.5601017657536,
+            "BNBUSDT": 235.94251610353513,
+            "BTCUSDT": 50.41766384927418,
+            "DOGEUSDT": 1120.2795460233472,
+            "ETHUSDT": -335.2027087864311,
+            "LINKUSDT": 1700.741024355695,
+            "LTCUSDT": 1304.845897925755,
+            "SOLUSDT": 7484.773535703291,
+            "XRPUSDT": 203.7320255508584
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.555416438122686,
+          "quarters_observed": 9,
+          "win_rate": 0.543859649122807
+        }
+      },
+      {
+        "candidate_id": "B33-06",
+        "candidate_sha256": "1ad726a1d47dfa53320578abbed5c5368e4a6d60fe3156b533e9fab8dbeef39b",
+        "execution": {
+          "capacity_breaches": 28,
+          "partial_entries": 28,
+          "rejected_entries": 0,
+          "requested_entries": 157
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 157,
+          "chronological_halves_pnl": [
+            7354.246791378065,
+            10172.873821248348
+          ],
+          "expectancy": 111.63771090844848,
+          "expected_shortfall_975_daily_fraction": 0.03333691933719971,
+          "gross_loss": 34270.40458911691,
+          "gross_profit": 51797.52520174332,
+          "leave_best_day_pnl": 4204.26711168303,
+          "leave_best_month_pnl": 3096.749206789069,
+          "leave_best_symbol_pnl": 11345.571566437782,
+          "leave_best_trade_pnl": 12221.726324919922,
+          "leave_best_week_pnl": 4076.8495117582443,
+          "max_drawdown": 12512.634419563761,
+          "max_drawdown_fraction": 0.12512634419563762,
+          "max_single_month_share": 0.8233167172616936,
+          "max_single_symbol_share": 0.35268480104686944,
+          "net_pnl": 17527.12061262641,
+          "net_return_fraction": 0.17527120612626412,
+          "pnl_by_quarter": {
+            "2021-Q4": -1054.0475764521993,
+            "2022-Q1": -1197.668216141127,
+            "2022-Q2": 14778.401443351622,
+            "2022-Q3": -948.7346611417565,
+            "2022-Q4": -4386.493110424524,
+            "2023-Q1": 5808.150714439192,
+            "2023-Q2": 204.5080289108233,
+            "2023-Q3": 370.4921570205128,
+            "2023-Q4": 3952.511833063874
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2749.3993029204844,
+            "AVAXUSDT": 3738.879732356363,
+            "BNBUSDT": 1725.8863871639319,
+            "BTCUSDT": 50.41766384927418,
+            "DOGEUSDT": 1120.2795460233472,
+            "ETHUSDT": -335.2027087864311,
+            "LINKUSDT": 1607.6194667052175,
+            "LTCUSDT": 1194.2010196443666,
+            "SOLUSDT": 6181.54904618863,
+            "XRPUSDT": -505.9088434387692
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.511436057518633,
+          "quarters_observed": 9,
+          "win_rate": 0.535031847133758
+        }
+      },
+      {
+        "candidate_id": "B33-07",
+        "candidate_sha256": "7685ee1fdeedb0a60799b7b626b34c8e6566a3717795353ef45bdc418ca24ac6",
+        "execution": {
+          "capacity_breaches": 18,
+          "partial_entries": 20,
+          "rejected_entries": 0,
+          "requested_entries": 114
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 114,
+          "chronological_halves_pnl": [
+            7180.455197276234,
+            9786.900955878133
+          ],
+          "expectancy": 148.83645748381025,
+          "expected_shortfall_975_daily_fraction": 0.03389835500536428,
+          "gross_loss": 30548.890865571466,
+          "gross_profit": 47516.24701872583,
+          "leave_best_day_pnl": 3644.5026522109856,
+          "leave_best_month_pnl": 2896.5937009238296,
+          "leave_best_symbol_pnl": 9482.582617451077,
+          "leave_best_trade_pnl": 12098.60600377545,
+          "leave_best_week_pnl": 1780.2604898566897,
+          "max_drawdown": 11794.405844960193,
+          "max_drawdown_fraction": 0.11794405844960193,
+          "max_single_month_share": 0.8292843225085877,
+          "max_single_symbol_share": 0.4411278615326178,
+          "net_pnl": 16967.356153154367,
+          "net_return_fraction": 0.16967356153154367,
+          "pnl_by_quarter": {
+            "2021-Q4": -1314.856455662164,
+            "2022-Q1": -1502.0856198693464,
+            "2022-Q2": 14602.842902268225,
+            "2022-Q3": -414.5564990615944,
+            "2022-Q4": -5006.837414691835,
+            "2023-Q1": 7045.089815255937,
+            "2023-Q2": 412.0512749884364,
+            "2023-Q3": -692.5324189789922,
+            "2023-Q4": 3838.240568905697
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2417.2665506632857,
+            "AVAXUSDT": 2784.5601017657536,
+            "BNBUSDT": 235.94251610353513,
+            "BTCUSDT": 50.41766384927418,
+            "DOGEUSDT": 1120.2795460233472,
+            "ETHUSDT": -335.2027087864311,
+            "LINKUSDT": 1700.741024355695,
+            "LTCUSDT": 1304.845897925755,
+            "SOLUSDT": 7484.773535703291,
+            "XRPUSDT": 203.7320255508584
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.555416438122686,
+          "quarters_observed": 9,
+          "win_rate": 0.543859649122807
+        }
+      },
+      {
+        "candidate_id": "B33-08",
+        "candidate_sha256": "d4be6a9c540e350252c780e5b818906e36809a918eb8828143f4fffe21c15345",
+        "execution": {
+          "capacity_breaches": 28,
+          "partial_entries": 28,
+          "rejected_entries": 0,
+          "requested_entries": 157
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 157,
+          "chronological_halves_pnl": [
+            7354.246791378065,
+            10172.873821248348
+          ],
+          "expectancy": 111.63771090844848,
+          "expected_shortfall_975_daily_fraction": 0.03333691933719971,
+          "gross_loss": 34270.40458911691,
+          "gross_profit": 51797.52520174332,
+          "leave_best_day_pnl": 4204.26711168303,
+          "leave_best_month_pnl": 3096.749206789069,
+          "leave_best_symbol_pnl": 11345.571566437782,
+          "leave_best_trade_pnl": 12221.726324919922,
+          "leave_best_week_pnl": 4076.8495117582443,
+          "max_drawdown": 12512.634419563761,
+          "max_drawdown_fraction": 0.12512634419563762,
+          "max_single_month_share": 0.8233167172616936,
+          "max_single_symbol_share": 0.35268480104686944,
+          "net_pnl": 17527.12061262641,
+          "net_return_fraction": 0.17527120612626412,
+          "pnl_by_quarter": {
+            "2021-Q4": -1054.0475764521993,
+            "2022-Q1": -1197.668216141127,
+            "2022-Q2": 14778.401443351622,
+            "2022-Q3": -948.7346611417565,
+            "2022-Q4": -4386.493110424524,
+            "2023-Q1": 5808.150714439192,
+            "2023-Q2": 204.5080289108233,
+            "2023-Q3": 370.4921570205128,
+            "2023-Q4": 3952.511833063874
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2749.3993029204844,
+            "AVAXUSDT": 3738.879732356363,
+            "BNBUSDT": 1725.8863871639319,
+            "BTCUSDT": 50.41766384927418,
+            "DOGEUSDT": 1120.2795460233472,
+            "ETHUSDT": -335.2027087864311,
+            "LINKUSDT": 1607.6194667052175,
+            "LTCUSDT": 1194.2010196443666,
+            "SOLUSDT": 6181.54904618863,
+            "XRPUSDT": -505.9088434387692
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.511436057518633,
+          "quarters_observed": 9,
+          "win_rate": 0.535031847133758
+        }
+      },
+      {
+        "candidate_id": "B33-09",
+        "candidate_sha256": "d65a3c1d8c3cf6528cd3f4fd2930be910f878b24a5d659e636d713f750540bf7",
+        "execution": {
+          "capacity_breaches": 13,
+          "partial_entries": 1,
+          "rejected_entries": 0,
+          "requested_entries": 215
+        },
+        "family": "B_POSITIONING",
+        "metrics": {
+          "campaigns": 215,
+          "chronological_halves_pnl": [
+            3444.97319447439,
+            13533.61813305497
+          ],
+          "expectancy": 78.9701922210668,
+          "expected_shortfall_975_daily_fraction": 0.011222022554744297,
+          "gross_loss": 30684.23327984784,
+          "gross_profit": 47662.824607377195,
+          "leave_best_day_pnl": 8801.55078162451,
+          "leave_best_month_pnl": 8101.797522387709,
+          "leave_best_symbol_pnl": 12021.419259603888,
+          "leave_best_trade_pnl": 11076.11991972585,
+          "leave_best_week_pnl": 8185.052986557126,
+          "max_drawdown": 4281.925509246622,
+          "max_drawdown_fraction": 0.042819255092466216,
+          "max_single_month_share": 0.5228227497736326,
+          "max_single_symbol_share": 0.29196603960234513,
+          "net_pnl": 16978.59132752936,
+          "net_return_fraction": 0.1697859132752936,
+          "pnl_by_quarter": {
+            "2021-Q4": -1212.9791076481092,
+            "2022-Q1": -450.73107654085834,
+            "2022-Q2": -829.2434088546031,
+            "2022-Q3": -870.2143233762862,
+            "2022-Q4": 6808.141110894244,
+            "2023-Q1": 223.63904739568932,
+            "2023-Q2": 3113.436171326111,
+            "2023-Q3": 6673.45622164424,
+            "2023-Q4": 3523.086692688931
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 3601.60615743305,
+            "AVAXUSDT": 1382.9495242856524,
+            "BNBUSDT": 163.59340138649623,
+            "BTCUSDT": 406.79168775592507,
+            "DOGEUSDT": 4957.172067925471,
+            "ETHUSDT": 2369.705492850363,
+            "LINKUSDT": -957.5042438599262,
+            "LTCUSDT": 340.8995273570366,
+            "SOLUSDT": 986.2164242499365,
+            "XRPUSDT": 3727.161288145351
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.5533327547304305,
+          "quarters_observed": 9,
+          "win_rate": 0.4186046511627907
+        }
+      },
+      {
+        "candidate_id": "B33-10",
+        "candidate_sha256": "cb9e41a559368ea172d1f65896b3d3989600031178345bd28f6acd6d82beca30",
+        "execution": {
+          "capacity_breaches": 13,
+          "partial_entries": 1,
+          "rejected_entries": 0,
+          "requested_entries": 215
+        },
+        "family": "B_POSITIONING",
+        "metrics": {
+          "campaigns": 215,
+          "chronological_halves_pnl": [
+            3444.97319447439,
+            13533.61813305497
+          ],
+          "expectancy": 78.9701922210668,
+          "expected_shortfall_975_daily_fraction": 0.011222022554744297,
+          "gross_loss": 30684.23327984784,
+          "gross_profit": 47662.824607377195,
+          "leave_best_day_pnl": 8801.55078162451,
+          "leave_best_month_pnl": 8101.797522387709,
+          "leave_best_symbol_pnl": 12021.419259603888,
+          "leave_best_trade_pnl": 11076.11991972585,
+          "leave_best_week_pnl": 8185.052986557126,
+          "max_drawdown": 4281.925509246622,
+          "max_drawdown_fraction": 0.042819255092466216,
+          "max_single_month_share": 0.5228227497736326,
+          "max_single_symbol_share": 0.29196603960234513,
+          "net_pnl": 16978.59132752936,
+          "net_return_fraction": 0.1697859132752936,
+          "pnl_by_quarter": {
+            "2021-Q4": -1212.9791076481092,
+            "2022-Q1": -450.73107654085834,
+            "2022-Q2": -829.2434088546031,
+            "2022-Q3": -870.2143233762862,
+            "2022-Q4": 6808.141110894244,
+            "2023-Q1": 223.63904739568932,
+            "2023-Q2": 3113.436171326111,
+            "2023-Q3": 6673.45622164424,
+            "2023-Q4": 3523.086692688931
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 3601.60615743305,
+            "AVAXUSDT": 1382.9495242856524,
+            "BNBUSDT": 163.59340138649623,
+            "BTCUSDT": 406.79168775592507,
+            "DOGEUSDT": 4957.172067925471,
+            "ETHUSDT": 2369.705492850363,
+            "LINKUSDT": -957.5042438599262,
+            "LTCUSDT": 340.8995273570366,
+            "SOLUSDT": 986.2164242499365,
+            "XRPUSDT": 3727.161288145351
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.5533327547304305,
+          "quarters_observed": 9,
+          "win_rate": 0.4186046511627907
+        }
+      },
+      {
+        "candidate_id": "B33-11",
+        "candidate_sha256": "3561e2f1adaab71708c496b26b668bed47bb85ac78610669174f9d2bfafcb3fd",
+        "execution": {
+          "capacity_breaches": 8,
+          "partial_entries": 4,
+          "rejected_entries": 0,
+          "requested_entries": 50
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 50,
+          "chronological_halves_pnl": [
+            -544.7584777408305,
+            8062.275011275735
+          ],
+          "expectancy": 150.3503306706981,
+          "expected_shortfall_975_daily_fraction": 0.034584205746807026,
+          "gross_loss": 19578.007570832946,
+          "gross_profit": 27095.524104367854,
+          "leave_best_day_pnl": -1240.3680701500452,
+          "leave_best_month_pnl": -199.8568009094115,
+          "leave_best_symbol_pnl": 1865.4187298029692,
+          "leave_best_trade_pnl": 2648.766384155989,
+          "leave_best_week_pnl": -696.2528074493166,
+          "max_drawdown": 8585.925335368283,
+          "max_drawdown_fraction": 0.08585925335368283,
+          "max_single_month_share": 1.026585482056191,
+          "max_single_symbol_share": 0.7518570499337754,
+          "net_pnl": 7517.516533534905,
+          "net_return_fraction": 0.07517516533534904,
+          "pnl_by_quarter": {
+            "2021-Q4": -795.2386491406447,
+            "2022-Q1": -2450.53443661872,
+            "2022-Q2": 7717.373334444316,
+            "2022-Q3": -414.22657436711273,
+            "2022-Q4": -4329.376905060698,
+            "2023-Q1": 5612.419125841499,
+            "2023-Q2": 629.5964467416594,
+            "2023-Q3": -310.6322404985532,
+            "2023-Q4": 1858.1364321931553
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 1409.3076171793741,
+            "AVAXUSDT": 1065.6249941163235,
+            "BNBUSDT": -493.8013869962937,
+            "DOGEUSDT": 1185.4491465982505,
+            "ETHUSDT": -717.5381638330379,
+            "LTCUSDT": -6.083168190775846,
+            "SOLUSDT": 5652.0978037319355,
+            "XRPUSDT": -577.540309070871
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.3839776088724371,
+          "quarters_observed": 9,
+          "win_rate": 0.38
+        }
+      },
+      {
+        "candidate_id": "B33-12",
+        "candidate_sha256": "4bfafdb1f84bee7e67ff92ef90fd81288037e9cf2e451cd5731fe84c8dd596f5",
+        "execution": {
+          "capacity_breaches": 8,
+          "partial_entries": 4,
+          "rejected_entries": 0,
+          "requested_entries": 50
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 50,
+          "chronological_halves_pnl": [
+            -544.7584777408305,
+            8062.275011275735
+          ],
+          "expectancy": 150.3503306706981,
+          "expected_shortfall_975_daily_fraction": 0.034584205746807026,
+          "gross_loss": 19578.007570832946,
+          "gross_profit": 27095.524104367854,
+          "leave_best_day_pnl": -1240.3680701500452,
+          "leave_best_month_pnl": -199.8568009094115,
+          "leave_best_symbol_pnl": 1865.4187298029692,
+          "leave_best_trade_pnl": 2648.766384155989,
+          "leave_best_week_pnl": -696.2528074493166,
+          "max_drawdown": 8585.925335368283,
+          "max_drawdown_fraction": 0.08585925335368283,
+          "max_single_month_share": 1.026585482056191,
+          "max_single_symbol_share": 0.7518570499337754,
+          "net_pnl": 7517.516533534905,
+          "net_return_fraction": 0.07517516533534904,
+          "pnl_by_quarter": {
+            "2021-Q4": -795.2386491406447,
+            "2022-Q1": -2450.53443661872,
+            "2022-Q2": 7717.373334444316,
+            "2022-Q3": -414.22657436711273,
+            "2022-Q4": -4329.376905060698,
+            "2023-Q1": 5612.419125841499,
+            "2023-Q2": 629.5964467416594,
+            "2023-Q3": -310.6322404985532,
+            "2023-Q4": 1858.1364321931553
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 1409.3076171793741,
+            "AVAXUSDT": 1065.6249941163235,
+            "BNBUSDT": -493.8013869962937,
+            "DOGEUSDT": 1185.4491465982505,
+            "ETHUSDT": -717.5381638330379,
+            "LTCUSDT": -6.083168190775846,
+            "SOLUSDT": 5652.0978037319355,
+            "XRPUSDT": -577.540309070871
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.3839776088724371,
+          "quarters_observed": 9,
+          "win_rate": 0.38
+        }
+      }
+    ],
+    "BASE": [
+      {
+        "candidate_id": "B33-01",
+        "candidate_sha256": "b3c8e1c1463df0afb33154288d7dee9fadae2d99f16f795504b291b8f1643e4a",
+        "execution": {
+          "capacity_breaches": 14,
+          "partial_entries": 12,
+          "rejected_entries": 0,
+          "requested_entries": 114
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 114,
+          "chronological_halves_pnl": [
+            3944.9136508335287,
+            10495.84207517734
+          ],
+          "expectancy": 126.6732958422006,
+          "expected_shortfall_975_daily_fraction": 0.03439854846729146,
+          "gross_loss": 32117.99986540052,
+          "gross_profit": 46558.75559141139,
+          "leave_best_day_pnl": 1517.3425025674733,
+          "leave_best_month_pnl": 3109.6850552023716,
+          "leave_best_symbol_pnl": 6430.414198946002,
+          "leave_best_trade_pnl": 7277.262612044986,
+          "leave_best_week_pnl": 3382.3297805869515,
+          "max_drawdown": 10485.188977928668,
+          "max_drawdown_fraction": 0.10485188977928668,
+          "max_single_month_share": 0.7846591193561173,
+          "max_single_symbol_share": 0.5547037619808595,
+          "net_pnl": 14440.755726010868,
+          "net_return_fraction": 0.14440755726010868,
+          "pnl_by_quarter": {
+            "2021-Q4": -1150.3031308586158,
+            "2022-Q1": -3266.2826351497893,
+            "2022-Q2": 11305.245885373095,
+            "2022-Q3": 914.1332116350812,
+            "2022-Q4": -4448.548400494685,
+            "2023-Q1": 5551.231194048836,
+            "2023-Q2": 2427.8898423956293,
+            "2023-Q3": -123.29685319091546,
+            "2023-Q4": 3230.686612252228
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2455.7944618650085,
+            "AVAXUSDT": 2035.4541295214262,
+            "BNBUSDT": -515.9538078137364,
+            "BTCUSDT": 44.53798937036945,
+            "DOGEUSDT": 1330.5654388640683,
+            "ETHUSDT": -1256.1452022216479,
+            "LINKUSDT": 967.6817971422643,
+            "LTCUSDT": -277.62931692342414,
+            "SOLUSDT": 8010.341527064866,
+            "XRPUSDT": 1646.1087091416712
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.4496156605806372,
+          "quarters_observed": 9,
+          "win_rate": 0.49122807017543857
+        }
+      },
+      {
+        "candidate_id": "B33-02",
+        "candidate_sha256": "46f570ea42e0d5d7a0a91f04db5cd372bc3913e2363a8d3b85ebd7be69e190cd",
+        "execution": {
+          "capacity_breaches": 14,
+          "partial_entries": 12,
+          "rejected_entries": 0,
+          "requested_entries": 114
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 114,
+          "chronological_halves_pnl": [
+            3944.9136508335287,
+            10495.84207517734
+          ],
+          "expectancy": 126.6732958422006,
+          "expected_shortfall_975_daily_fraction": 0.03439854846729146,
+          "gross_loss": 32117.99986540052,
+          "gross_profit": 46558.75559141139,
+          "leave_best_day_pnl": 1517.3425025674733,
+          "leave_best_month_pnl": 3109.6850552023716,
+          "leave_best_symbol_pnl": 6430.414198946002,
+          "leave_best_trade_pnl": 7277.262612044986,
+          "leave_best_week_pnl": 3382.3297805869515,
+          "max_drawdown": 10485.188977928668,
+          "max_drawdown_fraction": 0.10485188977928668,
+          "max_single_month_share": 0.7846591193561173,
+          "max_single_symbol_share": 0.5547037619808595,
+          "net_pnl": 14440.755726010868,
+          "net_return_fraction": 0.14440755726010868,
+          "pnl_by_quarter": {
+            "2021-Q4": -1150.3031308586158,
+            "2022-Q1": -3266.2826351497893,
+            "2022-Q2": 11305.245885373095,
+            "2022-Q3": 914.1332116350812,
+            "2022-Q4": -4448.548400494685,
+            "2023-Q1": 5551.231194048836,
+            "2023-Q2": 2427.8898423956293,
+            "2023-Q3": -123.29685319091546,
+            "2023-Q4": 3230.686612252228
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2455.7944618650085,
+            "AVAXUSDT": 2035.4541295214262,
+            "BNBUSDT": -515.9538078137364,
+            "BTCUSDT": 44.53798937036945,
+            "DOGEUSDT": 1330.5654388640683,
+            "ETHUSDT": -1256.1452022216479,
+            "LINKUSDT": 967.6817971422643,
+            "LTCUSDT": -277.62931692342414,
+            "SOLUSDT": 8010.341527064866,
+            "XRPUSDT": 1646.1087091416712
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.4496156605806372,
+          "quarters_observed": 9,
+          "win_rate": 0.49122807017543857
+        }
+      },
+      {
+        "candidate_id": "B33-03",
+        "candidate_sha256": "1d16f1e8d36d24bf52b2cf49017ca469843411e6ef446a67950e173de1792965",
+        "execution": {
+          "capacity_breaches": 9,
+          "partial_entries": 9,
+          "rejected_entries": 0,
+          "requested_entries": 86
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 86,
+          "chronological_halves_pnl": [
+            3835.3977917665643,
+            10507.771804892269
+          ],
+          "expectancy": 166.78104182161434,
+          "expected_shortfall_975_daily_fraction": 0.036214935699865634,
+          "gross_loss": 28554.700405124295,
+          "gross_profit": 42897.87000178313,
+          "leave_best_day_pnl": 1419.7563732154395,
+          "leave_best_month_pnl": 2304.368097567987,
+          "leave_best_symbol_pnl": 5196.676928625273,
+          "leave_best_trade_pnl": 7888.849417421421,
+          "leave_best_week_pnl": 1486.4999475514342,
+          "max_drawdown": 10354.075845268104,
+          "max_drawdown_fraction": 0.10354075845268104,
+          "max_single_month_share": 0.8393403855376027,
+          "max_single_symbol_share": 0.6376897802396612,
+          "net_pnl": 14343.169596658834,
+          "net_return_fraction": 0.14343169596658834,
+          "pnl_by_quarter": {
+            "2021-Q4": -1703.1919817274809,
+            "2022-Q1": -3308.977657355343,
+            "2022-Q2": 12012.97671365545,
+            "2022-Q3": 1045.2463442956434,
+            "2022-Q4": -4727.061944552829,
+            "2023-Q1": 5665.802487889449,
+            "2023-Q2": 1927.6315634549012,
+            "2023-Q3": 51.097135671653305,
+            "2023-Q4": 3379.6469353273933
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 1829.2964986371019,
+            "AVAXUSDT": 2191.9758583697076,
+            "BNBUSDT": -1353.432035748427,
+            "BTCUSDT": 44.53798937036945,
+            "DOGEUSDT": 1330.5654388640683,
+            "ETHUSDT": -1284.3674770897405,
+            "LINKUSDT": 967.6817971422643,
+            "LTCUSDT": -246.54543338900982,
+            "SOLUSDT": 9146.492668033561,
+            "XRPUSDT": 1716.9642924689392
+          },
+          "positive_quarters": 6,
+          "profit_factor": 1.502305028354802,
+          "quarters_observed": 9,
+          "win_rate": 0.4883720930232558
+        }
+      },
+      {
+        "candidate_id": "B33-04",
+        "candidate_sha256": "be5c87f773ef686bab3d96978e5e57824c7b9f45a2213764458cab74d27f34e2",
+        "execution": {
+          "capacity_breaches": 9,
+          "partial_entries": 9,
+          "rejected_entries": 0,
+          "requested_entries": 86
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 86,
+          "chronological_halves_pnl": [
+            3835.3977917665643,
+            10507.771804892269
+          ],
+          "expectancy": 166.78104182161434,
+          "expected_shortfall_975_daily_fraction": 0.036214935699865634,
+          "gross_loss": 28554.700405124295,
+          "gross_profit": 42897.87000178313,
+          "leave_best_day_pnl": 1419.7563732154395,
+          "leave_best_month_pnl": 2304.368097567987,
+          "leave_best_symbol_pnl": 5196.676928625273,
+          "leave_best_trade_pnl": 7888.849417421421,
+          "leave_best_week_pnl": 1486.4999475514342,
+          "max_drawdown": 10354.075845268104,
+          "max_drawdown_fraction": 0.10354075845268104,
+          "max_single_month_share": 0.8393403855376027,
+          "max_single_symbol_share": 0.6376897802396612,
+          "net_pnl": 14343.169596658834,
+          "net_return_fraction": 0.14343169596658834,
+          "pnl_by_quarter": {
+            "2021-Q4": -1703.1919817274809,
+            "2022-Q1": -3308.977657355343,
+            "2022-Q2": 12012.97671365545,
+            "2022-Q3": 1045.2463442956434,
+            "2022-Q4": -4727.061944552829,
+            "2023-Q1": 5665.802487889449,
+            "2023-Q2": 1927.6315634549012,
+            "2023-Q3": 51.097135671653305,
+            "2023-Q4": 3379.6469353273933
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 1829.2964986371019,
+            "AVAXUSDT": 2191.9758583697076,
+            "BNBUSDT": -1353.432035748427,
+            "BTCUSDT": 44.53798937036945,
+            "DOGEUSDT": 1330.5654388640683,
+            "ETHUSDT": -1284.3674770897405,
+            "LINKUSDT": 967.6817971422643,
+            "LTCUSDT": -246.54543338900982,
+            "SOLUSDT": 9146.492668033561,
+            "XRPUSDT": 1716.9642924689392
+          },
+          "positive_quarters": 6,
+          "profit_factor": 1.502305028354802,
+          "quarters_observed": 9,
+          "win_rate": 0.4883720930232558
+        }
+      },
+      {
+        "candidate_id": "B33-05",
+        "candidate_sha256": "4da9fff54777690bbe34f56d735b61d849988deb168cdb285863771abe7e2649",
+        "execution": {
+          "capacity_breaches": 13,
+          "partial_entries": 11,
+          "rejected_entries": 0,
+          "requested_entries": 114
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 114,
+          "chronological_halves_pnl": [
+            8430.652938565092,
+            10229.879095856812
+          ],
+          "expectancy": 163.688877494929,
+          "expected_shortfall_975_daily_fraction": 0.033712433871595095,
+          "gross_loss": 33281.422758177,
+          "gross_profit": 51941.9547925989,
+          "leave_best_day_pnl": 4654.133733494731,
+          "leave_best_month_pnl": 3017.687987403642,
+          "leave_best_symbol_pnl": 11147.097760368168,
+          "leave_best_trade_pnl": 12206.21185518449,
+          "leave_best_week_pnl": 2314.3688790204687,
+          "max_drawdown": 12637.94797538791,
+          "max_drawdown_fraction": 0.1263794797538791,
+          "max_single_month_share": 0.8382849973496412,
+          "max_single_symbol_share": 0.4026377308103638,
+          "net_pnl": 18660.532034421904,
+          "net_return_fraction": 0.18660532034421903,
+          "pnl_by_quarter": {
+            "2021-Q4": -1390.3333025801935,
+            "2022-Q1": -1062.1256591875624,
+            "2022-Q2": 15085.886197037195,
+            "2022-Q3": -732.2648889028637,
+            "2022-Q4": -4687.902068771066,
+            "2023-Q1": 7248.331791414267,
+            "2023-Q2": 443.99560803949197,
+            "2023-Q3": -164.84253605068633,
+            "2023-Q4": 3919.786893423328
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2448.8339762076585,
+            "AVAXUSDT": 3242.0323786902095,
+            "BNBUSDT": 905.8820125523532,
+            "BTCUSDT": 44.53798937036945,
+            "DOGEUSDT": 1257.2008597788147,
+            "ETHUSDT": -554.2753333637771,
+            "LINKUSDT": 1977.2021367683974,
+            "LTCUSDT": 1382.011490090037,
+            "SOLUSDT": 7513.434274053737,
+            "XRPUSDT": 443.6722502741096
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.56068913189227,
+          "quarters_observed": 9,
+          "win_rate": 0.5614035087719298
+        }
+      },
+      {
+        "candidate_id": "B33-06",
+        "candidate_sha256": "1ad726a1d47dfa53320578abbed5c5368e4a6d60fe3156b533e9fab8dbeef39b",
+        "execution": {
+          "capacity_breaches": 15,
+          "partial_entries": 18,
+          "rejected_entries": 0,
+          "requested_entries": 158
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 158,
+          "chronological_halves_pnl": [
+            9644.752058714988,
+            11787.692191412953
+          ],
+          "expectancy": 135.64838132992367,
+          "expected_shortfall_975_daily_fraction": 0.03341640554604438,
+          "gross_loss": 36518.36462709385,
+          "gross_profit": 57950.80887722179,
+          "leave_best_day_pnl": 7426.0459492007685,
+          "leave_best_month_pnl": 5684.313280741539,
+          "leave_best_symbol_pnl": 13375.54476648515,
+          "leave_best_trade_pnl": 14268.951136162059,
+          "leave_best_week_pnl": 7019.50696523716,
+          "max_drawdown": 12334.976852876298,
+          "max_drawdown_fraction": 0.12334976852876298,
+          "max_single_month_share": 0.7347799805564591,
+          "max_single_symbol_share": 0.3759207017927829,
+          "net_pnl": 21432.44425012794,
+          "net_return_fraction": 0.2143244425012794,
+          "pnl_by_quarter": {
+            "2021-Q4": -1002.1816866503748,
+            "2022-Q1": -1102.6893685581024,
+            "2022-Q2": 16051.986173005113,
+            "2022-Q3": -1290.1068199910292,
+            "2022-Q4": -3269.9348050422145,
+            "2023-Q1": 7224.28725519676,
+            "2023-Q2": 177.65637241923915,
+            "2023-Q3": 570.7558935717451,
+            "2023-Q4": 4072.671236176808
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2816.157246716474,
+            "AVAXUSDT": 5034.957554501863,
+            "BNBUSDT": 2078.280733061407,
+            "BTCUSDT": 44.53798937036945,
+            "DOGEUSDT": 1257.2008597788147,
+            "ETHUSDT": -554.2753333637771,
+            "LINKUSDT": 1790.6144228811622,
+            "LTCUSDT": 1272.4035561838864,
+            "SOLUSDT": 8056.89948364279,
+            "XRPUSDT": -364.33226264504935
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.5868949628217113,
+          "quarters_observed": 9,
+          "win_rate": 0.5506329113924051
+        }
+      },
+      {
+        "candidate_id": "B33-07",
+        "candidate_sha256": "7685ee1fdeedb0a60799b7b626b34c8e6566a3717795353ef45bdc418ca24ac6",
+        "execution": {
+          "capacity_breaches": 13,
+          "partial_entries": 11,
+          "rejected_entries": 0,
+          "requested_entries": 114
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 114,
+          "chronological_halves_pnl": [
+            8430.652938565092,
+            10229.879095856812
+          ],
+          "expectancy": 163.688877494929,
+          "expected_shortfall_975_daily_fraction": 0.033712433871595095,
+          "gross_loss": 33281.422758177,
+          "gross_profit": 51941.9547925989,
+          "leave_best_day_pnl": 4654.133733494731,
+          "leave_best_month_pnl": 3017.687987403642,
+          "leave_best_symbol_pnl": 11147.097760368168,
+          "leave_best_trade_pnl": 12206.21185518449,
+          "leave_best_week_pnl": 2314.3688790204687,
+          "max_drawdown": 12637.94797538791,
+          "max_drawdown_fraction": 0.1263794797538791,
+          "max_single_month_share": 0.8382849973496412,
+          "max_single_symbol_share": 0.4026377308103638,
+          "net_pnl": 18660.532034421904,
+          "net_return_fraction": 0.18660532034421903,
+          "pnl_by_quarter": {
+            "2021-Q4": -1390.3333025801935,
+            "2022-Q1": -1062.1256591875624,
+            "2022-Q2": 15085.886197037195,
+            "2022-Q3": -732.2648889028637,
+            "2022-Q4": -4687.902068771066,
+            "2023-Q1": 7248.331791414267,
+            "2023-Q2": 443.99560803949197,
+            "2023-Q3": -164.84253605068633,
+            "2023-Q4": 3919.786893423328
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2448.8339762076585,
+            "AVAXUSDT": 3242.0323786902095,
+            "BNBUSDT": 905.8820125523532,
+            "BTCUSDT": 44.53798937036945,
+            "DOGEUSDT": 1257.2008597788147,
+            "ETHUSDT": -554.2753333637771,
+            "LINKUSDT": 1977.2021367683974,
+            "LTCUSDT": 1382.011490090037,
+            "SOLUSDT": 7513.434274053737,
+            "XRPUSDT": 443.6722502741096
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.56068913189227,
+          "quarters_observed": 9,
+          "win_rate": 0.5614035087719298
+        }
+      },
+      {
+        "candidate_id": "B33-08",
+        "candidate_sha256": "d4be6a9c540e350252c780e5b818906e36809a918eb8828143f4fffe21c15345",
+        "execution": {
+          "capacity_breaches": 15,
+          "partial_entries": 18,
+          "rejected_entries": 0,
+          "requested_entries": 158
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 158,
+          "chronological_halves_pnl": [
+            9644.752058714988,
+            11787.692191412953
+          ],
+          "expectancy": 135.64838132992367,
+          "expected_shortfall_975_daily_fraction": 0.03341640554604438,
+          "gross_loss": 36518.36462709385,
+          "gross_profit": 57950.80887722179,
+          "leave_best_day_pnl": 7426.0459492007685,
+          "leave_best_month_pnl": 5684.313280741539,
+          "leave_best_symbol_pnl": 13375.54476648515,
+          "leave_best_trade_pnl": 14268.951136162059,
+          "leave_best_week_pnl": 7019.50696523716,
+          "max_drawdown": 12334.976852876298,
+          "max_drawdown_fraction": 0.12334976852876298,
+          "max_single_month_share": 0.7347799805564591,
+          "max_single_symbol_share": 0.3759207017927829,
+          "net_pnl": 21432.44425012794,
+          "net_return_fraction": 0.2143244425012794,
+          "pnl_by_quarter": {
+            "2021-Q4": -1002.1816866503748,
+            "2022-Q1": -1102.6893685581024,
+            "2022-Q2": 16051.986173005113,
+            "2022-Q3": -1290.1068199910292,
+            "2022-Q4": -3269.9348050422145,
+            "2023-Q1": 7224.28725519676,
+            "2023-Q2": 177.65637241923915,
+            "2023-Q3": 570.7558935717451,
+            "2023-Q4": 4072.671236176808
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2816.157246716474,
+            "AVAXUSDT": 5034.957554501863,
+            "BNBUSDT": 2078.280733061407,
+            "BTCUSDT": 44.53798937036945,
+            "DOGEUSDT": 1257.2008597788147,
+            "ETHUSDT": -554.2753333637771,
+            "LINKUSDT": 1790.6144228811622,
+            "LTCUSDT": 1272.4035561838864,
+            "SOLUSDT": 8056.89948364279,
+            "XRPUSDT": -364.33226264504935
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.5868949628217113,
+          "quarters_observed": 9,
+          "win_rate": 0.5506329113924051
+        }
+      },
+      {
+        "candidate_id": "B33-09",
+        "candidate_sha256": "d65a3c1d8c3cf6528cd3f4fd2930be910f878b24a5d659e636d713f750540bf7",
+        "execution": {
+          "capacity_breaches": 9,
+          "partial_entries": 1,
+          "rejected_entries": 0,
+          "requested_entries": 215
+        },
+        "family": "B_POSITIONING",
+        "metrics": {
+          "campaigns": 215,
+          "chronological_halves_pnl": [
+            1573.249359418104,
+            14307.597380779025
+          ],
+          "expectancy": 73.86440344277734,
+          "expected_shortfall_975_daily_fraction": 0.010884630696465872,
+          "gross_loss": 34096.53284726822,
+          "gross_profit": 49977.37958746536,
+          "leave_best_day_pnl": 7342.030009478678,
+          "leave_best_month_pnl": 6533.746421982954,
+          "leave_best_symbol_pnl": 9782.0285190916,
+          "leave_best_trade_pnl": 10027.495571210351,
+          "leave_best_week_pnl": 6960.314599420206,
+          "max_drawdown": 5475.310579370957,
+          "max_drawdown_fraction": 0.054753105793709574,
+          "max_single_month_share": 0.5885769487690521,
+          "max_single_symbol_share": 0.3840360857880694,
+          "net_pnl": 15880.846740197128,
+          "net_return_fraction": 0.15880846740197127,
+          "pnl_by_quarter": {
+            "2021-Q4": -697.4077830707065,
+            "2022-Q1": -1028.1050984304675,
+            "2022-Q2": -1213.4669007041896,
+            "2022-Q3": -1686.9542364328613,
+            "2022-Q4": 6199.183378056329,
+            "2023-Q1": 1126.6821919221318,
+            "2023-Q2": 4152.4995710539015,
+            "2023-Q3": 7219.320163583206,
+            "2023-Q4": 1809.0954542197844
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2306.2596486972634,
+            "AVAXUSDT": 1489.5727833015546,
+            "BNBUSDT": -78.40153820799128,
+            "BTCUSDT": 438.28898502746944,
+            "DOGEUSDT": 6098.818221105527,
+            "ETHUSDT": 1877.390962811295,
+            "LINKUSDT": -623.9186378362407,
+            "LTCUSDT": 218.9567466003343,
+            "SOLUSDT": 100.63251533681921,
+            "XRPUSDT": 4053.247053361099
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.465761337416144,
+          "quarters_observed": 9,
+          "win_rate": 0.39069767441860465
+        }
+      },
+      {
+        "candidate_id": "B33-10",
+        "candidate_sha256": "cb9e41a559368ea172d1f65896b3d3989600031178345bd28f6acd6d82beca30",
+        "execution": {
+          "capacity_breaches": 9,
+          "partial_entries": 1,
+          "rejected_entries": 0,
+          "requested_entries": 215
+        },
+        "family": "B_POSITIONING",
+        "metrics": {
+          "campaigns": 215,
+          "chronological_halves_pnl": [
+            1573.249359418104,
+            14307.597380779025
+          ],
+          "expectancy": 73.86440344277734,
+          "expected_shortfall_975_daily_fraction": 0.010884630696465872,
+          "gross_loss": 34096.53284726822,
+          "gross_profit": 49977.37958746536,
+          "leave_best_day_pnl": 7342.030009478678,
+          "leave_best_month_pnl": 6533.746421982954,
+          "leave_best_symbol_pnl": 9782.0285190916,
+          "leave_best_trade_pnl": 10027.495571210351,
+          "leave_best_week_pnl": 6960.314599420206,
+          "max_drawdown": 5475.310579370957,
+          "max_drawdown_fraction": 0.054753105793709574,
+          "max_single_month_share": 0.5885769487690521,
+          "max_single_symbol_share": 0.3840360857880694,
+          "net_pnl": 15880.846740197128,
+          "net_return_fraction": 0.15880846740197127,
+          "pnl_by_quarter": {
+            "2021-Q4": -697.4077830707065,
+            "2022-Q1": -1028.1050984304675,
+            "2022-Q2": -1213.4669007041896,
+            "2022-Q3": -1686.9542364328613,
+            "2022-Q4": 6199.183378056329,
+            "2023-Q1": 1126.6821919221318,
+            "2023-Q2": 4152.4995710539015,
+            "2023-Q3": 7219.320163583206,
+            "2023-Q4": 1809.0954542197844
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2306.2596486972634,
+            "AVAXUSDT": 1489.5727833015546,
+            "BNBUSDT": -78.40153820799128,
+            "BTCUSDT": 438.28898502746944,
+            "DOGEUSDT": 6098.818221105527,
+            "ETHUSDT": 1877.390962811295,
+            "LINKUSDT": -623.9186378362407,
+            "LTCUSDT": 218.9567466003343,
+            "SOLUSDT": 100.63251533681921,
+            "XRPUSDT": 4053.247053361099
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.465761337416144,
+          "quarters_observed": 9,
+          "win_rate": 0.39069767441860465
+        }
+      },
+      {
+        "candidate_id": "B33-11",
+        "candidate_sha256": "3561e2f1adaab71708c496b26b668bed47bb85ac78610669174f9d2bfafcb3fd",
+        "execution": {
+          "capacity_breaches": 2,
+          "partial_entries": 2,
+          "rejected_entries": 0,
+          "requested_entries": 50
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 50,
+          "chronological_halves_pnl": [
+            98.86482340733801,
+            7685.705250114275
+          ],
+          "expectancy": 155.69140147043225,
+          "expected_shortfall_975_daily_fraction": 0.035445562016217375,
+          "gross_loss": 19984.650277383196,
+          "gross_profit": 27769.22035090481,
+          "leave_best_day_pnl": -1487.375031079414,
+          "leave_best_month_pnl": -839.7031837723398,
+          "leave_best_symbol_pnl": 1867.4553518913335,
+          "leave_best_trade_pnl": 1330.2498942842003,
+          "leave_best_week_pnl": -1324.5619451809353,
+          "max_drawdown": 8631.585382404393,
+          "max_drawdown_fraction": 0.08631585382404393,
+          "max_single_month_share": 1.1078676376269643,
+          "max_single_symbol_share": 0.7601080940560502,
+          "net_pnl": 7784.570073521613,
+          "net_return_fraction": 0.07784570073521613,
+          "pnl_by_quarter": {
+            "2021-Q4": -781.4512508737167,
+            "2022-Q1": -2846.264023225245,
+            "2022-Q2": 8624.273257293953,
+            "2022-Q3": -492.7512695600817,
+            "2022-Q4": -4208.560514360127,
+            "2023-Q1": 5670.9804378097415,
+            "2023-Q2": 445.9300491210731,
+            "2023-Q3": -390.9221874339115,
+            "2023-Q4": 1763.3355747499222
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 1487.4347062746788,
+            "AVAXUSDT": 1439.78271396118,
+            "BNBUSDT": -945.5426246265736,
+            "DOGEUSDT": 1330.5654388640683,
+            "ETHUSDT": -741.3676402105802,
+            "LTCUSDT": -29.228000481877544,
+            "SOLUSDT": 5917.11472163028,
+            "XRPUSDT": -674.1892418895651
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.3895274605996724,
+          "quarters_observed": 9,
+          "win_rate": 0.36
+        }
+      },
+      {
+        "candidate_id": "B33-12",
+        "candidate_sha256": "4bfafdb1f84bee7e67ff92ef90fd81288037e9cf2e451cd5731fe84c8dd596f5",
+        "execution": {
+          "capacity_breaches": 2,
+          "partial_entries": 2,
+          "rejected_entries": 0,
+          "requested_entries": 50
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 50,
+          "chronological_halves_pnl": [
+            98.86482340733801,
+            7685.705250114275
+          ],
+          "expectancy": 155.69140147043225,
+          "expected_shortfall_975_daily_fraction": 0.035445562016217375,
+          "gross_loss": 19984.650277383196,
+          "gross_profit": 27769.22035090481,
+          "leave_best_day_pnl": -1487.375031079414,
+          "leave_best_month_pnl": -839.7031837723398,
+          "leave_best_symbol_pnl": 1867.4553518913335,
+          "leave_best_trade_pnl": 1330.2498942842003,
+          "leave_best_week_pnl": -1324.5619451809353,
+          "max_drawdown": 8631.585382404393,
+          "max_drawdown_fraction": 0.08631585382404393,
+          "max_single_month_share": 1.1078676376269643,
+          "max_single_symbol_share": 0.7601080940560502,
+          "net_pnl": 7784.570073521613,
+          "net_return_fraction": 0.07784570073521613,
+          "pnl_by_quarter": {
+            "2021-Q4": -781.4512508737167,
+            "2022-Q1": -2846.264023225245,
+            "2022-Q2": 8624.273257293953,
+            "2022-Q3": -492.7512695600817,
+            "2022-Q4": -4208.560514360127,
+            "2023-Q1": 5670.9804378097415,
+            "2023-Q2": 445.9300491210731,
+            "2023-Q3": -390.9221874339115,
+            "2023-Q4": 1763.3355747499222
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 1487.4347062746788,
+            "AVAXUSDT": 1439.78271396118,
+            "BNBUSDT": -945.5426246265736,
+            "DOGEUSDT": 1330.5654388640683,
+            "ETHUSDT": -741.3676402105802,
+            "LTCUSDT": -29.228000481877544,
+            "SOLUSDT": 5917.11472163028,
+            "XRPUSDT": -674.1892418895651
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.3895274605996724,
+          "quarters_observed": 9,
+          "win_rate": 0.36
+        }
+      }
+    ],
+    "PERTURBED": [
+      {
+        "candidate_id": "B33-01",
+        "candidate_sha256": "b3c8e1c1463df0afb33154288d7dee9fadae2d99f16f795504b291b8f1643e4a",
+        "execution": {
+          "capacity_breaches": 17,
+          "partial_entries": 19,
+          "rejected_entries": 0,
+          "requested_entries": 113
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 113,
+          "chronological_halves_pnl": [
+            4216.5838917666215,
+            8007.88188269798
+          ],
+          "expectancy": 108.18111304835931,
+          "expected_shortfall_975_daily_fraction": 0.03309589471632451,
+          "gross_loss": 31018.223398325248,
+          "gross_profit": 43242.68917278985,
+          "leave_best_day_pnl": -596.8856533332364,
+          "leave_best_month_pnl": 1581.1063966057336,
+          "leave_best_symbol_pnl": 5154.953512717216,
+          "leave_best_trade_pnl": 5910.1090505161255,
+          "leave_best_week_pnl": 1748.4728620569877,
+          "max_drawdown": 9839.096033606605,
+          "max_drawdown_fraction": 0.09839096033606605,
+          "max_single_month_share": 0.8706604913640914,
+          "max_single_symbol_share": 0.5783084833461372,
+          "net_pnl": 12224.465774464601,
+          "net_return_fraction": 0.122244657744646,
+          "pnl_by_quarter": {
+            "2021-Q4": -1176.5635394178455,
+            "2022-Q1": -2796.4549250435443,
+            "2022-Q2": 10588.577732079362,
+            "2022-Q3": 1148.516258930833,
+            "2022-Q4": -4596.401149052353,
+            "2023-Q1": 4575.841774195573,
+            "2023-Q2": 1779.485897701439,
+            "2023-Q3": 98.68864951954278,
+            "2023-Q4": 2602.775075551595
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2640.280147203384,
+            "AVAXUSDT": 1447.7840979484686,
+            "BNBUSDT": -1288.2715462081585,
+            "BTCUSDT": 84.30169940035246,
+            "DOGEUSDT": 1221.8392124154482,
+            "ETHUSDT": -1188.8422835416295,
+            "LINKUSDT": 884.7741641168894,
+            "LTCUSDT": -59.14684639976116,
+            "SOLUSDT": 7069.512261747385,
+            "XRPUSDT": 1412.2348677822238
+          },
+          "positive_quarters": 6,
+          "profit_factor": 1.3941059298426688,
+          "quarters_observed": 9,
+          "win_rate": 0.48672566371681414
+        }
+      },
+      {
+        "candidate_id": "B33-02",
+        "candidate_sha256": "46f570ea42e0d5d7a0a91f04db5cd372bc3913e2363a8d3b85ebd7be69e190cd",
+        "execution": {
+          "capacity_breaches": 17,
+          "partial_entries": 19,
+          "rejected_entries": 0,
+          "requested_entries": 113
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 113,
+          "chronological_halves_pnl": [
+            4216.5838917666215,
+            8007.88188269798
+          ],
+          "expectancy": 108.18111304835931,
+          "expected_shortfall_975_daily_fraction": 0.03309589471632451,
+          "gross_loss": 31018.223398325248,
+          "gross_profit": 43242.68917278985,
+          "leave_best_day_pnl": -596.8856533332364,
+          "leave_best_month_pnl": 1581.1063966057336,
+          "leave_best_symbol_pnl": 5154.953512717216,
+          "leave_best_trade_pnl": 5910.1090505161255,
+          "leave_best_week_pnl": 1748.4728620569877,
+          "max_drawdown": 9839.096033606605,
+          "max_drawdown_fraction": 0.09839096033606605,
+          "max_single_month_share": 0.8706604913640914,
+          "max_single_symbol_share": 0.5783084833461372,
+          "net_pnl": 12224.465774464601,
+          "net_return_fraction": 0.122244657744646,
+          "pnl_by_quarter": {
+            "2021-Q4": -1176.5635394178455,
+            "2022-Q1": -2796.4549250435443,
+            "2022-Q2": 10588.577732079362,
+            "2022-Q3": 1148.516258930833,
+            "2022-Q4": -4596.401149052353,
+            "2023-Q1": 4575.841774195573,
+            "2023-Q2": 1779.485897701439,
+            "2023-Q3": 98.68864951954278,
+            "2023-Q4": 2602.775075551595
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2640.280147203384,
+            "AVAXUSDT": 1447.7840979484686,
+            "BNBUSDT": -1288.2715462081585,
+            "BTCUSDT": 84.30169940035246,
+            "DOGEUSDT": 1221.8392124154482,
+            "ETHUSDT": -1188.8422835416295,
+            "LINKUSDT": 884.7741641168894,
+            "LTCUSDT": -59.14684639976116,
+            "SOLUSDT": 7069.512261747385,
+            "XRPUSDT": 1412.2348677822238
+          },
+          "positive_quarters": 6,
+          "profit_factor": 1.3941059298426688,
+          "quarters_observed": 9,
+          "win_rate": 0.48672566371681414
+        }
+      },
+      {
+        "candidate_id": "B33-03",
+        "candidate_sha256": "1d16f1e8d36d24bf52b2cf49017ca469843411e6ef446a67950e173de1792965",
+        "execution": {
+          "capacity_breaches": 13,
+          "partial_entries": 11,
+          "rejected_entries": 0,
+          "requested_entries": 87
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 87,
+          "chronological_halves_pnl": [
+            4494.792534894399,
+            9447.560431045576
+          ],
+          "expectancy": 160.25693064298824,
+          "expected_shortfall_975_daily_fraction": 0.03519299104320414,
+          "gross_loss": 27705.830399375536,
+          "gross_profit": 41648.18336531552,
+          "leave_best_day_pnl": 1121.001538142138,
+          "leave_best_month_pnl": 2618.638513870026,
+          "leave_best_symbol_pnl": 4940.365473731188,
+          "leave_best_trade_pnl": 8121.8508697136085,
+          "leave_best_week_pnl": 1748.6337864647776,
+          "max_drawdown": 9834.871300369156,
+          "max_drawdown_fraction": 0.09834871300369155,
+          "max_single_month_share": 0.8121810199277593,
+          "max_single_symbol_share": 0.6456576959570529,
+          "net_pnl": 13942.352965939976,
+          "net_return_fraction": 0.13942352965939975,
+          "pnl_by_quarter": {
+            "2021-Q4": -1733.7655835699222,
+            "2022-Q1": -2854.105581072815,
+            "2022-Q2": 11268.932806290448,
+            "2022-Q3": 1152.7409921682806,
+            "2022-Q4": -4476.1015040386765,
+            "2023-Q1": 5613.6199607981935,
+            "2023-Q2": 1081.7847068343249,
+            "2023-Q3": 442.8036260282414,
+            "2023-Q4": 3446.443542501904
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 1992.1577564075014,
+            "AVAXUSDT": 1048.7268648014142,
+            "BNBUSDT": -573.2090278626813,
+            "BTCUSDT": 84.30169940035246,
+            "DOGEUSDT": 1221.8392124154482,
+            "ETHUSDT": -1301.2536508980513,
+            "LINKUSDT": 884.7741641168894,
+            "LTCUSDT": 66.125391526317,
+            "SOLUSDT": 9001.987492208787,
+            "XRPUSDT": 1516.9030638240008
+          },
+          "positive_quarters": 6,
+          "profit_factor": 1.5032281207588072,
+          "quarters_observed": 9,
+          "win_rate": 0.4827586206896552
+        }
+      },
+      {
+        "candidate_id": "B33-04",
+        "candidate_sha256": "be5c87f773ef686bab3d96978e5e57824c7b9f45a2213764458cab74d27f34e2",
+        "execution": {
+          "capacity_breaches": 13,
+          "partial_entries": 11,
+          "rejected_entries": 0,
+          "requested_entries": 87
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 87,
+          "chronological_halves_pnl": [
+            4494.792534894399,
+            9447.560431045576
+          ],
+          "expectancy": 160.25693064298824,
+          "expected_shortfall_975_daily_fraction": 0.03519299104320414,
+          "gross_loss": 27705.830399375536,
+          "gross_profit": 41648.18336531552,
+          "leave_best_day_pnl": 1121.001538142138,
+          "leave_best_month_pnl": 2618.638513870026,
+          "leave_best_symbol_pnl": 4940.365473731188,
+          "leave_best_trade_pnl": 8121.8508697136085,
+          "leave_best_week_pnl": 1748.6337864647776,
+          "max_drawdown": 9834.871300369156,
+          "max_drawdown_fraction": 0.09834871300369155,
+          "max_single_month_share": 0.8121810199277593,
+          "max_single_symbol_share": 0.6456576959570529,
+          "net_pnl": 13942.352965939976,
+          "net_return_fraction": 0.13942352965939975,
+          "pnl_by_quarter": {
+            "2021-Q4": -1733.7655835699222,
+            "2022-Q1": -2854.105581072815,
+            "2022-Q2": 11268.932806290448,
+            "2022-Q3": 1152.7409921682806,
+            "2022-Q4": -4476.1015040386765,
+            "2023-Q1": 5613.6199607981935,
+            "2023-Q2": 1081.7847068343249,
+            "2023-Q3": 442.8036260282414,
+            "2023-Q4": 3446.443542501904
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 1992.1577564075014,
+            "AVAXUSDT": 1048.7268648014142,
+            "BNBUSDT": -573.2090278626813,
+            "BTCUSDT": 84.30169940035246,
+            "DOGEUSDT": 1221.8392124154482,
+            "ETHUSDT": -1301.2536508980513,
+            "LINKUSDT": 884.7741641168894,
+            "LTCUSDT": 66.125391526317,
+            "SOLUSDT": 9001.987492208787,
+            "XRPUSDT": 1516.9030638240008
+          },
+          "positive_quarters": 6,
+          "profit_factor": 1.5032281207588072,
+          "quarters_observed": 9,
+          "win_rate": 0.4827586206896552
+        }
+      },
+      {
+        "candidate_id": "B33-05",
+        "candidate_sha256": "4da9fff54777690bbe34f56d735b61d849988deb168cdb285863771abe7e2649",
+        "execution": {
+          "capacity_breaches": 15,
+          "partial_entries": 17,
+          "rejected_entries": 0,
+          "requested_entries": 114
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 114,
+          "chronological_halves_pnl": [
+            9340.011084985734,
+            9993.916606394185
+          ],
+          "expectancy": 169.5958569419291,
+          "expected_shortfall_975_daily_fraction": 0.03322631097893534,
+          "gross_loss": 30242.568569147108,
+          "gross_profit": 49576.496260527034,
+          "leave_best_day_pnl": 5478.166286093723,
+          "leave_best_month_pnl": 4705.869750679229,
+          "leave_best_symbol_pnl": 10676.261855141063,
+          "leave_best_trade_pnl": 13513.425595153552,
+          "leave_best_week_pnl": 3721.6267969783275,
+          "max_drawdown": 11028.384908043081,
+          "max_drawdown_fraction": 0.1102838490804308,
+          "max_single_month_share": 0.756600426680123,
+          "max_single_symbol_share": 0.44779653541886877,
+          "net_pnl": 19333.92769137992,
+          "net_return_fraction": 0.19333927691379918,
+          "pnl_by_quarter": {
+            "2021-Q4": -1469.0505950774498,
+            "2022-Q1": -930.5957726074372,
+            "2022-Q2": 15236.583284567447,
+            "2022-Q3": -508.6611464491585,
+            "2022-Q4": -3776.365671743515,
+            "2023-Q1": 6970.677994433155,
+            "2023-Q2": 472.98727536072636,
+            "2023-Q3": -534.7983748108502,
+            "2023-Q4": 3873.1506977069994
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2631.904486643851,
+            "AVAXUSDT": 3591.8574735186476,
+            "BNBUSDT": 369.6568158239538,
+            "BTCUSDT": 84.30169940035246,
+            "DOGEUSDT": 1151.5670305290828,
+            "ETHUSDT": -303.8453489319385,
+            "LINKUSDT": 1772.862733891737,
+            "LTCUSDT": 1463.7176705051015,
+            "SOLUSDT": 8657.665836238855,
+            "XRPUSDT": -85.76070623972731
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.6392951593107745,
+          "quarters_observed": 9,
+          "win_rate": 0.543859649122807
+        }
+      },
+      {
+        "candidate_id": "B33-06",
+        "candidate_sha256": "1ad726a1d47dfa53320578abbed5c5368e4a6d60fe3156b533e9fab8dbeef39b",
+        "execution": {
+          "capacity_breaches": 23,
+          "partial_entries": 30,
+          "rejected_entries": 0,
+          "requested_entries": 157
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 157,
+          "chronological_halves_pnl": [
+            8895.499021883292,
+            10260.73958241498
+          ],
+          "expectancy": 122.01425862610364,
+          "expected_shortfall_975_daily_fraction": 0.03245956187591008,
+          "gross_loss": 34485.62712867487,
+          "gross_profit": 53641.865732973136,
+          "leave_best_day_pnl": 5300.477199012077,
+          "leave_best_month_pnl": 4333.891553732285,
+          "leave_best_symbol_pnl": 11955.55030259665,
+          "leave_best_trade_pnl": 12841.881880349796,
+          "leave_best_week_pnl": 5419.9497342636005,
+          "max_drawdown": 11659.082032558124,
+          "max_drawdown_fraction": 0.11659082032558124,
+          "max_single_month_share": 0.7737608283517701,
+          "max_single_symbol_share": 0.3758925982518267,
+          "net_pnl": 19156.238604298273,
+          "net_return_fraction": 0.19156238604298273,
+          "pnl_by_quarter": {
+            "2021-Q4": -1125.0404753660584,
+            "2022-Q1": -1265.606978357507,
+            "2022-Q2": 15384.858177539647,
+            "2022-Q3": -1093.3440540711024,
+            "2022-Q4": -3242.9556522474722,
+            "2023-Q1": 5869.565805916059,
+            "2023-Q2": 279.0718957200951,
+            "2023-Q3": 428.5715441758472,
+            "2023-Q4": 3921.118340988765
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 3086.5871144483617,
+            "AVAXUSDT": 4577.708805949541,
+            "BNBUSDT": 1501.989222629829,
+            "BTCUSDT": 84.30169940035246,
+            "DOGEUSDT": 1151.5670305290828,
+            "ETHUSDT": -303.8453489319385,
+            "LINKUSDT": 1568.2341242238688,
+            "LTCUSDT": 1100.20999480544,
+            "SOLUSDT": 7200.6883017016235,
+            "XRPUSDT": -811.2023404578897
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.5554847105671399,
+          "quarters_observed": 9,
+          "win_rate": 0.5222929936305732
+        }
+      },
+      {
+        "candidate_id": "B33-07",
+        "candidate_sha256": "7685ee1fdeedb0a60799b7b626b34c8e6566a3717795353ef45bdc418ca24ac6",
+        "execution": {
+          "capacity_breaches": 15,
+          "partial_entries": 17,
+          "rejected_entries": 0,
+          "requested_entries": 114
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 114,
+          "chronological_halves_pnl": [
+            9340.011084985734,
+            9993.916606394185
+          ],
+          "expectancy": 169.5958569419291,
+          "expected_shortfall_975_daily_fraction": 0.03322631097893534,
+          "gross_loss": 30242.568569147108,
+          "gross_profit": 49576.496260527034,
+          "leave_best_day_pnl": 5478.166286093723,
+          "leave_best_month_pnl": 4705.869750679229,
+          "leave_best_symbol_pnl": 10676.261855141063,
+          "leave_best_trade_pnl": 13513.425595153552,
+          "leave_best_week_pnl": 3721.6267969783275,
+          "max_drawdown": 11028.384908043081,
+          "max_drawdown_fraction": 0.1102838490804308,
+          "max_single_month_share": 0.756600426680123,
+          "max_single_symbol_share": 0.44779653541886877,
+          "net_pnl": 19333.92769137992,
+          "net_return_fraction": 0.19333927691379918,
+          "pnl_by_quarter": {
+            "2021-Q4": -1469.0505950774498,
+            "2022-Q1": -930.5957726074372,
+            "2022-Q2": 15236.583284567447,
+            "2022-Q3": -508.6611464491585,
+            "2022-Q4": -3776.365671743515,
+            "2023-Q1": 6970.677994433155,
+            "2023-Q2": 472.98727536072636,
+            "2023-Q3": -534.7983748108502,
+            "2023-Q4": 3873.1506977069994
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2631.904486643851,
+            "AVAXUSDT": 3591.8574735186476,
+            "BNBUSDT": 369.6568158239538,
+            "BTCUSDT": 84.30169940035246,
+            "DOGEUSDT": 1151.5670305290828,
+            "ETHUSDT": -303.8453489319385,
+            "LINKUSDT": 1772.862733891737,
+            "LTCUSDT": 1463.7176705051015,
+            "SOLUSDT": 8657.665836238855,
+            "XRPUSDT": -85.76070623972731
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.6392951593107745,
+          "quarters_observed": 9,
+          "win_rate": 0.543859649122807
+        }
+      },
+      {
+        "candidate_id": "B33-08",
+        "candidate_sha256": "d4be6a9c540e350252c780e5b818906e36809a918eb8828143f4fffe21c15345",
+        "execution": {
+          "capacity_breaches": 23,
+          "partial_entries": 30,
+          "rejected_entries": 0,
+          "requested_entries": 157
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 157,
+          "chronological_halves_pnl": [
+            8895.499021883292,
+            10260.73958241498
+          ],
+          "expectancy": 122.01425862610364,
+          "expected_shortfall_975_daily_fraction": 0.03245956187591008,
+          "gross_loss": 34485.62712867487,
+          "gross_profit": 53641.865732973136,
+          "leave_best_day_pnl": 5300.477199012077,
+          "leave_best_month_pnl": 4333.891553732285,
+          "leave_best_symbol_pnl": 11955.55030259665,
+          "leave_best_trade_pnl": 12841.881880349796,
+          "leave_best_week_pnl": 5419.9497342636005,
+          "max_drawdown": 11659.082032558124,
+          "max_drawdown_fraction": 0.11659082032558124,
+          "max_single_month_share": 0.7737608283517701,
+          "max_single_symbol_share": 0.3758925982518267,
+          "net_pnl": 19156.238604298273,
+          "net_return_fraction": 0.19156238604298273,
+          "pnl_by_quarter": {
+            "2021-Q4": -1125.0404753660584,
+            "2022-Q1": -1265.606978357507,
+            "2022-Q2": 15384.858177539647,
+            "2022-Q3": -1093.3440540711024,
+            "2022-Q4": -3242.9556522474722,
+            "2023-Q1": 5869.565805916059,
+            "2023-Q2": 279.0718957200951,
+            "2023-Q3": 428.5715441758472,
+            "2023-Q4": 3921.118340988765
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 3086.5871144483617,
+            "AVAXUSDT": 4577.708805949541,
+            "BNBUSDT": 1501.989222629829,
+            "BTCUSDT": 84.30169940035246,
+            "DOGEUSDT": 1151.5670305290828,
+            "ETHUSDT": -303.8453489319385,
+            "LINKUSDT": 1568.2341242238688,
+            "LTCUSDT": 1100.20999480544,
+            "SOLUSDT": 7200.6883017016235,
+            "XRPUSDT": -811.2023404578897
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.5554847105671399,
+          "quarters_observed": 9,
+          "win_rate": 0.5222929936305732
+        }
+      },
+      {
+        "candidate_id": "B33-09",
+        "candidate_sha256": "d65a3c1d8c3cf6528cd3f4fd2930be910f878b24a5d659e636d713f750540bf7",
+        "execution": {
+          "capacity_breaches": 12,
+          "partial_entries": 0,
+          "rejected_entries": 0,
+          "requested_entries": 215
+        },
+        "family": "B_POSITIONING",
+        "metrics": {
+          "campaigns": 215,
+          "chronological_halves_pnl": [
+            3491.94149737865,
+            12057.938440017626
+          ],
+          "expectancy": 72.32502296463385,
+          "expected_shortfall_975_daily_fraction": 0.011782526746350485,
+          "gross_loss": 31200.49338264705,
+          "gross_profit": 46750.373320043334,
+          "leave_best_day_pnl": 8767.372906060435,
+          "leave_best_month_pnl": 6534.55373196411,
+          "leave_best_symbol_pnl": 10962.597065360089,
+          "leave_best_trade_pnl": 9572.393522071654,
+          "leave_best_week_pnl": 6635.402066445247,
+          "max_drawdown": 4406.027535370624,
+          "max_drawdown_fraction": 0.04406027535370624,
+          "max_single_month_share": 0.579768219544319,
+          "max_single_symbol_share": 0.29500439170621,
+          "net_pnl": 15549.879937396276,
+          "net_return_fraction": 0.15549879937396274,
+          "pnl_by_quarter": {
+            "2021-Q4": -1214.1075327068709,
+            "2022-Q1": -702.0415919127634,
+            "2022-Q2": -937.3003298856706,
+            "2022-Q3": -717.0359217177978,
+            "2022-Q4": 7062.426873601755,
+            "2023-Q1": 203.45359354514255,
+            "2023-Q2": 2466.0637945228373,
+            "2023-Q3": 5369.95895765725,
+            "2023-Q4": 4018.4620942923952
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2967.637507345398,
+            "AVAXUSDT": 1304.5124718175837,
+            "BNBUSDT": 350.8305029539215,
+            "BTCUSDT": 684.1523329181148,
+            "DOGEUSDT": 4587.282872036188,
+            "ETHUSDT": 2092.080447829058,
+            "LINKUSDT": -900.3051084120882,
+            "LTCUSDT": 742.2519180987674,
+            "SOLUSDT": 1338.4120696560367,
+            "XRPUSDT": 2383.0249231533
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.4983857064915758,
+          "quarters_observed": 9,
+          "win_rate": 0.4232558139534884
+        }
+      },
+      {
+        "candidate_id": "B33-10",
+        "candidate_sha256": "cb9e41a559368ea172d1f65896b3d3989600031178345bd28f6acd6d82beca30",
+        "execution": {
+          "capacity_breaches": 12,
+          "partial_entries": 0,
+          "rejected_entries": 0,
+          "requested_entries": 215
+        },
+        "family": "B_POSITIONING",
+        "metrics": {
+          "campaigns": 215,
+          "chronological_halves_pnl": [
+            3491.94149737865,
+            12057.938440017626
+          ],
+          "expectancy": 72.32502296463385,
+          "expected_shortfall_975_daily_fraction": 0.011782526746350485,
+          "gross_loss": 31200.49338264705,
+          "gross_profit": 46750.373320043334,
+          "leave_best_day_pnl": 8767.372906060435,
+          "leave_best_month_pnl": 6534.55373196411,
+          "leave_best_symbol_pnl": 10962.597065360089,
+          "leave_best_trade_pnl": 9572.393522071654,
+          "leave_best_week_pnl": 6635.402066445247,
+          "max_drawdown": 4406.027535370624,
+          "max_drawdown_fraction": 0.04406027535370624,
+          "max_single_month_share": 0.579768219544319,
+          "max_single_symbol_share": 0.29500439170621,
+          "net_pnl": 15549.879937396276,
+          "net_return_fraction": 0.15549879937396274,
+          "pnl_by_quarter": {
+            "2021-Q4": -1214.1075327068709,
+            "2022-Q1": -702.0415919127634,
+            "2022-Q2": -937.3003298856706,
+            "2022-Q3": -717.0359217177978,
+            "2022-Q4": 7062.426873601755,
+            "2023-Q1": 203.45359354514255,
+            "2023-Q2": 2466.0637945228373,
+            "2023-Q3": 5369.95895765725,
+            "2023-Q4": 4018.4620942923952
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2967.637507345398,
+            "AVAXUSDT": 1304.5124718175837,
+            "BNBUSDT": 350.8305029539215,
+            "BTCUSDT": 684.1523329181148,
+            "DOGEUSDT": 4587.282872036188,
+            "ETHUSDT": 2092.080447829058,
+            "LINKUSDT": -900.3051084120882,
+            "LTCUSDT": 742.2519180987674,
+            "SOLUSDT": 1338.4120696560367,
+            "XRPUSDT": 2383.0249231533
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.4983857064915758,
+          "quarters_observed": 9,
+          "win_rate": 0.4232558139534884
+        }
+      },
+      {
+        "candidate_id": "B33-11",
+        "candidate_sha256": "3561e2f1adaab71708c496b26b668bed47bb85ac78610669174f9d2bfafcb3fd",
+        "execution": {
+          "capacity_breaches": 5,
+          "partial_entries": 7,
+          "rejected_entries": 0,
+          "requested_entries": 50
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 50,
+          "chronological_halves_pnl": [
+            959.6828256874886,
+            7945.008514598019
+          ],
+          "expectancy": 178.09382680571017,
+          "expected_shortfall_975_daily_fraction": 0.033384183171649415,
+          "gross_loss": 19066.4432656669,
+          "gross_profit": 27971.134605952408,
+          "leave_best_day_pnl": -348.38087465971694,
+          "leave_best_month_pnl": 822.7955872278471,
+          "leave_best_symbol_pnl": 2209.0675859818293,
+          "leave_best_trade_pnl": 3084.189244059141,
+          "leave_best_week_pnl": 303.5670072042449,
+          "max_drawdown": 8433.50440498889,
+          "max_drawdown_fraction": 0.0843350440498889,
+          "max_single_month_share": 0.9075997633398637,
+          "max_single_symbol_share": 0.7519209255476562,
+          "net_pnl": 8904.691340285508,
+          "net_return_fraction": 0.08904691340285507,
+          "pnl_by_quarter": {
+            "2021-Q4": -786.5766375500948,
+            "2022-Q1": -2602.927153609866,
+            "2022-Q2": 8081.895753057661,
+            "2022-Q3": -340.2183190851604,
+            "2022-Q4": -3152.8954945269925,
+            "2023-Q1": 5626.591920533391,
+            "2023-Q2": 716.570044786728,
+            "2023-Q3": -338.0542112038843,
+            "2023-Q4": 1700.3054378837292
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 1601.4060196148832,
+            "AVAXUSDT": 1159.925696283729,
+            "BNBUSDT": -574.4137248222175,
+            "DOGEUSDT": 1221.8392124154482,
+            "ETHUSDT": -578.2678889150109,
+            "LTCUSDT": -54.166262430243904,
+            "SOLUSDT": 6695.623754303679,
+            "XRPUSDT": -567.255466164757
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.4670347382681623,
+          "quarters_observed": 9,
+          "win_rate": 0.36
+        }
+      },
+      {
+        "candidate_id": "B33-12",
+        "candidate_sha256": "4bfafdb1f84bee7e67ff92ef90fd81288037e9cf2e451cd5731fe84c8dd596f5",
+        "execution": {
+          "capacity_breaches": 5,
+          "partial_entries": 7,
+          "rejected_entries": 0,
+          "requested_entries": 50
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 50,
+          "chronological_halves_pnl": [
+            959.6828256874886,
+            7945.008514598019
+          ],
+          "expectancy": 178.09382680571017,
+          "expected_shortfall_975_daily_fraction": 0.033384183171649415,
+          "gross_loss": 19066.4432656669,
+          "gross_profit": 27971.134605952408,
+          "leave_best_day_pnl": -348.38087465971694,
+          "leave_best_month_pnl": 822.7955872278471,
+          "leave_best_symbol_pnl": 2209.0675859818293,
+          "leave_best_trade_pnl": 3084.189244059141,
+          "leave_best_week_pnl": 303.5670072042449,
+          "max_drawdown": 8433.50440498889,
+          "max_drawdown_fraction": 0.0843350440498889,
+          "max_single_month_share": 0.9075997633398637,
+          "max_single_symbol_share": 0.7519209255476562,
+          "net_pnl": 8904.691340285508,
+          "net_return_fraction": 0.08904691340285507,
+          "pnl_by_quarter": {
+            "2021-Q4": -786.5766375500948,
+            "2022-Q1": -2602.927153609866,
+            "2022-Q2": 8081.895753057661,
+            "2022-Q3": -340.2183190851604,
+            "2022-Q4": -3152.8954945269925,
+            "2023-Q1": 5626.591920533391,
+            "2023-Q2": 716.570044786728,
+            "2023-Q3": -338.0542112038843,
+            "2023-Q4": 1700.3054378837292
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 1601.4060196148832,
+            "AVAXUSDT": 1159.925696283729,
+            "BNBUSDT": -574.4137248222175,
+            "DOGEUSDT": 1221.8392124154482,
+            "ETHUSDT": -578.2678889150109,
+            "LTCUSDT": -54.166262430243904,
+            "SOLUSDT": 6695.623754303679,
+            "XRPUSDT": -567.255466164757
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.4670347382681623,
+          "quarters_observed": 9,
+          "win_rate": 0.36
+        }
+      }
+    ],
+    "SEVERE": [
+      {
+        "candidate_id": "B33-01",
+        "candidate_sha256": "b3c8e1c1463df0afb33154288d7dee9fadae2d99f16f795504b291b8f1643e4a",
+        "execution": {
+          "capacity_breaches": 19,
+          "partial_entries": 21,
+          "rejected_entries": 0,
+          "requested_entries": 113
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 113,
+          "chronological_halves_pnl": [
+            5914.610245153783,
+            9951.940364004662
+          ],
+          "expectancy": 140.41195229343757,
+          "expected_shortfall_975_daily_fraction": 0.03190949629047535,
+          "gross_loss": 30720.559965374192,
+          "gross_profit": 46587.110574532635,
+          "leave_best_day_pnl": 2967.118230315211,
+          "leave_best_month_pnl": 3466.3742003556854,
+          "leave_best_symbol_pnl": 6372.46288499308,
+          "leave_best_trade_pnl": 8655.571970510044,
+          "leave_best_week_pnl": 3583.5945137781673,
+          "max_drawdown": 9495.392635483682,
+          "max_drawdown_fraction": 0.09495392635483682,
+          "max_single_month_share": 0.7815294397791266,
+          "max_single_symbol_share": 0.5983712501874991,
+          "net_pnl": 15866.550609158445,
+          "net_return_fraction": 0.15866550609158445,
+          "pnl_by_quarter": {
+            "2021-Q4": -1323.5244154022412,
+            "2022-Q1": -3675.4592157920483,
+            "2022-Q2": 12564.455941318689,
+            "2022-Q3": 779.3839200222887,
+            "2022-Q4": -3068.5116149924347,
+            "2023-Q1": 5252.3786689876115,
+            "2023-Q2": 2432.0449411185773,
+            "2023-Q3": -48.96010875734254,
+            "2023-Q4": 2954.742492655345
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 3036.354276896083,
+            "AVAXUSDT": 3157.968613015553,
+            "BNBUSDT": -1945.0400846911105,
+            "BTCUSDT": -34.1988412640959,
+            "DOGEUSDT": 1562.717507467419,
+            "ETHUSDT": -1262.0268735976165,
+            "LINKUSDT": 538.576164325153,
+            "LTCUSDT": -705.0210095623987,
+            "SOLUSDT": 9494.087724165365,
+            "XRPUSDT": 2023.1331324040957
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.516479863226516,
+          "quarters_observed": 9,
+          "win_rate": 0.46017699115044247
+        }
+      },
+      {
+        "candidate_id": "B33-02",
+        "candidate_sha256": "46f570ea42e0d5d7a0a91f04db5cd372bc3913e2363a8d3b85ebd7be69e190cd",
+        "execution": {
+          "capacity_breaches": 19,
+          "partial_entries": 21,
+          "rejected_entries": 0,
+          "requested_entries": 113
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 113,
+          "chronological_halves_pnl": [
+            5914.610245153783,
+            9951.940364004662
+          ],
+          "expectancy": 140.41195229343757,
+          "expected_shortfall_975_daily_fraction": 0.03190949629047535,
+          "gross_loss": 30720.559965374192,
+          "gross_profit": 46587.110574532635,
+          "leave_best_day_pnl": 2967.118230315211,
+          "leave_best_month_pnl": 3466.3742003556854,
+          "leave_best_symbol_pnl": 6372.46288499308,
+          "leave_best_trade_pnl": 8655.571970510044,
+          "leave_best_week_pnl": 3583.5945137781673,
+          "max_drawdown": 9495.392635483682,
+          "max_drawdown_fraction": 0.09495392635483682,
+          "max_single_month_share": 0.7815294397791266,
+          "max_single_symbol_share": 0.5983712501874991,
+          "net_pnl": 15866.550609158445,
+          "net_return_fraction": 0.15866550609158445,
+          "pnl_by_quarter": {
+            "2021-Q4": -1323.5244154022412,
+            "2022-Q1": -3675.4592157920483,
+            "2022-Q2": 12564.455941318689,
+            "2022-Q3": 779.3839200222887,
+            "2022-Q4": -3068.5116149924347,
+            "2023-Q1": 5252.3786689876115,
+            "2023-Q2": 2432.0449411185773,
+            "2023-Q3": -48.96010875734254,
+            "2023-Q4": 2954.742492655345
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 3036.354276896083,
+            "AVAXUSDT": 3157.968613015553,
+            "BNBUSDT": -1945.0400846911105,
+            "BTCUSDT": -34.1988412640959,
+            "DOGEUSDT": 1562.717507467419,
+            "ETHUSDT": -1262.0268735976165,
+            "LINKUSDT": 538.576164325153,
+            "LTCUSDT": -705.0210095623987,
+            "SOLUSDT": 9494.087724165365,
+            "XRPUSDT": 2023.1331324040957
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.516479863226516,
+          "quarters_observed": 9,
+          "win_rate": 0.46017699115044247
+        }
+      },
+      {
+        "candidate_id": "B33-03",
+        "candidate_sha256": "1d16f1e8d36d24bf52b2cf49017ca469843411e6ef446a67950e173de1792965",
+        "execution": {
+          "capacity_breaches": 13,
+          "partial_entries": 14,
+          "rejected_entries": 0,
+          "requested_entries": 87
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 87,
+          "chronological_halves_pnl": [
+            5959.744780363346,
+            9631.812255423409
+          ],
+          "expectancy": 179.21329926191672,
+          "expected_shortfall_975_daily_fraction": 0.03464068373708546,
+          "gross_loss": 28244.46445837859,
+          "gross_profit": 43836.02149416535,
+          "leave_best_day_pnl": 2692.1246569435207,
+          "leave_best_month_pnl": 2281.8869153624364,
+          "leave_best_symbol_pnl": 5587.273814359376,
+          "leave_best_trade_pnl": 9160.829543952641,
+          "leave_best_week_pnl": 1459.328995261134,
+          "max_drawdown": 9800.926836935021,
+          "max_drawdown_fraction": 0.09800926836935021,
+          "max_single_month_share": 0.8536459886511077,
+          "max_single_symbol_share": 0.6416474761606489,
+          "net_pnl": 15591.557035786755,
+          "net_return_fraction": 0.15591557035786754,
+          "pnl_by_quarter": {
+            "2021-Q4": -1769.5182263426245,
+            "2022-Q1": -3412.650302038776,
+            "2022-Q2": 13473.949652940248,
+            "2022-Q3": 867.5551811617055,
+            "2022-Q4": -3846.2355070989156,
+            "2023-Q1": 5433.1245620503105,
+            "2023-Q2": 2083.5511847947496,
+            "2023-Q3": -508.9061453282583,
+            "2023-Q4": 3270.6866356483174
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2509.380869378603,
+            "AVAXUSDT": 2809.652675060103,
+            "BNBUSDT": -2024.026902012858,
+            "BTCUSDT": -34.1988412640959,
+            "DOGEUSDT": 1562.717507467419,
+            "ETHUSDT": -1262.0268735976165,
+            "LINKUSDT": 538.576164325153,
+            "LTCUSDT": -582.6322434385664,
+            "SOLUSDT": 10004.283221427379,
+            "XRPUSDT": 2069.831458441238
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.5520216911445668,
+          "quarters_observed": 9,
+          "win_rate": 0.4367816091954023
+        }
+      },
+      {
+        "candidate_id": "B33-04",
+        "candidate_sha256": "be5c87f773ef686bab3d96978e5e57824c7b9f45a2213764458cab74d27f34e2",
+        "execution": {
+          "capacity_breaches": 13,
+          "partial_entries": 14,
+          "rejected_entries": 0,
+          "requested_entries": 87
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 87,
+          "chronological_halves_pnl": [
+            5959.744780363346,
+            9631.812255423409
+          ],
+          "expectancy": 179.21329926191672,
+          "expected_shortfall_975_daily_fraction": 0.03464068373708546,
+          "gross_loss": 28244.46445837859,
+          "gross_profit": 43836.02149416535,
+          "leave_best_day_pnl": 2692.1246569435207,
+          "leave_best_month_pnl": 2281.8869153624364,
+          "leave_best_symbol_pnl": 5587.273814359376,
+          "leave_best_trade_pnl": 9160.829543952641,
+          "leave_best_week_pnl": 1459.328995261134,
+          "max_drawdown": 9800.926836935021,
+          "max_drawdown_fraction": 0.09800926836935021,
+          "max_single_month_share": 0.8536459886511077,
+          "max_single_symbol_share": 0.6416474761606489,
+          "net_pnl": 15591.557035786755,
+          "net_return_fraction": 0.15591557035786754,
+          "pnl_by_quarter": {
+            "2021-Q4": -1769.5182263426245,
+            "2022-Q1": -3412.650302038776,
+            "2022-Q2": 13473.949652940248,
+            "2022-Q3": 867.5551811617055,
+            "2022-Q4": -3846.2355070989156,
+            "2023-Q1": 5433.1245620503105,
+            "2023-Q2": 2083.5511847947496,
+            "2023-Q3": -508.9061453282583,
+            "2023-Q4": 3270.6866356483174
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2509.380869378603,
+            "AVAXUSDT": 2809.652675060103,
+            "BNBUSDT": -2024.026902012858,
+            "BTCUSDT": -34.1988412640959,
+            "DOGEUSDT": 1562.717507467419,
+            "ETHUSDT": -1262.0268735976165,
+            "LINKUSDT": 538.576164325153,
+            "LTCUSDT": -582.6322434385664,
+            "SOLUSDT": 10004.283221427379,
+            "XRPUSDT": 2069.831458441238
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.5520216911445668,
+          "quarters_observed": 9,
+          "win_rate": 0.4367816091954023
+        }
+      },
+      {
+        "candidate_id": "B33-05",
+        "candidate_sha256": "4da9fff54777690bbe34f56d735b61d849988deb168cdb285863771abe7e2649",
+        "execution": {
+          "capacity_breaches": 17,
+          "partial_entries": 12,
+          "rejected_entries": 0,
+          "requested_entries": 114
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 114,
+          "chronological_halves_pnl": [
+            11171.689027256645,
+            10441.545166104352
+          ],
+          "expectancy": 189.58977362597366,
+          "expected_shortfall_975_daily_fraction": 0.03320527241292663,
+          "gross_loss": 30994.42132323377,
+          "gross_profit": 52607.655516594765,
+          "leave_best_day_pnl": 7841.513698683981,
+          "leave_best_month_pnl": 4487.623484155385,
+          "leave_best_symbol_pnl": 12194.788837110918,
+          "leave_best_trade_pnl": 15182.506701526883,
+          "leave_best_week_pnl": 3377.725860719871,
+          "max_drawdown": 11007.324153746022,
+          "max_drawdown_fraction": 0.11007324153746022,
+          "max_single_month_share": 0.7923668691132832,
+          "max_single_symbol_share": 0.43577214182702795,
+          "net_pnl": 21613.234193360997,
+          "net_return_fraction": 0.21613234193360997,
+          "pnl_by_quarter": {
+            "2021-Q4": -1648.6588748648437,
+            "2022-Q1": -1071.5087162061916,
+            "2022-Q2": 17751.56092336874,
+            "2022-Q3": -1099.6611060103,
+            "2022-Q4": -3830.2905661208706,
+            "2023-Q1": 7317.311526806819,
+            "2023-Q2": 916.3343591957021,
+            "2023-Q3": -915.6985557085617,
+            "2023-Q4": 4193.8452029005
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 3143.9506059213445,
+            "AVAXUSDT": 5014.770660954612,
+            "BNBUSDT": 81.98951604666559,
+            "BTCUSDT": -34.1988412640959,
+            "DOGEUSDT": 1491.1620744516797,
+            "ETHUSDT": -909.876106439561,
+            "LINKUSDT": 1963.6925615128955,
+            "LTCUSDT": 1379.4629755528488,
+            "SOLUSDT": 9418.445356250078,
+            "XRPUSDT": 63.835390374529766
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.6973265920328529,
+          "quarters_observed": 9,
+          "win_rate": 0.49122807017543857
+        }
+      },
+      {
+        "candidate_id": "B33-06",
+        "candidate_sha256": "1ad726a1d47dfa53320578abbed5c5368e4a6d60fe3156b533e9fab8dbeef39b",
+        "execution": {
+          "capacity_breaches": 30,
+          "partial_entries": 22,
+          "rejected_entries": 0,
+          "requested_entries": 157
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 157,
+          "chronological_halves_pnl": [
+            10366.646697363583,
+            11561.50537876038
+          ],
+          "expectancy": 139.66975844664944,
+          "expected_shortfall_975_daily_fraction": 0.03241597792641147,
+          "gross_loss": 35271.91760764132,
+          "gross_profit": 57200.06968376529,
+          "leave_best_day_pnl": 8156.431581446946,
+          "leave_best_month_pnl": 4981.59483036973,
+          "leave_best_symbol_pnl": 13618.68654728513,
+          "leave_best_trade_pnl": 14717.173437475562,
+          "leave_best_week_pnl": 6041.892488031137,
+          "max_drawdown": 11967.348732201071,
+          "max_drawdown_fraction": 0.11967348732201072,
+          "max_single_month_share": 0.7728219499264674,
+          "max_single_symbol_share": 0.378940528139005,
+          "net_pnl": 21928.152076123963,
+          "net_return_fraction": 0.21928152076123963,
+          "pnl_by_quarter": {
+            "2021-Q4": -1243.6157471716217,
+            "2022-Q1": -1707.195519075862,
+            "2022-Q2": 17152.598654715697,
+            "2022-Q3": -1639.7768792636803,
+            "2022-Q4": -2898.4291958262693,
+            "2023-Q1": 7126.064285254116,
+            "2023-Q2": 1230.7254486497147,
+            "2023-Q3": -137.00497576740676,
+            "2023-Q4": 4044.786004609274
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 3472.616886231852,
+            "AVAXUSDT": 5687.858451963179,
+            "BNBUSDT": 1596.9438787023123,
+            "BTCUSDT": -34.1988412640959,
+            "DOGEUSDT": 1491.1620744516797,
+            "ETHUSDT": -909.876106439561,
+            "LINKUSDT": 1789.5247244066027,
+            "LTCUSDT": 1063.3033962642921,
+            "SOLUSDT": 8309.465528838833,
+            "XRPUSDT": -538.6479170311308
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.6216886850340522,
+          "quarters_observed": 9,
+          "win_rate": 0.5031847133757962
+        }
+      },
+      {
+        "candidate_id": "B33-07",
+        "candidate_sha256": "7685ee1fdeedb0a60799b7b626b34c8e6566a3717795353ef45bdc418ca24ac6",
+        "execution": {
+          "capacity_breaches": 17,
+          "partial_entries": 12,
+          "rejected_entries": 0,
+          "requested_entries": 114
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 114,
+          "chronological_halves_pnl": [
+            11171.689027256645,
+            10441.545166104352
+          ],
+          "expectancy": 189.58977362597366,
+          "expected_shortfall_975_daily_fraction": 0.03320527241292663,
+          "gross_loss": 30994.42132323377,
+          "gross_profit": 52607.655516594765,
+          "leave_best_day_pnl": 7841.513698683981,
+          "leave_best_month_pnl": 4487.623484155385,
+          "leave_best_symbol_pnl": 12194.788837110918,
+          "leave_best_trade_pnl": 15182.506701526883,
+          "leave_best_week_pnl": 3377.725860719871,
+          "max_drawdown": 11007.324153746022,
+          "max_drawdown_fraction": 0.11007324153746022,
+          "max_single_month_share": 0.7923668691132832,
+          "max_single_symbol_share": 0.43577214182702795,
+          "net_pnl": 21613.234193360997,
+          "net_return_fraction": 0.21613234193360997,
+          "pnl_by_quarter": {
+            "2021-Q4": -1648.6588748648437,
+            "2022-Q1": -1071.5087162061916,
+            "2022-Q2": 17751.56092336874,
+            "2022-Q3": -1099.6611060103,
+            "2022-Q4": -3830.2905661208706,
+            "2023-Q1": 7317.311526806819,
+            "2023-Q2": 916.3343591957021,
+            "2023-Q3": -915.6985557085617,
+            "2023-Q4": 4193.8452029005
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 3143.9506059213445,
+            "AVAXUSDT": 5014.770660954612,
+            "BNBUSDT": 81.98951604666559,
+            "BTCUSDT": -34.1988412640959,
+            "DOGEUSDT": 1491.1620744516797,
+            "ETHUSDT": -909.876106439561,
+            "LINKUSDT": 1963.6925615128955,
+            "LTCUSDT": 1379.4629755528488,
+            "SOLUSDT": 9418.445356250078,
+            "XRPUSDT": 63.835390374529766
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.6973265920328529,
+          "quarters_observed": 9,
+          "win_rate": 0.49122807017543857
+        }
+      },
+      {
+        "candidate_id": "B33-08",
+        "candidate_sha256": "d4be6a9c540e350252c780e5b818906e36809a918eb8828143f4fffe21c15345",
+        "execution": {
+          "capacity_breaches": 30,
+          "partial_entries": 22,
+          "rejected_entries": 0,
+          "requested_entries": 157
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 157,
+          "chronological_halves_pnl": [
+            10366.646697363583,
+            11561.50537876038
+          ],
+          "expectancy": 139.66975844664944,
+          "expected_shortfall_975_daily_fraction": 0.03241597792641147,
+          "gross_loss": 35271.91760764132,
+          "gross_profit": 57200.06968376529,
+          "leave_best_day_pnl": 8156.431581446946,
+          "leave_best_month_pnl": 4981.59483036973,
+          "leave_best_symbol_pnl": 13618.68654728513,
+          "leave_best_trade_pnl": 14717.173437475562,
+          "leave_best_week_pnl": 6041.892488031137,
+          "max_drawdown": 11967.348732201071,
+          "max_drawdown_fraction": 0.11967348732201072,
+          "max_single_month_share": 0.7728219499264674,
+          "max_single_symbol_share": 0.378940528139005,
+          "net_pnl": 21928.152076123963,
+          "net_return_fraction": 0.21928152076123963,
+          "pnl_by_quarter": {
+            "2021-Q4": -1243.6157471716217,
+            "2022-Q1": -1707.195519075862,
+            "2022-Q2": 17152.598654715697,
+            "2022-Q3": -1639.7768792636803,
+            "2022-Q4": -2898.4291958262693,
+            "2023-Q1": 7126.064285254116,
+            "2023-Q2": 1230.7254486497147,
+            "2023-Q3": -137.00497576740676,
+            "2023-Q4": 4044.786004609274
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 3472.616886231852,
+            "AVAXUSDT": 5687.858451963179,
+            "BNBUSDT": 1596.9438787023123,
+            "BTCUSDT": -34.1988412640959,
+            "DOGEUSDT": 1491.1620744516797,
+            "ETHUSDT": -909.876106439561,
+            "LINKUSDT": 1789.5247244066027,
+            "LTCUSDT": 1063.3033962642921,
+            "SOLUSDT": 8309.465528838833,
+            "XRPUSDT": -538.6479170311308
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.6216886850340522,
+          "quarters_observed": 9,
+          "win_rate": 0.5031847133757962
+        }
+      },
+      {
+        "candidate_id": "B33-09",
+        "candidate_sha256": "d65a3c1d8c3cf6528cd3f4fd2930be910f878b24a5d659e636d713f750540bf7",
+        "execution": {
+          "capacity_breaches": 12,
+          "partial_entries": 2,
+          "rejected_entries": 0,
+          "requested_entries": 215
+        },
+        "family": "B_POSITIONING",
+        "metrics": {
+          "campaigns": 215,
+          "chronological_halves_pnl": [
+            4077.6975250590904,
+            12669.623339587139
+          ],
+          "expectancy": 77.89451564951734,
+          "expected_shortfall_975_daily_fraction": 0.012441637844510064,
+          "gross_loss": 30079.16832268699,
+          "gross_profit": 46826.48918733322,
+          "leave_best_day_pnl": 10108.810878845406,
+          "leave_best_month_pnl": 7657.252799485446,
+          "leave_best_symbol_pnl": 11460.91980038994,
+          "leave_best_trade_pnl": 10429.695002103133,
+          "leave_best_week_pnl": 7815.552660635656,
+          "max_drawdown": 3463.0747323007313,
+          "max_drawdown_fraction": 0.03463074732300731,
+          "max_single_month_share": 0.5427774471288725,
+          "max_single_symbol_share": 0.31565652243613107,
+          "net_pnl": 16747.32086464623,
+          "net_return_fraction": 0.1674732086464623,
+          "pnl_by_quarter": {
+            "2021-Q4": -1216.5559637480017,
+            "2022-Q1": 245.72743118325332,
+            "2022-Q2": -1372.9804281056256,
+            "2022-Q3": 18.118793788421172,
+            "2022-Q4": 6403.387691941041,
+            "2023-Q1": 245.25818609598434,
+            "2023-Q2": 2912.7063937926346,
+            "2023-Q3": 4374.467592347978,
+            "2023-Q4": 5137.191167350545
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2882.5815498756238,
+            "AVAXUSDT": 2105.1042905522067,
+            "BNBUSDT": 657.6641376952787,
+            "BTCUSDT": 546.8118022227656,
+            "DOGEUSDT": 5286.401064256289,
+            "ETHUSDT": 2288.682024120831,
+            "LINKUSDT": -1498.2586051619353,
+            "LTCUSDT": -231.00199862488316,
+            "SOLUSDT": 2069.006068954811,
+            "XRPUSDT": 2640.3305307552446
+          },
+          "positive_quarters": 7,
+          "profit_factor": 1.5567747314348013,
+          "quarters_observed": 9,
+          "win_rate": 0.4325581395348837
+        }
+      },
+      {
+        "candidate_id": "B33-10",
+        "candidate_sha256": "cb9e41a559368ea172d1f65896b3d3989600031178345bd28f6acd6d82beca30",
+        "execution": {
+          "capacity_breaches": 12,
+          "partial_entries": 2,
+          "rejected_entries": 0,
+          "requested_entries": 215
+        },
+        "family": "B_POSITIONING",
+        "metrics": {
+          "campaigns": 215,
+          "chronological_halves_pnl": [
+            4077.6975250590904,
+            12669.623339587139
+          ],
+          "expectancy": 77.89451564951734,
+          "expected_shortfall_975_daily_fraction": 0.012441637844510064,
+          "gross_loss": 30079.16832268699,
+          "gross_profit": 46826.48918733322,
+          "leave_best_day_pnl": 10108.810878845406,
+          "leave_best_month_pnl": 7657.252799485446,
+          "leave_best_symbol_pnl": 11460.91980038994,
+          "leave_best_trade_pnl": 10429.695002103133,
+          "leave_best_week_pnl": 7815.552660635656,
+          "max_drawdown": 3463.0747323007313,
+          "max_drawdown_fraction": 0.03463074732300731,
+          "max_single_month_share": 0.5427774471288725,
+          "max_single_symbol_share": 0.31565652243613107,
+          "net_pnl": 16747.32086464623,
+          "net_return_fraction": 0.1674732086464623,
+          "pnl_by_quarter": {
+            "2021-Q4": -1216.5559637480017,
+            "2022-Q1": 245.72743118325332,
+            "2022-Q2": -1372.9804281056256,
+            "2022-Q3": 18.118793788421172,
+            "2022-Q4": 6403.387691941041,
+            "2023-Q1": 245.25818609598434,
+            "2023-Q2": 2912.7063937926346,
+            "2023-Q3": 4374.467592347978,
+            "2023-Q4": 5137.191167350545
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2882.5815498756238,
+            "AVAXUSDT": 2105.1042905522067,
+            "BNBUSDT": 657.6641376952787,
+            "BTCUSDT": 546.8118022227656,
+            "DOGEUSDT": 5286.401064256289,
+            "ETHUSDT": 2288.682024120831,
+            "LINKUSDT": -1498.2586051619353,
+            "LTCUSDT": -231.00199862488316,
+            "SOLUSDT": 2069.006068954811,
+            "XRPUSDT": 2640.3305307552446
+          },
+          "positive_quarters": 7,
+          "profit_factor": 1.5567747314348013,
+          "quarters_observed": 9,
+          "win_rate": 0.4325581395348837
+        }
+      },
+      {
+        "candidate_id": "B33-11",
+        "candidate_sha256": "3561e2f1adaab71708c496b26b668bed47bb85ac78610669174f9d2bfafcb3fd",
+        "execution": {
+          "capacity_breaches": 7,
+          "partial_entries": 6,
+          "rejected_entries": 0,
+          "requested_entries": 50
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 50,
+          "chronological_halves_pnl": [
+            2949.447839696411,
+            7041.282561710315
+          ],
+          "expectancy": 199.81460802813453,
+          "expected_shortfall_975_daily_fraction": 0.032619113006889404,
+          "gross_loss": 19754.670222109176,
+          "gross_profit": 29745.400623515903,
+          "leave_best_day_pnl": 763.3224412973213,
+          "leave_best_month_pnl": -16.790171381418986,
+          "leave_best_symbol_pnl": 2922.1127802207357,
+          "leave_best_trade_pnl": 3560.002909572613,
+          "leave_best_week_pnl": -534.6125248806402,
+          "max_drawdown": 8765.681861641702,
+          "max_drawdown_fraction": 0.08765681861641703,
+          "max_single_month_share": 1.001680574963674,
+          "max_single_symbol_share": 0.7075176025359174,
+          "net_pnl": 9990.730401406727,
+          "net_return_fraction": 0.09990730401406726,
+          "pnl_by_quarter": {
+            "2021-Q4": -829.9639083515063,
+            "2022-Q1": -2694.1487466220515,
+            "2022-Q2": 10007.520572788146,
+            "2022-Q3": -580.556163445234,
+            "2022-Q4": -3211.048781300521,
+            "2023-Q1": 5474.4000903996075,
+            "2023-Q2": 471.52239901108527,
+            "2023-Q3": -511.6011987575972,
+            "2023-Q4": 1864.6061376847986
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2159.694577477375,
+            "AVAXUSDT": 1476.0695439780718,
+            "BNBUSDT": -773.4035535783129,
+            "DOGEUSDT": 1562.717507467419,
+            "ETHUSDT": -665.2537280252552,
+            "LTCUSDT": -59.531262256757245,
+            "SOLUSDT": 7068.617621185991,
+            "XRPUSDT": -778.1803048418035
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.505740176326772,
+          "quarters_observed": 9,
+          "win_rate": 0.38
+        }
+      },
+      {
+        "candidate_id": "B33-12",
+        "candidate_sha256": "4bfafdb1f84bee7e67ff92ef90fd81288037e9cf2e451cd5731fe84c8dd596f5",
+        "execution": {
+          "capacity_breaches": 7,
+          "partial_entries": 6,
+          "rejected_entries": 0,
+          "requested_entries": 50
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 50,
+          "chronological_halves_pnl": [
+            2949.447839696411,
+            7041.282561710315
+          ],
+          "expectancy": 199.81460802813453,
+          "expected_shortfall_975_daily_fraction": 0.032619113006889404,
+          "gross_loss": 19754.670222109176,
+          "gross_profit": 29745.400623515903,
+          "leave_best_day_pnl": 763.3224412973213,
+          "leave_best_month_pnl": -16.790171381418986,
+          "leave_best_symbol_pnl": 2922.1127802207357,
+          "leave_best_trade_pnl": 3560.002909572613,
+          "leave_best_week_pnl": -534.6125248806402,
+          "max_drawdown": 8765.681861641702,
+          "max_drawdown_fraction": 0.08765681861641703,
+          "max_single_month_share": 1.001680574963674,
+          "max_single_symbol_share": 0.7075176025359174,
+          "net_pnl": 9990.730401406727,
+          "net_return_fraction": 0.09990730401406726,
+          "pnl_by_quarter": {
+            "2021-Q4": -829.9639083515063,
+            "2022-Q1": -2694.1487466220515,
+            "2022-Q2": 10007.520572788146,
+            "2022-Q3": -580.556163445234,
+            "2022-Q4": -3211.048781300521,
+            "2023-Q1": 5474.4000903996075,
+            "2023-Q2": 471.52239901108527,
+            "2023-Q3": -511.6011987575972,
+            "2023-Q4": 1864.6061376847986
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 2159.694577477375,
+            "AVAXUSDT": 1476.0695439780718,
+            "BNBUSDT": -773.4035535783129,
+            "DOGEUSDT": 1562.717507467419,
+            "ETHUSDT": -665.2537280252552,
+            "LTCUSDT": -59.531262256757245,
+            "SOLUSDT": 7068.617621185991,
+            "XRPUSDT": -778.1803048418035
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.505740176326772,
+          "quarters_observed": 9,
+          "win_rate": 0.38
+        }
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "split": "DEVELOPMENT",
+  "split_end_ms": 1704067200000,
+  "split_start_ms": 1638316800000
+}
