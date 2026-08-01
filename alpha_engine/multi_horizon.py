@@ -1,4 +1,4 @@
-"""Bounded multi-horizon research on the B24 TRAIN split.
+"""Bounded multi-horizon research on causal daily DEVELOPMENT caches.
 
 The simulator builds overlapping sleeves so a 14-day candidate is not judged
 on an arbitrary 14-day phase.  Total intended gross exposure is capped at 50%
@@ -88,6 +88,20 @@ def candidate_space() -> list[Candidate]:
                         "XS_FLOW_SURPRISE", "FLOW_SURPRISE", lookback, hold, legs
                     )
                 )
+    for signal in (
+        "TREND_TSTAT",
+        "PATH_EFFICIENCY",
+        "BREAKOUT",
+        "IDIO_TREND",
+    ):
+        for lookback in (14, 28, 56):
+            for hold in (7, 14, 28):
+                for legs in (2, 4):
+                    rows.append(
+                        Candidate(
+                            "XS_QUALITY_TREND", signal, lookback, hold, legs
+                        )
+                    )
     return rows
 
 
@@ -143,6 +157,10 @@ def _score(candidate: Candidate, data: dict[str, np.ndarray], decision: int) -> 
     past = close[decision - lookback]
     valid = np.isfinite(current) & np.isfinite(past) & (current > 0) & (past > 0)
     momentum[valid] = np.log(current[valid] / past[valid])
+    if candidate.signal.startswith("RANDOM_"):
+        control_seed = int(candidate.signal.removeprefix("RANDOM_"))
+        rng = np.random.default_rng(control_seed + 1_000_003 * decision)
+        return rng.standard_normal(close.shape[1])
     if candidate.signal in {"MOMENTUM", "TS_MOMENTUM"}:
         return momentum
     if candidate.signal == "REVERSAL":
@@ -158,6 +176,90 @@ def _score(candidate: Candidate, data: dict[str, np.ndarray], decision: int) -> 
         carry = -_rolling_sum_at(data["funding_rate"], decision, lookback)
         joint = np.flatnonzero(np.isfinite(momentum) & np.isfinite(carry))
         return _zscore(momentum, joint) + _zscore(carry, joint)
+    if candidate.signal in {
+        "TREND_TSTAT",
+        "PATH_EFFICIENCY",
+        "BREAKOUT",
+        "IDIO_TREND",
+        "IDIO_TREND_REVERSED",
+    }:
+        price_segment = close[decision - lookback : decision + 1]
+        valid_prices = np.isfinite(price_segment) & (price_segment > 0)
+        log_prices = np.where(valid_prices, np.log(price_segment), np.nan)
+        returns = np.diff(log_prices, axis=0)
+        valid_returns = np.isfinite(returns)
+        minimum = max(2, int(0.9 * lookback))
+        count = valid_returns.sum(axis=0)
+        summed = np.where(valid_returns, returns, 0.0).sum(axis=0)
+        if candidate.signal == "PATH_EFFICIENCY":
+            travelled = np.where(valid_returns, np.abs(returns), 0.0).sum(axis=0)
+            return np.divide(
+                summed,
+                travelled,
+                out=np.full(close.shape[1], np.nan),
+                where=(count >= minimum) & (travelled > 0),
+            )
+        if candidate.signal == "BREAKOUT":
+            highs = data["high"][decision - lookback + 1 : decision + 1]
+            lows = data["low"][decision - lookback + 1 : decision + 1]
+            rolling_high = np.max(
+                np.where(np.isfinite(highs), highs, -np.inf), axis=0
+            )
+            rolling_low = np.min(
+                np.where(np.isfinite(lows), lows, np.inf), axis=0
+            )
+            width = rolling_high - rolling_low
+            return np.divide(
+                2.0 * current - rolling_high - rolling_low,
+                width,
+                out=np.full(close.shape[1], np.nan),
+                where=(count >= minimum) & np.isfinite(width) & (width > 0),
+            )
+        if candidate.signal == "TREND_TSTAT":
+            y = log_prices[1:]
+            x = np.arange(lookback, dtype=np.float64)
+            score = np.full(close.shape[1], np.nan, dtype=np.float64)
+            for column in np.flatnonzero(count >= minimum):
+                mask = np.isfinite(y[:, column])
+                xc = x[mask] - float(np.mean(x[mask]))
+                yc = y[mask, column] - float(np.mean(y[mask, column]))
+                sxx = float(np.dot(xc, xc))
+                if sxx <= 0 or mask.sum() < 4:
+                    continue
+                slope = float(np.dot(xc, yc) / sxx)
+                residual = yc - slope * xc
+                variance = float(np.dot(residual, residual) / (mask.sum() - 2))
+                if variance > 0:
+                    score[column] = slope / np.sqrt(variance / sxx)
+            return score
+        # Beta-adjusted cumulative return against the causal cross-sectional
+        # median market return.  No fitted intercept is removed, because the
+        # residual drift itself is the signal of interest.
+        membership = data["membership"][decision - lookback + 1 : decision + 1]
+        market_returns = np.full(lookback, np.nan, dtype=np.float64)
+        for offset in range(lookback):
+            available = membership[offset] & valid_returns[offset]
+            if np.any(available):
+                market_returns[offset] = float(np.median(returns[offset, available]))
+        score = np.full(close.shape[1], np.nan, dtype=np.float64)
+        for column in np.flatnonzero(count >= minimum):
+            mask = valid_returns[:, column] & np.isfinite(market_returns)
+            if mask.sum() < minimum:
+                continue
+            asset = returns[mask, column]
+            market = market_returns[mask]
+            market_centered = market - market.mean()
+            denominator = float(np.dot(market_centered, market_centered))
+            beta = (
+                float(np.dot(asset - asset.mean(), market_centered) / denominator)
+                if denominator > 0
+                else 0.0
+            )
+            residual = asset - beta * market
+            scale = float(np.std(residual, ddof=0))
+            if scale > 0:
+                score[column] = float(residual.sum() / (scale * np.sqrt(mask.sum())))
+        return -score if candidate.signal == "IDIO_TREND_REVERSED" else score
     flow = _rolling_mean_at(data["taker_imbalance"], decision, lookback)
     if candidate.signal == "FLOW_MOMENTUM":
         return flow
@@ -635,12 +737,14 @@ def run(
         raise ValueError("family filter selected no candidates")
     rows = [simulate(candidate, data) for candidate in candidates]
     rows.sort(key=lambda row: float(row["robust_score"]), reverse=True)
+    cache_sha256 = hashlib.sha256(cache.read_bytes()).hexdigest()
+    days = data["day_ms"].astype("datetime64[ms]").astype("datetime64[D]")
     result = {
         "schema_version": "1.0",
         "phase": "DEVELOPMENT",
-        "dataset": "b24_multiyear_c5837d35e1ebe8836e05:TRAIN_ONLY",
-        "daily_cache_sha256": hashlib.sha256(cache.read_bytes()).hexdigest(),
-        "period": ["2020-01-01", "2025-01-01"],
+        "dataset": f"daily_cache:{cache_sha256}",
+        "daily_cache_sha256": cache_sha256,
+        "period": [str(days[0]), str(days[-1])],
         "candidate_budget": len(candidates),
         "families": sorted({candidate.family for candidate in candidates}),
         "candidates_executed": len(rows),

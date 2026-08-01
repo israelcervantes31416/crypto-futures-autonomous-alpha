@@ -2,12 +2,16 @@ from __future__ import annotations
 
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
 from alpha_engine.multi_horizon import Candidate, simulate
 from alpha_engine.portfolio import SELECTION_FLOORS, SLEEVES, WEIGHTS
 from alpha_engine.b24_data import derive_daily
+from alpha_engine.b10_data import derive_b10_daily
+from alpha_engine.lineage_002 import CANDIDATE as LINEAGE_002_CANDIDATE
+from alpha_engine.lineage_002_selection import build_validation_context
 
 
 def _synthetic_panel(days: int = 80) -> dict[str, np.ndarray]:
@@ -94,6 +98,57 @@ class MultiHorizonTests(unittest.TestCase):
                 split="TEST",
                 sealed_validation_authorized=True,
             )
+
+    def test_b10_sealed_splits_fail_closed_before_filesystem_access(self) -> None:
+        nonexistent = Path("this-b10-path-must-not-be-resolved")
+        with self.assertRaises(PermissionError):
+            derive_b10_daily(
+                root=nonexistent,
+                output=nonexistent / "validation.npz",
+                split="VALIDATION",
+            )
+        with self.assertRaises(PermissionError):
+            derive_b10_daily(
+                root=nonexistent,
+                output=nonexistent / "test.npz",
+                split="TEST",
+                sealed_validation_authorized=True,
+            )
+
+    def test_lineage_002_candidate_and_selection_context_are_frozen(self) -> None:
+        self.assertEqual(LINEAGE_002_CANDIDATE.candidate_id, "MH-20a93f149431")
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            train_path = root / "train.npz"
+            validation_path = root / "validation.npz"
+            output_path = root / "context.npz"
+            train_days = np.arange(100, dtype=np.int64) * 86_400_000
+            validation_days = np.arange(100, 110, dtype=np.int64) * 86_400_000
+            np.savez_compressed(
+                train_path,
+                day_ms=train_days,
+                symbols=np.asarray(["A", "B"]),
+                membership=np.ones((100, 2), dtype=np.bool_),
+                close=np.ones((100, 2)),
+            )
+            np.savez_compressed(
+                validation_path,
+                day_ms=validation_days,
+                symbols=np.asarray(["A", "B"]),
+                membership=np.ones((10, 2), dtype=np.bool_),
+                close=np.ones((10, 2)),
+            )
+            result = build_validation_context(
+                train_cache=train_path,
+                validation_cache=validation_path,
+                output=output_path,
+            )
+            with np.load(output_path, allow_pickle=False) as context:
+                self.assertEqual(context["day_ms"].size, 100)
+                self.assertFalse(context["membership"][:90].any())
+                self.assertTrue(context["membership"][90:].all())
+            self.assertEqual(result["warmup_days"], 90)
+            self.assertEqual(result["validation_days"], 10)
 
 
 if __name__ == "__main__":

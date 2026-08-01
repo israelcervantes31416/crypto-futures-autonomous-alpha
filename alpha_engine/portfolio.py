@@ -153,6 +153,11 @@ def _path_metrics(
         "positive_quarters_fraction": (
             sum(value > 0 for value in by_quarter.values()) / len(by_quarter)
         ),
+        "positive_months": sum(value > 0 for value in by_month.values()),
+        "months_observed": len(by_month),
+        "positive_months_fraction": (
+            sum(value > 0 for value in by_month.values()) / len(by_month)
+        ),
         "leave_best_month_pnl": net - max(by_month.values(), default=0.0),
         "worst_month_pnl": min(by_month.values(), default=0.0),
         "pnl_by_symbol": dict(sorted(symbol_pnl.items())),

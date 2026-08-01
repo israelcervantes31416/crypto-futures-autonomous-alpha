@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "phase": "DEVELOPMENT",
+  "lineage_id": "M02-LINEAGE-002-IDIO-TREND",
+  "dataset": "m02_lineage_002_b24train_b10train",
+  "period": [
+    "2020-01-01",
+    "2025-12-07"
+  ],
+  "research_budget": {
+    "family": "XS_QUALITY_TREND",
+    "configurations": 72,
+    "signals": 4,
+    "lookbacks_days": [14, 28, 56],
+    "holds_days": [7, 14, 28],
+    "legs_per_side": [2, 4],
+    "weights_optimized": false
+  },
+  "family_surface": [
+    {
+      "signal": "BREAKOUT",
+      "positive_configurations": 18,
+      "configurations": 18,
+      "best_candidate_id": "MH-47fb202628cf",
+      "best_parameters": {"lookback_days": 14, "hold_days": 14, "legs_per_side": 2},
+      "best_net_pnl": 82779.96940839902,
+      "best_profit_factor": 1.5678851070599642,
+      "best_max_drawdown_fraction": 0.13400292026618366,
+      "best_positive_years": 6
+    },
+    {
+      "signal": "IDIO_TREND",
+      "positive_configurations": 18,
+      "configurations": 18,
+      "best_candidate_id": "MH-698bd1cd4d76",
+      "best_parameters": {"lookback_days": 14, "hold_days": 14, "legs_per_side": 2},
+      "best_net_pnl": 119344.34866920792,
+      "best_profit_factor": 1.8984679264482236,
+      "best_max_drawdown_fraction": 0.1307123763845305,
+      "best_positive_years": 6
+    },
+    {
+      "signal": "PATH_EFFICIENCY",
+      "positive_configurations": 18,
+      "configurations": 18,
+      "best_candidate_id": "MH-61d871285c4b",
+      "best_parameters": {"lookback_days": 14, "hold_days": 14, "legs_per_side": 2},
+      "best_net_pnl": 115275.48871395254,
+      "best_profit_factor": 1.8467198999549148,
+      "best_max_drawdown_fraction": 0.15571505235888652,
+      "best_positive_years": 5
+    },
+    {
+      "signal": "TREND_TSTAT",
+      "positive_configurations": 14,
+      "configurations": 18,
+      "best_candidate_id": "MH-133fc51b65e6",
+      "best_parameters": {"lookback_days": 14, "hold_days": 14, "legs_per_side": 2},
+      "best_net_pnl": 85208.09101719444,
+      "best_profit_factor": 1.5884299044947214,
+      "best_max_drawdown_fraction": 0.22362655524381073,
+      "best_positive_years": 6
+    }
+  ],
+  "frozen_candidate": {
+    "candidate_id": "MH-20a93f149431",
+    "candidate_hash": "20a93f1494311e780b461d1be49d4770730b8a542eff2394deaa818ded018174",
+    "signal": "IDIO_TREND",
+    "lookback_days": 14,
+    "hold_days": 14,
+    "legs_per_side": 4,
+    "gross_fraction": 0.5,
+    "selection_reason": "Four legs per side sacrifice some in-sample PnL for lower drawdown, higher diversification and lower single-symbol concentration. Closely related quality-trend variants were not ensembled because their mechanisms and realized paths were redundant."
+  },
+  "source_grid": {
+    "path": "artifacts/results/m02_l2_quality_trend_grid.json",
+    "sha256": "617aad7e2cd7e13dbb947fe1e598077ed29986a47e0c5d2ad5b764d1146571af",
+    "versioned": false,
+    "reason": "Large regenerable DEVELOPMENT search output; compact decision evidence is versioned here."
+  },
+  "sealed_files_opened": 0,
+  "independent_cross_agent_reproduction": "PENDING"
+}

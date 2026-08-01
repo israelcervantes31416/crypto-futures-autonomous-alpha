@@ -1,0 +1,406 @@
+{
+  "adverse_cost_stress": {
+    "capacity_breaches": 0,
+    "max_drawdown_fraction": 0.10564353980425906,
+    "net_pnl": 90750.31727970822
+  },
+  "annualized_turnover_fraction": 21.97540259025125,
+  "b10_test_confirmation": "SEALED_UNOPENED",
+  "b10_validation": "SEALED_UNOPENED",
+  "b24_test_confirmation": "SEALED_UNOPENED",
+  "b24_validation_policy": "CONSUMED_PROHIBITED_NOT_READ",
+  "block_bootstrap": {
+    "circular_block_days": 14,
+    "draws": 5000,
+    "p05_net_pnl": 55161.27669686149,
+    "p50_net_pnl": 94997.90358556612,
+    "p95_max_drawdown": 17343.391295215668,
+    "probability_drawdown_over_50pct": 0.0,
+    "probability_net_positive": 1.0,
+    "seed": 20260801
+  },
+  "cache_sha256": "ac4eaa3d2df373bae67d6415e38363724ee8bd6e905113c821bb284e2887a530",
+  "campaign_profit_factor": 2.0459720845679437,
+  "candidate_hash": "20a93f1494311e780b461d1be49d4770730b8a542eff2394deaa818ded018174",
+  "candidate_id": "MH-20a93f149431",
+  "capacity_breaches": 0,
+  "capacity_curve": {
+    "100000": {
+      "capacity_breaches": 0,
+      "max_drawdown_fraction": 0.1029724875708549,
+      "net_pnl": 96131.33080439616,
+      "net_return_fraction": 0.9613133080439615
+    },
+    "250000": {
+      "capacity_breaches": 0,
+      "max_drawdown_fraction": 0.08713719611910078,
+      "net_pnl": 196136.2815347716,
+      "net_return_fraction": 0.7845451261390864
+    },
+    "500000": {
+      "capacity_breaches": 0,
+      "max_drawdown_fraction": 0.05820173477473738,
+      "net_pnl": 283934.61367890576,
+      "net_return_fraction": 0.5678692273578115
+    }
+  },
+  "capacity_scaled_entries": 2632,
+  "common_symbol_ablation": {
+    "excluded_b10_only_symbols": 21,
+    "leave_best_symbol_pnl": 68180.97723898376,
+    "max_drawdown_fraction": 0.1029724875708549,
+    "net_pnl": 82330.91607674131,
+    "pnl_by_year": {
+      "2020": 4949.487284241058,
+      "2021": 40416.84440249573,
+      "2022": 10882.301069144609,
+      "2023": 7123.338189171794,
+      "2024": 12930.995394683034,
+      "2025": 6027.949737005087
+    }
+  },
+  "confirmation_opened": false,
+  "data_invalid_exits": 84,
+  "dataset": "m02_lineage_002_b24train_b10train",
+  "execution_config": {
+    "fee_bps": 5.5,
+    "half_spread_bps": 1.0,
+    "impact_coefficient": 1.0,
+    "latency_bars": 3,
+    "participation_cap": 0.02,
+    "slippage_bps": 1.5
+  },
+  "gross_fraction": 0.5,
+  "independent_cross_agent_reproduction": "PENDING",
+  "ledger_manifest": {
+    "net_pnl": 96131.33080439616,
+    "path": "artifacts/ledgers/m02_lineage_002_development.jsonl.gz",
+    "reconciled": true,
+    "rows": 16160,
+    "sha256": "5a5c812e5c255144db2121a162fc8f9fc9cb9ccc56601ac670833ec60b957c5e",
+    "versioned": false
+  },
+  "leverage": false,
+  "lineage_id": "M02-LINEAGE-002-IDIO-TREND",
+  "metrics": {
+    "annualized_return_fraction": 0.16195557461395615,
+    "annualized_volatility_fraction": 0.11154999898167307,
+    "chronological_halves_pnl": [
+      56491.10829730728,
+      39640.222507088874
+    ],
+    "daily_profit_factor": 1.295503792297337,
+    "daily_sharpe_zero_rate": 1.4518653168303872,
+    "expected_shortfall_975_daily_fraction": 0.016171814747529375,
+    "fixed_capital_equivalent_cagr": 0.12017619418844516,
+    "leave_best_month_pnl": 83483.02304874883,
+    "leave_best_symbol_pnl": 83538.97902158434,
+    "max_drawdown": 10297.24875708549,
+    "max_drawdown_fraction": 0.1029724875708549,
+    "max_single_symbol_share": 0.13099113137666007,
+    "months_observed": 72,
+    "net_pnl": 96131.33080439616,
+    "net_return_fraction": 0.9613133080439615,
+    "pnl_by_symbol": {
+      "1000BONKUSDT": 1097.7748274825503,
+      "1000PEPEUSDT": -292.7877178777701,
+      "AAVEUSDT": -2618.821122405101,
+      "ADAUSDT": 10229.956373137455,
+      "ALGOUSDT": -1437.733070160935,
+      "ATOMUSDT": 6230.326184510575,
+      "AUCTIONUSDT": 235.8528465417491,
+      "AVAXUSDT": -197.62686710419422,
+      "BCHUSDT": -5549.859808987327,
+      "BNBUSDT": 9194.501730563212,
+      "BTCUSDT": 10455.463079831583,
+      "COMPUSDT": 4246.621213192318,
+      "CRVUSDT": 248.52370662252932,
+      "DOGEUSDT": -823.3715568169614,
+      "DOTUSDT": 1528.2944366779045,
+      "EGLDUSDT": 4387.37847708323,
+      "ENAUSDT": 1014.6534656366089,
+      "EOSUSDT": -2712.9982995690334,
+      "ETCUSDT": -3523.771819459683,
+      "ETHUSDT": 8840.774806187621,
+      "FARTCOINUSDT": 8947.3557875157,
+      "FILUSDT": 362.32571853340386,
+      "FTMUSDT": 5831.3593118583185,
+      "HBARUSDT": -852.2326428575224,
+      "HYPEUSDT": -693.7480042709883,
+      "IOTAUSDT": -161.93060147770544,
+      "KAVAUSDT": 197.84401946448583,
+      "LINKUSDT": -4199.376076565607,
+      "LTCUSDT": -6245.756550454432,
+      "LUNAUSDT": 2670.531651311341,
+      "MKRUSDT": -1432.809156986059,
+      "MOODENGUSDT": 221.4874162067308,
+      "NEARUSDT": 1732.4224087514756,
+      "PENGUUSDT": 620.6896013090006,
+      "PNUTUSDT": 596.9045463837915,
+      "RUNEUSDT": 4044.7528409670977,
+      "SNXUSDT": 1291.509894382415,
+      "SOLUSDT": 12592.351782811826,
+      "SRMUSDT": 406.69147775654517,
+      "SUIUSDT": 1394.884677884593,
+      "SUSHIUSDT": 8013.077415465664,
+      "THETAUSDT": 2564.4528145076865,
+      "TRBUSDT": 4837.583027795441,
+      "TRUMPUSDT": 1245.263818541966,
+      "TRXUSDT": 4805.499815662656,
+      "UNIUSDT": -744.870785514014,
+      "WAVESUSDT": -4499.559371557881,
+      "WIFUSDT": 5516.852588535964,
+      "XLMUSDT": -769.1201677555697,
+      "XRPUSDT": 8501.16480205011,
+      "YFIUSDT": -1164.7965434454186,
+      "ZECUSDT": -52.62559750118095
+    },
+    "pnl_by_year": {
+      "2020": 4949.487284241058,
+      "2021": 40416.84440249573,
+      "2022": 10882.301069144609,
+      "2023": 7123.338189171794,
+      "2024": 12930.995394683034,
+      "2025": 19828.364464659924
+    },
+    "positive_chronological_halves": 2,
+    "positive_months": 45,
+    "positive_months_fraction": 0.625,
+    "positive_quarters": 18,
+    "positive_quarters_fraction": 0.75,
+    "positive_years": 6,
+    "quarters_observed": 24,
+    "worst_month_pnl": -3497.907913967092,
+    "years_observed": 6
+  },
+  "negative_controls": {
+    "inverted": {
+      "net_pnl": -123487.07878813842,
+      "positive_years": 0,
+      "profit_factor": 0.3968231106540846
+    },
+    "random_rankings": {
+      "best_net_pnl": 410.68968597581534,
+      "candidate_exceeds": 20,
+      "draws": 20,
+      "mean_net_pnl": -13591.024869751713,
+      "positive": 2,
+      "rows": [
+        {
+          "net_pnl": -23282.90251888752,
+          "positive_years": 1,
+          "profit_factor": 0.8241086831167307,
+          "seed": 20260900
+        },
+        {
+          "net_pnl": -16473.558587409687,
+          "positive_years": 1,
+          "profit_factor": 0.8697774062657239,
+          "seed": 20260901
+        },
+        {
+          "net_pnl": -16551.451393270647,
+          "positive_years": 0,
+          "profit_factor": 0.8703178785936467,
+          "seed": 20260902
+        },
+        {
+          "net_pnl": -6559.378260045406,
+          "positive_years": 1,
+          "profit_factor": 0.9476372522012794,
+          "seed": 20260903
+        },
+        {
+          "net_pnl": -10927.624257739768,
+          "positive_years": 2,
+          "profit_factor": 0.9103752674341633,
+          "seed": 20260904
+        },
+        {
+          "net_pnl": 183.52063241207406,
+          "positive_years": 3,
+          "profit_factor": 1.0015844403220115,
+          "seed": 20260905
+        },
+        {
+          "net_pnl": -12733.347491929077,
+          "positive_years": 2,
+          "profit_factor": 0.899751229734344,
+          "seed": 20260906
+        },
+        {
+          "net_pnl": -17901.989710249294,
+          "positive_years": 0,
+          "profit_factor": 0.8646270744806029,
+          "seed": 20260907
+        },
+        {
+          "net_pnl": -25215.909573456764,
+          "positive_years": 1,
+          "profit_factor": 0.8092759628499682,
+          "seed": 20260908
+        },
+        {
+          "net_pnl": -22178.8920317963,
+          "positive_years": 1,
+          "profit_factor": 0.8274516596929912,
+          "seed": 20260909
+        },
+        {
+          "net_pnl": -9552.478186157554,
+          "positive_years": 1,
+          "profit_factor": 0.9260818989174526,
+          "seed": 20260910
+        },
+        {
+          "net_pnl": -15277.20315387558,
+          "positive_years": 0,
+          "profit_factor": 0.8793370670597116,
+          "seed": 20260911
+        },
+        {
+          "net_pnl": -12448.652827073285,
+          "positive_years": 2,
+          "profit_factor": 0.9006669729656755,
+          "seed": 20260912
+        },
+        {
+          "net_pnl": -19146.520742361237,
+          "positive_years": 1,
+          "profit_factor": 0.8558694996657317,
+          "seed": 20260913
+        },
+        {
+          "net_pnl": -14755.00098256705,
+          "positive_years": 3,
+          "profit_factor": 0.8824200251895357,
+          "seed": 20260914
+        },
+        {
+          "net_pnl": -23329.631819401326,
+          "positive_years": 1,
+          "profit_factor": 0.8215711523264667,
+          "seed": 20260915
+        },
+        {
+          "net_pnl": -1146.103292017494,
+          "positive_years": 1,
+          "profit_factor": 0.9903351688672554,
+          "seed": 20260916
+        },
+        {
+          "net_pnl": 410.68968597581534,
+          "positive_years": 1,
+          "profit_factor": 1.0035419952718514,
+          "seed": 20260917
+        },
+        {
+          "net_pnl": -11289.083736363315,
+          "positive_years": 2,
+          "profit_factor": 0.9079035929969205,
+          "seed": 20260918
+        },
+        {
+          "net_pnl": -13644.97914882079,
+          "positive_years": 0,
+          "profit_factor": 0.8931734070709285,
+          "seed": 20260919
+        }
+      ],
+      "seeds": [
+        20260900,
+        20260901,
+        20260902,
+        20260903,
+        20260904,
+        20260905,
+        20260906,
+        20260907,
+        20260908,
+        20260909,
+        20260910,
+        20260911,
+        20260912,
+        20260913,
+        20260914,
+        20260915,
+        20260916,
+        20260917,
+        20260918,
+        20260919
+      ]
+    }
+  },
+  "parameters": {
+    "family": "XS_QUALITY_TREND",
+    "gross_fraction": 0.5,
+    "hold_days": 14,
+    "legs_per_side": 4,
+    "liquidity_sizing_fraction": 0.0025,
+    "lookback_days": 14,
+    "signal": "IDIO_TREND"
+  },
+  "phase": "DEVELOPMENT",
+  "realized_capacity_scaled_entries": 8,
+  "reference_capital": 100000.0,
+  "research_budget": {
+    "quality_trend_configurations": 72,
+    "random_controls": 20,
+    "weights_optimized": false
+  },
+  "sealed_files_opened": 0,
+  "selection_floors_frozen_before_open": {
+    "adverse_cost_net_pnl": {
+      "op": ">",
+      "value": 0.0
+    },
+    "annualized_return_fraction": {
+      "op": ">=",
+      "value": 0.08
+    },
+    "capacity_breaches": {
+      "op": "==",
+      "value": 0
+    },
+    "daily_profit_factor": {
+      "op": ">=",
+      "value": 1.1
+    },
+    "daily_sharpe_zero_rate": {
+      "op": ">=",
+      "value": 0.75
+    },
+    "leave_best_month_pnl": {
+      "op": ">",
+      "value": 0.0
+    },
+    "leave_best_symbol_pnl": {
+      "op": ">",
+      "value": 0.0
+    },
+    "max_drawdown_fraction": {
+      "op": "<=",
+      "value": 0.1
+    },
+    "max_single_symbol_share": {
+      "op": "<=",
+      "value": 0.35
+    },
+    "net_pnl": {
+      "op": ">",
+      "value": 0.0
+    },
+    "positive_chronological_halves": {
+      "op": "==",
+      "value": 2
+    },
+    "positive_months_fraction": {
+      "op": ">=",
+      "value": 0.5
+    },
+    "unauthorized_sealed_files_opened": {
+      "op": "==",
+      "value": 0
+    }
+  }
+}
