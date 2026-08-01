@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "status": "FROZEN_BEFORE_SELECTION",
+  "frozen_at_utc": "2026-08-01T17:27:47Z",
+  "mission_sha256": "818170fac2168aae210d7c5c5dfd2ae7f6ef802c35713d869b376f7634d3813f",
+  "confirmation_opened": false,
+  "independent_cross_agent_reproduction": "PENDING",
+  "selection_budget": {
+    "candidate_count": 12,
+    "runs_per_scenario": 1,
+    "primary_scenarios": ["ADVERSE", "PERTURBED"],
+    "diagnostic_scenarios": ["BASE", "SEVERE"],
+    "retuning_allowed": false,
+    "bug_fix_rounds_remaining": 0
+  },
+  "candidate_sha256": {
+    "B33-01": "b3c8e1c1463df0afb33154288d7dee9fadae2d99f16f795504b291b8f1643e4a",
+    "B33-02": "46f570ea42e0d5d7a0a91f04db5cd372bc3913e2363a8d3b85ebd7be69e190cd",
+    "B33-03": "1d16f1e8d36d24bf52b2cf49017ca469843411e6ef446a67950e173de1792965",
+    "B33-04": "be5c87f773ef686bab3d96978e5e57824c7b9f45a2213764458cab74d27f34e2",
+    "B33-05": "4da9fff54777690bbe34f56d735b61d849988deb168cdb285863771abe7e2649",
+    "B33-06": "1ad726a1d47dfa53320578abbed5c5368e4a6d60fe3156b533e9fab8dbeef39b",
+    "B33-07": "7685ee1fdeedb0a60799b7b626b34c8e6566a3717795353ef45bdc418ca24ac6",
+    "B33-08": "d4be6a9c540e350252c780e5b818906e36809a918eb8828143f4fffe21c15345",
+    "B33-09": "d65a3c1d8c3cf6528cd3f4fd2930be910f878b24a5d659e636d713f750540bf7",
+    "B33-10": "cb9e41a559368ea172d1f65896b3d3989600031178345bd28f6acd6d82beca30",
+    "B33-11": "3561e2f1adaab71708c496b26b668bed47bb85ac78610669174f9d2bfafcb3fd",
+    "B33-12": "4bfafdb1f84bee7e67ff92ef90fd81288037e9cf2e451cd5731fe84c8dd596f5"
+  },
+  "source_sha256": {
+    "alpha_engine/core.py": "eb54d72e4b0aca3af0c6a3b518ef7574d7ff705f393bcc6a299484046aa1585f",
+    "alpha_engine/data.py": "98bf0b39e968a7e5f44d2e140d369ab76f3dd50c4d8bcaebabc4a2f687a28a05",
+    "alpha_engine/metrics.py": "3bb73d5b8f6ee1773d49485d022c5d26ce3e79690cbeeb6c2997a75e1cb3e5a4",
+    "alpha_engine/b33.py": "2821413d96c155ab0ff852570af858253775ab28be1fe32acd6c15948ead3406",
+    "alpha_engine/fixture_runner.py": "25c47061c0694c5c1542729742d2a9f303b41a007d526ae4740343db961ddd2f",
+    "tests/test_economic_fixtures.py": "78f3878de5806c0904029df0328ae6acd9184be4bd048b902505c272cf24c6cb",
+    "EXPERIMENT_PROTOCOL.md": "eefd4e78d2bb4a220268d63f74f2560b8b824ba21a6bee1c90b077b783c02e2c"
+  },
+  "authority_sha256": {
+    "b33_frozen_config": "06f9508891b8c4bb376142be00d509e83e973860f721ca6f703b439d7ffddd2b",
+    "b33_recoverability": "efbcd1bf8fd1c27ebe6936b4395e205566fb769f2289c15c18bbf0dcd1048975",
+    "data_catalog": "6291de75c86eca2891a6b5d7403341fdf6fd23ff4b35610c9e185bf27a2f2f75",
+    "economic_fixture_manifest": "d1e17c53c344de993137601b03362984683da9aee66e071cd1f93a131fdb80d3",
+    "development_result": "c9e60e91e274b64c17fc7aa4aa197c77302d4d9f07f3e2c311eb941679e006f5"
+  },
+  "development_cache_sha256": {
+    "ADAUSDT": "cd04c8f971b52eafdb632070609dcf29c0b53216789c48be4c10bb1b038056a1",
+    "AVAXUSDT": "552b345086280564cf5a7fee00c0648a6e1fda07e30c73cba44bbfa8b6d2682e",
+    "BNBUSDT": "5a12fd20ab5370a3c55a0a83f1b82788797d5d3f8602ff349086f3336f05e7a6",
+    "BTCUSDT": "f6d3012b96c4ebc7f336cd5dbb1a097ee8a4e2f64564bd19998f864e045e0146",
+    "DOGEUSDT": "cce942b7e30d352ea1a115f9a2c4e481e3ce40836c0470ba1c7cdcd66ce47be4",
+    "ETHUSDT": "e922d33b9ee08522a72c6a006289675fdb7c6f32ed1d70f2470034f24aa65e54",
+    "LINKUSDT": "aa94ae5792497e98156d1fea239d19869cb4fa8c78ee11e3e69837107fc5239d",
+    "LTCUSDT": "045aba563a38a834e7037fc0dd5cbfea747cf65978adf3150ccddcc27f14a1be",
+    "SOLUSDT": "fc34705a65485b668fc80b326a417c0b417358f4b3bca776a0ea8d887ca7e5f9",
+    "XRPUSDT": "b5375dd53f6cced22e8436cdde69d4ae43d8d332e77e8c677bca8d32a88340a2"
+  },
+  "selection_floor": {
+    "adverse_net_pnl_min_exclusive": 0.0,
+    "adverse_profit_factor_min": 1.15,
+    "adverse_expectancy_min_exclusive": 0.0,
+    "campaigns_min": 60,
+    "both_chronological_halves_positive": true,
+    "positive_quarters_required": 5,
+    "selection_quarters_total": 6,
+    "max_drawdown_fraction": 0.20,
+    "expected_shortfall_975_daily_fraction_max": 0.025,
+    "annual_risk_of_ruin_max_exclusive": 0.01,
+    "leave_best_trade_day_week_month_positive": true,
+    "max_single_month_share": 0.35,
+    "leave_best_symbol_positive": true,
+    "entry_participation_cap": 0.02,
+    "unmodelled_exit_capacity_breaches_max": 0,
+    "perturbed_net_pnl_min_exclusive": 0.0,
+    "deflated_sharpe_probability_min": 0.95,
+    "multiple_testing_adjusted_superiority_required": true,
+    "causality_integrity_reconciliation_required": true
+  },
+  "controls_if_basic_floor_passes": [
+    "no_open_interest",
+    "no_funding",
+    "ohlcv_only_control",
+    "shifted_timestamps",
+    "block_permuted_events",
+    "random_entry_matched_frequency",
+    "inverted_signal",
+    "placebo_events_matched_hour"
+  ]
+}

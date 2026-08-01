@@ -35,3 +35,7 @@ Los floors históricos B33 se preservan para reproducción, sin waiver. Los floo
 ## D-009 — Independencia futura
 
 `primary_agent = CODEX` e `independent_cross_agent_reproduction = PENDING`. Una implementación futura independiente recibirá especificación, contratos, fixtures e inputs congelados, no el código económico de la primera implementación.
+
+## D-010 — Orden causal en límites de barra
+
+Un cierre de barra y la apertura posterior pueden compartir timestamp de pared, pero tienen secuencia distinta: funding preevento, publicación del cierre, decisión/orden y luego apertura posterior elegible. Así `latency_bars=1` nunca usa el evento informativo como fill y sí cambia de evento cuando aumenta la latencia.

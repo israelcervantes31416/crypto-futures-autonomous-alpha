@@ -41,17 +41,17 @@ SELECTION permanece sellado hasta congelar engine, oracle independiente, fixture
 - `observation_at` es la máxima disponibilidad de todos los inputs usados; `decision.timestamp >= observation_at`; `submitted_at >= decision.timestamp`.
 - Una orden solo puede usar un evento de mercado estrictamente posterior, por secuencia, a la información que produjo su decisión. Nunca se llena con ese mismo evento.
 
-Para eventos con el mismo timestamp, el orden económico es:
+En un límite donde el cierre de una barra y la apertura posterior comparten timestamp de pared, son eventos distintos y el orden económico es:
 
-1. settlement de funding sobre la posición que existía inmediatamente antes del timestamp;
-2. liquidación o forced close ya programados;
-3. fills de órdenes que ya eran elegibles antes del evento de precio;
-4. publicación de observaciones cerradas;
-5. mark-to-market;
-6. decisiones, cancelaciones y nuevas órdenes;
+1. settlement de funding sobre la posición que existía inmediatamente antes del límite;
+2. liquidación o forced close ya programados para el límite;
+3. publicación de la barra que acaba de cerrar y sus observaciones;
+4. mark-to-market, decisiones, cancelaciones y nuevas órdenes;
+5. evento de apertura de la barra posterior;
+6. fills elegibles contra esa apertura, con reduce-only antes de nuevas entradas;
 7. persistencia de ledger y estado.
 
-Una orden creada en el paso 6 no participa en el paso 3 del mismo evento. Un cierre que llena en el timestamp de funding paga/recibe ese funding; una apertura en ese timestamp no.
+Una orden creada en el paso 4 solo puede participar en el paso 6 cuando su `eligible_sequence` señala expresamente esa apertura posterior; nunca usa la observación del paso 3 como fill. Un cierre que llena en el timestamp de funding paga/recibe ese funding; una apertura en ese timestamp no.
 
 `latency_bars = L`, con `L >= 1`, significa que una orden de mercado es elegible en la apertura del L-ésimo bar posterior a la barra observada. `L=1` es el primer evento posterior; `L=3` es el tercero. La elegibilidad se expresa también por secuencia para resolver el límite compartido entre un cierre y la siguiente apertura. Cambiar `L` debe cambiar el evento elegible y, si el precio cambia, el fill.
 
