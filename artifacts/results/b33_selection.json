@@ -1,0 +1,2603 @@
+{
+  "candidate_count": 12,
+  "confirmation_opened": false,
+  "engine": "independent_causal_b33_v1",
+  "scenarios": {
+    "ADVERSE": [
+      {
+        "candidate_id": "B33-01",
+        "candidate_sha256": "b3c8e1c1463df0afb33154288d7dee9fadae2d99f16f795504b291b8f1643e4a",
+        "execution": {
+          "capacity_breaches": 6,
+          "partial_entries": 10,
+          "rejected_entries": 0,
+          "requested_entries": 54
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0,
+          "campaigns": 54,
+          "chronological_halves_pnl": [
+            -755.9085381881627,
+            3669.9007410096574
+          ],
+          "expectancy": 53.96281857076842,
+          "expected_shortfall_975_daily_fraction": 0.006800105887232084,
+          "gross_loss": 6635.503357374855,
+          "gross_profit": 9549.49556019635,
+          "leave_best_day_pnl": 1552.7348956566436,
+          "leave_best_month_pnl": 849.4272649459472,
+          "leave_best_symbol_pnl": 1309.8980343718197,
+          "leave_best_trade_pnl": 1943.6757479330654,
+          "leave_best_week_pnl": 1678.9506143248634,
+          "max_drawdown": 2002.7945424589852,
+          "max_drawdown_fraction": 0.02002794542458985,
+          "max_single_month_share": 0.7085005017777731,
+          "max_single_symbol_share": 0.5504799109951286,
+          "net_pnl": 2913.9922028214946,
+          "net_return_fraction": 0.029139922028214946,
+          "pnl_by_quarter": {
+            "2024-Q1": 874.2553070697521,
+            "2024-Q2": -274.74822139499605,
+            "2024-Q3": -1355.4156238629193,
+            "2024-Q4": 919.0136068749956,
+            "2025-Q1": 686.3221962591143,
+            "2025-Q2": 2064.5649378755475
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 569.4918405028005,
+            "AVAXUSDT": 1604.094168449675,
+            "BNBUSDT": 125.58378016435177,
+            "LINKUSDT": -287.6219955175938,
+            "SOLUSDT": 490.8820251335393,
+            "XRPUSDT": 411.5623840887221
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.4391516431956612,
+          "quarters_observed": 6,
+          "win_rate": 0.5370370370370371
+        }
+      },
+      {
+        "candidate_id": "B33-02",
+        "candidate_sha256": "46f570ea42e0d5d7a0a91f04db5cd372bc3913e2363a8d3b85ebd7be69e190cd",
+        "execution": {
+          "capacity_breaches": 6,
+          "partial_entries": 10,
+          "rejected_entries": 0,
+          "requested_entries": 54
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0,
+          "campaigns": 54,
+          "chronological_halves_pnl": [
+            -755.9085381881627,
+            3669.9007410096574
+          ],
+          "expectancy": 53.96281857076842,
+          "expected_shortfall_975_daily_fraction": 0.006800105887232084,
+          "gross_loss": 6635.503357374855,
+          "gross_profit": 9549.49556019635,
+          "leave_best_day_pnl": 1552.7348956566436,
+          "leave_best_month_pnl": 849.4272649459472,
+          "leave_best_symbol_pnl": 1309.8980343718197,
+          "leave_best_trade_pnl": 1943.6757479330654,
+          "leave_best_week_pnl": 1678.9506143248634,
+          "max_drawdown": 2002.7945424589852,
+          "max_drawdown_fraction": 0.02002794542458985,
+          "max_single_month_share": 0.7085005017777731,
+          "max_single_symbol_share": 0.5504799109951286,
+          "net_pnl": 2913.9922028214946,
+          "net_return_fraction": 0.029139922028214946,
+          "pnl_by_quarter": {
+            "2024-Q1": 874.2553070697521,
+            "2024-Q2": -274.74822139499605,
+            "2024-Q3": -1355.4156238629193,
+            "2024-Q4": 919.0136068749956,
+            "2025-Q1": 686.3221962591143,
+            "2025-Q2": 2064.5649378755475
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 569.4918405028005,
+            "AVAXUSDT": 1604.094168449675,
+            "BNBUSDT": 125.58378016435177,
+            "LINKUSDT": -287.6219955175938,
+            "SOLUSDT": 490.8820251335393,
+            "XRPUSDT": 411.5623840887221
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.4391516431956612,
+          "quarters_observed": 6,
+          "win_rate": 0.5370370370370371
+        }
+      },
+      {
+        "candidate_id": "B33-03",
+        "candidate_sha256": "1d16f1e8d36d24bf52b2cf49017ca469843411e6ef446a67950e173de1792965",
+        "execution": {
+          "capacity_breaches": 5,
+          "partial_entries": 4,
+          "rejected_entries": 0,
+          "requested_entries": 36
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0,
+          "campaigns": 36,
+          "chronological_halves_pnl": [
+            685.7263130713891,
+            3336.124792679206
+          ],
+          "expectancy": 111.71808627084987,
+          "expected_shortfall_975_daily_fraction": 0.007173069275069513,
+          "gross_loss": 7015.093757217436,
+          "gross_profit": 11036.94486296803,
+          "leave_best_day_pnl": 2488.6996628089746,
+          "leave_best_month_pnl": 2464.171947862793,
+          "leave_best_symbol_pnl": 1794.5962836808912,
+          "leave_best_trade_pnl": 2667.7222370456175,
+          "leave_best_week_pnl": 2744.507507743552,
+          "max_drawdown": 1732.6099481673368,
+          "max_drawdown_fraction": 0.01732609948167337,
+          "max_single_month_share": 0.3873040341201527,
+          "max_single_symbol_share": 0.553788482841916,
+          "net_pnl": 4021.8511057505953,
+          "net_return_fraction": 0.04021851105750595,
+          "pnl_by_quarter": {
+            "2024-Q1": 1316.0143817716723,
+            "2024-Q2": 113.39953562797993,
+            "2024-Q3": -743.6876043282632,
+            "2024-Q4": 1487.4111002831573,
+            "2025-Q1": 345.6279510466899,
+            "2025-Q2": 1503.0857413493595
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 569.4918405028005,
+            "AVAXUSDT": 2227.254822069704,
+            "BNBUSDT": 610.2820294734224,
+            "LINKUSDT": -287.6219955175938,
+            "SOLUSDT": 490.8820251335393,
+            "XRPUSDT": 411.5623840887221
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.5733139491703496,
+          "quarters_observed": 6,
+          "win_rate": 0.5555555555555556
+        }
+      },
+      {
+        "candidate_id": "B33-04",
+        "candidate_sha256": "be5c87f773ef686bab3d96978e5e57824c7b9f45a2213764458cab74d27f34e2",
+        "execution": {
+          "capacity_breaches": 5,
+          "partial_entries": 4,
+          "rejected_entries": 0,
+          "requested_entries": 36
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0,
+          "campaigns": 36,
+          "chronological_halves_pnl": [
+            685.7263130713891,
+            3336.124792679206
+          ],
+          "expectancy": 111.71808627084987,
+          "expected_shortfall_975_daily_fraction": 0.007173069275069513,
+          "gross_loss": 7015.093757217436,
+          "gross_profit": 11036.94486296803,
+          "leave_best_day_pnl": 2488.6996628089746,
+          "leave_best_month_pnl": 2464.171947862793,
+          "leave_best_symbol_pnl": 1794.5962836808912,
+          "leave_best_trade_pnl": 2667.7222370456175,
+          "leave_best_week_pnl": 2744.507507743552,
+          "max_drawdown": 1732.6099481673368,
+          "max_drawdown_fraction": 0.01732609948167337,
+          "max_single_month_share": 0.3873040341201527,
+          "max_single_symbol_share": 0.553788482841916,
+          "net_pnl": 4021.8511057505953,
+          "net_return_fraction": 0.04021851105750595,
+          "pnl_by_quarter": {
+            "2024-Q1": 1316.0143817716723,
+            "2024-Q2": 113.39953562797993,
+            "2024-Q3": -743.6876043282632,
+            "2024-Q4": 1487.4111002831573,
+            "2025-Q1": 345.6279510466899,
+            "2025-Q2": 1503.0857413493595
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 569.4918405028005,
+            "AVAXUSDT": 2227.254822069704,
+            "BNBUSDT": 610.2820294734224,
+            "LINKUSDT": -287.6219955175938,
+            "SOLUSDT": 490.8820251335393,
+            "XRPUSDT": 411.5623840887221
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.5733139491703496,
+          "quarters_observed": 6,
+          "win_rate": 0.5555555555555556
+        }
+      },
+      {
+        "candidate_id": "B33-05",
+        "candidate_sha256": "4da9fff54777690bbe34f56d735b61d849988deb168cdb285863771abe7e2649",
+        "execution": {
+          "capacity_breaches": 7,
+          "partial_entries": 9,
+          "rejected_entries": 0,
+          "requested_entries": 56
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0058,
+          "campaigns": 56,
+          "chronological_halves_pnl": [
+            -681.0227888559828,
+            1852.8452762889372
+          ],
+          "expectancy": 20.925401561302756,
+          "expected_shortfall_975_daily_fraction": 0.011985452181981179,
+          "gross_loss": 15208.931784314858,
+          "gross_profit": 16380.754271747812,
+          "leave_best_day_pnl": -1420.4979129829471,
+          "leave_best_month_pnl": -1496.7349538103263,
+          "leave_best_symbol_pnl": -1294.160556832443,
+          "leave_best_trade_pnl": -983.6988167897739,
+          "leave_best_week_pnl": -1511.0262581724223,
+          "max_drawdown": 6461.596718571067,
+          "max_drawdown_fraction": 0.06461596718571067,
+          "max_single_month_share": 2.277271062692387,
+          "max_single_symbol_share": 2.1043998307862206,
+          "net_pnl": 1171.8224874329544,
+          "net_return_fraction": 0.011718224874329544,
+          "pnl_by_quarter": {
+            "2024-Q1": 1033.125427634994,
+            "2024-Q2": 421.4477696277103,
+            "2024-Q3": -2135.5959861186857,
+            "2024-Q4": 1350.1174345947184,
+            "2025-Q1": -2165.8295995490626,
+            "2025-Q2": 2668.5574412432807
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": -392.4112343928182,
+            "AVAXUSDT": 2465.9830442653974,
+            "BNBUSDT": 165.87717871925156,
+            "DOGEUSDT": -382.76218367119617,
+            "LINKUSDT": 115.15274985816099,
+            "SOLUSDT": -1351.0233168149093,
+            "XRPUSDT": 551.0062494690683
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.0770483097729104,
+          "quarters_observed": 6,
+          "win_rate": 0.5357142857142857
+        }
+      },
+      {
+        "candidate_id": "B33-06",
+        "candidate_sha256": "1ad726a1d47dfa53320578abbed5c5368e4a6d60fe3156b533e9fab8dbeef39b",
+        "execution": {
+          "capacity_breaches": 7,
+          "partial_entries": 15,
+          "rejected_entries": 0,
+          "requested_entries": 80
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0082,
+          "campaigns": 80,
+          "chronological_halves_pnl": [
+            -1619.6539332444177,
+            1478.4554760207138
+          ],
+          "expectancy": -1.7649807152962964,
+          "expected_shortfall_975_daily_fraction": 0.012051694635270851,
+          "gross_loss": 15998.259622262132,
+          "gross_profit": 15857.061165038429,
+          "leave_best_day_pnl": -2733.5188576396054,
+          "leave_best_month_pnl": -2780.8228203458684,
+          "leave_best_symbol_pnl": -1431.8977567779725,
+          "leave_best_trade_pnl": -1696.8743967610762,
+          "leave_best_week_pnl": -2632.281749286915,
+          "max_drawdown": 7274.616001613743,
+          "max_drawdown_fraction": 0.07274616001613743,
+          "max_single_month_share": null,
+          "max_single_symbol_share": null,
+          "net_pnl": -141.1984572237037,
+          "net_return_fraction": -0.001411984572237037,
+          "pnl_by_quarter": {
+            "2024-Q1": 872.5021882488589,
+            "2024-Q2": 84.3950033144232,
+            "2024-Q3": -2576.5511248077014,
+            "2024-Q4": 962.4615005203018,
+            "2025-Q1": -2123.6303876217535,
+            "2025-Q2": 2639.6243631221646
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": -392.4112343928182,
+            "AVAXUSDT": 1290.6992995542687,
+            "BNBUSDT": -312.1685937565729,
+            "DOGEUSDT": -382.76218367119617,
+            "LINKUSDT": 90.44507533888303,
+            "SOLUSDT": -979.2989953450362,
+            "XRPUSDT": 544.2981750487687
+          },
+          "positive_quarters": 4,
+          "profit_factor": 0.9911741364024859,
+          "quarters_observed": 6,
+          "win_rate": 0.5125
+        }
+      },
+      {
+        "candidate_id": "B33-07",
+        "candidate_sha256": "7685ee1fdeedb0a60799b7b626b34c8e6566a3717795353ef45bdc418ca24ac6",
+        "execution": {
+          "capacity_breaches": 7,
+          "partial_entries": 9,
+          "rejected_entries": 0,
+          "requested_entries": 56
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0058,
+          "campaigns": 56,
+          "chronological_halves_pnl": [
+            -681.0227888559828,
+            1852.8452762889372
+          ],
+          "expectancy": 20.925401561302756,
+          "expected_shortfall_975_daily_fraction": 0.011985452181981179,
+          "gross_loss": 15208.931784314858,
+          "gross_profit": 16380.754271747812,
+          "leave_best_day_pnl": -1420.4979129829471,
+          "leave_best_month_pnl": -1496.7349538103263,
+          "leave_best_symbol_pnl": -1294.160556832443,
+          "leave_best_trade_pnl": -983.6988167897739,
+          "leave_best_week_pnl": -1511.0262581724223,
+          "max_drawdown": 6461.596718571067,
+          "max_drawdown_fraction": 0.06461596718571067,
+          "max_single_month_share": 2.277271062692387,
+          "max_single_symbol_share": 2.1043998307862206,
+          "net_pnl": 1171.8224874329544,
+          "net_return_fraction": 0.011718224874329544,
+          "pnl_by_quarter": {
+            "2024-Q1": 1033.125427634994,
+            "2024-Q2": 421.4477696277103,
+            "2024-Q3": -2135.5959861186857,
+            "2024-Q4": 1350.1174345947184,
+            "2025-Q1": -2165.8295995490626,
+            "2025-Q2": 2668.5574412432807
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": -392.4112343928182,
+            "AVAXUSDT": 2465.9830442653974,
+            "BNBUSDT": 165.87717871925156,
+            "DOGEUSDT": -382.76218367119617,
+            "LINKUSDT": 115.15274985816099,
+            "SOLUSDT": -1351.0233168149093,
+            "XRPUSDT": 551.0062494690683
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.0770483097729104,
+          "quarters_observed": 6,
+          "win_rate": 0.5357142857142857
+        }
+      },
+      {
+        "candidate_id": "B33-08",
+        "candidate_sha256": "d4be6a9c540e350252c780e5b818906e36809a918eb8828143f4fffe21c15345",
+        "execution": {
+          "capacity_breaches": 7,
+          "partial_entries": 15,
+          "rejected_entries": 0,
+          "requested_entries": 80
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0082,
+          "campaigns": 80,
+          "chronological_halves_pnl": [
+            -1619.6539332444177,
+            1478.4554760207138
+          ],
+          "expectancy": -1.7649807152962964,
+          "expected_shortfall_975_daily_fraction": 0.012051694635270851,
+          "gross_loss": 15998.259622262132,
+          "gross_profit": 15857.061165038429,
+          "leave_best_day_pnl": -2733.5188576396054,
+          "leave_best_month_pnl": -2780.8228203458684,
+          "leave_best_symbol_pnl": -1431.8977567779725,
+          "leave_best_trade_pnl": -1696.8743967610762,
+          "leave_best_week_pnl": -2632.281749286915,
+          "max_drawdown": 7274.616001613743,
+          "max_drawdown_fraction": 0.07274616001613743,
+          "max_single_month_share": null,
+          "max_single_symbol_share": null,
+          "net_pnl": -141.1984572237037,
+          "net_return_fraction": -0.001411984572237037,
+          "pnl_by_quarter": {
+            "2024-Q1": 872.5021882488589,
+            "2024-Q2": 84.3950033144232,
+            "2024-Q3": -2576.5511248077014,
+            "2024-Q4": 962.4615005203018,
+            "2025-Q1": -2123.6303876217535,
+            "2025-Q2": 2639.6243631221646
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": -392.4112343928182,
+            "AVAXUSDT": 1290.6992995542687,
+            "BNBUSDT": -312.1685937565729,
+            "DOGEUSDT": -382.76218367119617,
+            "LINKUSDT": 90.44507533888303,
+            "SOLUSDT": -979.2989953450362,
+            "XRPUSDT": 544.2981750487687
+          },
+          "positive_quarters": 4,
+          "profit_factor": 0.9911741364024859,
+          "quarters_observed": 6,
+          "win_rate": 0.5125
+        }
+      },
+      {
+        "candidate_id": "B33-09",
+        "candidate_sha256": "d65a3c1d8c3cf6528cd3f4fd2930be910f878b24a5d659e636d713f750540bf7",
+        "execution": {
+          "capacity_breaches": 14,
+          "partial_entries": 2,
+          "rejected_entries": 0,
+          "requested_entries": 192
+        },
+        "family": "B_POSITIONING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0006,
+          "campaigns": 192,
+          "chronological_halves_pnl": [
+            4818.531763292967,
+            8782.179592625593
+          ],
+          "expectancy": 70.83703831207583,
+          "expected_shortfall_975_daily_fraction": 0.021067275094367555,
+          "gross_loss": 29711.15246395048,
+          "gross_profit": 43311.86381986904,
+          "leave_best_day_pnl": 6021.998124405693,
+          "leave_best_month_pnl": 8358.726217639189,
+          "leave_best_symbol_pnl": 8938.960848403789,
+          "leave_best_trade_pnl": 9217.520761063504,
+          "leave_best_week_pnl": 6082.973972081769,
+          "max_drawdown": 5718.986901632493,
+          "max_drawdown_fraction": 0.05718986901632493,
+          "max_single_month_share": 0.38541992408347375,
+          "max_single_symbol_share": 0.3427578444627559,
+          "net_pnl": 13600.71135591856,
+          "net_return_fraction": 0.1360071135591856,
+          "pnl_by_quarter": {
+            "2024-Q1": 2477.0622232563983,
+            "2024-Q2": 1231.5965362831141,
+            "2024-Q3": 1049.562254449028,
+            "2024-Q4": 4747.4294060242555,
+            "2025-Q1": 132.74687666724031,
+            "2025-Q2": 3962.3140592385225
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 4464.542816275318,
+            "AVAXUSDT": 59.274974719952525,
+            "BNBUSDT": -521.871792129328,
+            "BTCUSDT": 620.9665940253649,
+            "DOGEUSDT": 1375.4681255911228,
+            "ETHUSDT": 4661.750507514772,
+            "LINKUSDT": 1600.7515823710314,
+            "LTCUSDT": -2338.304609924696,
+            "SOLUSDT": 2118.790467730537,
+            "XRPUSDT": 1559.3426897444842
+          },
+          "positive_quarters": 6,
+          "profit_factor": 1.4577645169577569,
+          "quarters_observed": 6,
+          "win_rate": 0.46875
+        }
+      },
+      {
+        "candidate_id": "B33-10",
+        "candidate_sha256": "cb9e41a559368ea172d1f65896b3d3989600031178345bd28f6acd6d82beca30",
+        "execution": {
+          "capacity_breaches": 14,
+          "partial_entries": 2,
+          "rejected_entries": 0,
+          "requested_entries": 192
+        },
+        "family": "B_POSITIONING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0006,
+          "campaigns": 192,
+          "chronological_halves_pnl": [
+            4818.531763292967,
+            8782.179592625593
+          ],
+          "expectancy": 70.83703831207583,
+          "expected_shortfall_975_daily_fraction": 0.021067275094367555,
+          "gross_loss": 29711.15246395048,
+          "gross_profit": 43311.86381986904,
+          "leave_best_day_pnl": 6021.998124405693,
+          "leave_best_month_pnl": 8358.726217639189,
+          "leave_best_symbol_pnl": 8938.960848403789,
+          "leave_best_trade_pnl": 9217.520761063504,
+          "leave_best_week_pnl": 6082.973972081769,
+          "max_drawdown": 5718.986901632493,
+          "max_drawdown_fraction": 0.05718986901632493,
+          "max_single_month_share": 0.38541992408347375,
+          "max_single_symbol_share": 0.3427578444627559,
+          "net_pnl": 13600.71135591856,
+          "net_return_fraction": 0.1360071135591856,
+          "pnl_by_quarter": {
+            "2024-Q1": 2477.0622232563983,
+            "2024-Q2": 1231.5965362831141,
+            "2024-Q3": 1049.562254449028,
+            "2024-Q4": 4747.4294060242555,
+            "2025-Q1": 132.74687666724031,
+            "2025-Q2": 3962.3140592385225
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 4464.542816275318,
+            "AVAXUSDT": 59.274974719952525,
+            "BNBUSDT": -521.871792129328,
+            "BTCUSDT": 620.9665940253649,
+            "DOGEUSDT": 1375.4681255911228,
+            "ETHUSDT": 4661.750507514772,
+            "LINKUSDT": 1600.7515823710314,
+            "LTCUSDT": -2338.304609924696,
+            "SOLUSDT": 2118.790467730537,
+            "XRPUSDT": 1559.3426897444842
+          },
+          "positive_quarters": 6,
+          "profit_factor": 1.4577645169577569,
+          "quarters_observed": 6,
+          "win_rate": 0.46875
+        }
+      },
+      {
+        "candidate_id": "B33-11",
+        "candidate_sha256": "3561e2f1adaab71708c496b26b668bed47bb85ac78610669174f9d2bfafcb3fd",
+        "execution": {
+          "capacity_breaches": 4,
+          "partial_entries": 1,
+          "rejected_entries": 0,
+          "requested_entries": 21
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0,
+          "campaigns": 21,
+          "chronological_halves_pnl": [
+            1068.3319374851797,
+            1300.2700792677117
+          ],
+          "expectancy": 112.79057222632817,
+          "expected_shortfall_975_daily_fraction": 0.005778432640582669,
+          "gross_loss": 3003.635120940867,
+          "gross_profit": 5372.237137693757,
+          "leave_best_day_pnl": 982.4287342637206,
+          "leave_best_month_pnl": 203.85540881387124,
+          "leave_best_symbol_pnl": 535.9948442124853,
+          "leave_best_trade_pnl": 934.0633358927846,
+          "leave_best_week_pnl": 934.0633358927842,
+          "max_drawdown": 2037.1340147126812,
+          "max_drawdown_fraction": 0.020371340147126812,
+          "max_single_month_share": 0.9139342923074363,
+          "max_single_symbol_share": 0.7737083560592087,
+          "net_pnl": 2368.6020167528914,
+          "net_return_fraction": 0.023686020167528913,
+          "pnl_by_quarter": {
+            "2024-Q1": 1614.4735155120184,
+            "2024-Q2": -87.55253387786406,
+            "2024-Q3": -458.5890441489745,
+            "2024-Q4": 232.3837512928165,
+            "2025-Q1": -683.6697338488203,
+            "2025-Q2": 1751.5560618237164
+          },
+          "pnl_by_symbol": {
+            "AVAXUSDT": 1832.607172540406,
+            "BNBUSDT": 535.9948442124852
+          },
+          "positive_quarters": 3,
+          "profit_factor": 1.788578479536137,
+          "quarters_observed": 6,
+          "win_rate": 0.6666666666666666
+        }
+      },
+      {
+        "candidate_id": "B33-12",
+        "candidate_sha256": "4bfafdb1f84bee7e67ff92ef90fd81288037e9cf2e451cd5731fe84c8dd596f5",
+        "execution": {
+          "capacity_breaches": 4,
+          "partial_entries": 1,
+          "rejected_entries": 0,
+          "requested_entries": 21
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0,
+          "campaigns": 21,
+          "chronological_halves_pnl": [
+            1068.3319374851797,
+            1300.2700792677117
+          ],
+          "expectancy": 112.79057222632817,
+          "expected_shortfall_975_daily_fraction": 0.005778432640582669,
+          "gross_loss": 3003.635120940867,
+          "gross_profit": 5372.237137693757,
+          "leave_best_day_pnl": 982.4287342637206,
+          "leave_best_month_pnl": 203.85540881387124,
+          "leave_best_symbol_pnl": 535.9948442124853,
+          "leave_best_trade_pnl": 934.0633358927846,
+          "leave_best_week_pnl": 934.0633358927842,
+          "max_drawdown": 2037.1340147126812,
+          "max_drawdown_fraction": 0.020371340147126812,
+          "max_single_month_share": 0.9139342923074363,
+          "max_single_symbol_share": 0.7737083560592087,
+          "net_pnl": 2368.6020167528914,
+          "net_return_fraction": 0.023686020167528913,
+          "pnl_by_quarter": {
+            "2024-Q1": 1614.4735155120184,
+            "2024-Q2": -87.55253387786406,
+            "2024-Q3": -458.5890441489745,
+            "2024-Q4": 232.3837512928165,
+            "2025-Q1": -683.6697338488203,
+            "2025-Q2": 1751.5560618237164
+          },
+          "pnl_by_symbol": {
+            "AVAXUSDT": 1832.607172540406,
+            "BNBUSDT": 535.9948442124852
+          },
+          "positive_quarters": 3,
+          "profit_factor": 1.788578479536137,
+          "quarters_observed": 6,
+          "win_rate": 0.6666666666666666
+        }
+      }
+    ],
+    "BASE": [
+      {
+        "candidate_id": "B33-01",
+        "candidate_sha256": "b3c8e1c1463df0afb33154288d7dee9fadae2d99f16f795504b291b8f1643e4a",
+        "execution": {
+          "capacity_breaches": 4,
+          "partial_entries": 6,
+          "rejected_entries": 0,
+          "requested_entries": 54
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 54,
+          "chronological_halves_pnl": [
+            -247.82131550337252,
+            3903.7182764709764
+          ],
+          "expectancy": 67.70179557347414,
+          "expected_shortfall_975_daily_fraction": 0.006933148965306547,
+          "gross_loss": 6820.124192745358,
+          "gross_profit": 10476.021153712963,
+          "leave_best_day_pnl": 2303.4488256928653,
+          "leave_best_month_pnl": 1637.8680389015983,
+          "leave_best_symbol_pnl": 1591.7343569181135,
+          "leave_best_trade_pnl": 2712.910642030458,
+          "leave_best_week_pnl": 2333.1304330934227,
+          "max_drawdown": 1649.2625079002423,
+          "max_drawdown_fraction": 0.016492625079002423,
+          "max_single_month_share": 0.5519928333898927,
+          "max_single_symbol_share": 0.5646118110241186,
+          "net_pnl": 3655.8969609676037,
+          "net_return_fraction": 0.036558969609676036,
+          "pnl_by_quarter": {
+            "2024-Q1": 1006.0585539332649,
+            "2024-Q2": -238.82981199824565,
+            "2024-Q3": -1015.050057438392,
+            "2024-Q4": 789.7723939583699,
+            "2025-Q1": 1095.9169604466015,
+            "2025-Q2": 2018.0289220660054
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 625.5752659423526,
+            "AVAXUSDT": 2064.1626040494903,
+            "BNBUSDT": 277.14731482472484,
+            "LINKUSDT": -253.17467682712828,
+            "SOLUSDT": 611.2353509558519,
+            "XRPUSDT": 330.9511020223122
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.5360455114375224,
+          "quarters_observed": 6,
+          "win_rate": 0.5370370370370371
+        }
+      },
+      {
+        "candidate_id": "B33-02",
+        "candidate_sha256": "46f570ea42e0d5d7a0a91f04db5cd372bc3913e2363a8d3b85ebd7be69e190cd",
+        "execution": {
+          "capacity_breaches": 4,
+          "partial_entries": 6,
+          "rejected_entries": 0,
+          "requested_entries": 54
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 54,
+          "chronological_halves_pnl": [
+            -247.82131550337252,
+            3903.7182764709764
+          ],
+          "expectancy": 67.70179557347414,
+          "expected_shortfall_975_daily_fraction": 0.006933148965306547,
+          "gross_loss": 6820.124192745358,
+          "gross_profit": 10476.021153712963,
+          "leave_best_day_pnl": 2303.4488256928653,
+          "leave_best_month_pnl": 1637.8680389015983,
+          "leave_best_symbol_pnl": 1591.7343569181135,
+          "leave_best_trade_pnl": 2712.910642030458,
+          "leave_best_week_pnl": 2333.1304330934227,
+          "max_drawdown": 1649.2625079002423,
+          "max_drawdown_fraction": 0.016492625079002423,
+          "max_single_month_share": 0.5519928333898927,
+          "max_single_symbol_share": 0.5646118110241186,
+          "net_pnl": 3655.8969609676037,
+          "net_return_fraction": 0.036558969609676036,
+          "pnl_by_quarter": {
+            "2024-Q1": 1006.0585539332649,
+            "2024-Q2": -238.82981199824565,
+            "2024-Q3": -1015.050057438392,
+            "2024-Q4": 789.7723939583699,
+            "2025-Q1": 1095.9169604466015,
+            "2025-Q2": 2018.0289220660054
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 625.5752659423526,
+            "AVAXUSDT": 2064.1626040494903,
+            "BNBUSDT": 277.14731482472484,
+            "LINKUSDT": -253.17467682712828,
+            "SOLUSDT": 611.2353509558519,
+            "XRPUSDT": 330.9511020223122
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.5360455114375224,
+          "quarters_observed": 6,
+          "win_rate": 0.5370370370370371
+        }
+      },
+      {
+        "candidate_id": "B33-03",
+        "candidate_sha256": "1d16f1e8d36d24bf52b2cf49017ca469843411e6ef446a67950e173de1792965",
+        "execution": {
+          "capacity_breaches": 2,
+          "partial_entries": 1,
+          "rejected_entries": 0,
+          "requested_entries": 36
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 36,
+          "chronological_halves_pnl": [
+            377.19699030047184,
+            3260.528832009225
+          ],
+          "expectancy": 101.0479395086027,
+          "expected_shortfall_975_daily_fraction": 0.00851919569239179,
+          "gross_loss": 7258.843351526074,
+          "gross_profit": 10896.569173835773,
+          "leave_best_day_pnl": 2114.0432728870887,
+          "leave_best_month_pnl": 1983.6479467056804,
+          "leave_best_symbol_pnl": 1885.1517533530555,
+          "leave_best_trade_pnl": 2300.8181498170807,
+          "leave_best_week_pnl": 2316.4028945232103,
+          "max_drawdown": 1989.7339276014145,
+          "max_drawdown_fraction": 0.019897339276014146,
+          "max_single_month_share": 0.4547010842487834,
+          "max_single_symbol_share": 0.48177739460416,
+          "net_pnl": 3637.725822309697,
+          "net_return_fraction": 0.03637725822309697,
+          "pnl_by_quarter": {
+            "2024-Q1": 1431.5062091254395,
+            "2024-Q2": 90.68944293888762,
+            "2024-Q3": -1144.998661763855,
+            "2024-Q4": 1403.1310869740034,
+            "2025-Q1": 678.3827701514138,
+            "2025-Q2": 1179.0149748838082
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 625.5752659423526,
+            "AVAXUSDT": 1752.5740689566414,
+            "BNBUSDT": 570.564711259667,
+            "LINKUSDT": -253.17467682712828,
+            "SOLUSDT": 611.2353509558519,
+            "XRPUSDT": 330.9511020223122
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.5011440040987958,
+          "quarters_observed": 6,
+          "win_rate": 0.5833333333333334
+        }
+      },
+      {
+        "candidate_id": "B33-04",
+        "candidate_sha256": "be5c87f773ef686bab3d96978e5e57824c7b9f45a2213764458cab74d27f34e2",
+        "execution": {
+          "capacity_breaches": 2,
+          "partial_entries": 1,
+          "rejected_entries": 0,
+          "requested_entries": 36
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 36,
+          "chronological_halves_pnl": [
+            377.19699030047184,
+            3260.528832009225
+          ],
+          "expectancy": 101.0479395086027,
+          "expected_shortfall_975_daily_fraction": 0.00851919569239179,
+          "gross_loss": 7258.843351526074,
+          "gross_profit": 10896.569173835773,
+          "leave_best_day_pnl": 2114.0432728870887,
+          "leave_best_month_pnl": 1983.6479467056804,
+          "leave_best_symbol_pnl": 1885.1517533530555,
+          "leave_best_trade_pnl": 2300.8181498170807,
+          "leave_best_week_pnl": 2316.4028945232103,
+          "max_drawdown": 1989.7339276014145,
+          "max_drawdown_fraction": 0.019897339276014146,
+          "max_single_month_share": 0.4547010842487834,
+          "max_single_symbol_share": 0.48177739460416,
+          "net_pnl": 3637.725822309697,
+          "net_return_fraction": 0.03637725822309697,
+          "pnl_by_quarter": {
+            "2024-Q1": 1431.5062091254395,
+            "2024-Q2": 90.68944293888762,
+            "2024-Q3": -1144.998661763855,
+            "2024-Q4": 1403.1310869740034,
+            "2025-Q1": 678.3827701514138,
+            "2025-Q2": 1179.0149748838082
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 625.5752659423526,
+            "AVAXUSDT": 1752.5740689566414,
+            "BNBUSDT": 570.564711259667,
+            "LINKUSDT": -253.17467682712828,
+            "SOLUSDT": 611.2353509558519,
+            "XRPUSDT": 330.9511020223122
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.5011440040987958,
+          "quarters_observed": 6,
+          "win_rate": 0.5833333333333334
+        }
+      },
+      {
+        "candidate_id": "B33-05",
+        "candidate_sha256": "4da9fff54777690bbe34f56d735b61d849988deb168cdb285863771abe7e2649",
+        "execution": {
+          "capacity_breaches": 5,
+          "partial_entries": 5,
+          "rejected_entries": 0,
+          "requested_entries": 56
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 56,
+          "chronological_halves_pnl": [
+            271.52741522428727,
+            2298.516474819276
+          ],
+          "expectancy": 45.89364089363506,
+          "expected_shortfall_975_daily_fraction": 0.011689258881012233,
+          "gross_loss": 15013.799970659991,
+          "gross_profit": 17583.843860703553,
+          "leave_best_day_pnl": -61.33940404418581,
+          "leave_best_month_pnl": -165.5731545368153,
+          "leave_best_symbol_pnl": -747.2504448251607,
+          "leave_best_trade_pnl": 493.9226869928557,
+          "leave_best_week_pnl": -121.85018835881328,
+          "max_drawdown": 5655.081258147178,
+          "max_drawdown_fraction": 0.05655081258147178,
+          "max_single_month_share": 1.0644242517329183,
+          "max_single_symbol_share": 1.290753962498475,
+          "net_pnl": 2570.0438900435634,
+          "net_return_fraction": 0.025700438900435635,
+          "pnl_by_quarter": {
+            "2024-Q1": 1333.5475630462279,
+            "2024-Q2": 443.84817744050025,
+            "2024-Q3": -1505.86832526244,
+            "2024-Q4": 1390.6578537035662,
+            "2025-Q1": -1827.7584234646702,
+            "2025-Q2": 2735.6170445803787
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": -398.85034506288616,
+            "AVAXUSDT": 3317.294334868724,
+            "BNBUSDT": 502.9406359350937,
+            "DOGEUSDT": -363.76861585109236,
+            "LINKUSDT": 277.7196231075554,
+            "SOLUSDT": -1310.597864233347,
+            "XRPUSDT": 545.3061212795151
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.1711787751978813,
+          "quarters_observed": 6,
+          "win_rate": 0.5357142857142857
+        }
+      },
+      {
+        "candidate_id": "B33-06",
+        "candidate_sha256": "1ad726a1d47dfa53320578abbed5c5368e4a6d60fe3156b533e9fab8dbeef39b",
+        "execution": {
+          "capacity_breaches": 7,
+          "partial_entries": 10,
+          "rejected_entries": 0,
+          "requested_entries": 80
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 80,
+          "chronological_halves_pnl": [
+            -1097.9711035521843,
+            2757.3762515114277
+          ],
+          "expectancy": 20.74256434949054,
+          "expected_shortfall_975_daily_fraction": 0.012034839620659661,
+          "gross_loss": 16102.304401804762,
+          "gross_profit": 17761.709549764004,
+          "leave_best_day_pnl": -971.9781461285061,
+          "leave_best_month_pnl": -1253.0864444524495,
+          "leave_best_symbol_pnl": -1002.3742957488707,
+          "leave_best_trade_pnl": 204.86525359996085,
+          "leave_best_week_pnl": -917.6239383187449,
+          "max_drawdown": 6189.892002402282,
+          "max_drawdown_fraction": 0.06189892002402282,
+          "max_single_month_share": 1.7551419531230879,
+          "max_single_symbol_share": 1.6040563975480027,
+          "net_pnl": 1659.405147959243,
+          "net_return_fraction": 0.01659405147959243,
+          "pnl_by_quarter": {
+            "2024-Q1": 1129.24050718623,
+            "2024-Q2": 56.15705070123997,
+            "2024-Q3": -2283.368661439655,
+            "2024-Q4": 1637.0795147598353,
+            "2025-Q1": -1792.1948556600983,
+            "2025-Q2": 2912.4915924116926
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": -398.85034506288616,
+            "AVAXUSDT": 2661.779443708114,
+            "BNBUSDT": 56.37757216827589,
+            "DOGEUSDT": -363.76861585109236,
+            "LINKUSDT": 241.46613336574984,
+            "SOLUSDT": -891.8534967476656,
+            "XRPUSDT": 354.25445637874776
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.103053892570386,
+          "quarters_observed": 6,
+          "win_rate": 0.5125
+        }
+      },
+      {
+        "candidate_id": "B33-07",
+        "candidate_sha256": "7685ee1fdeedb0a60799b7b626b34c8e6566a3717795353ef45bdc418ca24ac6",
+        "execution": {
+          "capacity_breaches": 5,
+          "partial_entries": 5,
+          "rejected_entries": 0,
+          "requested_entries": 56
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 56,
+          "chronological_halves_pnl": [
+            271.52741522428727,
+            2298.516474819276
+          ],
+          "expectancy": 45.89364089363506,
+          "expected_shortfall_975_daily_fraction": 0.011689258881012233,
+          "gross_loss": 15013.799970659991,
+          "gross_profit": 17583.843860703553,
+          "leave_best_day_pnl": -61.33940404418581,
+          "leave_best_month_pnl": -165.5731545368153,
+          "leave_best_symbol_pnl": -747.2504448251607,
+          "leave_best_trade_pnl": 493.9226869928557,
+          "leave_best_week_pnl": -121.85018835881328,
+          "max_drawdown": 5655.081258147178,
+          "max_drawdown_fraction": 0.05655081258147178,
+          "max_single_month_share": 1.0644242517329183,
+          "max_single_symbol_share": 1.290753962498475,
+          "net_pnl": 2570.0438900435634,
+          "net_return_fraction": 0.025700438900435635,
+          "pnl_by_quarter": {
+            "2024-Q1": 1333.5475630462279,
+            "2024-Q2": 443.84817744050025,
+            "2024-Q3": -1505.86832526244,
+            "2024-Q4": 1390.6578537035662,
+            "2025-Q1": -1827.7584234646702,
+            "2025-Q2": 2735.6170445803787
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": -398.85034506288616,
+            "AVAXUSDT": 3317.294334868724,
+            "BNBUSDT": 502.9406359350937,
+            "DOGEUSDT": -363.76861585109236,
+            "LINKUSDT": 277.7196231075554,
+            "SOLUSDT": -1310.597864233347,
+            "XRPUSDT": 545.3061212795151
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.1711787751978813,
+          "quarters_observed": 6,
+          "win_rate": 0.5357142857142857
+        }
+      },
+      {
+        "candidate_id": "B33-08",
+        "candidate_sha256": "d4be6a9c540e350252c780e5b818906e36809a918eb8828143f4fffe21c15345",
+        "execution": {
+          "capacity_breaches": 7,
+          "partial_entries": 10,
+          "rejected_entries": 0,
+          "requested_entries": 80
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 80,
+          "chronological_halves_pnl": [
+            -1097.9711035521843,
+            2757.3762515114277
+          ],
+          "expectancy": 20.74256434949054,
+          "expected_shortfall_975_daily_fraction": 0.012034839620659661,
+          "gross_loss": 16102.304401804762,
+          "gross_profit": 17761.709549764004,
+          "leave_best_day_pnl": -971.9781461285061,
+          "leave_best_month_pnl": -1253.0864444524495,
+          "leave_best_symbol_pnl": -1002.3742957488707,
+          "leave_best_trade_pnl": 204.86525359996085,
+          "leave_best_week_pnl": -917.6239383187449,
+          "max_drawdown": 6189.892002402282,
+          "max_drawdown_fraction": 0.06189892002402282,
+          "max_single_month_share": 1.7551419531230879,
+          "max_single_symbol_share": 1.6040563975480027,
+          "net_pnl": 1659.405147959243,
+          "net_return_fraction": 0.01659405147959243,
+          "pnl_by_quarter": {
+            "2024-Q1": 1129.24050718623,
+            "2024-Q2": 56.15705070123997,
+            "2024-Q3": -2283.368661439655,
+            "2024-Q4": 1637.0795147598353,
+            "2025-Q1": -1792.1948556600983,
+            "2025-Q2": 2912.4915924116926
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": -398.85034506288616,
+            "AVAXUSDT": 2661.779443708114,
+            "BNBUSDT": 56.37757216827589,
+            "DOGEUSDT": -363.76861585109236,
+            "LINKUSDT": 241.46613336574984,
+            "SOLUSDT": -891.8534967476656,
+            "XRPUSDT": 354.25445637874776
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.103053892570386,
+          "quarters_observed": 6,
+          "win_rate": 0.5125
+        }
+      },
+      {
+        "candidate_id": "B33-09",
+        "candidate_sha256": "d65a3c1d8c3cf6528cd3f4fd2930be910f878b24a5d659e636d713f750540bf7",
+        "execution": {
+          "capacity_breaches": 13,
+          "partial_entries": 3,
+          "rejected_entries": 0,
+          "requested_entries": 192
+        },
+        "family": "B_POSITIONING",
+        "metrics": {
+          "campaigns": 192,
+          "chronological_halves_pnl": [
+            5097.3054054649265,
+            7637.65908354707
+          ],
+          "expectancy": 66.32794004693748,
+          "expected_shortfall_975_daily_fraction": 0.02190549477808143,
+          "gross_loss": 31089.93440308369,
+          "gross_profit": 43824.898892095676,
+          "leave_best_day_pnl": 4942.231413537303,
+          "leave_best_month_pnl": 7264.844615010364,
+          "leave_best_symbol_pnl": 7921.585992294959,
+          "leave_best_trade_pnl": 8260.987627889544,
+          "leave_best_week_pnl": 5141.149794584499,
+          "max_drawdown": 6417.960105885605,
+          "max_drawdown_fraction": 0.06417960105885605,
+          "max_single_month_share": 0.429535541989251,
+          "max_single_symbol_share": 0.37796560020800407,
+          "net_pnl": 12734.964489011996,
+          "net_return_fraction": 0.12734964489011996,
+          "pnl_by_quarter": {
+            "2024-Q1": 1916.587592670595,
+            "2024-Q2": 1629.5390105308616,
+            "2024-Q3": 1511.3991005890969,
+            "2024-Q4": 3886.1477354934627,
+            "2025-Q1": -138.9608070964803,
+            "2025-Q2": 3930.2518568244573
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 4813.378496717037,
+            "AVAXUSDT": -536.0090895712317,
+            "BNBUSDT": -4.422884644888143,
+            "BTCUSDT": 195.88451209423835,
+            "DOGEUSDT": 2011.6078593664279,
+            "ETHUSDT": 4555.547816952383,
+            "LINKUSDT": 811.8684750191619,
+            "LTCUSDT": -2023.3303852369831,
+            "SOLUSDT": 1950.605334064856,
+            "XRPUSDT": 959.8343542509929
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.4096169623229844,
+          "quarters_observed": 6,
+          "win_rate": 0.4375
+        }
+      },
+      {
+        "candidate_id": "B33-10",
+        "candidate_sha256": "cb9e41a559368ea172d1f65896b3d3989600031178345bd28f6acd6d82beca30",
+        "execution": {
+          "capacity_breaches": 13,
+          "partial_entries": 3,
+          "rejected_entries": 0,
+          "requested_entries": 192
+        },
+        "family": "B_POSITIONING",
+        "metrics": {
+          "campaigns": 192,
+          "chronological_halves_pnl": [
+            5097.3054054649265,
+            7637.65908354707
+          ],
+          "expectancy": 66.32794004693748,
+          "expected_shortfall_975_daily_fraction": 0.02190549477808143,
+          "gross_loss": 31089.93440308369,
+          "gross_profit": 43824.898892095676,
+          "leave_best_day_pnl": 4942.231413537303,
+          "leave_best_month_pnl": 7264.844615010364,
+          "leave_best_symbol_pnl": 7921.585992294959,
+          "leave_best_trade_pnl": 8260.987627889544,
+          "leave_best_week_pnl": 5141.149794584499,
+          "max_drawdown": 6417.960105885605,
+          "max_drawdown_fraction": 0.06417960105885605,
+          "max_single_month_share": 0.429535541989251,
+          "max_single_symbol_share": 0.37796560020800407,
+          "net_pnl": 12734.964489011996,
+          "net_return_fraction": 0.12734964489011996,
+          "pnl_by_quarter": {
+            "2024-Q1": 1916.587592670595,
+            "2024-Q2": 1629.5390105308616,
+            "2024-Q3": 1511.3991005890969,
+            "2024-Q4": 3886.1477354934627,
+            "2025-Q1": -138.9608070964803,
+            "2025-Q2": 3930.2518568244573
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 4813.378496717037,
+            "AVAXUSDT": -536.0090895712317,
+            "BNBUSDT": -4.422884644888143,
+            "BTCUSDT": 195.88451209423835,
+            "DOGEUSDT": 2011.6078593664279,
+            "ETHUSDT": 4555.547816952383,
+            "LINKUSDT": 811.8684750191619,
+            "LTCUSDT": -2023.3303852369831,
+            "SOLUSDT": 1950.605334064856,
+            "XRPUSDT": 959.8343542509929
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.4096169623229844,
+          "quarters_observed": 6,
+          "win_rate": 0.4375
+        }
+      },
+      {
+        "candidate_id": "B33-11",
+        "candidate_sha256": "3561e2f1adaab71708c496b26b668bed47bb85ac78610669174f9d2bfafcb3fd",
+        "execution": {
+          "capacity_breaches": 2,
+          "partial_entries": 1,
+          "rejected_entries": 0,
+          "requested_entries": 21
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 21,
+          "chronological_halves_pnl": [
+            1232.4057169135076,
+            1304.5659687802768
+          ],
+          "expectancy": 120.80817550922782,
+          "expected_shortfall_975_daily_fraction": 0.005707535227870552,
+          "gross_loss": 2777.370549995497,
+          "gross_profit": 5314.342235689282,
+          "leave_best_day_pnl": 1056.4948317053716,
+          "leave_best_month_pnl": 364.6950374831008,
+          "leave_best_symbol_pnl": 718.2784890589205,
+          "leave_best_trade_pnl": 1017.3059141371884,
+          "leave_best_week_pnl": 1017.3059141371882,
+          "max_drawdown": 1935.254396393306,
+          "max_drawdown_fraction": 0.01935254396393306,
+          "max_single_month_share": 0.8562478881653866,
+          "max_single_symbol_share": 0.7168756383410352,
+          "net_pnl": 2536.9716856937844,
+          "net_return_fraction": 0.025369716856937844,
+          "pnl_by_quarter": {
+            "2024-Q1": 1622.8804194999734,
+            "2024-Q2": -12.10695287889498,
+            "2024-Q3": -378.3677497075709,
+            "2024-Q4": 188.12276020442124,
+            "2025-Q1": -689.2568103284842,
+            "2025-Q2": 1805.7000189043413
+          },
+          "pnl_by_symbol": {
+            "AVAXUSDT": 1818.6931966348639,
+            "BNBUSDT": 718.2784890589205
+          },
+          "positive_quarters": 3,
+          "profit_factor": 1.9134437195274132,
+          "quarters_observed": 6,
+          "win_rate": 0.6666666666666666
+        }
+      },
+      {
+        "candidate_id": "B33-12",
+        "candidate_sha256": "4bfafdb1f84bee7e67ff92ef90fd81288037e9cf2e451cd5731fe84c8dd596f5",
+        "execution": {
+          "capacity_breaches": 2,
+          "partial_entries": 1,
+          "rejected_entries": 0,
+          "requested_entries": 21
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 21,
+          "chronological_halves_pnl": [
+            1232.4057169135076,
+            1304.5659687802768
+          ],
+          "expectancy": 120.80817550922782,
+          "expected_shortfall_975_daily_fraction": 0.005707535227870552,
+          "gross_loss": 2777.370549995497,
+          "gross_profit": 5314.342235689282,
+          "leave_best_day_pnl": 1056.4948317053716,
+          "leave_best_month_pnl": 364.6950374831008,
+          "leave_best_symbol_pnl": 718.2784890589205,
+          "leave_best_trade_pnl": 1017.3059141371884,
+          "leave_best_week_pnl": 1017.3059141371882,
+          "max_drawdown": 1935.254396393306,
+          "max_drawdown_fraction": 0.01935254396393306,
+          "max_single_month_share": 0.8562478881653866,
+          "max_single_symbol_share": 0.7168756383410352,
+          "net_pnl": 2536.9716856937844,
+          "net_return_fraction": 0.025369716856937844,
+          "pnl_by_quarter": {
+            "2024-Q1": 1622.8804194999734,
+            "2024-Q2": -12.10695287889498,
+            "2024-Q3": -378.3677497075709,
+            "2024-Q4": 188.12276020442124,
+            "2025-Q1": -689.2568103284842,
+            "2025-Q2": 1805.7000189043413
+          },
+          "pnl_by_symbol": {
+            "AVAXUSDT": 1818.6931966348639,
+            "BNBUSDT": 718.2784890589205
+          },
+          "positive_quarters": 3,
+          "profit_factor": 1.9134437195274132,
+          "quarters_observed": 6,
+          "win_rate": 0.6666666666666666
+        }
+      }
+    ],
+    "PERTURBED": [
+      {
+        "candidate_id": "B33-01",
+        "candidate_sha256": "b3c8e1c1463df0afb33154288d7dee9fadae2d99f16f795504b291b8f1643e4a",
+        "execution": {
+          "capacity_breaches": 9,
+          "partial_entries": 8,
+          "rejected_entries": 0,
+          "requested_entries": 54
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0,
+          "campaigns": 54,
+          "chronological_halves_pnl": [
+            -776.5012437911399,
+            3538.7024245864454
+          ],
+          "expectancy": 51.15187371843158,
+          "expected_shortfall_975_daily_fraction": 0.007707262289324037,
+          "gross_loss": 6638.710364758585,
+          "gross_profit": 9400.91154555389,
+          "leave_best_day_pnl": 1400.9438736304544,
+          "leave_best_month_pnl": 660.5192560203473,
+          "leave_best_symbol_pnl": 1336.552645779994,
+          "leave_best_trade_pnl": 1767.6470931451934,
+          "leave_best_week_pnl": 1430.7253058387037,
+          "max_drawdown": 2383.756594619088,
+          "max_drawdown_fraction": 0.02383756594619088,
+          "max_single_month_share": 0.7608721404462772,
+          "max_single_symbol_share": 0.5161276973333392,
+          "net_pnl": 2762.2011807953054,
+          "net_return_fraction": 0.027622011807953054,
+          "pnl_by_quarter": {
+            "2024-Q1": 1207.659994682358,
+            "2024-Q2": -340.5293484015709,
+            "2024-Q3": -1643.631890071927,
+            "2024-Q4": 995.3248175243157,
+            "2025-Q1": 441.69568228717156,
+            "2025-Q2": 2101.681924774958
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 502.4163660107716,
+            "AVAXUSDT": 1425.6485350153114,
+            "BNBUSDT": 267.0860770670507,
+            "LINKUSDT": -261.0131005805866,
+            "SOLUSDT": 438.1073504927479,
+            "XRPUSDT": 389.9559527900106
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.416074964718807,
+          "quarters_observed": 6,
+          "win_rate": 0.5740740740740741
+        }
+      },
+      {
+        "candidate_id": "B33-02",
+        "candidate_sha256": "46f570ea42e0d5d7a0a91f04db5cd372bc3913e2363a8d3b85ebd7be69e190cd",
+        "execution": {
+          "capacity_breaches": 9,
+          "partial_entries": 8,
+          "rejected_entries": 0,
+          "requested_entries": 54
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0,
+          "campaigns": 54,
+          "chronological_halves_pnl": [
+            -776.5012437911399,
+            3538.7024245864454
+          ],
+          "expectancy": 51.15187371843158,
+          "expected_shortfall_975_daily_fraction": 0.007707262289324037,
+          "gross_loss": 6638.710364758585,
+          "gross_profit": 9400.91154555389,
+          "leave_best_day_pnl": 1400.9438736304544,
+          "leave_best_month_pnl": 660.5192560203473,
+          "leave_best_symbol_pnl": 1336.552645779994,
+          "leave_best_trade_pnl": 1767.6470931451934,
+          "leave_best_week_pnl": 1430.7253058387037,
+          "max_drawdown": 2383.756594619088,
+          "max_drawdown_fraction": 0.02383756594619088,
+          "max_single_month_share": 0.7608721404462772,
+          "max_single_symbol_share": 0.5161276973333392,
+          "net_pnl": 2762.2011807953054,
+          "net_return_fraction": 0.027622011807953054,
+          "pnl_by_quarter": {
+            "2024-Q1": 1207.659994682358,
+            "2024-Q2": -340.5293484015709,
+            "2024-Q3": -1643.631890071927,
+            "2024-Q4": 995.3248175243157,
+            "2025-Q1": 441.69568228717156,
+            "2025-Q2": 2101.681924774958
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 502.4163660107716,
+            "AVAXUSDT": 1425.6485350153114,
+            "BNBUSDT": 267.0860770670507,
+            "LINKUSDT": -261.0131005805866,
+            "SOLUSDT": 438.1073504927479,
+            "XRPUSDT": 389.9559527900106
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.416074964718807,
+          "quarters_observed": 6,
+          "win_rate": 0.5740740740740741
+        }
+      },
+      {
+        "candidate_id": "B33-03",
+        "candidate_sha256": "1d16f1e8d36d24bf52b2cf49017ca469843411e6ef446a67950e173de1792965",
+        "execution": {
+          "capacity_breaches": 6,
+          "partial_entries": 2,
+          "rejected_entries": 0,
+          "requested_entries": 36
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0,
+          "campaigns": 36,
+          "chronological_halves_pnl": [
+            917.6428917563172,
+            2913.6763302888094
+          ],
+          "expectancy": 106.42553394569796,
+          "expected_shortfall_975_daily_fraction": 0.008010431780493956,
+          "gross_loss": 7038.596935703777,
+          "gross_profit": 10869.916157748905,
+          "leave_best_day_pnl": 2311.327530825438,
+          "leave_best_month_pnl": 2172.735810470569,
+          "leave_best_symbol_pnl": 1968.9601788466464,
+          "leave_best_trade_pnl": 2518.5579924060467,
+          "leave_best_week_pnl": 2531.858614706568,
+          "max_drawdown": 1688.1494509838703,
+          "max_drawdown_fraction": 0.016881494509838703,
+          "max_single_month_share": 0.43290138864733374,
+          "max_single_symbol_share": 0.4860881945003706,
+          "net_pnl": 3831.3192220451265,
+          "net_return_fraction": 0.038313192220451264,
+          "pnl_by_quarter": {
+            "2024-Q1": 1470.1881005638297,
+            "2024-Q2": 222.00575651958437,
+            "2024-Q3": -774.5509653270972,
+            "2024-Q4": 1235.769612415671,
+            "2025-Q1": 258.74573279090527,
+            "2025-Q2": 1419.1609850822342
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 502.4163660107716,
+            "AVAXUSDT": 1862.35904319848,
+            "BNBUSDT": 899.4936101337028,
+            "LINKUSDT": -261.0131005805866,
+            "SOLUSDT": 438.1073504927479,
+            "XRPUSDT": 389.9559527900106
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.5443299647704634,
+          "quarters_observed": 6,
+          "win_rate": 0.5555555555555556
+        }
+      },
+      {
+        "candidate_id": "B33-04",
+        "candidate_sha256": "be5c87f773ef686bab3d96978e5e57824c7b9f45a2213764458cab74d27f34e2",
+        "execution": {
+          "capacity_breaches": 6,
+          "partial_entries": 2,
+          "rejected_entries": 0,
+          "requested_entries": 36
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0,
+          "campaigns": 36,
+          "chronological_halves_pnl": [
+            917.6428917563172,
+            2913.6763302888094
+          ],
+          "expectancy": 106.42553394569796,
+          "expected_shortfall_975_daily_fraction": 0.008010431780493956,
+          "gross_loss": 7038.596935703777,
+          "gross_profit": 10869.916157748905,
+          "leave_best_day_pnl": 2311.327530825438,
+          "leave_best_month_pnl": 2172.735810470569,
+          "leave_best_symbol_pnl": 1968.9601788466464,
+          "leave_best_trade_pnl": 2518.5579924060467,
+          "leave_best_week_pnl": 2531.858614706568,
+          "max_drawdown": 1688.1494509838703,
+          "max_drawdown_fraction": 0.016881494509838703,
+          "max_single_month_share": 0.43290138864733374,
+          "max_single_symbol_share": 0.4860881945003706,
+          "net_pnl": 3831.3192220451265,
+          "net_return_fraction": 0.038313192220451264,
+          "pnl_by_quarter": {
+            "2024-Q1": 1470.1881005638297,
+            "2024-Q2": 222.00575651958437,
+            "2024-Q3": -774.5509653270972,
+            "2024-Q4": 1235.769612415671,
+            "2025-Q1": 258.74573279090527,
+            "2025-Q2": 1419.1609850822342
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 502.4163660107716,
+            "AVAXUSDT": 1862.35904319848,
+            "BNBUSDT": 899.4936101337028,
+            "LINKUSDT": -261.0131005805866,
+            "SOLUSDT": 438.1073504927479,
+            "XRPUSDT": 389.9559527900106
+          },
+          "positive_quarters": 5,
+          "profit_factor": 1.5443299647704634,
+          "quarters_observed": 6,
+          "win_rate": 0.5555555555555556
+        }
+      },
+      {
+        "candidate_id": "B33-05",
+        "candidate_sha256": "4da9fff54777690bbe34f56d735b61d849988deb168cdb285863771abe7e2649",
+        "execution": {
+          "capacity_breaches": 10,
+          "partial_entries": 8,
+          "rejected_entries": 0,
+          "requested_entries": 56
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0096,
+          "campaigns": 56,
+          "chronological_halves_pnl": [
+            -905.4513918459955,
+            1925.206295349212
+          ],
+          "expectancy": 18.209908991128867,
+          "expected_shortfall_975_daily_fraction": 0.012979191301020793,
+          "gross_loss": 15327.846460577593,
+          "gross_profit": 16347.601364080807,
+          "leave_best_day_pnl": -1593.4223319651642,
+          "leave_best_month_pnl": -1774.8057937549888,
+          "leave_best_symbol_pnl": -1094.297528875447,
+          "leave_best_trade_pnl": -1236.0752473552325,
+          "leave_best_week_pnl": -1718.1524038487587,
+          "max_drawdown": 6973.560853923562,
+          "max_drawdown_fraction": 0.06973560853923562,
+          "max_single_month_share": 2.7404238877968687,
+          "max_single_symbol_share": 2.0730985701722546,
+          "net_pnl": 1019.7549035032165,
+          "net_return_fraction": 0.010197549035032165,
+          "pnl_by_quarter": {
+            "2024-Q1": 1178.841669129913,
+            "2024-Q2": 475.2957108140091,
+            "2024-Q3": -2559.5887717899172,
+            "2024-Q4": 1432.5602393591137,
+            "2025-Q1": -2301.9146412681093,
+            "2025-Q2": 2794.5606972582054
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": -390.43845815404813,
+            "AVAXUSDT": 2114.0524323786635,
+            "BNBUSDT": 410.2994224617048,
+            "DOGEUSDT": -406.9196922209704,
+            "LINKUSDT": 130.853041592842,
+            "SOLUSDT": -1408.769742936997,
+            "XRPUSDT": 570.6779003820203
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.0665295614831456,
+          "quarters_observed": 6,
+          "win_rate": 0.5535714285714286
+        }
+      },
+      {
+        "candidate_id": "B33-06",
+        "candidate_sha256": "1ad726a1d47dfa53320578abbed5c5368e4a6d60fe3156b533e9fab8dbeef39b",
+        "execution": {
+          "capacity_breaches": 10,
+          "partial_entries": 18,
+          "rejected_entries": 0,
+          "requested_entries": 80
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0048,
+          "campaigns": 80,
+          "chronological_halves_pnl": [
+            -1260.14832110045,
+            2159.414929018143
+          ],
+          "expectancy": 11.240832598971162,
+          "expected_shortfall_975_daily_fraction": 0.011900805185668755,
+          "gross_loss": 15760.073383547557,
+          "gross_profit": 16659.33999146525,
+          "leave_best_day_pnl": -1713.9106275506879,
+          "leave_best_month_pnl": -2178.7921051682056,
+          "leave_best_symbol_pnl": -1321.9821195048667,
+          "leave_best_trade_pnl": -696.3868418595989,
+          "leave_best_week_pnl": -1611.46907107044,
+          "max_drawdown": 6714.296000523082,
+          "max_drawdown_fraction": 0.06714296000523082,
+          "max_single_month_share": 3.422854452711563,
+          "max_single_symbol_share": 2.4700669499627006,
+          "net_pnl": 899.2666079176929,
+          "net_return_fraction": 0.008992666079176929,
+          "pnl_by_quarter": {
+            "2024-Q1": 844.1479641222675,
+            "2024-Q2": 142.77447163484794,
+            "2024-Q3": -2247.0707568575663,
+            "2024-Q4": 1209.8815800223056,
+            "2025-Q1": -2128.525364090061,
+            "2025-Q2": 3078.0587130858985
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": -390.43845815404813,
+            "AVAXUSDT": 2221.2487274225596,
+            "BNBUSDT": -243.7266578332917,
+            "DOGEUSDT": -406.9196922209704,
+            "LINKUSDT": 127.73491734321699,
+            "SOLUSDT": -948.3003010879236,
+            "XRPUSDT": 539.6680724481505
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.05705979826569,
+          "quarters_observed": 6,
+          "win_rate": 0.5125
+        }
+      },
+      {
+        "candidate_id": "B33-07",
+        "candidate_sha256": "7685ee1fdeedb0a60799b7b626b34c8e6566a3717795353ef45bdc418ca24ac6",
+        "execution": {
+          "capacity_breaches": 10,
+          "partial_entries": 8,
+          "rejected_entries": 0,
+          "requested_entries": 56
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0096,
+          "campaigns": 56,
+          "chronological_halves_pnl": [
+            -905.4513918459955,
+            1925.206295349212
+          ],
+          "expectancy": 18.209908991128867,
+          "expected_shortfall_975_daily_fraction": 0.012979191301020793,
+          "gross_loss": 15327.846460577593,
+          "gross_profit": 16347.601364080807,
+          "leave_best_day_pnl": -1593.4223319651642,
+          "leave_best_month_pnl": -1774.8057937549888,
+          "leave_best_symbol_pnl": -1094.297528875447,
+          "leave_best_trade_pnl": -1236.0752473552325,
+          "leave_best_week_pnl": -1718.1524038487587,
+          "max_drawdown": 6973.560853923562,
+          "max_drawdown_fraction": 0.06973560853923562,
+          "max_single_month_share": 2.7404238877968687,
+          "max_single_symbol_share": 2.0730985701722546,
+          "net_pnl": 1019.7549035032165,
+          "net_return_fraction": 0.010197549035032165,
+          "pnl_by_quarter": {
+            "2024-Q1": 1178.841669129913,
+            "2024-Q2": 475.2957108140091,
+            "2024-Q3": -2559.5887717899172,
+            "2024-Q4": 1432.5602393591137,
+            "2025-Q1": -2301.9146412681093,
+            "2025-Q2": 2794.5606972582054
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": -390.43845815404813,
+            "AVAXUSDT": 2114.0524323786635,
+            "BNBUSDT": 410.2994224617048,
+            "DOGEUSDT": -406.9196922209704,
+            "LINKUSDT": 130.853041592842,
+            "SOLUSDT": -1408.769742936997,
+            "XRPUSDT": 570.6779003820203
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.0665295614831456,
+          "quarters_observed": 6,
+          "win_rate": 0.5535714285714286
+        }
+      },
+      {
+        "candidate_id": "B33-08",
+        "candidate_sha256": "d4be6a9c540e350252c780e5b818906e36809a918eb8828143f4fffe21c15345",
+        "execution": {
+          "capacity_breaches": 10,
+          "partial_entries": 18,
+          "rejected_entries": 0,
+          "requested_entries": 80
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0048,
+          "campaigns": 80,
+          "chronological_halves_pnl": [
+            -1260.14832110045,
+            2159.414929018143
+          ],
+          "expectancy": 11.240832598971162,
+          "expected_shortfall_975_daily_fraction": 0.011900805185668755,
+          "gross_loss": 15760.073383547557,
+          "gross_profit": 16659.33999146525,
+          "leave_best_day_pnl": -1713.9106275506879,
+          "leave_best_month_pnl": -2178.7921051682056,
+          "leave_best_symbol_pnl": -1321.9821195048667,
+          "leave_best_trade_pnl": -696.3868418595989,
+          "leave_best_week_pnl": -1611.46907107044,
+          "max_drawdown": 6714.296000523082,
+          "max_drawdown_fraction": 0.06714296000523082,
+          "max_single_month_share": 3.422854452711563,
+          "max_single_symbol_share": 2.4700669499627006,
+          "net_pnl": 899.2666079176929,
+          "net_return_fraction": 0.008992666079176929,
+          "pnl_by_quarter": {
+            "2024-Q1": 844.1479641222675,
+            "2024-Q2": 142.77447163484794,
+            "2024-Q3": -2247.0707568575663,
+            "2024-Q4": 1209.8815800223056,
+            "2025-Q1": -2128.525364090061,
+            "2025-Q2": 3078.0587130858985
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": -390.43845815404813,
+            "AVAXUSDT": 2221.2487274225596,
+            "BNBUSDT": -243.7266578332917,
+            "DOGEUSDT": -406.9196922209704,
+            "LINKUSDT": 127.73491734321699,
+            "SOLUSDT": -948.3003010879236,
+            "XRPUSDT": 539.6680724481505
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.05705979826569,
+          "quarters_observed": 6,
+          "win_rate": 0.5125
+        }
+      },
+      {
+        "candidate_id": "B33-09",
+        "candidate_sha256": "d65a3c1d8c3cf6528cd3f4fd2930be910f878b24a5d659e636d713f750540bf7",
+        "execution": {
+          "capacity_breaches": 11,
+          "partial_entries": 5,
+          "rejected_entries": 0,
+          "requested_entries": 192
+        },
+        "family": "B_POSITIONING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0004,
+          "campaigns": 192,
+          "chronological_halves_pnl": [
+            4797.122316168745,
+            9440.6455553454
+          ],
+          "expectancy": 74.1550409974695,
+          "expected_shortfall_975_daily_fraction": 0.02089550255713232,
+          "gross_loss": 30315.098123118583,
+          "gross_profit": 44552.865994632724,
+          "leave_best_day_pnl": 5710.455376504173,
+          "leave_best_month_pnl": 8965.794993879008,
+          "leave_best_symbol_pnl": 9094.141170222341,
+          "leave_best_trade_pnl": 10098.708760540077,
+          "leave_best_week_pnl": 5780.668100082843,
+          "max_drawdown": 5686.234451623653,
+          "max_drawdown_fraction": 0.05686234451623653,
+          "max_single_month_share": 0.3702808561855333,
+          "max_single_symbol_share": 0.3612663689778779,
+          "net_pnl": 14237.767871514145,
+          "net_return_fraction": 0.14237767871514145,
+          "pnl_by_quarter": {
+            "2024-Q1": 2395.8333512967934,
+            "2024-Q2": 1007.4895632835833,
+            "2024-Q3": 1391.134669368232,
+            "2024-Q4": 3973.933612174923,
+            "2025-Q1": 1051.480214876633,
+            "2025-Q2": 4417.8964605139745
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 5143.626701291804,
+            "AVAXUSDT": -208.31276654905764,
+            "BNBUSDT": -612.066570252159,
+            "BTCUSDT": 699.4600840398375,
+            "DOGEUSDT": 1185.0490970073854,
+            "ETHUSDT": 4970.3111776769565,
+            "LINKUSDT": 1553.7738455539788,
+            "LTCUSDT": -2122.9105844922556,
+            "SOLUSDT": 2319.7553391271163,
+            "XRPUSDT": 1309.081548110534
+          },
+          "positive_quarters": 6,
+          "profit_factor": 1.4696593035486922,
+          "quarters_observed": 6,
+          "win_rate": 0.4583333333333333
+        }
+      },
+      {
+        "candidate_id": "B33-10",
+        "candidate_sha256": "cb9e41a559368ea172d1f65896b3d3989600031178345bd28f6acd6d82beca30",
+        "execution": {
+          "capacity_breaches": 11,
+          "partial_entries": 5,
+          "rejected_entries": 0,
+          "requested_entries": 192
+        },
+        "family": "B_POSITIONING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0004,
+          "campaigns": 192,
+          "chronological_halves_pnl": [
+            4797.122316168745,
+            9440.6455553454
+          ],
+          "expectancy": 74.1550409974695,
+          "expected_shortfall_975_daily_fraction": 0.02089550255713232,
+          "gross_loss": 30315.098123118583,
+          "gross_profit": 44552.865994632724,
+          "leave_best_day_pnl": 5710.455376504173,
+          "leave_best_month_pnl": 8965.794993879008,
+          "leave_best_symbol_pnl": 9094.141170222341,
+          "leave_best_trade_pnl": 10098.708760540077,
+          "leave_best_week_pnl": 5780.668100082843,
+          "max_drawdown": 5686.234451623653,
+          "max_drawdown_fraction": 0.05686234451623653,
+          "max_single_month_share": 0.3702808561855333,
+          "max_single_symbol_share": 0.3612663689778779,
+          "net_pnl": 14237.767871514145,
+          "net_return_fraction": 0.14237767871514145,
+          "pnl_by_quarter": {
+            "2024-Q1": 2395.8333512967934,
+            "2024-Q2": 1007.4895632835833,
+            "2024-Q3": 1391.134669368232,
+            "2024-Q4": 3973.933612174923,
+            "2025-Q1": 1051.480214876633,
+            "2025-Q2": 4417.8964605139745
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 5143.626701291804,
+            "AVAXUSDT": -208.31276654905764,
+            "BNBUSDT": -612.066570252159,
+            "BTCUSDT": 699.4600840398375,
+            "DOGEUSDT": 1185.0490970073854,
+            "ETHUSDT": 4970.3111776769565,
+            "LINKUSDT": 1553.7738455539788,
+            "LTCUSDT": -2122.9105844922556,
+            "SOLUSDT": 2319.7553391271163,
+            "XRPUSDT": 1309.081548110534
+          },
+          "positive_quarters": 6,
+          "profit_factor": 1.4696593035486922,
+          "quarters_observed": 6,
+          "win_rate": 0.4583333333333333
+        }
+      },
+      {
+        "candidate_id": "B33-11",
+        "candidate_sha256": "3561e2f1adaab71708c496b26b668bed47bb85ac78610669174f9d2bfafcb3fd",
+        "execution": {
+          "capacity_breaches": 2,
+          "partial_entries": 1,
+          "rejected_entries": 0,
+          "requested_entries": 21
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0,
+          "campaigns": 21,
+          "chronological_halves_pnl": [
+            961.1087529066247,
+            1300.6428258210337
+          ],
+          "expectancy": 107.70245612988849,
+          "expected_shortfall_975_daily_fraction": 0.00576962312747323,
+          "gross_loss": 3407.673754379168,
+          "gross_profit": 5669.425333106825,
+          "leave_best_day_pnl": 871.3545548229431,
+          "leave_best_month_pnl": 269.4159994940758,
+          "leave_best_symbol_pnl": 414.35460024815507,
+          "leave_best_trade_pnl": 874.2090433291053,
+          "leave_best_week_pnl": 874.2090433291046,
+          "max_drawdown": 2034.4547963547311,
+          "max_drawdown_fraction": 0.020344547963547312,
+          "max_single_month_share": 0.8808817015856202,
+          "max_single_symbol_share": 0.8167992434954996,
+          "net_pnl": 2261.7515787276584,
+          "net_return_fraction": 0.022617515787276585,
+          "pnl_by_quarter": {
+            "2024-Q1": 1418.2418270951223,
+            "2024-Q2": -40.79206197181568,
+            "2024-Q3": -416.3410122166822,
+            "2024-Q4": 206.0974210707257,
+            "2025-Q1": -645.1169829757721,
+            "2025-Q2": 1739.662387726082
+          },
+          "pnl_by_symbol": {
+            "AVAXUSDT": 1847.3969784795033,
+            "BNBUSDT": 414.3546002481546
+          },
+          "positive_quarters": 3,
+          "profit_factor": 1.6637230385746589,
+          "quarters_observed": 6,
+          "win_rate": 0.6666666666666666
+        }
+      },
+      {
+        "candidate_id": "B33-12",
+        "candidate_sha256": "4bfafdb1f84bee7e67ff92ef90fd81288037e9cf2e451cd5731fe84c8dd596f5",
+        "execution": {
+          "capacity_breaches": 2,
+          "partial_entries": 1,
+          "rejected_entries": 0,
+          "requested_entries": 21
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "annual_risk_of_ruin": 0.0,
+          "campaigns": 21,
+          "chronological_halves_pnl": [
+            961.1087529066247,
+            1300.6428258210337
+          ],
+          "expectancy": 107.70245612988849,
+          "expected_shortfall_975_daily_fraction": 0.00576962312747323,
+          "gross_loss": 3407.673754379168,
+          "gross_profit": 5669.425333106825,
+          "leave_best_day_pnl": 871.3545548229431,
+          "leave_best_month_pnl": 269.4159994940758,
+          "leave_best_symbol_pnl": 414.35460024815507,
+          "leave_best_trade_pnl": 874.2090433291053,
+          "leave_best_week_pnl": 874.2090433291046,
+          "max_drawdown": 2034.4547963547311,
+          "max_drawdown_fraction": 0.020344547963547312,
+          "max_single_month_share": 0.8808817015856202,
+          "max_single_symbol_share": 0.8167992434954996,
+          "net_pnl": 2261.7515787276584,
+          "net_return_fraction": 0.022617515787276585,
+          "pnl_by_quarter": {
+            "2024-Q1": 1418.2418270951223,
+            "2024-Q2": -40.79206197181568,
+            "2024-Q3": -416.3410122166822,
+            "2024-Q4": 206.0974210707257,
+            "2025-Q1": -645.1169829757721,
+            "2025-Q2": 1739.662387726082
+          },
+          "pnl_by_symbol": {
+            "AVAXUSDT": 1847.3969784795033,
+            "BNBUSDT": 414.3546002481546
+          },
+          "positive_quarters": 3,
+          "profit_factor": 1.6637230385746589,
+          "quarters_observed": 6,
+          "win_rate": 0.6666666666666666
+        }
+      }
+    ],
+    "SEVERE": [
+      {
+        "candidate_id": "B33-01",
+        "candidate_sha256": "b3c8e1c1463df0afb33154288d7dee9fadae2d99f16f795504b291b8f1643e4a",
+        "execution": {
+          "capacity_breaches": 11,
+          "partial_entries": 11,
+          "rejected_entries": 0,
+          "requested_entries": 54
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 54,
+          "chronological_halves_pnl": [
+            -127.3269437856705,
+            3018.700853246365
+          ],
+          "expectancy": 53.543961286309155,
+          "expected_shortfall_975_daily_fraction": 0.006079301935484428,
+          "gross_loss": 7146.0085718417695,
+          "gross_profit": 10037.382481302464,
+          "leave_best_day_pnl": 1537.8906357839203,
+          "leave_best_month_pnl": 1036.6478110312914,
+          "leave_best_symbol_pnl": 883.7128309064319,
+          "leave_best_trade_pnl": 1856.6083814500005,
+          "leave_best_week_pnl": 1688.5672671433233,
+          "max_drawdown": 1694.6265309301784,
+          "max_drawdown_fraction": 0.016946265309301784,
+          "max_single_month_share": 0.6414687814539181,
+          "max_single_symbol_share": 0.6943623140490799,
+          "net_pnl": 2891.3739094606944,
+          "net_return_fraction": 0.028913739094606945,
+          "pnl_by_quarter": {
+            "2024-Q1": 1059.9893197744047,
+            "2024-Q2": -315.4644822897531,
+            "2024-Q3": -871.8517812703224,
+            "2024-Q4": 925.3329512881604,
+            "2025-Q1": 238.64180352880132,
+            "2025-Q2": 1854.726098429403
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 380.932159766306,
+            "AVAXUSDT": 2007.6610785542625,
+            "BNBUSDT": -251.61020441319937,
+            "LINKUSDT": -175.7119104531575,
+            "SOLUSDT": 501.2290180600105,
+            "XRPUSDT": 428.8737679464721
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.4046138316785546,
+          "quarters_observed": 6,
+          "win_rate": 0.5740740740740741
+        }
+      },
+      {
+        "candidate_id": "B33-02",
+        "candidate_sha256": "46f570ea42e0d5d7a0a91f04db5cd372bc3913e2363a8d3b85ebd7be69e190cd",
+        "execution": {
+          "capacity_breaches": 11,
+          "partial_entries": 11,
+          "rejected_entries": 0,
+          "requested_entries": 54
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 54,
+          "chronological_halves_pnl": [
+            -127.3269437856705,
+            3018.700853246365
+          ],
+          "expectancy": 53.543961286309155,
+          "expected_shortfall_975_daily_fraction": 0.006079301935484428,
+          "gross_loss": 7146.0085718417695,
+          "gross_profit": 10037.382481302464,
+          "leave_best_day_pnl": 1537.8906357839203,
+          "leave_best_month_pnl": 1036.6478110312914,
+          "leave_best_symbol_pnl": 883.7128309064319,
+          "leave_best_trade_pnl": 1856.6083814500005,
+          "leave_best_week_pnl": 1688.5672671433233,
+          "max_drawdown": 1694.6265309301784,
+          "max_drawdown_fraction": 0.016946265309301784,
+          "max_single_month_share": 0.6414687814539181,
+          "max_single_symbol_share": 0.6943623140490799,
+          "net_pnl": 2891.3739094606944,
+          "net_return_fraction": 0.028913739094606945,
+          "pnl_by_quarter": {
+            "2024-Q1": 1059.9893197744047,
+            "2024-Q2": -315.4644822897531,
+            "2024-Q3": -871.8517812703224,
+            "2024-Q4": 925.3329512881604,
+            "2025-Q1": 238.64180352880132,
+            "2025-Q2": 1854.726098429403
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 380.932159766306,
+            "AVAXUSDT": 2007.6610785542625,
+            "BNBUSDT": -251.61020441319937,
+            "LINKUSDT": -175.7119104531575,
+            "SOLUSDT": 501.2290180600105,
+            "XRPUSDT": 428.8737679464721
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.4046138316785546,
+          "quarters_observed": 6,
+          "win_rate": 0.5740740740740741
+        }
+      },
+      {
+        "candidate_id": "B33-03",
+        "candidate_sha256": "1d16f1e8d36d24bf52b2cf49017ca469843411e6ef446a67950e173de1792965",
+        "execution": {
+          "capacity_breaches": 6,
+          "partial_entries": 4,
+          "rejected_entries": 0,
+          "requested_entries": 36
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 36,
+          "chronological_halves_pnl": [
+            707.9659325013356,
+            2994.8154085938286
+          ],
+          "expectancy": 102.85503725264344,
+          "expected_shortfall_975_daily_fraction": 0.007353422424309994,
+          "gross_loss": 6955.71177215707,
+          "gross_profit": 10658.493113252234,
+          "leave_best_day_pnl": 2153.168294643138,
+          "leave_best_month_pnl": 2126.237254530578,
+          "leave_best_symbol_pnl": 1733.3396020322452,
+          "leave_best_trade_pnl": 2381.0520808308584,
+          "leave_best_week_pnl": 2473.0459437002837,
+          "max_drawdown": 1793.662895817878,
+          "max_drawdown_fraction": 0.01793662895817878,
+          "max_single_month_share": 0.42577293697237184,
+          "max_single_symbol_share": 0.5318817282579319,
+          "net_pnl": 3702.781341095164,
+          "net_return_fraction": 0.03702781341095164,
+          "pnl_by_quarter": {
+            "2024-Q1": 1527.2211256044911,
+            "2024-Q2": -16.582850414173603,
+            "2024-Q3": -802.6723426889812,
+            "2024-Q4": 1220.9758060740146,
+            "2025-Q1": 506.05963359057654,
+            "2025-Q2": 1267.779968929237
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 380.932159766306,
+            "AVAXUSDT": 1969.4417390629187,
+            "BNBUSDT": 598.0165667126143,
+            "LINKUSDT": -175.7119104531575,
+            "SOLUSDT": 501.2290180600105,
+            "XRPUSDT": 428.8737679464721
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.5323367992211783,
+          "quarters_observed": 6,
+          "win_rate": 0.5833333333333334
+        }
+      },
+      {
+        "candidate_id": "B33-04",
+        "candidate_sha256": "be5c87f773ef686bab3d96978e5e57824c7b9f45a2213764458cab74d27f34e2",
+        "execution": {
+          "capacity_breaches": 6,
+          "partial_entries": 4,
+          "rejected_entries": 0,
+          "requested_entries": 36
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 36,
+          "chronological_halves_pnl": [
+            707.9659325013356,
+            2994.8154085938286
+          ],
+          "expectancy": 102.85503725264344,
+          "expected_shortfall_975_daily_fraction": 0.007353422424309994,
+          "gross_loss": 6955.71177215707,
+          "gross_profit": 10658.493113252234,
+          "leave_best_day_pnl": 2153.168294643138,
+          "leave_best_month_pnl": 2126.237254530578,
+          "leave_best_symbol_pnl": 1733.3396020322452,
+          "leave_best_trade_pnl": 2381.0520808308584,
+          "leave_best_week_pnl": 2473.0459437002837,
+          "max_drawdown": 1793.662895817878,
+          "max_drawdown_fraction": 0.01793662895817878,
+          "max_single_month_share": 0.42577293697237184,
+          "max_single_symbol_share": 0.5318817282579319,
+          "net_pnl": 3702.781341095164,
+          "net_return_fraction": 0.03702781341095164,
+          "pnl_by_quarter": {
+            "2024-Q1": 1527.2211256044911,
+            "2024-Q2": -16.582850414173603,
+            "2024-Q3": -802.6723426889812,
+            "2024-Q4": 1220.9758060740146,
+            "2025-Q1": 506.05963359057654,
+            "2025-Q2": 1267.779968929237
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 380.932159766306,
+            "AVAXUSDT": 1969.4417390629187,
+            "BNBUSDT": 598.0165667126143,
+            "LINKUSDT": -175.7119104531575,
+            "SOLUSDT": 501.2290180600105,
+            "XRPUSDT": 428.8737679464721
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.5323367992211783,
+          "quarters_observed": 6,
+          "win_rate": 0.5833333333333334
+        }
+      },
+      {
+        "candidate_id": "B33-05",
+        "candidate_sha256": "4da9fff54777690bbe34f56d735b61d849988deb168cdb285863771abe7e2649",
+        "execution": {
+          "capacity_breaches": 9,
+          "partial_entries": 12,
+          "rejected_entries": 0,
+          "requested_entries": 56
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 56,
+          "chronological_halves_pnl": [
+            -758.0902341673051,
+            1437.311643623092
+          ],
+          "expectancy": 12.128953740281913,
+          "expected_shortfall_975_daily_fraction": 0.01227163905454644,
+          "gross_loss": 15158.743221209472,
+          "gross_profit": 15837.96463066526,
+          "leave_best_day_pnl": -1949.9014281657396,
+          "leave_best_month_pnl": -1599.9667276423988,
+          "leave_best_symbol_pnl": -1035.7136362322194,
+          "leave_best_trade_pnl": -1621.696063298787,
+          "leave_best_week_pnl": -2009.3850679680095,
+          "max_drawdown": 7221.958293928682,
+          "max_drawdown_fraction": 0.07221958293928682,
+          "max_single_month_share": 3.3555893635984484,
+          "max_single_symbol_share": 2.52485422546098,
+          "net_pnl": 679.2214094557871,
+          "net_return_fraction": 0.0067922140945578715,
+          "pnl_by_quarter": {
+            "2024-Q1": 1448.9815790783664,
+            "2024-Q2": 664.196693437492,
+            "2024-Q3": -2871.268506683163,
+            "2024-Q4": 1288.5535101098242,
+            "2025-Q1": -2130.4300035849183,
+            "2025-Q2": 2279.188137098186
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": -518.4179727240119,
+            "AVAXUSDT": 1714.9350456880065,
+            "BNBUSDT": 619.6346078202272,
+            "DOGEUSDT": -364.37711495957603,
+            "LINKUSDT": 70.51339177986944,
+            "SOLUSDT": -1598.2213660593857,
+            "XRPUSDT": 755.1548179106587
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.044807237614887,
+          "quarters_observed": 6,
+          "win_rate": 0.5714285714285714
+        }
+      },
+      {
+        "candidate_id": "B33-06",
+        "candidate_sha256": "1ad726a1d47dfa53320578abbed5c5368e4a6d60fe3156b533e9fab8dbeef39b",
+        "execution": {
+          "capacity_breaches": 11,
+          "partial_entries": 22,
+          "rejected_entries": 0,
+          "requested_entries": 80
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 80,
+          "chronological_halves_pnl": [
+            -2094.0886060453336,
+            3170.8937450850317
+          ],
+          "expectancy": 13.460064237996225,
+          "expected_shortfall_975_daily_fraction": 0.011271937660349129,
+          "gross_loss": 15675.932373173424,
+          "gross_profit": 16752.737512213123,
+          "leave_best_day_pnl": -1552.3176985818288,
+          "leave_best_month_pnl": -1979.213651900897,
+          "leave_best_symbol_pnl": -1373.7778695499308,
+          "leave_best_trade_pnl": -893.7019873745942,
+          "leave_best_week_pnl": -1626.5909323920857,
+          "max_drawdown": 6434.12974716516,
+          "max_drawdown_fraction": 0.0643412974716516,
+          "max_single_month_share": 2.8380425391226987,
+          "max_single_symbol_share": 2.2757905954786537,
+          "net_pnl": 1076.805139039698,
+          "net_return_fraction": 0.01076805139039698,
+          "pnl_by_quarter": {
+            "2024-Q1": 632.1504725217588,
+            "2024-Q2": 246.1290390516454,
+            "2024-Q3": -2972.368117618739,
+            "2024-Q4": 1843.8884891634152,
+            "2025-Q1": -1729.0135350189796,
+            "2025-Q2": 3056.018790940595
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": -518.4179727240119,
+            "AVAXUSDT": 2450.5830085896287,
+            "BNBUSDT": -125.00863447941168,
+            "DOGEUSDT": -364.37711495957603,
+            "LINKUSDT": 40.65797241114268,
+            "SOLUSDT": -1204.8010833226022,
+            "XRPUSDT": 798.1689635245293
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.0686916167667615,
+          "quarters_observed": 6,
+          "win_rate": 0.5
+        }
+      },
+      {
+        "candidate_id": "B33-07",
+        "candidate_sha256": "7685ee1fdeedb0a60799b7b626b34c8e6566a3717795353ef45bdc418ca24ac6",
+        "execution": {
+          "capacity_breaches": 9,
+          "partial_entries": 12,
+          "rejected_entries": 0,
+          "requested_entries": 56
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 56,
+          "chronological_halves_pnl": [
+            -758.0902341673051,
+            1437.311643623092
+          ],
+          "expectancy": 12.128953740281913,
+          "expected_shortfall_975_daily_fraction": 0.01227163905454644,
+          "gross_loss": 15158.743221209472,
+          "gross_profit": 15837.96463066526,
+          "leave_best_day_pnl": -1949.9014281657396,
+          "leave_best_month_pnl": -1599.9667276423988,
+          "leave_best_symbol_pnl": -1035.7136362322194,
+          "leave_best_trade_pnl": -1621.696063298787,
+          "leave_best_week_pnl": -2009.3850679680095,
+          "max_drawdown": 7221.958293928682,
+          "max_drawdown_fraction": 0.07221958293928682,
+          "max_single_month_share": 3.3555893635984484,
+          "max_single_symbol_share": 2.52485422546098,
+          "net_pnl": 679.2214094557871,
+          "net_return_fraction": 0.0067922140945578715,
+          "pnl_by_quarter": {
+            "2024-Q1": 1448.9815790783664,
+            "2024-Q2": 664.196693437492,
+            "2024-Q3": -2871.268506683163,
+            "2024-Q4": 1288.5535101098242,
+            "2025-Q1": -2130.4300035849183,
+            "2025-Q2": 2279.188137098186
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": -518.4179727240119,
+            "AVAXUSDT": 1714.9350456880065,
+            "BNBUSDT": 619.6346078202272,
+            "DOGEUSDT": -364.37711495957603,
+            "LINKUSDT": 70.51339177986944,
+            "SOLUSDT": -1598.2213660593857,
+            "XRPUSDT": 755.1548179106587
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.044807237614887,
+          "quarters_observed": 6,
+          "win_rate": 0.5714285714285714
+        }
+      },
+      {
+        "candidate_id": "B33-08",
+        "candidate_sha256": "d4be6a9c540e350252c780e5b818906e36809a918eb8828143f4fffe21c15345",
+        "execution": {
+          "capacity_breaches": 11,
+          "partial_entries": 22,
+          "rejected_entries": 0,
+          "requested_entries": 80
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 80,
+          "chronological_halves_pnl": [
+            -2094.0886060453336,
+            3170.8937450850317
+          ],
+          "expectancy": 13.460064237996225,
+          "expected_shortfall_975_daily_fraction": 0.011271937660349129,
+          "gross_loss": 15675.932373173424,
+          "gross_profit": 16752.737512213123,
+          "leave_best_day_pnl": -1552.3176985818288,
+          "leave_best_month_pnl": -1979.213651900897,
+          "leave_best_symbol_pnl": -1373.7778695499308,
+          "leave_best_trade_pnl": -893.7019873745942,
+          "leave_best_week_pnl": -1626.5909323920857,
+          "max_drawdown": 6434.12974716516,
+          "max_drawdown_fraction": 0.0643412974716516,
+          "max_single_month_share": 2.8380425391226987,
+          "max_single_symbol_share": 2.2757905954786537,
+          "net_pnl": 1076.805139039698,
+          "net_return_fraction": 0.01076805139039698,
+          "pnl_by_quarter": {
+            "2024-Q1": 632.1504725217588,
+            "2024-Q2": 246.1290390516454,
+            "2024-Q3": -2972.368117618739,
+            "2024-Q4": 1843.8884891634152,
+            "2025-Q1": -1729.0135350189796,
+            "2025-Q2": 3056.018790940595
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": -518.4179727240119,
+            "AVAXUSDT": 2450.5830085896287,
+            "BNBUSDT": -125.00863447941168,
+            "DOGEUSDT": -364.37711495957603,
+            "LINKUSDT": 40.65797241114268,
+            "SOLUSDT": -1204.8010833226022,
+            "XRPUSDT": 798.1689635245293
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.0686916167667615,
+          "quarters_observed": 6,
+          "win_rate": 0.5
+        }
+      },
+      {
+        "candidate_id": "B33-09",
+        "candidate_sha256": "d65a3c1d8c3cf6528cd3f4fd2930be910f878b24a5d659e636d713f750540bf7",
+        "execution": {
+          "capacity_breaches": 11,
+          "partial_entries": 7,
+          "rejected_entries": 0,
+          "requested_entries": 194
+        },
+        "family": "B_POSITIONING",
+        "metrics": {
+          "campaigns": 194,
+          "chronological_halves_pnl": [
+            1296.4780156618908,
+            5997.965839343157
+          ],
+          "expectancy": 37.60022605672705,
+          "expected_shortfall_975_daily_fraction": 0.020599568678313255,
+          "gross_loss": 34236.15850926917,
+          "gross_profit": 41530.602364274215,
+          "leave_best_day_pnl": 2015.1073531754018,
+          "leave_best_month_pnl": 2138.9714743462455,
+          "leave_best_symbol_pnl": 2704.0154405913536,
+          "leave_best_trade_pnl": 2764.448896234544,
+          "leave_best_week_pnl": 1040.320949186842,
+          "max_drawdown": 5398.881372714329,
+          "max_drawdown_fraction": 0.05398881372714329,
+          "max_single_month_share": 0.7067670247569867,
+          "max_single_symbol_share": 0.6293047839780128,
+          "net_pnl": 7294.443855005048,
+          "net_return_fraction": 0.07294443855005048,
+          "pnl_by_quarter": {
+            "2024-Q1": -716.0126142456841,
+            "2024-Q2": 958.544075628166,
+            "2024-Q3": 1099.1031139145005,
+            "2024-Q4": 3093.658515190523,
+            "2025-Q1": -1903.7496087528325,
+            "2025-Q2": 4762.900373270372
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 3031.7041701251137,
+            "AVAXUSDT": -330.98104971301757,
+            "BNBUSDT": -723.0303586348919,
+            "BTCUSDT": 561.3538587603068,
+            "DOGEUSDT": -2768.31397835122,
+            "ETHUSDT": 4590.428414413695,
+            "LINKUSDT": 1609.2374976198605,
+            "LTCUSDT": -2505.627648870598,
+            "SOLUSDT": 2366.7438350913953,
+            "XRPUSDT": 1462.929114564406
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.2130625681333416,
+          "quarters_observed": 6,
+          "win_rate": 0.4484536082474227
+        }
+      },
+      {
+        "candidate_id": "B33-10",
+        "candidate_sha256": "cb9e41a559368ea172d1f65896b3d3989600031178345bd28f6acd6d82beca30",
+        "execution": {
+          "capacity_breaches": 11,
+          "partial_entries": 7,
+          "rejected_entries": 0,
+          "requested_entries": 194
+        },
+        "family": "B_POSITIONING",
+        "metrics": {
+          "campaigns": 194,
+          "chronological_halves_pnl": [
+            1296.4780156618908,
+            5997.965839343157
+          ],
+          "expectancy": 37.60022605672705,
+          "expected_shortfall_975_daily_fraction": 0.020599568678313255,
+          "gross_loss": 34236.15850926917,
+          "gross_profit": 41530.602364274215,
+          "leave_best_day_pnl": 2015.1073531754018,
+          "leave_best_month_pnl": 2138.9714743462455,
+          "leave_best_symbol_pnl": 2704.0154405913536,
+          "leave_best_trade_pnl": 2764.448896234544,
+          "leave_best_week_pnl": 1040.320949186842,
+          "max_drawdown": 5398.881372714329,
+          "max_drawdown_fraction": 0.05398881372714329,
+          "max_single_month_share": 0.7067670247569867,
+          "max_single_symbol_share": 0.6293047839780128,
+          "net_pnl": 7294.443855005048,
+          "net_return_fraction": 0.07294443855005048,
+          "pnl_by_quarter": {
+            "2024-Q1": -716.0126142456841,
+            "2024-Q2": 958.544075628166,
+            "2024-Q3": 1099.1031139145005,
+            "2024-Q4": 3093.658515190523,
+            "2025-Q1": -1903.7496087528325,
+            "2025-Q2": 4762.900373270372
+          },
+          "pnl_by_symbol": {
+            "ADAUSDT": 3031.7041701251137,
+            "AVAXUSDT": -330.98104971301757,
+            "BNBUSDT": -723.0303586348919,
+            "BTCUSDT": 561.3538587603068,
+            "DOGEUSDT": -2768.31397835122,
+            "ETHUSDT": 4590.428414413695,
+            "LINKUSDT": 1609.2374976198605,
+            "LTCUSDT": -2505.627648870598,
+            "SOLUSDT": 2366.7438350913953,
+            "XRPUSDT": 1462.929114564406
+          },
+          "positive_quarters": 4,
+          "profit_factor": 1.2130625681333416,
+          "quarters_observed": 6,
+          "win_rate": 0.4484536082474227
+        }
+      },
+      {
+        "candidate_id": "B33-11",
+        "candidate_sha256": "3561e2f1adaab71708c496b26b668bed47bb85ac78610669174f9d2bfafcb3fd",
+        "execution": {
+          "capacity_breaches": 3,
+          "partial_entries": 3,
+          "rejected_entries": 0,
+          "requested_entries": 21
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 21,
+          "chronological_halves_pnl": [
+            1105.711420880879,
+            1255.4857875202902
+          ],
+          "expectancy": 112.43796230481757,
+          "expected_shortfall_975_daily_fraction": 0.0056827893608680825,
+          "gross_loss": 3062.1563699557632,
+          "gross_profit": 5423.353578356932,
+          "leave_best_day_pnl": 949.7232613956978,
+          "leave_best_month_pnl": 598.8910637833287,
+          "leave_best_symbol_pnl": 454.24604384724694,
+          "leave_best_trade_pnl": 927.2933170786953,
+          "leave_best_week_pnl": 927.2933170786948,
+          "max_drawdown": 1998.4891563904494,
+          "max_drawdown_fraction": 0.019984891563904494,
+          "max_single_month_share": 0.7463612689137245,
+          "max_single_symbol_share": 0.8076204553219724,
+          "net_pnl": 2361.197208401169,
+          "net_return_fraction": 0.023611972084011692,
+          "pnl_by_quarter": {
+            "2024-Q1": 1359.2958635253237,
+            "2024-Q2": -35.74144717642315,
+            "2024-Q3": -217.8429954680216,
+            "2024-Q4": 180.14388129456106,
+            "2025-Q1": -530.2375353769746,
+            "2025-Q2": 1605.579441602705
+          },
+          "pnl_by_symbol": {
+            "AVAXUSDT": 1906.9511645539221,
+            "BNBUSDT": 454.2460438472468
+          },
+          "positive_quarters": 3,
+          "profit_factor": 1.771089690770847,
+          "quarters_observed": 6,
+          "win_rate": 0.6666666666666666
+        }
+      },
+      {
+        "candidate_id": "B33-12",
+        "candidate_sha256": "4bfafdb1f84bee7e67ff92ef90fd81288037e9cf2e451cd5731fe84c8dd596f5",
+        "execution": {
+          "capacity_breaches": 3,
+          "partial_entries": 3,
+          "rejected_entries": 0,
+          "requested_entries": 21
+        },
+        "family": "C_FUNDING_CROWDING",
+        "metrics": {
+          "campaigns": 21,
+          "chronological_halves_pnl": [
+            1105.711420880879,
+            1255.4857875202902
+          ],
+          "expectancy": 112.43796230481757,
+          "expected_shortfall_975_daily_fraction": 0.0056827893608680825,
+          "gross_loss": 3062.1563699557632,
+          "gross_profit": 5423.353578356932,
+          "leave_best_day_pnl": 949.7232613956978,
+          "leave_best_month_pnl": 598.8910637833287,
+          "leave_best_symbol_pnl": 454.24604384724694,
+          "leave_best_trade_pnl": 927.2933170786953,
+          "leave_best_week_pnl": 927.2933170786948,
+          "max_drawdown": 1998.4891563904494,
+          "max_drawdown_fraction": 0.019984891563904494,
+          "max_single_month_share": 0.7463612689137245,
+          "max_single_symbol_share": 0.8076204553219724,
+          "net_pnl": 2361.197208401169,
+          "net_return_fraction": 0.023611972084011692,
+          "pnl_by_quarter": {
+            "2024-Q1": 1359.2958635253237,
+            "2024-Q2": -35.74144717642315,
+            "2024-Q3": -217.8429954680216,
+            "2024-Q4": 180.14388129456106,
+            "2025-Q1": -530.2375353769746,
+            "2025-Q2": 1605.579441602705
+          },
+          "pnl_by_symbol": {
+            "AVAXUSDT": 1906.9511645539221,
+            "BNBUSDT": 454.2460438472468
+          },
+          "positive_quarters": 3,
+          "profit_factor": 1.771089690770847,
+          "quarters_observed": 6,
+          "win_rate": 0.6666666666666666
+        }
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "split": "SELECTION",
+  "split_end_ms": 1751328000000,
+  "split_start_ms": 1704067200000
+}

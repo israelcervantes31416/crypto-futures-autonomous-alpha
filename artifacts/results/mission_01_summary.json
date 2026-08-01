@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "mission": "MISSION_01_AUTONOMOUS_ALPHA_BUILD_TO_SHADOW_READY",
+  "terminal_state": "NO_PASS",
+  "confirmation_opened": false,
+  "independent_cross_agent_reproduction": "PENDING",
+  "engine": {
+    "economic_fixtures_passed": 30,
+    "economic_fixtures_total": 30,
+    "deterministic": true,
+    "development_result_sha256": "c9e60e91e274b64c17fc7aa4aa197c77302d4d9f07f3e2c311eb941679e006f5"
+  },
+  "b33": {
+    "status": "NO_PASS",
+    "selection_result_sha256": "3e42036d18d2dd3bde873fab0fdde8126db1e411733e74ce4657320c90b60227",
+    "best_candidate_ids": ["B33-09", "B33-10"],
+    "candidate_hashes": [
+      "d65a3c1d8c3cf6528cd3f4fd2930be910f878b24a5d659e636d713f750540bf7",
+      "cb9e41a559368ea172d1f65896b3d3989600031178345bd28f6acd6d82beca30"
+    ],
+    "selection_adverse": {
+      "net_pnl": 13600.71135591856,
+      "expectancy": 70.83703831207583,
+      "profit_factor": 1.4577645169577569,
+      "campaigns": 192,
+      "chronological_halves_pnl": [4818.53176329297, 8782.17959262559],
+      "positive_quarters": 6,
+      "quarters": 6,
+      "max_drawdown_fraction": 0.05718986901632493,
+      "expected_shortfall_975_daily_fraction": 0.021067275094367555,
+      "annual_risk_of_ruin": 0.0006,
+      "max_single_month_share": 0.38541992408347375,
+      "max_single_symbol_share": 0.3427578444627559,
+      "capacity_breaches": 14
+    },
+    "binding_failures": [
+      "max_single_month_share 0.3854199241 > 0.35",
+      "unmodelled_exit_capacity_breaches 14 > 0"
+    ]
+  },
+  "development_families": [
+    {
+      "family": "XS_INTRADAY_RETURN_RANK",
+      "status": "NO_PASS",
+      "trials": 32,
+      "best_net_pnl": -46583.98030168915,
+      "best_profit_factor": 0.82655947257434,
+      "result_sha256": "ea807e801d8cb92ae3facb2c310c85651fe6f399633dd54d237e1592600f6f47"
+    },
+    {
+      "family": "XS_EXTREME_DISPERSION",
+      "status": "NO_PASS",
+      "trials": 54,
+      "best_net_pnl": 1205.7320645685413,
+      "best_profit_factor": 1.0904010660726893,
+      "binding_failure": "first chronological half negative",
+      "result_sha256": "cbb468f35ad293d869f8ad8cf3081b83e01ed9376feeeee5e3ff9110af8cef44"
+    },
+    {
+      "family": "FUNDING_EXTREME_CROSS_INTRADAY",
+      "status": "NO_PASS",
+      "trials": 16,
+      "best_net_pnl": 1864.2865536810164,
+      "best_profit_factor": 1.1599533129786863,
+      "binding_failure": "second chronological half negative; concentration and capacity failures",
+      "result_sha256": "7d05532ef8c8a5273c373240897a139339bb43ac19f95ca2bc2d66e7428878d2"
+    }
+  ],
+  "security": {
+    "credentials_used": false,
+    "orders_used": false,
+    "demo_used": false,
+    "mainnet_used": false,
+    "capital_used": false,
+    "persistent_processes_created": false
+  }
+}
