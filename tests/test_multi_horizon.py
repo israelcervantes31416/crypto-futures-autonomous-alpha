@@ -74,6 +74,17 @@ class MultiHorizonTests(unittest.TestCase):
                 float(row["net_pnl"]), float(row["daily_reconciled_pnl"]), places=7
             )
 
+    def test_trade_start_blocks_warmup_entries_without_blocking_signal_data(self) -> None:
+        panel = _synthetic_panel()
+        start = int(panel["day_ms"][40])
+        panel["trade_start_ms"] = np.asarray(start, dtype=np.int64)
+        ledger: list[dict[str, object]] = []
+        simulate(Candidate("TEST", "MOMENTUM", 3, 3, 1), panel, ledger_output=ledger)
+        self.assertGreater(len(ledger), 0)
+        self.assertTrue(
+            all(int(row["campaign_entry_day_ms"]) >= start for row in ledger)
+        )
+
     def test_frozen_portfolio_contract_is_deterministic(self) -> None:
         self.assertAlmostEqual(sum(WEIGHTS.values()), 1.0)
         self.assertEqual(set(WEIGHTS), set(SLEEVES))
@@ -124,6 +135,7 @@ class MultiHorizonTests(unittest.TestCase):
             output_path = root / "context.npz"
             train_days = np.arange(100, dtype=np.int64) * 86_400_000
             validation_days = np.arange(100, 110, dtype=np.int64) * 86_400_000
+            clean_start = int(validation_days[5])
             np.savez_compressed(
                 train_path,
                 day_ms=train_days,
@@ -142,13 +154,20 @@ class MultiHorizonTests(unittest.TestCase):
                 train_cache=train_path,
                 validation_cache=validation_path,
                 output=output_path,
+                clean_selection_start_ms=clean_start,
             )
             with np.load(output_path, allow_pickle=False) as context:
                 self.assertEqual(context["day_ms"].size, 100)
-                self.assertFalse(context["membership"][:90].any())
+                self.assertTrue(context["membership"][:90].all())
                 self.assertTrue(context["membership"][90:].all())
+                self.assertEqual(int(context["trade_start_ms"]), clean_start)
             self.assertEqual(result["warmup_days"], 90)
             self.assertEqual(result["validation_days"], 10)
+            self.assertEqual(result["overlap_warmup_days"], 5)
+            self.assertEqual(result["economic_days"], 5)
+            self.assertEqual(
+                result["overlap_policy"], "CAUSAL_SIGNAL_WARMUP_NO_TRADING_NO_PNL"
+            )
 
 
 if __name__ == "__main__":

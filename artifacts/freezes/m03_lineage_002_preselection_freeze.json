@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "freeze_id": "M03-LINEAGE-002-PRESELECTION-20260801-001",
+  "created_utc": "2026-08-01T22:22:24Z",
+  "mission": "MISSION_03_AUTONOMOUS_ALPHA_TO_PROFITABLE_BINANCE_FUTURES_OPERATION",
+  "mission_sha256": "a3b52ded59daec264aed5b97e62aae5fc54a955e7970402b299a22b3cb995ec6",
+  "authority_sha256": {
+    "AGENTS.md": "9e27ef48634cabdea9d214cd1a53347b8d7d564db54e10a994bcf311576b2f84",
+    "CLAUDE.md": "a9e68b3b6a229cb48e86255889ca844a5e6a65a97875a47c77e5d24a57d6f45d"
+  },
+  "phase_completed": "DEVELOPMENT",
+  "next_phase": "SELECTION_REQUIRES_EXPLICIT_AUTHORIZATION",
+  "supersedes_freeze_sha256": "a7f5be6b8fb9ca4e32f9dcf561e2cedbfa4d05e50f971529e2cb9e19c7da0782",
+  "supersession_reason": "The prior contract counted 2025-12-08 through 2025-12-31 as economic SELECTION even though B24 VALIDATION had already exposed 2025. The candidate is unchanged; the overlapping interval is now causal signal warmup with trading and PnL disabled.",
+  "lineage_id": "M02-LINEAGE-002-IDIO-TREND",
+  "candidate": {
+    "candidate_id": "MH-20a93f149431",
+    "candidate_hash": "20a93f1494311e780b461d1be49d4770730b8a542eff2394deaa818ded018174",
+    "family": "XS_QUALITY_TREND",
+    "signal": "IDIO_TREND",
+    "lookback_days": 14,
+    "hold_days": 14,
+    "legs_per_side": 4,
+    "gross_fraction": 0.5,
+    "liquidity_sizing_fraction": 0.0025,
+    "reference_capital": 100000.0,
+    "operational_capital_ceiling_without_requalification": 500000.0,
+    "leverage": false,
+    "weights": null,
+    "changed_from_superseded_freeze": false
+  },
+  "mechanism": "Causal cross-sectional ranking of 14-day cumulative asset return after removing beta to the daily median crypto-market return, normalized by idiosyncratic volatility; equal-notional long top four and short bottom four through overlapping 14-day vintages.",
+  "execution": {
+    "decision_event": "prior daily close",
+    "entry_exit_event": "third posterior 15-minute open",
+    "fee_bps_per_side": 5.5,
+    "half_spread_bps_per_side": 1.0,
+    "slippage_bps_per_side": 1.5,
+    "impact": "10 * sqrt(realized execution-bar participation) bps",
+    "participation_cap": 0.02,
+    "causal_sizing": "0.25% of trailing 20-day p10 execution-bar quote volume",
+    "common_notional_across_long_short_legs": true,
+    "funding_included": true,
+    "emergency_missing_data_exit": "last valid close with adverse 10% penalty"
+  },
+  "adverse_execution": {
+    "fee_bps_per_side": 7.0,
+    "half_spread_bps_per_side": 2.0,
+    "slippage_bps_per_side": 3.0,
+    "impact": "20 * sqrt(realized execution-bar participation) bps",
+    "participation_cap": 0.02
+  },
+  "data": {
+    "development_dataset": "m02_lineage_002_b24train_b10train",
+    "development_period": ["2020-01-01", "2025-12-07"],
+    "development_days": 2168,
+    "development_symbols": 61,
+    "b24_train_cache_sha256": "f4df986f0cbe971fe957f884f96631af7330c5b266361fb995d1f6357e127e22",
+    "b10_dataset_id": "b10_multiasset_6d0133d5494d6aa2a3a0",
+    "b10_manifest_sha256": "e43076bc35b9af4b540602fde0548dcd2a06b929218700e1a6efe2d352c658ca",
+    "b10_train_source_aggregate_sha256": "dacbb0abd6ac2a92ffdf0ee9af89a535ea7d4eb2d815433d2b8c4f210000affe",
+    "b10_train_cache_sha256": "cfe658ee93eb0eeee2f627fc379bef0f019a1b7d20121b05976613cb6129a6d9",
+    "combined_train_cache_sha256": "ac4eaa3d2df373bae67d6415e38363724ee8bd6e905113c821bb284e2887a530",
+    "b24_validation_policy": "CONSUMED_PROHIBITED_NOT_READ",
+    "b24_test_confirmation_status": "SEALED_UNOPENED",
+    "b10_validation_status": "SEALED_UNOPENED_REQUIRES_SEPARATE_AUTHORIZATION",
+    "b10_validation_source_period_ms": [1765152000000, 1775001600000],
+    "b10_overlap_warmup_period_ms": [1765152000000, 1767225600000],
+    "b10_overlap_warmup_days": 24,
+    "b10_overlap_policy": "CAUSAL_SIGNAL_WARMUP_NO_TRADING_NO_PNL",
+    "b10_selection_economic_start_ms": 1767225600000,
+    "b10_selection_economic_period_ms": [1767225600000, 1775001600000],
+    "b10_selection_economic_days": 90,
+    "b10_test_confirmation_status": "SEALED_UNOPENED",
+    "b10_test_period_ms": [1775001600000, 1784764800000],
+    "future_universe_metadata_exposure": "B10 root-manifest monthly membership metadata for future splits was visible during routing; no sealed economic array was opened and future membership did not influence candidate design.",
+    "survivorship_bias_fully_eliminated": false
+  },
+  "research_budget": {
+    "quality_trend_configurations": 72,
+    "signals": 4,
+    "weights_optimized": false,
+    "random_control_seeds": [
+      20260900, 20260901, 20260902, 20260903, 20260904,
+      20260905, 20260906, 20260907, 20260908, 20260909,
+      20260910, 20260911, 20260912, 20260913, 20260914,
+      20260915, 20260916, 20260917, 20260918, 20260919
+    ],
+    "bootstrap_seed": 20260801,
+    "bootstrap_draws": 5000,
+    "bootstrap_block_days": 14
+  },
+  "runtime": {
+    "python": "3.14.6",
+    "numpy": "2.5.0"
+  },
+  "selection_floors": {
+    "net_pnl": {"op": ">", "value": 0.0},
+    "annualized_return_fraction": {"op": ">=", "value": 0.08},
+    "max_drawdown_fraction": {"op": "<=", "value": 0.1},
+    "daily_sharpe_zero_rate": {"op": ">=", "value": 0.75},
+    "daily_profit_factor": {"op": ">=", "value": 1.1},
+    "positive_chronological_halves": {"op": "==", "value": 2},
+    "positive_months_fraction": {"op": ">=", "value": 0.5},
+    "leave_best_month_pnl": {"op": ">", "value": 0.0},
+    "leave_best_symbol_pnl": {"op": ">", "value": 0.0},
+    "max_single_symbol_share": {"op": "<=", "value": 0.35},
+    "adverse_cost_net_pnl": {"op": ">", "value": 0.0},
+    "capacity_breaches": {"op": "==", "value": 0},
+    "unauthorized_sealed_files_opened": {"op": "==", "value": 0}
+  },
+  "code_sha256": {
+    ".gitattributes": "2827acad5a6363742e40630f6b1e0e3152a02ce2ca87e40becbbd16e9e2b484c",
+    "alpha_engine/core.py": "3fe13ac3a95c069aed7a01c6891b565957960219392ba56175fe01de8d513d61",
+    "alpha_engine/b10_data.py": "0dbcd0fcb4745ba4a48ad8973c931e58f41be673d231c954284e5edbf957dd0c",
+    "alpha_engine/development_data.py": "79add4e2ef2ff1999244dffdc61073c1f60eb1fe5c77e55cd619870f439b8e8b",
+    "alpha_engine/multi_horizon.py": "7870cd43ff332dc7b3be54cf17a1958f82c8fe8b357850a6b918709d8a733a99",
+    "alpha_engine/portfolio.py": "f5806f123f08a2be74b821f4e0d6188a38109c2098fa105a1ed13863fe8e1e00",
+    "alpha_engine/lineage_002.py": "05328f067ce1bb2edec8de0e9320d78df72c16530cf2cc89d3dbad8839a95589",
+    "alpha_engine/lineage_002_selection.py": "03f583c21d38ff74203efdac2b1e7f28da769fc55090ec283a88eefbf345c749",
+    "tests/test_multi_horizon.py": "69505b8b2bee9fb5ce7259c2e8ab3bb571e8a804efc5c64d7d3aadeb8833678c"
+  },
+  "artifact_sha256": {
+    "artifacts/results/m02_lineage_002_development.json": "411c9ce131aeedef88c438bba1c077dcb66a9f37e34da37a5c46642ca6f42567",
+    "artifacts/results/m02_lineage_002_family_summary.json": "1bdb343cab6e5b123f7ca10cc8fed9e6e53342aa35e473eb4d95d742eb44be9a",
+    "local_unversioned_ledger": "5a5c812e5c255144db2121a162fc8f9fc9cb9ccc56601ac670833ec60b957c5e"
+  },
+  "verification": {
+    "tests": "38/38 PASS (30 economic fixtures + 8 engine tests)",
+    "synthetic_overlap_has_zero_prestart_entries": true,
+    "deterministic_development_report_reproduction": true,
+    "deterministic_development_ledger_reproduction": true,
+    "development_sealed_files_opened": 0,
+    "ledger_rows": 16160,
+    "ledger_reconciled": true,
+    "confirmation_opened": false,
+    "independent_cross_agent_reproduction": "PENDING"
+  }
+}

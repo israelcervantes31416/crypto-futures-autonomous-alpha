@@ -454,6 +454,11 @@ def simulate(
     realized_capacity_scaled = 0
     capacity_breaches = 0
     data_invalid_exits = 0
+    trade_start_ms = (
+        int(np.asarray(data["trade_start_ms"]).item())
+        if "trade_start_ms" in data
+        else None
+    )
 
     signal_history = (
         max(56, 4 * candidate.lookback_days)
@@ -462,6 +467,8 @@ def simulate(
     )
     first_entry = max(signal_history + 20, 21)
     for entry_day in range(first_entry, n_days - candidate.hold_days):
+        if trade_start_ms is not None and int(data["day_ms"][entry_day]) < trade_start_ms:
+            continue
         decision = entry_day - 1
         score = _score(candidate, data, decision)
         eligible = (

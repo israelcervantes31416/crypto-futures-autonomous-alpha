@@ -1,4 +1,4 @@
-"""One-shot authorized B10 VALIDATION runner for M02 lineage-002."""
+"""One-shot clean B10 VALIDATION runner for lineage-002 under MISSION-03."""
 
 from __future__ import annotations
 
@@ -16,8 +16,9 @@ from .lineage_002 import CANDIDATE, SELECTION_FLOORS, evaluate
 from .portfolio import ADVERSE_COSTS
 
 
-FREEZE_PATH = Path("artifacts/freezes/m02_lineage_002_preselection_freeze.json")
+FREEZE_PATH = Path("artifacts/freezes/m03_lineage_002_preselection_freeze.json")
 CONTEXT_WARMUP_DAYS = 90
+CLEAN_SELECTION_START_MS = int(np.datetime64("2026-01-01", "ms").astype(np.int64))
 
 
 def _sha256(path: Path) -> str:
@@ -51,11 +52,19 @@ def _verify_freeze(expected_sha256: str) -> dict[str, Any]:
         raise RuntimeError("lineage-002 selection floors differ from freeze")
     if freeze["candidate"]["candidate_hash"] != CANDIDATE.candidate_hash:
         raise RuntimeError("lineage-002 candidate differs from freeze")
+    if (
+        int(freeze["data"]["b10_selection_economic_start_ms"])
+        != CLEAN_SELECTION_START_MS
+    ):
+        raise RuntimeError("clean B10 selection start differs from freeze")
     if freeze["runtime"] != {
         "python": platform.python_version(),
         "numpy": np.__version__,
     }:
         raise RuntimeError("selection runtime differs from freeze")
+    for relative, expected in freeze["authority_sha256"].items():
+        if _sha256(Path(relative)) != expected:
+            raise RuntimeError(f"frozen authority checksum mismatch: {relative}")
     for relative, expected in freeze["code_sha256"].items():
         if _sha256(Path(relative)) != expected:
             raise RuntimeError(f"frozen code checksum mismatch: {relative}")
@@ -84,7 +93,11 @@ def _verify_selection_inputs(
 
 
 def build_validation_context(
-    *, train_cache: Path, validation_cache: Path, output: Path
+    *,
+    train_cache: Path,
+    validation_cache: Path,
+    output: Path,
+    clean_selection_start_ms: int = CLEAN_SELECTION_START_MS,
 ) -> dict[str, object]:
     with np.load(train_cache, allow_pickle=False) as source:
         train = {key: source[key] for key in source.files}
@@ -93,6 +106,9 @@ def build_validation_context(
     if not np.array_equal(train["symbols"], validation["symbols"]):
         raise ValueError("B10 TRAIN/VALIDATION symbols differ")
     validation_start = int(validation["day_ms"][0])
+    validation_end_exclusive = int(validation["day_ms"][-1]) + 86_400_000
+    if not validation_start < clean_selection_start_ms < validation_end_exclusive:
+        raise ValueError("clean selection start must be inside B10 VALIDATION")
     available = np.flatnonzero(train["day_ms"] < validation_start)
     if available.size < CONTEXT_WARMUP_DAYS:
         raise ValueError("insufficient causal TRAIN warmup for B10 VALIDATION")
@@ -102,10 +118,11 @@ def build_validation_context(
         "symbols": train["symbols"].copy(),
         "membership": np.vstack(
             (
-                np.zeros_like(train["membership"][warmup_rows], dtype=np.bool_),
+                train["membership"][warmup_rows],
                 validation["membership"],
             )
         ),
+        "trade_start_ms": np.asarray(clean_selection_start_ms, dtype=np.int64),
     }
     for key in train:
         if key in arrays or key == "symbols":
@@ -118,6 +135,20 @@ def build_validation_context(
     return {
         "warmup_days": CONTEXT_WARMUP_DAYS,
         "validation_start_ms": validation_start,
+        "economic_start_ms": clean_selection_start_ms,
+        "overlap_warmup_days": int(
+            np.sum(
+                (validation["day_ms"] >= validation_start)
+                & (validation["day_ms"] < clean_selection_start_ms)
+            )
+        ),
+        "economic_days": int(
+            np.sum(
+                (validation["day_ms"] >= clean_selection_start_ms)
+                & (validation["day_ms"] < validation_end_exclusive)
+            )
+        ),
+        "overlap_policy": "CAUSAL_SIGNAL_WARMUP_NO_TRADING_NO_PNL",
         "validation_days": int(validation["day_ms"].size),
         "context_sha256": _sha256(output),
         "train_cache_sha256": _sha256(train_cache),
@@ -148,12 +179,30 @@ def run_selection(
         verify_hashes=True,
         sealed_validation_authorized=True,
     )
+    frozen_data = freeze["data"]
+    if (
+        int(derivation["source_start_ms"])
+        != int(frozen_data["b10_validation_source_period_ms"][0])
+        or int(derivation["source_end_ms_exclusive"])
+        != int(frozen_data["b10_validation_source_period_ms"][1])
+    ):
+        raise RuntimeError("derived B10 VALIDATION period differs from freeze")
     context = build_validation_context(
         train_cache=train_cache,
         validation_cache=validation_cache,
         output=context_cache,
+        clean_selection_start_ms=int(
+            frozen_data["b10_selection_economic_start_ms"]
+        ),
     )
-    start = int(context["validation_start_ms"])
+    if (
+        int(context["overlap_warmup_days"])
+        != int(frozen_data["b10_overlap_warmup_days"])
+        or int(context["economic_days"])
+        != int(frozen_data["b10_selection_economic_days"])
+    ):
+        raise RuntimeError("B10 selection partition differs from freeze")
+    start = int(context["economic_start_ms"])
     baseline, _ = evaluate(context_cache, evaluation_start_ms=start)
     adverse, _ = evaluate(
         context_cache, evaluation_start_ms=start, execution_config=ADVERSE_COSTS
@@ -196,6 +245,10 @@ def run_selection(
             ).hexdigest(),
             "data_derivation": derivation,
             "selection_context": context,
+            "economic_selection_period_ms": [
+                start,
+                int(derivation["source_end_ms_exclusive"]),
+            ],
             "adverse_cost_stress": {
                 "net_pnl": adverse["metrics"]["net_pnl"],
                 "max_drawdown_fraction": adverse["metrics"][
@@ -233,12 +286,12 @@ def main() -> None:
     parser.add_argument(
         "--context-cache",
         type=Path,
-        default=Path("data/derived/b10/selection_context.npz"),
+        default=Path("data/derived/b10/m03_selection_context.npz"),
     )
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("artifacts/results/m02_lineage_002_selection.json"),
+        default=Path("artifacts/results/m03_lineage_002_selection.json"),
     )
     parser.add_argument("--authorization-record", required=True)
     parser.add_argument("--expected-freeze-sha256", required=True)
