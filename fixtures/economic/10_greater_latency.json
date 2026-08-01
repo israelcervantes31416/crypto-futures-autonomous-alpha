@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"10_greater_latency","purpose":"Greater declared latency selects a different event and fill.",
+  "inputs":{"initial_equity":1000.0,"latency_bars":3,"signal_close":100.0,"posterior_opens":[101.0,102.0,104.0]},
+  "sequence":[{"t":"00:05:00Z","event":"signal/decision"},{"t":"00:05:00Z#later","event":"posterior open 1","price":101.0},{"t":"00:10:00Z","event":"posterior open 2","price":102.0},{"t":"00:15:00Z","event":"posterior open 3","price":104.0}],
+  "assumptions":["No costs."],
+  "expected_orders":[{"side":"BUY","eligible_posterior_bar":3,"quantity":1.0}],
+  "expected_fills":[{"side":"BUY","price":104.0,"source_event":"posterior open 3"}],
+  "expected_ledger":[{"event":"ENTRY_FILL","position_quantity":1.0,"average_entry":104.0}],
+  "expected_position":{"quantity":1.0,"average_entry":104.0},"expected_equity":1000.0,
+  "manual_calculation":["L=3 skips 101 and 102","fill = 104"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Latency parameter logged but not applied."
+}

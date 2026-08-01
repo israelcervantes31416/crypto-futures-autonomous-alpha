@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"27_reversal","purpose":"A reversal closes existing quantity before opening excess in the opposite side.",
+  "inputs":{"initial_equity":1000.0,"position_quantity":1.0,"average_entry":100.0,"reversal_fill":{"side":"SELL","quantity":2.0,"price":110.0}},
+  "sequence":[{"t":"00:05:00Z","event":"SELL 2 reversal fill","price":110.0}],
+  "assumptions":["Generic contract fixture; B33 exit_on_state_flip does not use reversal.","No fees."],
+  "expected_orders":[{"side":"SELL","quantity":2.0,"reduce_only":false,"reason":"REVERSE"}],
+  "expected_fills":[{"side":"SELL","quantity":2.0,"price":110.0}],
+  "expected_ledger":[{"event":"REDUCTION_COMPONENT","quantity":-1.0,"realized_pnl":10.0,"position_quantity":0.0},{"event":"OPEN_COMPONENT","quantity":-1.0,"realized_pnl":0.0,"position_quantity":-1.0,"average_entry":110.0}],
+  "expected_position":{"quantity":-1.0,"average_entry":110.0},"expected_equity":1010.0,
+  "manual_calculation":["first unit closes LONG: 110-100=10","second unit opens SHORT at 110","new unrealized=0"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Reversal realizes PnL on newly opened excess or corrupts average entry."
+}

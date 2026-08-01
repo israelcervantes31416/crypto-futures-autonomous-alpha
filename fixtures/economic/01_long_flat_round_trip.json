@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"01_long_flat_round_trip","purpose":"LONG round trip in a flat market loses exactly applicable costs once.",
+  "inputs":{"initial_equity":1000.0,"quantity":1.0,"reference_prices":[100.0,100.0],"half_spread_rate":0.001,"slippage_rate":0.001,"fee_rates":[0.001,0.001],"impact_bps":0.0},
+  "sequence":[{"t":"00:00:01Z","event":"BUY eligible","reference":100.0},{"t":"00:05:01Z","event":"SELL eligible","reference":100.0}],
+  "assumptions":["Both fills are taker.","Market mid is flat.","No funding."],
+  "expected_orders":[{"side":"BUY","quantity":1.0},{"side":"SELL","quantity":1.0,"reduce_only":true}],
+  "expected_fills":[{"side":"BUY","quantity":1.0,"price":100.2,"fee":0.1002,"spread_cost":0.1,"slippage_cost":0.1},{"side":"SELL","quantity":1.0,"price":99.8,"fee":0.0998,"spread_cost":0.1,"slippage_cost":0.1}],
+  "expected_ledger":[{"event":"ENTRY_FILL","position_quantity":1.0,"average_entry":100.2},{"event":"EXIT_FILL","realized_pnl":-0.4,"fees_total":0.2,"position_quantity":0.0}],
+  "expected_position":{"quantity":0.0,"average_entry":null},"expected_equity":999.4,
+  "manual_calculation":["price PnL = 99.8 - 100.2 = -0.4","fees = 0.1002 + 0.0998 = 0.2","equity = 1000 - 0.4 - 0.2 = 999.4","attributed costs = spread 0.2 + slippage 0.2 + fees 0.2 = 0.6"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Missing or double-counted price costs for LONG."
+}

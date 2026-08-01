@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"09_minimum_latency","purpose":"Minimum causal latency fills on the first posterior market event.",
+  "inputs":{"initial_equity":1000.0,"latency_bars":1,"signal_close":100.0,"posterior_opens":[101.0,103.0]},
+  "sequence":[{"t":"00:05:00Z","event":"BAR_CLOSE produces LONG","price":100.0},{"t":"00:05:00Z","event":"decision/order after close"},{"t":"00:05:00Z#later","event":"first posterior BAR_OPEN","price":101.0}],
+  "assumptions":["Sequence suffix orders equal timestamps.","No costs."],
+  "expected_orders":[{"side":"BUY","submitted_after":"BAR_CLOSE","eligible_posterior_bar":1,"quantity":1.0}],
+  "expected_fills":[{"side":"BUY","price":101.0,"source_event":"first posterior BAR_OPEN"}],
+  "expected_ledger":[{"event":"ENTRY_FILL","position_quantity":1.0,"average_entry":101.0}],
+  "expected_position":{"quantity":1.0,"average_entry":101.0},"expected_equity":1000.0,
+  "manual_calculation":["The signal close 100 is ineligible","L=1 selects posterior open 101"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Same-event fill or ignored minimum latency."
+}

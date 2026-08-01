@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"15_funding_before_open","purpose":"Funding settled before an opening fill does not charge the new position.",
+  "inputs":{"initial_equity":1000.0,"funding_rate":0.001,"mark":100.0,"opening_quantity":1.0},
+  "sequence":[{"t":"00:00:00Z","event":"FUNDING_SETTLEMENT","pre_event_quantity":0.0},{"t":"00:00:00Z#later","event":"BUY fill","quantity":1.0,"price":100.0}],
+  "assumptions":["Funding priority precedes same-timestamp fills."],
+  "expected_orders":[{"side":"BUY","quantity":1.0}],
+  "expected_fills":[{"side":"BUY","quantity":1.0,"price":100.0}],
+  "expected_ledger":[{"event":"FUNDING","funding":0.0,"position_quantity":0.0},{"event":"ENTRY_FILL","position_quantity":1.0}],
+  "expected_position":{"quantity":1.0,"average_entry":100.0},"expected_equity":1000.0,
+  "manual_calculation":["funding = -0*100*0.001 = 0"],
+  "tolerance":{"absolute_usdt":0.0,"relative":0.0},"defect_detected":"Funding incorrectly charged to position opened afterward."
+}

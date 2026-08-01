@@ -1,0 +1,11 @@
+{
+  "schema_version":"1.0","fixture_id":"26_two_positions","purpose":"Two simultaneous instruments aggregate signed unrealized PnL without netting identities.",
+  "inputs":{"initial_equity":1000.0,"positions":[{"instrument":"BTC-PERP","quantity":1.0,"average_entry":100.0,"mark":105.0},{"instrument":"ETH-PERP","quantity":-2.0,"average_entry":50.0,"mark":48.0}]},
+  "sequence":[{"t":"00:05:00Z","event":"portfolio mark","BTC-PERP":105.0,"ETH-PERP":48.0}],
+  "assumptions":["No fees or funding."],
+  "expected_orders":[],"expected_fills":[],
+  "expected_ledger":[{"instrument":"BTC-PERP","unrealized_pnl":5.0},{"instrument":"ETH-PERP","unrealized_pnl":4.0},{"event":"PORTFOLIO_MARK","unrealized_pnl":9.0}],
+  "expected_position":{"BTC-PERP":{"quantity":1.0,"average_entry":100.0},"ETH-PERP":{"quantity":-2.0,"average_entry":50.0}},"expected_equity":1009.0,
+  "manual_calculation":["BTC = 1*(105-100)=5","ETH = -2*(48-50)=4","equity=1000+9=1009"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Cross-instrument sign or portfolio aggregation error."
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"05_asymmetric_fees","purpose":"Entry and exit may use different fee rates and notionals.",
+  "inputs":{"initial_equity":1000.0,"quantity":1.0,"entry_price":100.0,"exit_price":100.0,"entry_fee_rate":0.001,"exit_fee_rate":0.002},
+  "sequence":[{"t":"00:00:01Z","event":"entry fill"},{"t":"00:05:01Z","event":"exit fill"}],
+  "assumptions":["No price costs or funding."],
+  "expected_orders":[{"side":"BUY","quantity":1.0},{"side":"SELL","quantity":1.0,"reduce_only":true}],
+  "expected_fills":[{"side":"BUY","price":100.0,"fee":0.1},{"side":"SELL","price":100.0,"fee":0.2}],
+  "expected_ledger":[{"event":"ROUND_TRIP","realized_pnl":0.0,"fees_total":0.3}],
+  "expected_position":{"quantity":0.0,"average_entry":null},"expected_equity":999.7,
+  "manual_calculation":["entry fee = 100 * 0.001 = 0.1","exit fee = 100 * 0.002 = 0.2","equity = 999.7"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Reusing entry fee rate on exit."
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"14_partial_then_cancel","purpose":"Cancel after partial fill removes only the remainder and preserves the fill once.",
+  "inputs":{"initial_equity":1000.0,"order_quantity":10.0,"filled_quantity":4.0,"price":100.0},
+  "sequence":[{"t":"00:00:00Z","event":"submit BUY 10"},{"t":"00:01:00Z","event":"fill 4"},{"t":"00:02:00Z","event":"cancel remaining 6"}],
+  "assumptions":["No fees or mark change."],
+  "expected_orders":[{"side":"BUY","quantity":10.0,"filled_quantity":4.0,"cancelled_quantity":6.0,"status":"CANCELLED"}],
+  "expected_fills":[{"side":"BUY","quantity":4.0,"price":100.0}],
+  "expected_ledger":[{"event":"PARTIAL_FILL","position_quantity":4.0},{"event":"CANCEL","position_quantity":4.0,"cash_delta":0.0}],
+  "expected_position":{"quantity":4.0,"average_entry":100.0},"expected_equity":1000.0,
+  "manual_calculation":["4 executed remains position","6 cancelled produces no position/cash delta"],
+  "tolerance":{"absolute_usdt":0.0,"relative":0.0},"defect_detected":"Cancellation erases fill or books remainder."
+}

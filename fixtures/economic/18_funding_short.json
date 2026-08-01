@@ -1,0 +1,11 @@
+{
+  "schema_version":"1.0","fixture_id":"18_funding_short","purpose":"Funding sign and notional are correct for SHORT.",
+  "inputs":{"initial_equity":1000.0,"position_quantity":-2.0,"mark":100.0,"funding_rate":0.002},
+  "sequence":[{"t":"08:00:00Z","event":"FUNDING_SETTLEMENT"}],
+  "assumptions":["Position exists immediately before settlement."],
+  "expected_orders":[],"expected_fills":[],
+  "expected_ledger":[{"event":"FUNDING","notional":200.0,"funding":0.4,"cash_balance":1000.4}],
+  "expected_position":{"quantity":-2.0,"average_entry":100.0},"expected_equity":1000.4,
+  "manual_calculation":["funding = -(-2)*100*0.002 = +0.4"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"SHORT funding sign inversion."
+}

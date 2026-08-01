@@ -1,0 +1,13 @@
+.env
+.env.*
+.obsidian/
+*.key
+*.pem
+credentials/
+secrets/
+data/
+datasets/
+runtime/
+logs/
+__pycache__/
+*.py[cod]

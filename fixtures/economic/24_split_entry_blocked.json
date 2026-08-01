@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"24_split_entry_blocked","purpose":"A new entry is rejected when latency leaves no in-split fill and close path.",
+  "inputs":{"initial_equity":1000.0,"decision_time":"00:55:00Z","split_last_exclusive":"01:00:00Z","latency_bars":2,"bar_minutes":5},
+  "sequence":[{"t":"00:55:00Z","event":"LONG decision"},{"t":"01:00:00Z","event":"first posterior boundary is sealed"}],
+  "assumptions":["The order cannot fill and close before split end."],
+  "expected_orders":[{"side":"BUY","quantity":0.0,"status":"REJECTED","reason":"SPLIT_BOUNDARY"}],
+  "expected_fills":[],
+  "expected_ledger":[{"event":"ORDER_REJECTED","reason":"SPLIT_BOUNDARY","position_quantity":0.0}],
+  "expected_position":{"quantity":0.0,"average_entry":null},"expected_equity":1000.0,
+  "manual_calculation":["eligible time is outside [first,last_exclusive)","no order/fill"],
+  "tolerance":{"absolute_usdt":0.0,"relative":0.0},"defect_detected":"Late order leaks into next split."
+}

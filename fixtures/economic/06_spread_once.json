@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"06_spread_once","purpose":"Spread changes fill price and is not subtracted again from equity.",
+  "inputs":{"initial_equity":1000.0,"quantity":1.0,"mid":100.0,"half_spread_rate":0.001},
+  "sequence":[{"t":"00:00:01Z","event":"BUY at ask"},{"t":"00:05:01Z","event":"SELL at bid"}],
+  "assumptions":["No fees, slippage, impact or funding."],
+  "expected_orders":[{"side":"BUY","quantity":1.0},{"side":"SELL","quantity":1.0}],
+  "expected_fills":[{"side":"BUY","price":100.1,"spread_cost":0.1},{"side":"SELL","price":99.9,"spread_cost":0.1}],
+  "expected_ledger":[{"event":"ROUND_TRIP","realized_pnl":-0.2,"spread_cost_diagnostic":0.2,"cash_spread_charge":0.0}],
+  "expected_position":{"quantity":0.0,"average_entry":null},"expected_equity":999.8,
+  "manual_calculation":["realized = 99.9 - 100.1 = -0.2","spread attribution = 0.2 but second cash deduction = 0","equity = 999.8"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Spread double count."
+}

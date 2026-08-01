@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"25_liquidation","purpose":"Liquidation has priority, uses first executable price and charges liquidation cost separately.",
+  "inputs":{"initial_equity":100.0,"position_quantity":1.0,"average_entry":100.0,"maintenance_equity":90.0,"trigger_mark":90.0,"first_executable_price":89.0,"liquidation_cost":1.0},
+  "sequence":[{"t":"00:05:00Z","event":"mark triggers maintenance breach","mark":90.0},{"t":"00:05:00Z#later","event":"liquidation fill","price":89.0},{"t":"00:05:00Z#last","event":"liquidation fee","amount":1.0}],
+  "assumptions":["Simplified margin threshold is explicit fixture input.","No discretionary decision precedes liquidation."],
+  "expected_orders":[{"side":"SELL","quantity":1.0,"reduce_only":true,"reason":"LIQUIDATION"}],
+  "expected_fills":[{"side":"SELL","quantity":1.0,"price":89.0}],
+  "expected_ledger":[{"event":"LIQUIDATION_FILL","realized_pnl":-11.0},{"event":"LIQUIDATION_FEE","liquidation_cost":1.0}],
+  "expected_position":{"quantity":0.0,"average_entry":null},"expected_equity":88.0,
+  "manual_calculation":["realized = 89-100 = -11","equity = 100-11-1 = 88"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Ideal liquidation price, wrong priority or omitted fee."
+}

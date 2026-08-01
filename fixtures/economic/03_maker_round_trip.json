@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"03_maker_round_trip","purpose":"Maker fees apply only to fills supported by queue and traded-volume evidence.",
+  "inputs":{"initial_equity":1000.0,"quantity":1.0,"limit_price":100.0,"maker_fee_rate":0.0002,"synthetic_queue_ahead":0.0,"synthetic_volume_against_level":2.0},
+  "sequence":[{"t":"00:01:00Z","event":"resting BUY receives maker fill","price":100.0},{"t":"00:06:00Z","event":"resting SELL receives maker fill","price":100.0}],
+  "assumptions":["Synthetic depth proves both fills.","No spread/slippage/impact attribution.","This does not apply to B33."],
+  "expected_orders":[{"side":"BUY","type":"LIMIT","quantity":1.0},{"side":"SELL","type":"LIMIT","quantity":1.0,"reduce_only":true}],
+  "expected_fills":[{"side":"BUY","price":100.0,"quantity":1.0,"liquidity_role":"MAKER","fee":0.02},{"side":"SELL","price":100.0,"quantity":1.0,"liquidity_role":"MAKER","fee":0.02}],
+  "expected_ledger":[{"event":"ROUND_TRIP","realized_pnl":0.0,"fees_total":0.04}],
+  "expected_position":{"quantity":0.0,"average_entry":null},"expected_equity":999.96,
+  "manual_calculation":["fees = 2 * 100 * 0.0002 = 0.04","equity = 1000 - 0.04 = 999.96"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Free/guaranteed maker fill or wrong liquidity role."
+}

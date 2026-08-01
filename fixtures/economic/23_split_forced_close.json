@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"23_split_forced_close","purpose":"An open position closes at the last eligible in-split event with an explicit reason.",
+  "inputs":{"initial_equity":1000.0,"position_quantity":1.0,"average_entry":100.0,"split_last_exclusive":"01:00:00Z","last_eligible_open":{"t":"00:55:00Z","price":102.0}},
+  "sequence":[{"t":"00:50:00Z","event":"pre-scheduled SPLIT_END close submitted"},{"t":"00:55:00Z","event":"last eligible in-split open","price":102.0},{"t":"01:00:00Z","event":"split sealed"}],
+  "assumptions":["No costs.","No event from next split is read."],
+  "expected_orders":[{"side":"SELL","quantity":1.0,"reduce_only":true,"reason":"SPLIT_END"}],
+  "expected_fills":[{"side":"SELL","quantity":1.0,"price":102.0,"timestamp":"00:55:00Z"}],
+  "expected_ledger":[{"event":"EXIT_FILL","realized_pnl":2.0,"forced_close_reason":"SPLIT_END"}],
+  "expected_position":{"quantity":0.0,"average_entry":null},"expected_equity":1002.0,
+  "manual_calculation":["realized = 102-100 = 2","fill timestamp < last_exclusive"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Defective forced close or cross-split contamination."
+}

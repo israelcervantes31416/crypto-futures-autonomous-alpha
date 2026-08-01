@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "authority": "pointer_and_checksum_only",
+  "datasets_in_git": false,
+  "confirmation_opened": false,
+  "datasets": [
+    {
+      "dataset_id": "b33_public_futures_panel_2021-12_2026-06",
+      "purpose": "exact frozen B33 reproduction in a new causal engine",
+      "path": "C:\\Users\\israe\\TradingData\\crypto-futures-quant-lab-data\\track_b\\b33",
+      "timezone": "UTC",
+      "resolution_minutes": 5,
+      "window": {
+        "first": "2021-12-01",
+        "last_exclusive": "2026-07-01"
+      },
+      "splits": {
+        "DEVELOPMENT": {
+          "first": "2021-12-01",
+          "last_exclusive": "2024-01-01",
+          "access": "ALLOWED_AFTER_IMPLEMENTATION_FREEZE"
+        },
+        "SELECTION": {
+          "first": "2024-01-01",
+          "last_exclusive": "2025-07-01",
+          "access": "SEALED_UNTIL_FLOORS_AND_ENGINES_ARE_FROZEN"
+        },
+        "CONFIRMATION": {
+          "first": "2025-07-01",
+          "last_exclusive": "2026-07-01",
+          "access": "SEALED_SINGLE_USE_NOT_OPENED"
+        }
+      },
+      "universe": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "BNBUSDT",
+        "SOLUSDT",
+        "XRPUSDT",
+        "ADAUSDT",
+        "DOGEUSDT",
+        "LINKUSDT",
+        "AVAXUSDT",
+        "LTCUSDT"
+      ],
+      "manifest_checksums": {
+        "data_gate_sha256": "f3b9cca9e57d7845523d6d1dc82630e5b4c6bee18f5844a9c0a799eeea745a3d",
+        "panel_report_sha256": "b89844faf9b71bf5169ec57664c240f33551150db0fa20a4e4ee67938724fdf8"
+      },
+      "symbol_panel_sha256": {
+        "ADAUSDT": "064075fa5b1c79e063286cc91876fb7f373145c3ca6d034620732d10b782ec2d",
+        "AVAXUSDT": "1da272da047dfe4b4a33589c8efddc504515a6c48da8b792e3db2a47771b2167",
+        "BNBUSDT": "3f0522451c79295eaf1d9289bf5a3b52a5a3ab08c64631ba15c15e98927421b5",
+        "BTCUSDT": "cd3fb5a6a2e720a08c140ae9bfd234ac2bf1cc899fbc64d89b65fd54c6580f57",
+        "DOGEUSDT": "d4629d382d69e275a8dd0aec79533949d7357bad40f271a5e5783d2bbf46a640",
+        "ETHUSDT": "e7deea6fddc54d8688090684faa130168575e276ea9fac18929c08101ddc79bb",
+        "LINKUSDT": "edc676b20d9c7e4d8c892853e70af2c91e201106492063fe5f2649dedfe3dda9",
+        "LTCUSDT": "588aacde839d326851ae7c036f4c0c129e1bff011bc393a7caf41a10982c6265",
+        "SOLUSDT": "7ce254b26dbcbdb8af1fc85e3a3071d7aabddef619c007c0d6b9c378be21ff58",
+        "XRPUSDT": "fcc1bf3d629c1b29019dfe868eb9ce1da75b1dd2d4d038344d6c7a885c07f7a5"
+      },
+      "verification": {
+        "verified_at_utc": "2026-08-01T15:50:43Z",
+        "all_listed_checksums_match": true,
+        "confirmation_values_inspected": false
+      },
+      "known_limitations": [
+        "positioning-ratio coverage is approximately 80.8 percent",
+        "no historical liquidation stream",
+        "no continuous BBO or L2 depth",
+        "universe has declared survivorship conditioning",
+        "panel values remain external and must never be committed"
+      ]
+    }
+  ]
+}

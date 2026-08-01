@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"20_stop_gap","purpose":"An adverse gap fills at first executable price, not ideal stop.",
+  "inputs":{"initial_equity":1000.0,"position_quantity":1.0,"average_entry":100.0,"stop_price":90.0,"gapped_open":85.0},
+  "sequence":[{"t":"00:05:00Z","event":"posterior open gaps below stop","price":85.0},{"t":"00:05:00Z#later","event":"reduce-only fill","price":85.0}],
+  "assumptions":["No fees or extra slippage."],
+  "expected_orders":[{"side":"SELL","quantity":1.0,"reduce_only":true,"reason":"STOP"}],
+  "expected_fills":[{"side":"SELL","quantity":1.0,"price":85.0}],
+  "expected_ledger":[{"event":"EXIT_FILL","realized_pnl":-15.0,"forced_close_reason":"STOP"}],
+  "expected_position":{"quantity":0.0,"average_entry":null},"expected_equity":985.0,
+  "manual_calculation":["realized = 85-100 = -15","ideal -10 is forbidden"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Idealized stop fill across gap."
+}
