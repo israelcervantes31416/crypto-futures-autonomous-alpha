@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "phase": "DEVELOPMENT",
+  "dataset": "b24_multiyear_c5837d35e1ebe8836e05:TRAIN_ONLY",
+  "daily_cache_sha256": "f4df986f0cbe971fe957f884f96631af7330c5b266361fb995d1f6357e127e22",
+  "candidate_configurations": 228,
+  "weights_optimized": false,
+  "sealed_files_opened": 0,
+  "families": [
+    {
+      "family": "XS_MOMENTUM",
+      "budget": 48,
+      "positive_candidates": 31,
+      "best_candidate_id": "MH-cedfd1b27530",
+      "best_net_pnl": 67208.60142443587,
+      "best_profit_factor": 1.4657806344164983,
+      "best_max_drawdown_fraction": 0.21439043293074606,
+      "best_positive_years": "5/5",
+      "decision": "INCLUDE_EQUAL_WEIGHT_SLEEVE"
+    },
+    {
+      "family": "XS_REVERSAL",
+      "budget": 24,
+      "positive_candidates": 0,
+      "best_candidate_id": "MH-161e61cb878d",
+      "best_net_pnl": -26160.89504520251,
+      "best_profit_factor": 0.8542960996369409,
+      "best_positive_years": "0/5",
+      "decision": "CLOSED_NEGATIVE"
+    },
+    {
+      "family": "XS_CARRY",
+      "budget": 40,
+      "positive_candidates": 29,
+      "best_candidate_id": "MH-bd574bdc9913",
+      "best_net_pnl": 82501.809735002,
+      "best_profit_factor": 1.7726655468659405,
+      "best_max_drawdown_fraction": 0.17849010605112373,
+      "best_positive_years": "3/5",
+      "decision": "INCLUDE_EQUAL_WEIGHT_SLEEVE"
+    },
+    {
+      "family": "XS_PREMIUM",
+      "budget": 24,
+      "positive_candidates": 17,
+      "best_candidate_id": "MH-885f2bc4b5f4",
+      "best_net_pnl": 55232.17482797699,
+      "best_profit_factor": 1.3948119523434508,
+      "best_positive_years": "3/5",
+      "decision": "CLOSED_REDUNDANT_WITH_CARRY"
+    },
+    {
+      "family": "XS_HYBRID",
+      "budget": 18,
+      "positive_candidates": 18,
+      "best_candidate_id": "MH-b2621e127d86",
+      "best_net_pnl": 70058.76538723387,
+      "best_profit_factor": 1.833885863150242,
+      "best_max_drawdown_fraction": 0.11635027636102495,
+      "best_positive_years": "5/5",
+      "decision": "NOT_ADDED_COMPONENT_OVERLAP"
+    },
+    {
+      "family": "TS_MOMENTUM",
+      "budget": 20,
+      "positive_candidates": 14,
+      "best_candidate_id": "MH-987777c18c08",
+      "best_net_pnl": 83948.65553640752,
+      "best_profit_factor": 1.418552460773759,
+      "best_max_drawdown_fraction": 0.36642432715461204,
+      "best_positive_years": "5/5",
+      "decision": "NOT_ADDED_DIRECTIONAL_AND_FIRST_HALF_CONCENTRATED"
+    },
+    {
+      "family": "XS_TAKER_FLOW_RAW",
+      "budget": 36,
+      "positive_candidates": 11,
+      "best_candidate_id": "MH-a1085b5083e2",
+      "best_net_pnl": 63740.182547852186,
+      "best_profit_factor": 1.536070532385107,
+      "best_positive_years": "5/5",
+      "decision": "SUPERSEDED_STATIC_IDENTITY_PLACEBO_SURVIVED"
+    },
+    {
+      "family": "XS_FLOW_SURPRISE",
+      "budget": 18,
+      "positive_candidates": 18,
+      "best_candidate_id": "MH-0751898d20b2",
+      "best_net_pnl": 68534.825624705,
+      "best_profit_factor": 1.5801790831209528,
+      "best_max_drawdown_fraction": 0.19161180296464686,
+      "best_positive_years": "4/5",
+      "decision": "INCLUDE_EQUAL_WEIGHT_SLEEVE_AFTER_PLACEBO_REJECTION"
+    }
+  ],
+  "trial_artifacts": {
+    "versioned": false,
+    "reason": "Keep the repository small; all trials are deterministic and regenerable from code plus the TRAIN cache hash."
+  },
+  "independent_cross_agent_reproduction": "PENDING"
+}

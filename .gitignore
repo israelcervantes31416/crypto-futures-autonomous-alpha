@@ -9,5 +9,6 @@ data/
 datasets/
 runtime/
 logs/
+artifacts/ledgers/
 __pycache__/
 *.py[cod]

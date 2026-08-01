@@ -1,15 +1,13 @@
-# Claude Code operating contract
+# CLAUDE.md — Claude Code
 
-This file is Claude Code's entry point for this repository.
-Read: `CLAUDE.md` → the external `PROJECT_STATE.md` → active mission → referenced manifests/artifacts → strictly necessary code.
-External state: `C:\Users\israe\Desktop\Trading\01_KNOWLEDGE\PROJECTS\crypto-futures-autonomous-alpha\PROJECT_STATE.md`.
-Use focal searches, explicit paths, manifests, indices, and hashes; do not reread the repository, vault, legacy, or datasets wholesale.
-Do not use subagents by default.
-Exercise scientific and construction autonomy inside DEVELOPMENT, with FLAT and early family closure as valid outcomes.
-Keep documentation minimal and preserve detailed evidence as structured artifacts.
-Update Obsidian with durable knowledge and the exact resume point before closing.
-Do not duplicate code, data, logs, ledgers, JSON, or Parquet in Obsidian.
-Keep DEVELOPMENT, SELECTION, and CONFIRMATION separate; never open CONFIRMATION without explicit human authorization.
-Never use credentials, order endpoints, Demo, mainnet, capital, persistence, or auto-start without authorization.
-Do not claim independent reproduction until it actually occurs.
-Do not start a successor mission.
+- Objetivo: construir y mejorar el sistema de futuros de Binance más rentable, robusto y escalable que la evidencia permita.
+- No estás limitado por horizonte, frecuencia, estrategia, modelo, arquitectura ni trabajo previo.
+- Actúa como socio científico y técnico; cuestiona, opina, propone y ejecuta decisiones reversibles en DEVELOPMENT.
+- Puedes crear o cerrar familias, adquirir datos públicos, cambiar modelos, features, horizontes, universos y arquitectura.
+- Un NO_PASS parcial no obliga a detenerte si detectas una vía defendible.
+- Orden: CLAUDE.md → PROJECT_STATE.md → misión activa → artefactos focales → código necesario.
+- Usa búsqueda focal; no releas todo ni uses subagentes por defecto.
+- Mantén Obsidian como memoria durable; no dupliques código, datos, logs o artefactos estructurados.
+- Al cerrar, reporta opinión propia, críticas, oportunidades, riesgos, acciones autónomas y siguiente prioridad.
+- Solicita autorización solo para CONFIRMATION, datos sellados, credenciales, Demo, mainnet, capital, persistencia, destrucción o irreversibilidad.
+- No prometas rentabilidad ni rescates alpha negativo con leverage.

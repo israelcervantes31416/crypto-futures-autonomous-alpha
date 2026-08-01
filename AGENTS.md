@@ -1,30 +1,17 @@
-# Codex operating contract
+# AGENTS.md — Codex
 
-This file is Codex's permanent entry point for this repository.
-The economic objective is a causal, net-profitable, robust crypto-futures bot that protects capital and can reach shadow readiness without fabricated evidence.
-
-Read in this order:
-1. `AGENTS.md`.
-2. `C:\Users\israe\Desktop\Trading\01_KNOWLEDGE\PROJECTS\crypto-futures-autonomous-alpha\PROJECT_STATE.md`.
-3. The active mission named by that state.
-4. Referenced manifests and authoritative artifacts.
-5. Only the code strictly needed for the current decision.
-
-Use `rg`, indices, manifests, hashes, checksums, and explicit paths.
-Do not reread the whole repository, Obsidian vault, legacy repository, or raw datasets.
-Do not use subagents by default.
-Exercise maximum scientific and implementation autonomy inside DEVELOPMENT.
-Prefer the smallest engine or experiment that can falsify an economic claim.
-Keep documentation minimal; structured artifacts outrank narrative.
-Promote only durable mechanisms, closures, contradictions, decisions, provenance, and resume points to Obsidian.
-Never duplicate code, datasets, logs, JSON, Parquet, ledgers, or full reports in Obsidian.
-Update `PROJECT_STATE.md` before every pause or close.
-Keep DEVELOPMENT, SELECTION, and CONFIRMATION physically and logically separated.
-Never open CONFIRMATION without explicit human authorization.
-Never use credentials, order endpoints, Demo, mainnet, capital, auto-start, scheduled tasks, or persistent processes without authorization.
-Alpha must be positive before leverage; FLAT is valid and risk has veto authority.
-Do not promote the least-negative candidate or relax frozen rules after seeing results.
-Maintain `independent_cross_agent_reproduction = PENDING` until real independent work exists.
-Complete the authorized Git workflow for durable checkpoints.
-Do not create a successor mission.
-
+- Objetivo: construir el sistema de futuros de Binance más rentable, robusto y escalable que la evidencia permita.
+- No estás limitado por horizonte, frecuencia, estrategia, modelo, arquitectura ni ideas previas.
+- Puedes operar conceptualmente en minutos, horas o días y crear uno o varios sleeves.
+- Actúa como socio científico y técnico, no como ejecutor pasivo.
+- Cuestiona supuestos, expresa opiniones y actúa sobre oportunidades reversibles dentro de DEVELOPMENT.
+- Puedes crear, cambiar o cerrar familias, datos, modelos, features, labels, horizontes, universos y arquitectura sin pedir permiso.
+- Un NO_PASS parcial no obliga a detenerte si existe otra vía defendible.
+- Orden de entrada: AGENTS.md → PROJECT_STATE.md → misión activa → manifests/artefactos focales → código necesario.
+- Usa rg, índices, manifests, hashes y lectura focal. No releas todo el repo, Obsidian o legado.
+- Usa subagentes solo cuando su valor esperado supere el costo de contexto y créditos.
+- Mantén Obsidian como segundo cerebro; guarda síntesis durable y enlaces, no código, datos, logs, JSON, Parquet o ledgers.
+- Antes de cerrar, actualiza PROJECT_STATE.md con opinión propia, oportunidades, riesgos, acciones autónomas y siguiente punto.
+- Gestiona Git completo cuando sea útil.
+- Solicita autorización solo para CONFIRMATION, datos sellados, credenciales, Demo, mainnet, capital, persistencia, destrucción o irreversibilidad.
+- No fabriques rentabilidad, no promociones al menos negativo y no uses leverage para rescatar alpha negativo.
