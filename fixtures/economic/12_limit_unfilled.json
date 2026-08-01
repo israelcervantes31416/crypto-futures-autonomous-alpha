@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"12_limit_unfilled","purpose":"A limit order remains unfilled without qualifying traded-price and liquidity evidence.",
+  "inputs":{"initial_equity":1000.0,"order":{"side":"BUY","quantity":1.0,"limit_price":99.0},"posterior_low":99.5,"posterior_volume_against_level":0.0},
+  "sequence":[{"t":"00:00:00Z","event":"submit limit"},{"t":"00:05:00Z","event":"market bar","low":99.5},{"t":"00:10:00Z","event":"expire"}],
+  "assumptions":["No trade at or below 99 is observed."],
+  "expected_orders":[{"side":"BUY","quantity":1.0,"limit_price":99.0,"final_status":"EXPIRED"}],
+  "expected_fills":[],
+  "expected_ledger":[{"event":"ORDER_EXPIRED","cash_delta":0.0,"position_quantity":0.0}],
+  "expected_position":{"quantity":0.0,"average_entry":null},"expected_equity":1000.0,
+  "manual_calculation":["99.5 > 99, therefore fill quantity = 0"],
+  "tolerance":{"absolute_usdt":0.0,"relative":0.0},"defect_detected":"Optimistic limit fill."
+}

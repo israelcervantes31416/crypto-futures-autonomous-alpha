@@ -1,0 +1,37 @@
+# Decisiones fundacionales
+
+## D-001 — Separación y autoridad
+
+El repositorio nuevo es físicamente independiente de `C:\Users\israe\Desktop\Trading`. El legado es archivo de evidencia de solo lectura. Ningún código, dataset, replay o runtime legado se copia.
+
+## D-002 — Identidad B33
+
+La identidad de cada candidato es el JSON canónico de `{identity,family,parameters}` con claves ordenadas, separadores `(',', ':')`, ASCII y SHA-256. El hash es reconstruido porque los artefactos fuente no tenían hash nativo. Esta reconstrucción no modifica parámetros ni usa resultados.
+
+## D-003 — Fuente normativa de señales
+
+Las reglas de señal se reconstruyen focalmente desde `features.py` y `engine.py` del commit legado preservado `7c66b88de4c749c29f87854b75386546d18411e3`. Sus contenidos económicos relevantes no cambiaron desde el source de DEVELOPMENT `5450cd56790ca3bd5b69620c96c9d3815fc52c4e`. El replay legado no es fuente normativa y no se reutiliza.
+
+## D-004 — Resolución de ejecución defectuosa
+
+Las ambigüedades históricas de latencia, costos, funding y forced close se resuelven por reglas ex ante en `EXPERIMENT_PROTOCOL.md`. La resolución busca causalidad y reconciliación, no el resultado más rentable. Los costos de precio se atribuyen pero no se descuentan dos veces.
+
+## D-005 — Liquidez causal
+
+Impacto y capacidad usan únicamente volumen conocido antes de la elegibilidad de la orden. Para B33 esto significa el último bar cerrado anterior al fill; el volumen completo del bar de fill sería look-ahead. Se conserva la fórmula congelada de impacto y el cap de participación, no el acceso futuro a volumen.
+
+## D-006 — Maker deshabilitado para B33
+
+B33 es taker-only porque no hay historial continuo de BBO, profundidad, cola ni volumen contra nivel. Los fixtures maker validan el contrato genérico únicamente cuando un input sintético aporta toda esa evidencia.
+
+## D-007 — Splits sellados
+
+Las fronteras son intervalos `[first,last_exclusive)`. Las órdenes que no puedan llenarse y cerrarse dentro del split se bloquean. El cierre forzado se agenda antes de la última apertura elegible; nunca usa datos del split siguiente.
+
+## D-008 — Floors
+
+Los floors históricos B33 se preservan para reproducción, sin waiver. Los floors del proyecto futuro son rangos provisionales hasta que capital objetivo, costos observables, universo, número de pruebas y presupuesto de riesgo se definan usando solo DEVELOPMENT. Deben congelarse y hashearse antes de revelar SELECTION.
+
+## D-009 — Independencia futura
+
+`primary_agent = CODEX` e `independent_cross_agent_reproduction = PENDING`. Una implementación futura independiente recibirá especificación, contratos, fixtures e inputs congelados, no el código económico de la primera implementación.

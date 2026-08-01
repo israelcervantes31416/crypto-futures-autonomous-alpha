@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"11_close_signal_next_event","purpose":"A close-bar signal cannot fill at that close.",
+  "inputs":{"initial_equity":1000.0,"open_position":{"quantity":1.0,"average_entry":100.0},"signal_close":110.0,"next_open":108.0,"latency_bars":1},
+  "sequence":[{"t":"00:05:00Z","event":"BAR_CLOSE generates CLOSE","price":110.0},{"t":"00:05:00Z#later","event":"posterior BAR_OPEN","price":108.0}],
+  "assumptions":["No costs."],
+  "expected_orders":[{"side":"SELL","quantity":1.0,"reduce_only":true,"submitted_after":"signal BAR_CLOSE"}],
+  "expected_fills":[{"side":"SELL","quantity":1.0,"price":108.0}],
+  "expected_ledger":[{"event":"EXIT_FILL","realized_pnl":8.0,"position_quantity":0.0}],
+  "expected_position":{"quantity":0.0,"average_entry":null},"expected_equity":1008.0,
+  "manual_calculation":["110 is information, not executable fill","realized = 108-100 = 8"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Look-ahead fill at signal close."
+}

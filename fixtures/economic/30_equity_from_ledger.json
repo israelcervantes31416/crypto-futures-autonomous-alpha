@@ -1,0 +1,11 @@
+{
+  "schema_version":"1.0","fixture_id":"30_equity_from_ledger","purpose":"Equity is derived exactly from ledger cash and marks, never maintained as an independent authority.",
+  "inputs":{"initial_equity":1000.0,"ledger_totals":{"realized_pnl":10.0,"unrealized_pnl":3.0,"fees":2.0,"funding":-1.0,"liquidation_cost":0.0}},
+  "sequence":[{"t":"00:01:00Z","event":"realized","amount":10.0},{"t":"00:02:00Z","event":"fees","amount":-2.0},{"t":"00:03:00Z","event":"funding","amount":-1.0},{"t":"00:05:00Z","event":"mark","unrealized":3.0}],
+  "assumptions":["All event IDs are unique and applied once."],
+  "expected_orders":[],"expected_fills":[],
+  "expected_ledger":[{"event":"RECONCILIATION","cash_balance":1007.0,"unrealized_pnl":3.0,"equity":1010.0}],
+  "expected_position":{"quantity":"unchanged_by_summary","unrealized_pnl":3.0},"expected_equity":1010.0,
+  "manual_calculation":["cash=1000+10-2-1=1007","equity=1007+3=1010"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Independent equity accumulator diverges from ledger."
+}

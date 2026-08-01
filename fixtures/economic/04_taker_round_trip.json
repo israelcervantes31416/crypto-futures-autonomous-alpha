@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"04_taker_round_trip","purpose":"Taker round trip crosses half-spread and pays taker fee on each executed side.",
+  "inputs":{"initial_equity":1000.0,"quantity":1.0,"reference_price":100.0,"half_spread_rate":0.0005,"taker_fee_rate":0.0005},
+  "sequence":[{"t":"00:00:01Z","event":"taker BUY"},{"t":"00:05:01Z","event":"taker SELL"}],
+  "assumptions":["No slippage, impact or funding."],
+  "expected_orders":[{"side":"BUY","type":"MARKET","quantity":1.0},{"side":"SELL","type":"MARKET","quantity":1.0,"reduce_only":true}],
+  "expected_fills":[{"side":"BUY","price":100.05,"fee":0.050025,"liquidity_role":"TAKER"},{"side":"SELL","price":99.95,"fee":0.049975,"liquidity_role":"TAKER"}],
+  "expected_ledger":[{"event":"ROUND_TRIP","realized_pnl":-0.1,"fees_total":0.1,"spread_cost":0.1}],
+  "expected_position":{"quantity":0.0,"average_entry":null},"expected_equity":999.8,
+  "manual_calculation":["price PnL = 99.95 - 100.05 = -0.1","fees = 0.1","equity = 999.8"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Taker fee omission or maker/taker confusion."
+}

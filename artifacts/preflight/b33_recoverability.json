@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "mission": "FOUNDATION-00",
+  "generated_at_utc": "2026-08-01T15:50:43Z",
+  "primary_agent": "CODEX",
+  "independent_cross_agent_reproduction": "PENDING",
+  "legacy_export_root": "C:\\Users\\israe\\Desktop\\Trading\\artifacts\\legacy_final_export",
+  "legacy_commit_preserved": "7c66b88de4c749c29f87854b75386546d18411e3",
+  "development_source_commit_reconstructed": "5450cd56790ca3bd5b69620c96c9d3815fc52c4e",
+  "candidate_count_expected": 12,
+  "candidate_count_found": 12,
+  "candidates": [
+    {
+      "candidate_id": "B33-01",
+      "ordinal": 1,
+      "family": "C_FUNDING_CROWDING",
+      "identity": "C_FUNDING_CROWDING|4h|s+1|h864|f1|tp0.0|st|m0.0|o0.0|trfunding_sum_3d:0.001:-1|fl:0.0|cnone:0.0|funone:0.0|u0.1",
+      "candidate_sha256": "b3c8e1c1463df0afb33154288d7dee9fadae2d99f16f795504b291b8f1643e4a",
+      "file_sha256": "2c50c72636aa0d32dd61ff8d3296ae6f1226fbc80a489b91a16a6540a5eb9f20",
+      "parameters": {"lookback":"4h","side":1,"max_hold_bars":864,"exit_on_state_flip":true,"catastrophic_stop_fraction":0.12,"take_profit_sigma":0.0,"unit_fraction":0.1,"allow_add":false,"max_units":1,"trigger_feature":"funding_sum_3d","trigger_threshold":0.001,"trigger_direction":-1},
+      "dependencies": [
+        {"candidate_id":"B33-01","element":"frozen_candidate_file","location":"B33_FROZEN_BUNDLE/candidates/candidate_01_c_funding_crowding.json","status":"AVAILABLE","evidence":"File, byte length and SHA-256 match bundle checksum; identity appears in both DEVELOPMENT and SELECTION finalist lists.","checksum_expected":"2c50c72636aa0d32dd61ff8d3296ae6f1226fbc80a489b91a16a6540a5eb9f20","checksum_observed":"2c50c72636aa0d32dd61ff8d3296ae6f1226fbc80a489b91a16a6540a5eb9f20","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Freezes family and parameters.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Consume read-only."},
+        {"candidate_id":"B33-01","element":"derived_candidate_hash","location":"candidate JSON identity,family,parameters","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Canonical hash recomputed and matched.","checksum_expected":"b3c8e1c1463df0afb33154288d7dee9fadae2d99f16f795504b291b8f1643e4a","checksum_observed":"b3c8e1c1463df0afb33154288d7dee9fadae2d99f16f795504b291b8f1643e4a","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Binds candidate identity.","reconstruction_allowed":true,"reconstruction_method":"SHA-256 over canonical ASCII JSON {identity,family,parameters}, sort_keys=true, separators=(',',':').","recommended_action":"Recompute before every replay."},
+        {"candidate_id":"B33-01","element":"source_native_candidate_hash","location":"development_result.json finalist row","status":"MISSING","evidence":"Legacy source_candidate_hash is null.","checksum_expected":null,"checksum_observed":null,"ambiguity":"No native candidate hash was emitted.","materiality":"NON_MATERIAL","economic_impact":"No identity change because exact row and deterministic derived hash match three frozen authorities.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Retain null; never claim it was native."}
+      ]
+    },
+    {
+      "candidate_id": "B33-02",
+      "ordinal": 2,
+      "family": "C_FUNDING_CROWDING",
+      "identity": "C_FUNDING_CROWDING|4h|s+1|h864|f0|tp0.0|st|m0.0|o0.0|trfunding_sum_3d:0.001:-1|fl:0.0|cnone:0.0|funone:0.0|u0.1",
+      "candidate_sha256": "46f570ea42e0d5d7a0a91f04db5cd372bc3913e2363a8d3b85ebd7be69e190cd",
+      "file_sha256": "45bdf0538ef3dd8d2c424586da3ca5b3875688499a4c798d73874074bbef7eec",
+      "parameters": {"lookback":"4h","side":1,"max_hold_bars":864,"exit_on_state_flip":false,"catastrophic_stop_fraction":0.12,"take_profit_sigma":0.0,"unit_fraction":0.1,"allow_add":false,"max_units":1,"trigger_feature":"funding_sum_3d","trigger_threshold":0.001,"trigger_direction":-1},
+      "dependencies": [
+        {"candidate_id":"B33-02","element":"frozen_candidate_file","location":"B33_FROZEN_BUNDLE/candidates/candidate_02_c_funding_crowding.json","status":"AVAILABLE","evidence":"File, bytes and SHA-256 match; identity occurs in both frozen finalist lists.","checksum_expected":"45bdf0538ef3dd8d2c424586da3ca5b3875688499a4c798d73874074bbef7eec","checksum_observed":"45bdf0538ef3dd8d2c424586da3ca5b3875688499a4c798d73874074bbef7eec","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Freezes family and parameters.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Consume read-only."},
+        {"candidate_id":"B33-02","element":"derived_candidate_hash","location":"candidate JSON identity,family,parameters","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Canonical hash recomputed and matched.","checksum_expected":"46f570ea42e0d5d7a0a91f04db5cd372bc3913e2363a8d3b85ebd7be69e190cd","checksum_observed":"46f570ea42e0d5d7a0a91f04db5cd372bc3913e2363a8d3b85ebd7be69e190cd","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Binds candidate identity.","reconstruction_allowed":true,"reconstruction_method":"Canonical candidate hash algorithm v1.","recommended_action":"Recompute before replay."},
+        {"candidate_id":"B33-02","element":"source_native_candidate_hash","location":"development_result.json finalist row","status":"MISSING","evidence":"Legacy source_candidate_hash is null.","checksum_expected":null,"checksum_observed":null,"ambiguity":"No native hash emitted.","materiality":"NON_MATERIAL","economic_impact":"Derived identity is exact and verified.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Retain null."}
+      ]
+    },
+    {
+      "candidate_id": "B33-03",
+      "ordinal": 3,
+      "family": "C_FUNDING_CROWDING",
+      "identity": "C_FUNDING_CROWDING|4h|s+1|h2016|f1|tp0.0|st|m0.0|o0.0|trfunding_sum_3d:0.001:-1|fl:0.0|cnone:0.0|funone:0.0|u0.1",
+      "candidate_sha256": "1d16f1e8d36d24bf52b2cf49017ca469843411e6ef446a67950e173de1792965",
+      "file_sha256": "239a4d085092b116772f6c26886c1db0b76464db1f627622afffa3388837f47e",
+      "parameters": {"lookback":"4h","side":1,"max_hold_bars":2016,"exit_on_state_flip":true,"catastrophic_stop_fraction":0.12,"take_profit_sigma":0.0,"unit_fraction":0.1,"allow_add":false,"max_units":1,"trigger_feature":"funding_sum_3d","trigger_threshold":0.001,"trigger_direction":-1},
+      "dependencies": [
+        {"candidate_id":"B33-03","element":"frozen_candidate_file","location":"B33_FROZEN_BUNDLE/candidates/candidate_03_c_funding_crowding.json","status":"AVAILABLE","evidence":"File and finalist identity verified.","checksum_expected":"239a4d085092b116772f6c26886c1db0b76464db1f627622afffa3388837f47e","checksum_observed":"239a4d085092b116772f6c26886c1db0b76464db1f627622afffa3388837f47e","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Freezes family and parameters.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Consume read-only."},
+        {"candidate_id":"B33-03","element":"derived_candidate_hash","location":"candidate JSON identity,family,parameters","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Canonical hash matched.","checksum_expected":"1d16f1e8d36d24bf52b2cf49017ca469843411e6ef446a67950e173de1792965","checksum_observed":"1d16f1e8d36d24bf52b2cf49017ca469843411e6ef446a67950e173de1792965","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Binds candidate identity.","reconstruction_allowed":true,"reconstruction_method":"Canonical candidate hash algorithm v1.","recommended_action":"Recompute before replay."},
+        {"candidate_id":"B33-03","element":"source_native_candidate_hash","location":"development_result.json finalist row","status":"MISSING","evidence":"Null in legacy source.","checksum_expected":null,"checksum_observed":null,"ambiguity":"No native hash emitted.","materiality":"NON_MATERIAL","economic_impact":"Derived identity is exact.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Retain null."}
+      ]
+    },
+    {
+      "candidate_id": "B33-04",
+      "ordinal": 4,
+      "family": "C_FUNDING_CROWDING",
+      "identity": "C_FUNDING_CROWDING|4h|s+1|h2016|f0|tp0.0|st|m0.0|o0.0|trfunding_sum_3d:0.001:-1|fl:0.0|cnone:0.0|funone:0.0|u0.1",
+      "candidate_sha256": "be5c87f773ef686bab3d96978e5e57824c7b9f45a2213764458cab74d27f34e2",
+      "file_sha256": "df010879210ede65239dc5bf28c65b63b422e0b6bfdde0542896e05bf62fb469",
+      "parameters": {"lookback":"4h","side":1,"max_hold_bars":2016,"exit_on_state_flip":false,"catastrophic_stop_fraction":0.12,"take_profit_sigma":0.0,"unit_fraction":0.1,"allow_add":false,"max_units":1,"trigger_feature":"funding_sum_3d","trigger_threshold":0.001,"trigger_direction":-1},
+      "dependencies": [
+        {"candidate_id":"B33-04","element":"frozen_candidate_file","location":"B33_FROZEN_BUNDLE/candidates/candidate_04_c_funding_crowding.json","status":"AVAILABLE","evidence":"File and finalist identity verified.","checksum_expected":"df010879210ede65239dc5bf28c65b63b422e0b6bfdde0542896e05bf62fb469","checksum_observed":"df010879210ede65239dc5bf28c65b63b422e0b6bfdde0542896e05bf62fb469","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Freezes family and parameters.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Consume read-only."},
+        {"candidate_id":"B33-04","element":"derived_candidate_hash","location":"candidate JSON identity,family,parameters","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Canonical hash matched.","checksum_expected":"be5c87f773ef686bab3d96978e5e57824c7b9f45a2213764458cab74d27f34e2","checksum_observed":"be5c87f773ef686bab3d96978e5e57824c7b9f45a2213764458cab74d27f34e2","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Binds identity.","reconstruction_allowed":true,"reconstruction_method":"Canonical candidate hash algorithm v1.","recommended_action":"Recompute before replay."},
+        {"candidate_id":"B33-04","element":"source_native_candidate_hash","location":"development_result.json finalist row","status":"MISSING","evidence":"Null in legacy source.","checksum_expected":null,"checksum_observed":null,"ambiguity":"No native hash.","materiality":"NON_MATERIAL","economic_impact":"No identity loss.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Retain null."}
+      ]
+    },
+    {
+      "candidate_id": "B33-05",
+      "ordinal": 5,
+      "family": "C_FUNDING_CROWDING",
+      "identity": "C_FUNDING_CROWDING|4h|s+1|h2016|f0|tp0.0|st|m0.0|o0.0|trfunding_sum_3d:0.00075:-1|fl:0.0|cnone:0.0|funone:0.0|u0.1",
+      "candidate_sha256": "4da9fff54777690bbe34f56d735b61d849988deb168cdb285863771abe7e2649",
+      "file_sha256": "db1acf6dc61f8991aebdaf7d2fc1b588dada8bbb2653514d1b5244a1182a449e",
+      "parameters": {"lookback":"4h","side":1,"max_hold_bars":2016,"exit_on_state_flip":false,"catastrophic_stop_fraction":0.12,"take_profit_sigma":0.0,"unit_fraction":0.1,"allow_add":false,"max_units":1,"trigger_feature":"funding_sum_3d","trigger_threshold":0.00075,"trigger_direction":-1},
+      "dependencies": [
+        {"candidate_id":"B33-05","element":"frozen_candidate_file","location":"B33_FROZEN_BUNDLE/candidates/candidate_05_c_funding_crowding.json","status":"AVAILABLE","evidence":"File and finalist identity verified.","checksum_expected":"db1acf6dc61f8991aebdaf7d2fc1b588dada8bbb2653514d1b5244a1182a449e","checksum_observed":"db1acf6dc61f8991aebdaf7d2fc1b588dada8bbb2653514d1b5244a1182a449e","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Freezes parameters.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Consume read-only."},
+        {"candidate_id":"B33-05","element":"derived_candidate_hash","location":"candidate JSON identity,family,parameters","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Canonical hash matched.","checksum_expected":"4da9fff54777690bbe34f56d735b61d849988deb168cdb285863771abe7e2649","checksum_observed":"4da9fff54777690bbe34f56d735b61d849988deb168cdb285863771abe7e2649","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Binds identity.","reconstruction_allowed":true,"reconstruction_method":"Canonical candidate hash algorithm v1.","recommended_action":"Recompute."},
+        {"candidate_id":"B33-05","element":"source_native_candidate_hash","location":"development_result.json finalist row","status":"MISSING","evidence":"Null in source.","checksum_expected":null,"checksum_observed":null,"ambiguity":"No native hash.","materiality":"NON_MATERIAL","economic_impact":"No identity loss.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Retain null."}
+      ]
+    },
+    {
+      "candidate_id": "B33-06",
+      "ordinal": 6,
+      "family": "C_FUNDING_CROWDING",
+      "identity": "C_FUNDING_CROWDING|4h|s+1|h864|f0|tp0.0|st|m0.0|o0.0|trfunding_sum_3d:0.00075:-1|fl:0.0|cnone:0.0|funone:0.0|u0.1",
+      "candidate_sha256": "1ad726a1d47dfa53320578abbed5c5368e4a6d60fe3156b533e9fab8dbeef39b",
+      "file_sha256": "817f73d9e21ca3d3fc658b744eb865f39004e0202d7dafbcd64f67a005ad6804",
+      "parameters": {"lookback":"4h","side":1,"max_hold_bars":864,"exit_on_state_flip":false,"catastrophic_stop_fraction":0.12,"take_profit_sigma":0.0,"unit_fraction":0.1,"allow_add":false,"max_units":1,"trigger_feature":"funding_sum_3d","trigger_threshold":0.00075,"trigger_direction":-1},
+      "dependencies": [
+        {"candidate_id":"B33-06","element":"frozen_candidate_file","location":"B33_FROZEN_BUNDLE/candidates/candidate_06_c_funding_crowding.json","status":"AVAILABLE","evidence":"File and finalist identity verified.","checksum_expected":"817f73d9e21ca3d3fc658b744eb865f39004e0202d7dafbcd64f67a005ad6804","checksum_observed":"817f73d9e21ca3d3fc658b744eb865f39004e0202d7dafbcd64f67a005ad6804","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Freezes parameters.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Consume read-only."},
+        {"candidate_id":"B33-06","element":"derived_candidate_hash","location":"candidate JSON identity,family,parameters","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Canonical hash matched.","checksum_expected":"1ad726a1d47dfa53320578abbed5c5368e4a6d60fe3156b533e9fab8dbeef39b","checksum_observed":"1ad726a1d47dfa53320578abbed5c5368e4a6d60fe3156b533e9fab8dbeef39b","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Binds identity.","reconstruction_allowed":true,"reconstruction_method":"Canonical candidate hash algorithm v1.","recommended_action":"Recompute."},
+        {"candidate_id":"B33-06","element":"source_native_candidate_hash","location":"development_result.json finalist row","status":"MISSING","evidence":"Null in source.","checksum_expected":null,"checksum_observed":null,"ambiguity":"No native hash.","materiality":"NON_MATERIAL","economic_impact":"No identity loss.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Retain null."}
+      ]
+    },
+    {
+      "candidate_id": "B33-07",
+      "ordinal": 7,
+      "family": "C_FUNDING_CROWDING",
+      "identity": "C_FUNDING_CROWDING|4h|s+1|h2016|f1|tp0.0|st|m0.0|o0.0|trfunding_sum_3d:0.00075:-1|fl:0.0|cnone:0.0|funone:0.0|u0.1",
+      "candidate_sha256": "7685ee1fdeedb0a60799b7b626b34c8e6566a3717795353ef45bdc418ca24ac6",
+      "file_sha256": "9b6ea9daf1d6a00c8049503304aabb85b441136c52e60b00a694b33b038bb079",
+      "parameters": {"lookback":"4h","side":1,"max_hold_bars":2016,"exit_on_state_flip":true,"catastrophic_stop_fraction":0.12,"take_profit_sigma":0.0,"unit_fraction":0.1,"allow_add":false,"max_units":1,"trigger_feature":"funding_sum_3d","trigger_threshold":0.00075,"trigger_direction":-1},
+      "dependencies": [
+        {"candidate_id":"B33-07","element":"frozen_candidate_file","location":"B33_FROZEN_BUNDLE/candidates/candidate_07_c_funding_crowding.json","status":"AVAILABLE","evidence":"File and finalist identity verified.","checksum_expected":"9b6ea9daf1d6a00c8049503304aabb85b441136c52e60b00a694b33b038bb079","checksum_observed":"9b6ea9daf1d6a00c8049503304aabb85b441136c52e60b00a694b33b038bb079","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Freezes parameters.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Consume read-only."},
+        {"candidate_id":"B33-07","element":"derived_candidate_hash","location":"candidate JSON identity,family,parameters","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Canonical hash matched.","checksum_expected":"7685ee1fdeedb0a60799b7b626b34c8e6566a3717795353ef45bdc418ca24ac6","checksum_observed":"7685ee1fdeedb0a60799b7b626b34c8e6566a3717795353ef45bdc418ca24ac6","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Binds identity.","reconstruction_allowed":true,"reconstruction_method":"Canonical candidate hash algorithm v1.","recommended_action":"Recompute."},
+        {"candidate_id":"B33-07","element":"source_native_candidate_hash","location":"development_result.json finalist row","status":"MISSING","evidence":"Null in source.","checksum_expected":null,"checksum_observed":null,"ambiguity":"No native hash.","materiality":"NON_MATERIAL","economic_impact":"No identity loss.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Retain null."}
+      ]
+    },
+    {
+      "candidate_id": "B33-08",
+      "ordinal": 8,
+      "family": "C_FUNDING_CROWDING",
+      "identity": "C_FUNDING_CROWDING|4h|s+1|h864|f1|tp0.0|st|m0.0|o0.0|trfunding_sum_3d:0.00075:-1|fl:0.0|cnone:0.0|funone:0.0|u0.1",
+      "candidate_sha256": "d4be6a9c540e350252c780e5b818906e36809a918eb8828143f4fffe21c15345",
+      "file_sha256": "aa9daaa21671ef9c57da86a2d88e9ef6dfdf90e82cb849b089cd9f66433d3655",
+      "parameters": {"lookback":"4h","side":1,"max_hold_bars":864,"exit_on_state_flip":true,"catastrophic_stop_fraction":0.12,"take_profit_sigma":0.0,"unit_fraction":0.1,"allow_add":false,"max_units":1,"trigger_feature":"funding_sum_3d","trigger_threshold":0.00075,"trigger_direction":-1},
+      "dependencies": [
+        {"candidate_id":"B33-08","element":"frozen_candidate_file","location":"B33_FROZEN_BUNDLE/candidates/candidate_08_c_funding_crowding.json","status":"AVAILABLE","evidence":"File and finalist identity verified.","checksum_expected":"aa9daaa21671ef9c57da86a2d88e9ef6dfdf90e82cb849b089cd9f66433d3655","checksum_observed":"aa9daaa21671ef9c57da86a2d88e9ef6dfdf90e82cb849b089cd9f66433d3655","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Freezes parameters.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Consume read-only."},
+        {"candidate_id":"B33-08","element":"derived_candidate_hash","location":"candidate JSON identity,family,parameters","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Canonical hash matched.","checksum_expected":"d4be6a9c540e350252c780e5b818906e36809a918eb8828143f4fffe21c15345","checksum_observed":"d4be6a9c540e350252c780e5b818906e36809a918eb8828143f4fffe21c15345","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Binds identity.","reconstruction_allowed":true,"reconstruction_method":"Canonical candidate hash algorithm v1.","recommended_action":"Recompute."},
+        {"candidate_id":"B33-08","element":"source_native_candidate_hash","location":"development_result.json finalist row","status":"MISSING","evidence":"Null in source.","checksum_expected":null,"checksum_observed":null,"ambiguity":"No native hash.","materiality":"NON_MATERIAL","economic_impact":"No identity loss.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Retain null."}
+      ]
+    },
+    {
+      "candidate_id": "B33-09",
+      "ordinal": 9,
+      "family": "B_POSITIONING",
+      "identity": "B_POSITIONING|12h|s+1|h864|f1|tp0.0|stNEW_LONGS|m3.0|o0.005|tr:0.0:1|fl:0.0|cnone:0.0|funone:0.0|u0.1",
+      "candidate_sha256": "d65a3c1d8c3cf6528cd3f4fd2930be910f878b24a5d659e636d713f750540bf7",
+      "file_sha256": "3325c3e316298dea4ded80cb8aac113bd043b303027d3c8208a17d9a3fb4bd36",
+      "parameters": {"lookback":"12h","side":1,"max_hold_bars":864,"exit_on_state_flip":true,"catastrophic_stop_fraction":0.12,"take_profit_sigma":0.0,"unit_fraction":0.1,"allow_add":false,"max_units":1,"entry_state":"NEW_LONGS","move_threshold_sigma":3.0,"d_oi_threshold":0.005},
+      "dependencies": [
+        {"candidate_id":"B33-09","element":"frozen_candidate_file","location":"B33_FROZEN_BUNDLE/candidates/candidate_09_b_positioning.json","status":"AVAILABLE","evidence":"File and finalist identity verified.","checksum_expected":"3325c3e316298dea4ded80cb8aac113bd043b303027d3c8208a17d9a3fb4bd36","checksum_observed":"3325c3e316298dea4ded80cb8aac113bd043b303027d3c8208a17d9a3fb4bd36","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Freezes positioning policy.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Consume read-only."},
+        {"candidate_id":"B33-09","element":"derived_candidate_hash","location":"candidate JSON identity,family,parameters","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Canonical hash matched.","checksum_expected":"d65a3c1d8c3cf6528cd3f4fd2930be910f878b24a5d659e636d713f750540bf7","checksum_observed":"d65a3c1d8c3cf6528cd3f4fd2930be910f878b24a5d659e636d713f750540bf7","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Binds identity.","reconstruction_allowed":true,"reconstruction_method":"Canonical candidate hash algorithm v1.","recommended_action":"Recompute."},
+        {"candidate_id":"B33-09","element":"source_native_candidate_hash","location":"development_result.json finalist row","status":"MISSING","evidence":"Null in source.","checksum_expected":null,"checksum_observed":null,"ambiguity":"No native hash.","materiality":"NON_MATERIAL","economic_impact":"No identity loss.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Retain null."}
+      ]
+    },
+    {
+      "candidate_id": "B33-10",
+      "ordinal": 10,
+      "family": "B_POSITIONING",
+      "identity": "B_POSITIONING|12h|s+1|h864|f0|tp0.0|stNEW_LONGS|m3.0|o0.005|tr:0.0:1|fl:0.0|cnone:0.0|funone:0.0|u0.1",
+      "candidate_sha256": "cb9e41a559368ea172d1f65896b3d3989600031178345bd28f6acd6d82beca30",
+      "file_sha256": "80849067d731a550185dca9e6fb481c6b7263386c154193cde1a3a8e654647a9",
+      "parameters": {"lookback":"12h","side":1,"max_hold_bars":864,"exit_on_state_flip":false,"catastrophic_stop_fraction":0.12,"take_profit_sigma":0.0,"unit_fraction":0.1,"allow_add":false,"max_units":1,"entry_state":"NEW_LONGS","move_threshold_sigma":3.0,"d_oi_threshold":0.005},
+      "dependencies": [
+        {"candidate_id":"B33-10","element":"frozen_candidate_file","location":"B33_FROZEN_BUNDLE/candidates/candidate_10_b_positioning.json","status":"AVAILABLE","evidence":"File and finalist identity verified.","checksum_expected":"80849067d731a550185dca9e6fb481c6b7263386c154193cde1a3a8e654647a9","checksum_observed":"80849067d731a550185dca9e6fb481c6b7263386c154193cde1a3a8e654647a9","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Freezes positioning policy.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Consume read-only."},
+        {"candidate_id":"B33-10","element":"derived_candidate_hash","location":"candidate JSON identity,family,parameters","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Canonical hash matched.","checksum_expected":"cb9e41a559368ea172d1f65896b3d3989600031178345bd28f6acd6d82beca30","checksum_observed":"cb9e41a559368ea172d1f65896b3d3989600031178345bd28f6acd6d82beca30","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Binds identity.","reconstruction_allowed":true,"reconstruction_method":"Canonical candidate hash algorithm v1.","recommended_action":"Recompute."},
+        {"candidate_id":"B33-10","element":"source_native_candidate_hash","location":"development_result.json finalist row","status":"MISSING","evidence":"Null in source.","checksum_expected":null,"checksum_observed":null,"ambiguity":"No native hash.","materiality":"NON_MATERIAL","economic_impact":"No identity loss.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Retain null."}
+      ]
+    },
+    {
+      "candidate_id": "B33-11",
+      "ordinal": 11,
+      "family": "C_FUNDING_CROWDING",
+      "identity": "C_FUNDING_CROWDING|4h|s+1|h2016|f1|tp0.0|st|m0.0|o0.0|trfunding_sum_3d:0.0015:-1|fl:0.0|cnone:0.0|funone:0.0|u0.1",
+      "candidate_sha256": "3561e2f1adaab71708c496b26b668bed47bb85ac78610669174f9d2bfafcb3fd",
+      "file_sha256": "111c8e0014f59819b6bac71840a5e22395d928b2316977fc6407dd521e908556",
+      "parameters": {"lookback":"4h","side":1,"max_hold_bars":2016,"exit_on_state_flip":true,"catastrophic_stop_fraction":0.12,"take_profit_sigma":0.0,"unit_fraction":0.1,"allow_add":false,"max_units":1,"trigger_feature":"funding_sum_3d","trigger_threshold":0.0015,"trigger_direction":-1},
+      "dependencies": [
+        {"candidate_id":"B33-11","element":"frozen_candidate_file","location":"B33_FROZEN_BUNDLE/candidates/candidate_11_c_funding_crowding.json","status":"AVAILABLE","evidence":"File and finalist identity verified.","checksum_expected":"111c8e0014f59819b6bac71840a5e22395d928b2316977fc6407dd521e908556","checksum_observed":"111c8e0014f59819b6bac71840a5e22395d928b2316977fc6407dd521e908556","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Freezes parameters.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Consume read-only."},
+        {"candidate_id":"B33-11","element":"derived_candidate_hash","location":"candidate JSON identity,family,parameters","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Canonical hash matched.","checksum_expected":"3561e2f1adaab71708c496b26b668bed47bb85ac78610669174f9d2bfafcb3fd","checksum_observed":"3561e2f1adaab71708c496b26b668bed47bb85ac78610669174f9d2bfafcb3fd","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Binds identity.","reconstruction_allowed":true,"reconstruction_method":"Canonical candidate hash algorithm v1.","recommended_action":"Recompute."},
+        {"candidate_id":"B33-11","element":"source_native_candidate_hash","location":"development_result.json finalist row","status":"MISSING","evidence":"Null in source.","checksum_expected":null,"checksum_observed":null,"ambiguity":"No native hash.","materiality":"NON_MATERIAL","economic_impact":"No identity loss.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Retain null."}
+      ]
+    },
+    {
+      "candidate_id": "B33-12",
+      "ordinal": 12,
+      "family": "C_FUNDING_CROWDING",
+      "identity": "C_FUNDING_CROWDING|4h|s+1|h2016|f0|tp0.0|st|m0.0|o0.0|trfunding_sum_3d:0.0015:-1|fl:0.0|cnone:0.0|funone:0.0|u0.1",
+      "candidate_sha256": "4bfafdb1f84bee7e67ff92ef90fd81288037e9cf2e451cd5731fe84c8dd596f5",
+      "file_sha256": "316119f9eda98c01c41bae1656794419a45255431a253daa30a237ef26cd7f18",
+      "parameters": {"lookback":"4h","side":1,"max_hold_bars":2016,"exit_on_state_flip":false,"catastrophic_stop_fraction":0.12,"take_profit_sigma":0.0,"unit_fraction":0.1,"allow_add":false,"max_units":1,"trigger_feature":"funding_sum_3d","trigger_threshold":0.0015,"trigger_direction":-1},
+      "dependencies": [
+        {"candidate_id":"B33-12","element":"frozen_candidate_file","location":"B33_FROZEN_BUNDLE/candidates/candidate_12_c_funding_crowding.json","status":"AVAILABLE","evidence":"File and finalist identity verified.","checksum_expected":"316119f9eda98c01c41bae1656794419a45255431a253daa30a237ef26cd7f18","checksum_observed":"316119f9eda98c01c41bae1656794419a45255431a253daa30a237ef26cd7f18","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Freezes parameters.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Consume read-only."},
+        {"candidate_id":"B33-12","element":"derived_candidate_hash","location":"candidate JSON identity,family,parameters","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Canonical hash matched.","checksum_expected":"4bfafdb1f84bee7e67ff92ef90fd81288037e9cf2e451cd5731fe84c8dd596f5","checksum_observed":"4bfafdb1f84bee7e67ff92ef90fd81288037e9cf2e451cd5731fe84c8dd596f5","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Binds identity.","reconstruction_allowed":true,"reconstruction_method":"Canonical candidate hash algorithm v1.","recommended_action":"Recompute."},
+        {"candidate_id":"B33-12","element":"source_native_candidate_hash","location":"development_result.json finalist row","status":"MISSING","evidence":"Null in source.","checksum_expected":null,"checksum_observed":null,"ambiguity":"No native hash.","materiality":"NON_MATERIAL","economic_impact":"No identity loss.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Retain null."}
+      ]
+    }
+  ],
+  "global_dependencies": [
+    {"candidate_id":"ALL","element":"legacy_export_manifest","location":"LEGACY_MANIFEST.json","status":"AVAILABLE","evidence":"Allowlisted file parsed; B33 count 12 and archived state confirmed.","checksum_expected":null,"checksum_observed":null,"ambiguity":null,"materiality":"MATERIAL","economic_impact":"Defines reuse boundary and scientific status.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Keep external and read-only."},
+    {"candidate_id":"ALL","element":"frozen_bundle_manifest","location":"B33_FROZEN_BUNDLE/manifest.json","status":"AVAILABLE","evidence":"Manifest lists exactly 12 unique paths and frozen commit.","checksum_expected":null,"checksum_observed":null,"ambiguity":null,"materiality":"MATERIAL","economic_impact":"Defines candidate allowlist.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Reject paths outside allowlist."},
+    {"candidate_id":"ALL","element":"configuration","location":"B33_FROZEN_BUNDLE/configs/b33_flow_positioning_v1.json","status":"AVAILABLE","evidence":"Bytes and SHA-256 match.","checksum_expected":"06f9508891b8c4bb376142be00d509e83e973860f721ca6f703b439d7ffddd2b","checksum_observed":"06f9508891b8c4bb376142be00d509e83e973860f721ca6f703b439d7ffddd2b","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Freezes universe, splits, costs, seed and risk.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Use unchanged."},
+    {"candidate_id":"ALL","element":"source_provenance","location":"git:7c66b88de4c749c29f87854b75386546d18411e3:b33flow/*.py","status":"AVAILABLE","evidence":"Combined source hash over 21 files recomputed from Git objects.","checksum_expected":"d648cb39844575e70268dd85fe00e2097b3be73894584edbcc61243503057e5e","checksum_observed":"d648cb39844575e70268dd85fe00e2097b3be73894584edbcc61243503057e5e","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Anchors focal reconstruction without copying replay.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Use only named feature/policy definitions."},
+    {"candidate_id":"ALL","element":"development_source_mapping","location":"legacy Git index/history","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Source hash eb637... deterministically maps to commit 5450cd5...; diff to selection changes no feature, signal, screen, replay, cost or config file.","checksum_expected":"eb637f6d17656d402cf1ad080a7cf962d348bf7eec4306ba2f0effebc6255788","checksum_observed":"eb637f6d17656d402cf1ad080a7cf962d348bf7eec4306ba2f0effebc6255788","ambiguity":"DEVELOPMENT and SELECTION reported different source hashes.","materiality":"MATERIAL","economic_impact":"Could have changed identity; focal diff proves it did not.","reconstruction_allowed":true,"reconstruction_method":"Recompute deterministic source hash for commits touching b33flow until exact match, then diff named economic files.","recommended_action":"Preserve both commits and diff evidence."},
+    {"candidate_id":"ALL","element":"dataset_gate","location":"C:\\Users\\israe\\TradingData\\crypto-futures-quant-lab-data\\track_b\\b33\\data_gate.json","status":"AVAILABLE","evidence":"File exists, reports PASS, credentials/orders false, and checksum matches.","checksum_expected":"f3b9cca9e57d7845523d6d1dc82630e5b4c6bee18f5844a9c0a799eeea745a3d","checksum_observed":"f3b9cca9e57d7845523d6d1dc82630e5b4c6bee18f5844a9c0a799eeea745a3d","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Defines causal availability and missing microstructure.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Enforce availability_at."},
+    {"candidate_id":"ALL","element":"symbol_panels","location":"C:\\Users\\israe\\TradingData\\crypto-futures-quant-lab-data\\track_b\\b33\\panel\\*_5m.npz","status":"AVAILABLE","evidence":"All ten files exist and all ten SHA-256 values match DATA_POINTERS and panel report. Values in CONFIRMATION were not inspected.","checksum_expected":"10 symbol-specific hashes in DATA_CATALOG.json","checksum_observed":"all 10 matched","ambiguity":"Positioning ratios have partial coverage.","materiality":"MATERIAL","economic_impact":"Missing values affect signals; must remain missing, never imputed.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Use split-scoped reader; keep outside Git."},
+    {"candidate_id":"ALL","element":"features_and_transforms","location":"git:7c66b88...:b33flow/features.py","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Focal definitions recover lag, rolling windows, funding sum, rv, returns, d_oi and states; unchanged since DEVELOPMENT source.","checksum_expected":"d648cb39844575e70268dd85fe00e2097b3be73894584edbcc61243503057e5e","checksum_observed":"d648cb39844575e70268dd85fe00e2097b3be73894584edbcc61243503057e5e","ambiguity":null,"materiality":"MATERIAL","economic_impact":"Determines signal timestamps and values.","reconstruction_allowed":true,"reconstruction_method":"Implement formulas in EXPERIMENT_PROTOCOL.md independently and hash outputs.","recommended_action":"Do not consult replay code."},
+    {"candidate_id":"ALL","element":"labels","location":"candidate/config contract","status":"AVAILABLE","evidence":"Candidates are deterministic rules; no trained label or model artifact applies.","checksum_expected":null,"checksum_observed":null,"ambiguity":null,"materiality":"NON_MATERIAL","economic_impact":"No label dependency exists.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Keep explicit null/no-label state."},
+    {"candidate_id":"ALL","element":"entry_exit_policy","location":"candidate parameters + git:7c66b88...:features.py,engine.py,screen.py + EXPERIMENT_PROTOCOL.md","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Signals and screening exits are exact; literal exit-to-flat resolves replay's contradictory reverse branch without looking at profitability.","checksum_expected":"d648cb39844575e70268dd85fe00e2097b3be73894584edbcc61243503057e5e","checksum_observed":"d648cb39844575e70268dd85fe00e2097b3be73894584edbcc61243503057e5e","ambiguity":"Legacy exact replay could reverse when exit_on_state_flip=true while screen and field identity meant exit.","materiality":"MATERIAL","economic_impact":"Can change side, holding and PnL.","reconstruction_allowed":true,"reconstruction_method":"CLOSE_TO_FLAT on enabled flip; otherwise close when active state ends; never infer a SHORT for side=+1.","recommended_action":"Fixture before data replay."},
+    {"candidate_id":"ALL","element":"execution_costs","location":"config execution scenarios + git:7c66b88...:b33flow/costs.py","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Fee/spread/slippage/latency values available; coefficient 1.0, 10*sqrt(participation) bps and 2% cap recovered from unchanged source.","checksum_expected":"06f9508891b8c4bb376142be00d509e83e973860f721ca6f703b439d7ffddd2b","checksum_observed":"06f9508891b8c4bb376142be00d509e83e973860f721ca6f703b439d7ffddd2b","ambiguity":"Legacy ledger may double count price costs and used fill-bar volume not yet known.","materiality":"MATERIAL","economic_impact":"Changes fill, costs, capacity and PnL.","reconstruction_allowed":true,"reconstruction_method":"Apply price components once; fee separately; use last causally closed bar volume.","recommended_action":"Require flat-market and impact fixtures."},
+    {"candidate_id":"ALL","element":"funding_events","location":"external symbol panels + exact funding arrays","status":"AVAILABLE","evidence":"Panel checksums match and data gate defines settlement timestamps.","checksum_expected":"10 symbol panel hashes","checksum_observed":"all matched","ambiguity":"Legacy event priority was unspecified.","materiality":"MATERIAL","economic_impact":"Changes cashflow and entry/exit eligibility.","reconstruction_allowed":true,"reconstruction_method":"Funding first on preevent position; cashflow=-q*mark*rate.","recommended_action":"Require four funding fixtures."},
+    {"candidate_id":"ALL","element":"forced_close_and_split_boundary","location":"config split ranges + EXPERIMENT_PROTOCOL.md","status":"RECONSTRUCTIBLE_WITHOUT_RETUNING","evidence":"Split bounds exact; normative close scheduling prevents cross-split data access.","checksum_expected":"06f9508891b8c4bb376142be00d509e83e973860f721ca6f703b439d7ffddd2b","checksum_observed":"06f9508891b8c4bb376142be00d509e83e973860f721ca6f703b439d7ffddd2b","ambiguity":"Legacy forced close semantics were defective.","materiality":"MATERIAL","economic_impact":"Can change holding, fill and PnL or contaminate splits.","reconstruction_allowed":true,"reconstruction_method":"Pre-schedule reduce-only close to last eligible in-split open and reject late entries.","recommended_action":"Require split fixtures."},
+    {"candidate_id":"ALL","element":"historical_candidate_artifacts","location":"development_result.json, development_exact_replay.json, selection_result.json","status":"AVAILABLE","evidence":"All three checksums match; finalist identities match; CONFIRMATION file was not opened or required.","checksum_expected":"5b372d584e4c6013a5f1cceb4e3e47958ea11c298d799cb8fb9109850a5427b6;10ee0b43a608a461a45ec7cea51bbb89d525a566036b12ec79ef119a6314a373;318af3213419b723932bcfbf95837fd3da61def5527fb85d0097e8b15c1e62aa","checksum_observed":"all matched","ambiguity":"Economic outputs come from defective replay.","materiality":"NON_MATERIAL","economic_impact":"May not be used as profitability, rank or fill evidence.","reconstruction_allowed":false,"reconstruction_method":null,"recommended_action":"Use identity/provenance only."}
+  ],
+  "dependency_status_summary": {
+    "AVAILABLE": 21,
+    "RECONSTRUCTIBLE_WITHOUT_RETUNING": 17,
+    "MISSING": 12,
+    "AMBIGUOUS": 0,
+    "material_dependencies": 36,
+    "unresolved_material_dependencies": 0,
+    "note": "All MISSING elements are absent native source hashes with NON_MATERIAL classification; deterministic derived hashes matched."
+  },
+  "material_ambiguities": [
+    {"element":"exit_on_state_flip","status":"RESOLVED","materiality":"MATERIAL","could_alter":["side","exit","holding","PnL","candidate_identity"],"resolution":"CLOSE_TO_FLAT; never reverse. Literal parameter, declared side and screening behavior outrank defective replay.","results_consulted":false},
+    {"element":"latency_and_same_timestamp_order","status":"RESOLVED","materiality":"MATERIAL","could_alter":["timestamp","entry","exit","fill","PnL"],"resolution":"Total event order plus L-th posterior bar eligibility; no same-event fill.","results_consulted":false},
+    {"element":"spread_slippage_impact_accounting","status":"RESOLVED","materiality":"MATERIAL","could_alter":["fill","fee","PnL"],"resolution":"Components modify fill price once and remain non-cash attribution fields; fees are separate.","results_consulted":false},
+    {"element":"liquidity_input_for_impact","status":"RESOLVED","materiality":"MATERIAL","could_alter":["fill","notional","impact","capacity","PnL"],"resolution":"Use last fully closed bar quote volume, not future fill-bar volume.","results_consulted":false},
+    {"element":"funding_priority","status":"RESOLVED","materiality":"MATERIAL","could_alter":["funding","entry","exit","PnL"],"resolution":"Settlement applies first to preevent position; fills at that timestamp occur afterward.","results_consulted":false},
+    {"element":"forced_close","status":"RESOLVED","materiality":"MATERIAL","could_alter":["exit","holding","fill","PnL","eligibility"],"resolution":"Schedule close early enough for last in-split open; block orders that cannot close inside split.","results_consulted":false}
+  ],
+  "allowed_reconstructions": [
+    {"element":"candidate_hashes","inputs":"exact frozen identity, family and parameters","algorithm":"canonical ASCII JSON plus SHA-256","result":"12/12 match bundle","retuning":false},
+    {"element":"development_source_commit","inputs":"Git index and source hash eb637...","algorithm":"same deterministic b33flow source_hash over historical commits","result":"5450cd56790ca3bd5b69620c96c9d3815fc52c4e","retuning":false},
+    {"element":"signals_and_transforms","inputs":"frozen parameters, config, data gate, focal feature/engine definitions unchanged across source versions","algorithm":"independent implementation of normative formulas","result":"specified; implementation pending","retuning":false},
+    {"element":"corrected_execution_and_accounting","inputs":"frozen cost values plus economic invariants and fixtures","algorithm":"normative causal ledger specification, not legacy replay","result":"specified; implementation pending","retuning":false}
+  ],
+  "checksum_verification": {
+    "bundle_files_checked": 13,
+    "bundle_files_matched": 13,
+    "external_authorities_checked": 7,
+    "external_authorities_matched": 7,
+    "symbol_panels_checked": 10,
+    "symbol_panels_matched": 10,
+    "candidate_hashes_recomputed": 12,
+    "candidate_hashes_matched": 12,
+    "source_hashes_matched": 2,
+    "mismatches": []
+  },
+  "out_of_scope_missing": [
+    {"element":"new_corrected_replay","status":"MISSING","reason":"Future implementation output; explicitly outside FOUNDATION-00, not a missing frozen candidate dependency."},
+    {"element":"independent_second_engine","status":"MISSING","reason":"Pending future independent implementation; no cross-agent verification claimed."}
+  ],
+  "foundation_preflight_status": "PASS",
+  "blocking_reasons": []
+}

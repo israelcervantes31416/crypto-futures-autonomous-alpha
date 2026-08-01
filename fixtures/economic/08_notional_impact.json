@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"08_notional_impact","purpose":"Impact rises with executed reference notional and causal participation.",
+  "inputs":{"initial_equity":1000.0,"quantity":10.0,"reference_price":100.0,"known_prior_quote_volume":100000.0,"impact_coefficient":1.0},
+  "sequence":[{"t":"00:00:01Z","event":"BUY eligible using prior closed volume"},{"t":"00:00:02Z","event":"mark","mark":100.0}],
+  "assumptions":["No fee, spread or slippage.","Participation uses 1000/100000, not fill-bar future volume."],
+  "expected_orders":[{"side":"BUY","quantity":10.0}],
+  "expected_fills":[{"side":"BUY","quantity":10.0,"reference_price":100.0,"participation":0.01,"impact_bps":1.0,"price":100.01,"impact_cost":0.1}],
+  "expected_ledger":[{"event":"ENTRY_FILL","position_quantity":10.0,"average_entry":100.01},{"event":"MARK","unrealized_pnl":-0.1}],
+  "expected_position":{"quantity":10.0,"average_entry":100.01},"expected_equity":999.9,
+  "manual_calculation":["impact bps = 10*sqrt(0.01)=1","fill = 100*(1+0.0001)=100.01","unrealized = 10*(100-100.01)=-0.1"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Impact independent of notional or use of future volume."
+}

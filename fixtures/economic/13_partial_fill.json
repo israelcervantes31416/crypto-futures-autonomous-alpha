@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"13_partial_fill","purpose":"A fill applies only the available executed quantity and leaves a remainder.",
+  "inputs":{"initial_equity":1000.0,"order_quantity":10.0,"available_quantity":4.0,"price":100.0,"fee_rate":0.0},
+  "sequence":[{"t":"00:00:00Z","event":"submit BUY 10"},{"t":"00:01:00Z","event":"eligible liquidity 4"}],
+  "assumptions":["Remainder stays open."],
+  "expected_orders":[{"side":"BUY","quantity":10.0,"filled_quantity":4.0,"remaining_quantity":6.0,"status":"PARTIALLY_FILLED"}],
+  "expected_fills":[{"side":"BUY","quantity":4.0,"price":100.0,"executed_notional":400.0}],
+  "expected_ledger":[{"event":"PARTIAL_FILL","quantity":4.0,"position_quantity":4.0,"average_entry":100.0}],
+  "expected_position":{"quantity":4.0,"average_entry":100.0},"expected_equity":1000.0,
+  "manual_calculation":["position delta = 4, not requested 10","remainder = 10-4 = 6"],
+  "tolerance":{"absolute_usdt":0.0,"relative":0.0},"defect_detected":"Booked requested rather than executed quantity."
+}

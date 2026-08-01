@@ -1,0 +1,11 @@
+{
+  "schema_version":"1.0","fixture_id":"29_portfolio_reconciliation","purpose":"Portfolio equity reconciles realized, unrealized, fee and funding across instruments.",
+  "inputs":{"initial_equity":1000.0,"realized_pnl":5.0,"unrealized_by_instrument":{"BTC-PERP":0.0,"ETH-PERP":-2.0},"fees":1.0,"funding":0.5},
+  "sequence":[{"t":"00:01:00Z","event":"BTC realized","amount":5.0},{"t":"00:02:00Z","event":"fee","amount":-1.0},{"t":"00:03:00Z","event":"funding","amount":0.5},{"t":"00:05:00Z","event":"ETH mark","unrealized":-2.0}],
+  "assumptions":["No liquidation cost."],
+  "expected_orders":[],"expected_fills":[],
+  "expected_ledger":[{"event":"REALIZED","realized_pnl":5.0},{"event":"FEE","fee":1.0},{"event":"FUNDING","funding":0.5},{"event":"MARK","unrealized_pnl":-2.0},{"event":"PORTFOLIO_RECONCILIATION","cash_balance":1004.5,"equity":1002.5}],
+  "expected_position":{"aggregate_open_positions":1},"expected_equity":1002.5,
+  "manual_calculation":["cash=1000+5-1+0.5=1004.5","equity=1004.5-2=1002.5"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Portfolio ledger fails to reconcile components."
+}

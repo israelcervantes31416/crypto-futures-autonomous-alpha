@@ -1,0 +1,11 @@
+{
+  "schema_version":"1.0","fixture_id":"16_funding_after_open","purpose":"Funding settled after opening applies to the held preevent position.",
+  "inputs":{"initial_equity":1000.0,"position_quantity":1.0,"average_entry":100.0,"mark":100.0,"funding_rate":0.001},
+  "sequence":[{"t":"00:00:00Z","event":"existing LONG"},{"t":"08:00:00Z","event":"FUNDING_SETTLEMENT"}],
+  "assumptions":["Positive rate means LONG pays."],
+  "expected_orders":[],"expected_fills":[],
+  "expected_ledger":[{"event":"FUNDING","funding":-0.1,"position_quantity":1.0,"cash_balance":999.9}],
+  "expected_position":{"quantity":1.0,"average_entry":100.0},"expected_equity":999.9,
+  "manual_calculation":["funding = -1*100*0.001 = -0.1","equity = 999.9"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Funding omitted after open."
+}

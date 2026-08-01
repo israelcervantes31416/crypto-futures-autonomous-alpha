@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","fixture_id":"21_take_profit","purpose":"Take profit closes only after a qualifying executable event.",
+  "inputs":{"initial_equity":1000.0,"position_quantity":1.0,"average_entry":100.0,"take_profit_price":110.0,"first_executable_price":110.0},
+  "sequence":[{"t":"00:05:00Z","event":"take-profit trigger","price":110.0},{"t":"00:05:00Z#later","event":"SELL fill","price":110.0}],
+  "assumptions":["No costs."],
+  "expected_orders":[{"side":"SELL","quantity":1.0,"reduce_only":true,"reason":"TAKE_PROFIT"}],
+  "expected_fills":[{"side":"SELL","quantity":1.0,"price":110.0}],
+  "expected_ledger":[{"event":"EXIT_FILL","realized_pnl":10.0,"forced_close_reason":"TAKE_PROFIT"}],
+  "expected_position":{"quantity":0.0,"average_entry":null},"expected_equity":1010.0,
+  "manual_calculation":["realized = 110-100 = 10"],
+  "tolerance":{"absolute_usdt":1e-9,"relative":1e-12},"defect_detected":"Premature or missing take-profit fill."
+}
