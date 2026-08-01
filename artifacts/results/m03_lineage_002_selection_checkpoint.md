@@ -8,7 +8,7 @@ The single authorized B10 VALIDATION opening ran once under freeze `87622f1331eb
 
 Candidate `MH-20a93f149431` returned -$777.79 net on $100,000 reference capital, -3.16% annualized return, -0.238 daily Sharpe, 0.963 daily profit factor, and 8.06% maximum drawdown. One of two chronological halves and two of three months were positive. Adverse costs returned -$995.56. Capacity breaches were zero.
 
-Nine frozen floors failed: net PnL, annualized return, Sharpe, profit factor, both halves, leave-best-month, leave-best-symbol, symbol concentration, and adverse-cost PnL. Only drawdown, positive-month fraction, capacity, and unauthorized-file controls passed. Result SHA: `4c67be8dcbfcbc297e0997be9234a604fa27e1f4fafdf5ebc592aa6e753fe23a`.
+Nine frozen floors failed: net PnL, annualized return, Sharpe, profit factor, both halves, leave-best-month, leave-best-symbol, symbol concentration, and adverse-cost PnL. Only drawdown, positive-month fraction, capacity, and unauthorized-file controls passed. Generated Windows worktree bytes SHA: `4c67be8dcbfcbc297e0997be9234a604fa27e1f4fafdf5ebc592aa6e753fe23a`; Git-normalized LF content SHA: `619a90ed6305855d18e53eb64361dd545ad327aacad57ceb5f157d83e180f652`. The distinction is line-ending normalization only; the parsed economic result is identical.
 
 B10 VALIDATION is now consumed and prohibited for DEVELOPMENT or retuning. B10 TEST and CONFIRMATION remain `SEALED_UNOPENED`. No CONFIRMATION authority is requested. `independent_cross_agent_reproduction = PENDING`.
 

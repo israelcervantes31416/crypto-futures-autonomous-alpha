@@ -1,0 +1,2006 @@
+{
+  "adverse_cost_best": {
+    "active_symbol_days": 15556,
+    "candidate_id": "CARRY-844a2bc077ac",
+    "gross_funding_pnl": 31152.50110000014,
+    "metrics": {
+      "annualized_return_fraction": 0.04561064665246948,
+      "annualized_volatility_fraction": 0.007119273595849645,
+      "chronological_halves_pnl": [
+        16034.281299999999,
+        6468.2198
+      ],
+      "daily_profit_factor": 3.5818641916783696,
+      "daily_sharpe_zero_rate": 6.406643323703603,
+      "expected_shortfall_975_daily_fraction": 0.0007047667826086956,
+      "fixed_capital_equivalent_cagr": 0.04199642567569284,
+      "leave_best_month_pnl": 19033.425450000002,
+      "leave_best_symbol_pnl": 17993.901850000002,
+      "max_drawdown": 1741.9303999999956,
+      "max_drawdown_fraction": 0.017419303999999955,
+      "max_single_symbol_share": 0.20035991688052832,
+      "months_observed": 60,
+      "net_pnl": 22502.5011,
+      "net_return_fraction": 0.22502501100000002,
+      "pnl_by_symbol": {
+        "ADAUSDT": 2838.2986500000025,
+        "BCHUSDT": 2299.586499999999,
+        "BNBUSDT": -1494.696049999999,
+        "BTCUSDT": 2487.8051999999975,
+        "DOGEUSDT": 2387.7470499999963,
+        "ETHUSDT": 2584.3304999999987,
+        "LINKUSDT": 4508.5992499999975,
+        "LTCUSDT": 4014.21545,
+        "SOLUSDT": 1031.8643499999994,
+        "XRPUSDT": 1844.750200000001
+      },
+      "pnl_by_year": {
+        "2021": 16845.338499999976,
+        "2022": -1340.1284499999997,
+        "2023": 2162.2735000000007,
+        "2024": 5071.577950000005,
+        "2025": -236.56039999999993
+      },
+      "positive_chronological_halves": 2,
+      "positive_months": 36,
+      "positive_months_fraction": 0.6,
+      "positive_quarters": 11,
+      "positive_quarters_fraction": 0.55,
+      "positive_years": 3,
+      "quarters_observed": 20,
+      "worst_month_pnl": -485.2916,
+      "years_observed": 5
+    },
+    "parameters": {
+      "lookback_days": 7,
+      "minimum_hold_days": 28,
+      "threshold_bps": 0.0
+    },
+    "switching_cost_pnl": 8650.0,
+    "transition_cost_bps": 25.0,
+    "transitions": 346
+  },
+  "b10_test_confirmation": "SEALED_UNOPENED",
+  "b10_validation_policy": "CONSUMED_PROHIBITED_NOT_READ",
+  "best": {
+    "active_symbol_days": 15556,
+    "candidate_id": "CARRY-844a2bc077ac",
+    "gross_funding_pnl": 31152.50110000014,
+    "metrics": {
+      "annualized_return_fraction": 0.05051983366689789,
+      "annualized_volatility_fraction": 0.006793676795883952,
+      "chronological_halves_pnl": [
+        17399.2813,
+        7525.2198
+      ],
+      "daily_profit_factor": 4.917517374360504,
+      "daily_sharpe_zero_rate": 7.436302194638707,
+      "expected_shortfall_975_daily_fraction": 0.0005405285652173912,
+      "fixed_capital_equivalent_cagr": 0.046139613047121664,
+      "leave_best_month_pnl": 21455.425450000002,
+      "leave_best_symbol_pnl": 20247.901850000002,
+      "max_drawdown": 923.7486000000135,
+      "max_drawdown_fraction": 0.009237486000000135,
+      "max_single_symbol_share": 0.18763060617490143,
+      "months_observed": 60,
+      "net_pnl": 24924.5011,
+      "net_return_fraction": 0.24924501100000002,
+      "pnl_by_symbol": {
+        "ADAUSDT": 3048.2986500000034,
+        "BCHUSDT": 2621.586499999999,
+        "BNBUSDT": -1074.6960499999998,
+        "BTCUSDT": 2697.8051999999966,
+        "DOGEUSDT": 2555.7470499999945,
+        "ETHUSDT": 2822.330499999999,
+        "LINKUSDT": 4676.5992499999975,
+        "LTCUSDT": 4196.215450000001,
+        "SOLUSDT": 1311.8643499999994,
+        "XRPUSDT": 2068.7501999999995
+      },
+      "pnl_by_year": {
+        "2021": 17188.33849999998,
+        "2022": -528.1284500000003,
+        "2023": 2554.2735000000007,
+        "2024": 5351.577950000006,
+        "2025": 358.43960000000015
+      },
+      "positive_chronological_halves": 2,
+      "positive_months": 41,
+      "positive_months_fraction": 0.6833333333333333,
+      "positive_quarters": 12,
+      "positive_quarters_fraction": 0.6,
+      "positive_years": 4,
+      "quarters_observed": 20,
+      "worst_month_pnl": -366.2915999999999,
+      "years_observed": 5
+    },
+    "parameters": {
+      "lookback_days": 7,
+      "minimum_hold_days": 28,
+      "threshold_bps": 0.0
+    },
+    "switching_cost_pnl": 6228.0,
+    "transition_cost_bps": 18.0,
+    "transitions": 346
+  },
+  "cost_contract": {
+    "adverse_round_trip_bps": 50.0,
+    "adverse_transition_bps": 25.0,
+    "baseline_round_trip_bps": 36.0,
+    "baseline_transition_bps": 18.0
+  },
+  "independent_cross_agent_reproduction": "PENDING",
+  "lineage_id": "M03-LINEAGE-004-SINGLE-VENUE-CASH-CARRY",
+  "mechanism": "lagged positive absolute funding captured by long-spot short-perpetual pair",
+  "metadata": {
+    "bybit_manifest_sha256": "5164b7b02a07c1e57a1ce81e7ce876e77460d6863c95a1c1b9482b89922435bb",
+    "coverage": {
+      "ADAUSDT": {
+        "days": 1726,
+        "first_day_ms": 1616025600000,
+        "last_day_ms": 1765065600000
+      },
+      "BCHUSDT": {
+        "days": 1802,
+        "first_day_ms": 1609459200000,
+        "last_day_ms": 1765065600000
+      },
+      "BNBUSDT": {
+        "days": 1623,
+        "first_day_ms": 1624924800000,
+        "last_day_ms": 1765065600000
+      },
+      "BTCUSDT": {
+        "days": 1802,
+        "first_day_ms": 1609459200000,
+        "last_day_ms": 1765065600000
+      },
+      "DOGEUSDT": {
+        "days": 1650,
+        "first_day_ms": 1622592000000,
+        "last_day_ms": 1765065600000
+      },
+      "ETHUSDT": {
+        "days": 1802,
+        "first_day_ms": 1609459200000,
+        "last_day_ms": 1765065600000
+      },
+      "LINKUSDT": {
+        "days": 1802,
+        "first_day_ms": 1609459200000,
+        "last_day_ms": 1765065600000
+      },
+      "LTCUSDT": {
+        "days": 1802,
+        "first_day_ms": 1609459200000,
+        "last_day_ms": 1765065600000
+      },
+      "SOLUSDT": {
+        "days": 1623,
+        "first_day_ms": 1624924800000,
+        "last_day_ms": 1765065600000
+      },
+      "XRPUSDT": {
+        "days": 1670,
+        "first_day_ms": 1620864000000,
+        "last_day_ms": 1765065600000
+      }
+    },
+    "period_ms": [
+      1609459200000,
+      1765152000000
+    ]
+  },
+  "negative_controls": {
+    "inverted_best": {
+      "active_symbol_days": 15556,
+      "candidate_id": "CARRY-844a2bc077ac",
+      "gross_funding_pnl": -31152.50110000014,
+      "metrics": {
+        "annualized_return_fraction": -0.07576708116967258,
+        "annualized_volatility_fraction": 0.006357208888172745,
+        "chronological_halves_pnl": [
+          -24419.281300000002,
+          -12961.2198
+        ],
+        "daily_profit_factor": 0.03587937884052514,
+        "daily_sharpe_zero_rate": -11.918293468480055,
+        "expected_shortfall_975_daily_fraction": 0.001699302793478261,
+        "fixed_capital_equivalent_cagr": -0.09051661229147312,
+        "leave_best_month_pnl": -37238.737199999996,
+        "leave_best_symbol_pnl": -36295.19714999999,
+        "max_drawdown": 37380.501099999965,
+        "max_drawdown_fraction": 0.37380501099999963,
+        "max_single_symbol_share": null,
+        "months_observed": 60,
+        "net_pnl": -37380.501099999994,
+        "net_return_fraction": -0.37380501099999996,
+        "pnl_by_symbol": {
+          "ADAUSDT": -4128.298650000004,
+          "BCHUSDT": -4277.586499999998,
+          "BNBUSDT": -1085.3039499999995,
+          "BTCUSDT": -3777.8051999999957,
+          "DOGEUSDT": -3419.7470499999954,
+          "ETHUSDT": -4046.3305000000037,
+          "LINKUSDT": -5540.599249999999,
+          "LTCUSDT": -5132.215449999999,
+          "SOLUSDT": -2751.8643500000003,
+          "XRPUSDT": -3220.7501999999963
+        },
+        "pnl_by_year": {
+          "2021": -18952.33849999998,
+          "2022": -3647.8715500000017,
+          "2023": -4570.273499999998,
+          "2024": -6791.577950000006,
+          "2025": -3418.4396000000006
+        },
+        "positive_chronological_halves": 0,
+        "positive_months": 0,
+        "positive_months_fraction": 0.0,
+        "positive_quarters": 0,
+        "positive_quarters_fraction": 0.0,
+        "positive_years": 0,
+        "quarters_observed": 20,
+        "worst_month_pnl": -3469.0756499999993,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 7,
+        "minimum_hold_days": 28,
+        "threshold_bps": 0.0
+      },
+      "switching_cost_pnl": 6228.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 346
+    },
+    "permutation_gate": "NET_PNL_MUST_BE_NON_POSITIVE",
+    "permutation_seed": 20260812,
+    "time_permuted_best": {
+      "active_symbol_days": 16304,
+      "candidate_id": "CARRY-844a2bc077ac",
+      "gross_funding_pnl": 28475.537199999922,
+      "metrics": {
+        "annualized_return_fraction": 0.04502088769311876,
+        "annualized_volatility_fraction": 0.004679946607582188,
+        "chronological_halves_pnl": [
+          10489.9676,
+          11721.569599999999
+        ],
+        "daily_profit_factor": 5.889408119884128,
+        "daily_sharpe_zero_rate": 9.61995754827169,
+        "expected_shortfall_975_daily_fraction": 0.0005416084021739129,
+        "fixed_capital_equivalent_cagr": 0.041494305777144413,
+        "leave_best_month_pnl": 21472.83465,
+        "leave_best_symbol_pnl": 17151.249000000003,
+        "max_drawdown": 589.5835999999999,
+        "max_drawdown_fraction": 0.005895835999999999,
+        "max_single_symbol_share": 0.2278225119871486,
+        "months_observed": 60,
+        "net_pnl": 22211.537200000002,
+        "net_return_fraction": 0.22211537200000003,
+        "pnl_by_symbol": {
+          "ADAUSDT": 3061.8140999999996,
+          "BCHUSDT": 1379.9546499999988,
+          "BNBUSDT": -1813.3805499999987,
+          "BTCUSDT": 2849.114949999997,
+          "DOGEUSDT": 2713.5665999999974,
+          "ETHUSDT": 3114.913900000004,
+          "LINKUSDT": 5060.288199999997,
+          "LTCUSDT": 4666.358300000003,
+          "SOLUSDT": -951.6135999999984,
+          "XRPUSDT": 2130.520649999999
+        },
+        "pnl_by_year": {
+          "2021": 3104.8294499999993,
+          "2022": 4847.5916499999985,
+          "2023": 4878.3423,
+          "2024": 4906.175400000001,
+          "2025": 4474.598400000004
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 58,
+        "positive_months_fraction": 0.9666666666666667,
+        "positive_quarters": 20,
+        "positive_quarters_fraction": 1.0,
+        "positive_years": 5,
+        "quarters_observed": 20,
+        "worst_month_pnl": -264.2081499999999,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 7,
+        "minimum_hold_days": 28,
+        "threshold_bps": 0.0
+      },
+      "switching_cost_pnl": 6264.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 348
+    }
+  },
+  "phase": "DEVELOPMENT_SCREEN",
+  "positive_baseline_configurations": 24,
+  "research_budget": {
+    "configurations": 27,
+    "lookbacks_days": [
+      1,
+      3,
+      7
+    ],
+    "minimum_holds_days": [
+      1,
+      7,
+      28
+    ],
+    "thresholds_bps_per_day": [
+      0.0,
+      2.0,
+      5.0
+    ],
+    "weights_optimized": false
+  },
+  "schema_version": "1.0",
+  "scope_limit": "FUNDING_ONLY_NOT_A_TRADABLE_REPLAY",
+  "screen_passed": false,
+  "sealed_files_opened": 0,
+  "surface": [
+    {
+      "active_symbol_days": 15556,
+      "candidate_id": "CARRY-844a2bc077ac",
+      "gross_funding_pnl": 31152.50110000014,
+      "metrics": {
+        "annualized_return_fraction": 0.05051983366689789,
+        "annualized_volatility_fraction": 0.006793676795883952,
+        "chronological_halves_pnl": [
+          17399.2813,
+          7525.2198
+        ],
+        "daily_profit_factor": 4.917517374360504,
+        "daily_sharpe_zero_rate": 7.436302194638707,
+        "expected_shortfall_975_daily_fraction": 0.0005405285652173912,
+        "fixed_capital_equivalent_cagr": 0.046139613047121664,
+        "leave_best_month_pnl": 21455.425450000002,
+        "leave_best_symbol_pnl": 20247.901850000002,
+        "max_drawdown": 923.7486000000135,
+        "max_drawdown_fraction": 0.009237486000000135,
+        "max_single_symbol_share": 0.18763060617490143,
+        "months_observed": 60,
+        "net_pnl": 24924.5011,
+        "net_return_fraction": 0.24924501100000002,
+        "pnl_by_symbol": {
+          "ADAUSDT": 3048.2986500000034,
+          "BCHUSDT": 2621.586499999999,
+          "BNBUSDT": -1074.6960499999998,
+          "BTCUSDT": 2697.8051999999966,
+          "DOGEUSDT": 2555.7470499999945,
+          "ETHUSDT": 2822.330499999999,
+          "LINKUSDT": 4676.5992499999975,
+          "LTCUSDT": 4196.215450000001,
+          "SOLUSDT": 1311.8643499999994,
+          "XRPUSDT": 2068.7501999999995
+        },
+        "pnl_by_year": {
+          "2021": 17188.33849999998,
+          "2022": -528.1284500000003,
+          "2023": 2554.2735000000007,
+          "2024": 5351.577950000006,
+          "2025": 358.43960000000015
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 41,
+        "positive_months_fraction": 0.6833333333333333,
+        "positive_quarters": 12,
+        "positive_quarters_fraction": 0.6,
+        "positive_years": 4,
+        "quarters_observed": 20,
+        "worst_month_pnl": -366.2915999999999,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 7,
+        "minimum_hold_days": 28,
+        "threshold_bps": 0.0
+      },
+      "switching_cost_pnl": 6228.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 346
+    },
+    {
+      "active_symbol_days": 14657,
+      "candidate_id": "CARRY-1960fc9d6019",
+      "gross_funding_pnl": 32540.53475000018,
+      "metrics": {
+        "annualized_return_fraction": 0.0473498075329495,
+        "annualized_volatility_fraction": 0.0069050083368548815,
+        "chronological_halves_pnl": [
+          16927.2382,
+          6433.296550000001
+        ],
+        "daily_profit_factor": 4.010109063960235,
+        "daily_sharpe_zero_rate": 6.857313593703286,
+        "expected_shortfall_975_daily_fraction": 0.0005714066304347826,
+        "fixed_capital_equivalent_cagr": 0.043471628552223196,
+        "leave_best_month_pnl": 19891.4591,
+        "leave_best_symbol_pnl": 18750.0161,
+        "max_drawdown": 1370.6275999999907,
+        "max_drawdown_fraction": 0.013706275999999908,
+        "max_single_symbol_share": 0.19736357490703416,
+        "months_observed": 60,
+        "net_pnl": 23360.53475,
+        "net_return_fraction": 0.23360534749999998,
+        "pnl_by_symbol": {
+          "ADAUSDT": 2782.6595500000017,
+          "BCHUSDT": 2511.575750000001,
+          "BNBUSDT": -1063.3576500000001,
+          "BTCUSDT": 2436.0387999999984,
+          "DOGEUSDT": 2382.974399999994,
+          "ETHUSDT": 2505.3791999999994,
+          "LINKUSDT": 4610.518649999999,
+          "LTCUSDT": 4080.315450000001,
+          "SOLUSDT": 1162.4859500000002,
+          "XRPUSDT": 1951.9446500000013
+        },
+        "pnl_by_year": {
+          "2021": 16917.063099999974,
+          "2022": -1075.2159499999998,
+          "2023": 2923.748149999999,
+          "2024": 5089.247150000006,
+          "2025": -494.30770000000047
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 36,
+        "positive_months_fraction": 0.6,
+        "positive_quarters": 12,
+        "positive_quarters_fraction": 0.6,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -500.50944999999996,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 7,
+        "minimum_hold_days": 7,
+        "threshold_bps": 0.0
+      },
+      "switching_cost_pnl": 9180.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 510
+    },
+    {
+      "active_symbol_days": 16031,
+      "candidate_id": "CARRY-483eb82e71e4",
+      "gross_funding_pnl": 31900.52175000012,
+      "metrics": {
+        "annualized_return_fraction": 0.04605255587784406,
+        "annualized_volatility_fraction": 0.007225969795623155,
+        "chronological_halves_pnl": [
+          17164.3914,
+          5556.130349999999
+        ],
+        "daily_profit_factor": 3.5840626195435608,
+        "daily_sharpe_zero_rate": 6.373200716357627,
+        "expected_shortfall_975_daily_fraction": 0.0006765361739130436,
+        "fixed_capital_equivalent_cagr": 0.04237204370605463,
+        "leave_best_month_pnl": 19251.446100000005,
+        "leave_best_symbol_pnl": 18112.183050000007,
+        "max_drawdown": 1509.2168499999752,
+        "max_drawdown_fraction": 0.015092168499999753,
+        "max_single_symbol_share": 0.20282715118546946,
+        "months_observed": 60,
+        "net_pnl": 22720.521750000004,
+        "net_return_fraction": 0.22720521750000003,
+        "pnl_by_symbol": {
+          "ADAUSDT": 2724.655400000001,
+          "BCHUSDT": 2433.2767000000003,
+          "BNBUSDT": -1501.9755499999992,
+          "BTCUSDT": 2376.5762999999965,
+          "DOGEUSDT": 2284.3939999999957,
+          "ETHUSDT": 2700.4487499999964,
+          "LINKUSDT": 4608.3386999999975,
+          "LTCUSDT": 4020.8047500000025,
+          "SOLUSDT": 1296.3837500000004,
+          "XRPUSDT": 1777.6189500000005
+        },
+        "pnl_by_year": {
+          "2021": 17708.43864999998,
+          "2022": -1325.3093500000004,
+          "2023": 2424.5755500000023,
+          "2024": 4637.3005,
+          "2025": -724.4836000000004
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 36,
+        "positive_months_fraction": 0.6,
+        "positive_quarters": 12,
+        "positive_quarters_fraction": 0.6,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -421.75745,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 3,
+        "minimum_hold_days": 28,
+        "threshold_bps": 0.0
+      },
+      "switching_cost_pnl": 9180.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 510
+    },
+    {
+      "active_symbol_days": 14433,
+      "candidate_id": "CARRY-565804e7855d",
+      "gross_funding_pnl": 32808.331350000175,
+      "metrics": {
+        "annualized_return_fraction": 0.04504682034177303,
+        "annualized_volatility_fraction": 0.006970673268179411,
+        "chronological_halves_pnl": [
+          16561.486399999998,
+          5662.844950000001
+        ],
+        "daily_profit_factor": 3.5573270409420013,
+        "daily_sharpe_zero_rate": 6.462334212020568,
+        "expected_shortfall_975_daily_fraction": 0.0005752080326086956,
+        "fixed_capital_equivalent_cagr": 0.041516404819019304,
+        "leave_best_month_pnl": 18755.2557,
+        "leave_best_symbol_pnl": 17725.488450000004,
+        "max_drawdown": 1672.0481500000005,
+        "max_drawdown_fraction": 0.016720481500000006,
+        "max_single_symbol_share": 0.2024287178385683,
+        "months_observed": 60,
+        "net_pnl": 22224.33135,
+        "net_return_fraction": 0.2222433135,
+        "pnl_by_symbol": {
+          "ADAUSDT": 2590.3266500000004,
+          "BCHUSDT": 2362.2742500000018,
+          "BNBUSDT": -994.3645499999994,
+          "BTCUSDT": 2286.8799999999997,
+          "DOGEUSDT": 2346.066299999994,
+          "ETHUSDT": 2431.376999999998,
+          "LINKUSDT": 4498.842899999998,
+          "LTCUSDT": 4006.5564500000028,
+          "SOLUSDT": 881.8630000000007,
+          "XRPUSDT": 1814.5093500000016
+        },
+        "pnl_by_year": {
+          "2021": 16852.731849999975,
+          "2022": -1376.6364999999994,
+          "2023": 2754.0474,
+          "2024": 4993.723250000006,
+          "2025": -999.5346499999998
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 36,
+        "positive_months_fraction": 0.6,
+        "positive_quarters": 12,
+        "positive_quarters_fraction": 0.6,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -547.8576999999999,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 7,
+        "minimum_hold_days": 1,
+        "threshold_bps": 0.0
+      },
+      "switching_cost_pnl": 10584.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 588
+    },
+    {
+      "active_symbol_days": 11928,
+      "candidate_id": "CARRY-4dc7411c7a48",
+      "gross_funding_pnl": 30260.279900000074,
+      "metrics": {
+        "annualized_return_fraction": 0.04396839752205882,
+        "annualized_volatility_fraction": 0.006850437395769423,
+        "chronological_halves_pnl": [
+          16510.1683,
+          5182.1116
+        ],
+        "daily_profit_factor": 3.92550420769118,
+        "daily_sharpe_zero_rate": 6.418334331354093,
+        "expected_shortfall_975_daily_fraction": 0.000507412597826087,
+        "fixed_capital_equivalent_cagr": 0.04059584399057958,
+        "leave_best_month_pnl": 18223.20425,
+        "leave_best_symbol_pnl": 17543.969749999997,
+        "max_drawdown": 899.9481999999698,
+        "max_drawdown_fraction": 0.008999481999999698,
+        "max_single_symbol_share": 0.1912344008616632,
+        "months_observed": 60,
+        "net_pnl": 21692.279899999998,
+        "net_return_fraction": 0.21692279899999997,
+        "pnl_by_symbol": {
+          "ADAUSDT": 2547.564650000002,
+          "BCHUSDT": 2972.134200000001,
+          "BNBUSDT": -492.5434000000004,
+          "BTCUSDT": 2006.6536000000012,
+          "DOGEUSDT": 1970.7894999999987,
+          "ETHUSDT": 2294.4993,
+          "LINKUSDT": 4148.310149999999,
+          "LTCUSDT": 3479.640350000001,
+          "SOLUSDT": 1231.41985,
+          "XRPUSDT": 1533.811700000001
+        },
+        "pnl_by_year": {
+          "2021": 16965.94404999998,
+          "2022": -548.0696999999998,
+          "2023": 1672.1531000000007,
+          "2024": 4320.767100000001,
+          "2025": -718.5146499999997
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 31,
+        "positive_months_fraction": 0.5166666666666667,
+        "positive_quarters": 10,
+        "positive_quarters_fraction": 0.5,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -268.62795,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 7,
+        "minimum_hold_days": 28,
+        "threshold_bps": 2.0
+      },
+      "switching_cost_pnl": 8568.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 476
+    },
+    {
+      "active_symbol_days": 13892,
+      "candidate_id": "CARRY-d9fec231daad",
+      "gross_funding_pnl": 31072.271550000052,
+      "metrics": {
+        "annualized_return_fraction": 0.039484845636168144,
+        "annualized_volatility_fraction": 0.007224529608072906,
+        "chronological_halves_pnl": [
+          15664.361950000002,
+          3815.909600000001
+        ],
+        "daily_profit_factor": 2.940624158989495,
+        "daily_sharpe_zero_rate": 5.465386368137601,
+        "expected_shortfall_975_daily_fraction": 0.0006157028586956522,
+        "fixed_capital_equivalent_cagr": 0.03673385145843877,
+        "leave_best_month_pnl": 16050.195900000002,
+        "leave_best_symbol_pnl": 15357.641700000002,
+        "max_drawdown": 2101.97105,
+        "max_drawdown_fraction": 0.0210197105,
+        "max_single_symbol_share": 0.21163102574922776,
+        "months_observed": 60,
+        "net_pnl": 19480.27155,
+        "net_return_fraction": 0.1948027155,
+        "pnl_by_symbol": {
+          "ADAUSDT": 2434.9856500000037,
+          "BCHUSDT": 2721.5784000000012,
+          "BNBUSDT": -1583.33,
+          "BTCUSDT": 1840.8281500000007,
+          "DOGEUSDT": 1816.3653500000003,
+          "ETHUSDT": 2286.576650000001,
+          "LINKUSDT": 4122.629849999999,
+          "LTCUSDT": 3475.2801000000027,
+          "SOLUSDT": 836.0969500000023,
+          "XRPUSDT": 1529.2604500000014
+        },
+        "pnl_by_year": {
+          "2021": 17269.527799999985,
+          "2022": -1496.0711000000001,
+          "2023": 1255.779,
+          "2024": 3819.48985,
+          "2025": -1368.454
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 27,
+        "positive_months_fraction": 0.45,
+        "positive_quarters": 9,
+        "positive_quarters_fraction": 0.45,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -378.33595,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 3,
+        "minimum_hold_days": 28,
+        "threshold_bps": 2.0
+      },
+      "switching_cost_pnl": 11592.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 644
+    },
+    {
+      "active_symbol_days": 3796,
+      "candidate_id": "CARRY-08dceb00c450",
+      "gross_funding_pnl": 23402.744150000013,
+      "metrics": {
+        "annualized_return_fraction": 0.039116905109808545,
+        "annualized_volatility_fraction": 0.0066707621476671435,
+        "chronological_halves_pnl": [
+          15955.146799999999,
+          3343.59735
+        ],
+        "daily_profit_factor": 8.049819384111444,
+        "daily_sharpe_zero_rate": 5.863933422283428,
+        "expected_shortfall_975_daily_fraction": 0.0004082378804347826,
+        "fixed_capital_equivalent_cagr": 0.036414394827947394,
+        "leave_best_month_pnl": 15917.5865,
+        "leave_best_symbol_pnl": 15804.059799999999,
+        "max_drawdown": 296.57804999999826,
+        "max_drawdown_fraction": 0.0029657804999999827,
+        "max_single_symbol_share": 0.18108351107395768,
+        "months_observed": 60,
+        "net_pnl": 19298.74415,
+        "net_return_fraction": 0.1929874415,
+        "pnl_by_symbol": {
+          "ADAUSDT": 2235.94645,
+          "BCHUSDT": 2881.3003499999995,
+          "BNBUSDT": 146.36605000000014,
+          "BTCUSDT": 1867.6768000000002,
+          "DOGEUSDT": 1269.532600000001,
+          "ETHUSDT": 2030.6813000000002,
+          "LINKUSDT": 3494.6843500000004,
+          "LTCUSDT": 3111.018699999999,
+          "SOLUSDT": 1087.5799499999994,
+          "XRPUSDT": 1173.957600000001
+        },
+        "pnl_by_year": {
+          "2021": 16031.651799999992,
+          "2022": -48.00355,
+          "2023": 922.9513000000002,
+          "2024": 2457.2137500000003,
+          "2025": -65.06915000000001
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 22,
+        "positive_months_fraction": 0.36666666666666664,
+        "positive_quarters": 9,
+        "positive_quarters_fraction": 0.45,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -53.683749999999996,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 3,
+        "minimum_hold_days": 28,
+        "threshold_bps": 5.0
+      },
+      "switching_cost_pnl": 4104.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 228
+    },
+    {
+      "active_symbol_days": 4248,
+      "candidate_id": "CARRY-e7ba81bc29e8",
+      "gross_funding_pnl": 24121.21095000002,
+      "metrics": {
+        "annualized_return_fraction": 0.038748952827344606,
+        "annualized_volatility_fraction": 0.006823765983327498,
+        "chronological_halves_pnl": [
+          15955.613749999999,
+          3161.5971999999997
+        ],
+        "daily_profit_factor": 6.241018877699335,
+        "daily_sharpe_zero_rate": 5.678528970955319,
+        "expected_shortfall_975_daily_fraction": 0.0005072347608695653,
+        "fixed_capital_equivalent_cagr": 0.036094540171385026,
+        "leave_best_month_pnl": 15837.767099999997,
+        "leave_best_symbol_pnl": 15608.127999999997,
+        "max_drawdown": 343.6565999999948,
+        "max_drawdown_fraction": 0.003436565999999948,
+        "max_single_symbol_share": 0.183556218486986,
+        "months_observed": 60,
+        "net_pnl": 19117.210949999997,
+        "net_return_fraction": 0.19117210949999996,
+        "pnl_by_symbol": {
+          "ADAUSDT": 2248.8423,
+          "BCHUSDT": 2912.4804499999987,
+          "BNBUSDT": -11.449400000000004,
+          "BTCUSDT": 1799.9539499999994,
+          "DOGEUSDT": 1255.745900000001,
+          "ETHUSDT": 2008.5591499999998,
+          "LINKUSDT": 3509.082950000001,
+          "LTCUSDT": 3086.2254499999985,
+          "SOLUSDT": 1120.9074499999997,
+          "XRPUSDT": 1186.8627500000011
+        },
+        "pnl_by_year": {
+          "2021": 16007.802150000005,
+          "2022": -49.83939999999999,
+          "2023": 1005.68325,
+          "2024": 2295.9189499999993,
+          "2025": -142.35400000000004
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 23,
+        "positive_months_fraction": 0.38333333333333336,
+        "positive_quarters": 11,
+        "positive_quarters_fraction": 0.55,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -82.59915,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 1,
+        "minimum_hold_days": 28,
+        "threshold_bps": 5.0
+      },
+      "switching_cost_pnl": 5004.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 278
+    },
+    {
+      "active_symbol_days": 3273,
+      "candidate_id": "CARRY-cd240abfbf95",
+      "gross_funding_pnl": 21945.787749999974,
+      "metrics": {
+        "annualized_return_fraction": 0.038060971008254715,
+        "annualized_volatility_fraction": 0.006429100342026472,
+        "chronological_halves_pnl": [
+          15335.75005,
+          3442.0377
+        ],
+        "daily_profit_factor": 10.637385920106565,
+        "daily_sharpe_zero_rate": 5.920108410729483,
+        "expected_shortfall_975_daily_fraction": 0.00036788001086956513,
+        "fixed_capital_equivalent_cagr": 0.03549544511615266,
+        "leave_best_month_pnl": 15308.7121,
+        "leave_best_symbol_pnl": 15502.509549999999,
+        "max_drawdown": 291.42755000000216,
+        "max_drawdown_fraction": 0.0029142755000000214,
+        "max_single_symbol_share": 0.1744230067783145,
+        "months_observed": 60,
+        "net_pnl": 18777.78775,
+        "net_return_fraction": 0.1877778775,
+        "pnl_by_symbol": {
+          "ADAUSDT": 2154.5198,
+          "BCHUSDT": 2754.7016999999996,
+          "BNBUSDT": 301.5002,
+          "BTCUSDT": 1856.2526499999997,
+          "DOGEUSDT": 1272.6191000000006,
+          "ETHUSDT": 1859.65105,
+          "LINKUSDT": 3275.2782000000007,
+          "LTCUSDT": 3015.185549999998,
+          "SOLUSDT": 1102.4117999999994,
+          "XRPUSDT": 1185.6677000000002
+        },
+        "pnl_by_year": {
+          "2021": 15335.475499999984,
+          "2022": 0.0,
+          "2023": 989.1224500000001,
+          "2024": 2483.3928500000006,
+          "2025": -30.203049999999998
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 18,
+        "positive_months_fraction": 0.3,
+        "positive_quarters": 9,
+        "positive_quarters_fraction": 0.45,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -61.822950000000006,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 7,
+        "minimum_hold_days": 28,
+        "threshold_bps": 5.0
+      },
+      "switching_cost_pnl": 3168.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 176
+    },
+    {
+      "active_symbol_days": 14959,
+      "candidate_id": "CARRY-ee3873e6083c",
+      "gross_funding_pnl": 33493.76650000009,
+      "metrics": {
+        "annualized_return_fraction": 0.03651236522821864,
+        "annualized_volatility_fraction": 0.007579600499114723,
+        "chronological_halves_pnl": [
+          15261.5972,
+          2752.1693
+        ],
+        "daily_profit_factor": 2.4028209237915132,
+        "daily_sharpe_zero_rate": 4.8171886146879626,
+        "expected_shortfall_975_daily_fraction": 0.0007627803913043477,
+        "fixed_capital_equivalent_cagr": 0.034141907384549475,
+        "leave_best_month_pnl": 14544.690850000003,
+        "leave_best_symbol_pnl": 13729.006100000002,
+        "max_drawdown": 2914.3304499999995,
+        "max_drawdown_fraction": 0.029143304499999995,
+        "max_single_symbol_share": 0.2378603275444921,
+        "months_observed": 60,
+        "net_pnl": 18013.7665,
+        "net_return_fraction": 0.180137665,
+        "pnl_by_symbol": {
+          "ADAUSDT": 2127.3208,
+          "BCHUSDT": 1930.5082500000021,
+          "BNBUSDT": -1718.4123000000004,
+          "BTCUSDT": 1681.069250000003,
+          "DOGEUSDT": 1830.989899999998,
+          "ETHUSDT": 2234.9056999999966,
+          "LINKUSDT": 4284.760399999999,
+          "LTCUSDT": 3439.1470000000027,
+          "SOLUSDT": 875.8711499999996,
+          "XRPUSDT": 1327.6063500000018
+        },
+        "pnl_by_year": {
+          "2021": 17178.501499999988,
+          "2022": -2739.2032000000013,
+          "2023": 2148.69195,
+          "2024": 4050.968649999999,
+          "2025": -2625.1924000000004
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 34,
+        "positive_months_fraction": 0.5666666666666667,
+        "positive_quarters": 11,
+        "positive_quarters_fraction": 0.55,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -646.8290500000003,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 3,
+        "minimum_hold_days": 7,
+        "threshold_bps": 0.0
+      },
+      "switching_cost_pnl": 15480.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 860
+    },
+    {
+      "active_symbol_days": 16470,
+      "candidate_id": "CARRY-9bc4e3df0e74",
+      "gross_funding_pnl": 30153.609750000152,
+      "metrics": {
+        "annualized_return_fraction": 0.03543372897440344,
+        "annualized_volatility_fraction": 0.00840713077626753,
+        "chronological_halves_pnl": [
+          14223.878899999998,
+          3257.73085
+        ],
+        "daily_profit_factor": 2.295581049537901,
+        "daily_sharpe_zero_rate": 4.21472318171013,
+        "expected_shortfall_975_daily_fraction": 0.00096200802173913,
+        "fixed_capital_equivalent_cagr": 0.0331950063374189,
+        "leave_best_month_pnl": 14050.0341,
+        "leave_best_symbol_pnl": 13200.392650000002,
+        "max_drawdown": 4237.584149999973,
+        "max_drawdown_fraction": 0.042375841499999733,
+        "max_single_symbol_share": 0.2448983338047572,
+        "months_observed": 60,
+        "net_pnl": 17481.60975,
+        "net_return_fraction": 0.1748160975,
+        "pnl_by_symbol": {
+          "ADAUSDT": 2428.7735999999995,
+          "BCHUSDT": 1831.4759499999961,
+          "BNBUSDT": -1688.6689999999999,
+          "BTCUSDT": 2109.593749999997,
+          "DOGEUSDT": 1916.4195000000002,
+          "ETHUSDT": 2268.3303499999997,
+          "LINKUSDT": 4281.217099999998,
+          "LTCUSDT": 3775.7860000000032,
+          "SOLUSDT": -899.7721499999979,
+          "XRPUSDT": 1458.454650000001
+        },
+        "pnl_by_year": {
+          "2021": 17682.612349999985,
+          "2022": -3770.3568499999988,
+          "2023": 1423.3402,
+          "2024": 3792.1707999999994,
+          "2025": -1646.1567499999999
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 30,
+        "positive_months_fraction": 0.5,
+        "positive_quarters": 10,
+        "positive_quarters_fraction": 0.5,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -2074.8616,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 1,
+        "minimum_hold_days": 28,
+        "threshold_bps": 0.0
+      },
+      "switching_cost_pnl": 12672.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 704
+    },
+    {
+      "active_symbol_days": 2609,
+      "candidate_id": "CARRY-7c37597d40aa",
+      "gross_funding_pnl": 21036.558199999992,
+      "metrics": {
+        "annualized_return_fraction": 0.034247879481409546,
+        "annualized_volatility_fraction": 0.006463311410424959,
+        "chronological_halves_pnl": [
+          14609.59765,
+          2286.96055
+        ],
+        "daily_profit_factor": 7.6529741830329225,
+        "daily_sharpe_zero_rate": 5.298813148035794,
+        "expected_shortfall_975_daily_fraction": 0.00047964149999999995,
+        "fixed_capital_equivalent_cagr": 0.03215003134458483,
+        "leave_best_month_pnl": 13427.48255,
+        "leave_best_symbol_pnl": 13752.952549999998,
+        "max_drawdown": 370.4460500000023,
+        "max_drawdown_fraction": 0.003704460500000023,
+        "max_single_symbol_share": 0.18605005899958965,
+        "months_observed": 60,
+        "net_pnl": 16896.5582,
+        "net_return_fraction": 0.168965582,
+        "pnl_by_symbol": {
+          "ADAUSDT": 1973.1020999999996,
+          "BCHUSDT": 2628.7625,
+          "BNBUSDT": 125.92589999999996,
+          "BTCUSDT": 1633.9553000000005,
+          "DOGEUSDT": 1002.7048500000006,
+          "ETHUSDT": 1618.1705,
+          "LINKUSDT": 3143.6056500000004,
+          "LTCUSDT": 2840.9805999999976,
+          "SOLUSDT": 944.2040500000003,
+          "XRPUSDT": 985.1467499999998
+        },
+        "pnl_by_year": {
+          "2021": 14633.398249999978,
+          "2022": 0.0,
+          "2023": 345.45005,
+          "2024": 1949.9856500000005,
+          "2025": -32.27575
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 15,
+        "positive_months_fraction": 0.25,
+        "positive_quarters": 7,
+        "positive_quarters_fraction": 0.35,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -120.89275000000002,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 7,
+        "minimum_hold_days": 7,
+        "threshold_bps": 5.0
+      },
+      "switching_cost_pnl": 4140.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 230
+    },
+    {
+      "active_symbol_days": 9702,
+      "candidate_id": "CARRY-ceb2aee82cf9",
+      "gross_funding_pnl": 30093.361700000092,
+      "metrics": {
+        "annualized_return_fraction": 0.03385223285751942,
+        "annualized_volatility_fraction": 0.007185159400190364,
+        "chronological_halves_pnl": [
+          14561.484,
+          2139.8777000000005
+        ],
+        "daily_profit_factor": 2.5429862635160583,
+        "daily_sharpe_zero_rate": 4.711410140270867,
+        "expected_shortfall_975_daily_fraction": 0.0006427923913043479,
+        "fixed_capital_equivalent_cagr": 0.031800458357921,
+        "leave_best_month_pnl": 13232.286050000002,
+        "leave_best_symbol_pnl": 13057.437250000003,
+        "max_drawdown": 2479.6594499999665,
+        "max_drawdown_fraction": 0.024796594499999665,
+        "max_single_symbol_share": 0.21818127859598405,
+        "months_observed": 60,
+        "net_pnl": 16701.3617,
+        "net_return_fraction": 0.167013617,
+        "pnl_by_symbol": {
+          "ADAUSDT": 1927.81575,
+          "BCHUSDT": 2721.0403499999993,
+          "BNBUSDT": -455.73074999999994,
+          "BTCUSDT": 1150.4755000000005,
+          "DOGEUSDT": 1389.36565,
+          "ETHUSDT": 1633.6149499999995,
+          "LINKUSDT": 3643.924449999998,
+          "LTCUSDT": 2757.532549999999,
+          "SOLUSDT": 1038.0718499999991,
+          "XRPUSDT": 895.2514000000004
+        },
+        "pnl_by_year": {
+          "2021": 16122.364199999978,
+          "2022": -1588.044949999999,
+          "2023": 1266.5785500000002,
+          "2024": 3198.6897999999997,
+          "2025": -2298.225899999999
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 24,
+        "positive_months_fraction": 0.4,
+        "positive_quarters": 8,
+        "positive_quarters_fraction": 0.4,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -432.7933,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 7,
+        "minimum_hold_days": 7,
+        "threshold_bps": 2.0
+      },
+      "switching_cost_pnl": 13392.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 744
+    },
+    {
+      "active_symbol_days": 2524,
+      "candidate_id": "CARRY-90d412ed1dc3",
+      "gross_funding_pnl": 20908.816849999992,
+      "metrics": {
+        "annualized_return_fraction": 0.033332238371046055,
+        "annualized_volatility_fraction": 0.006450600153931541,
+        "chronological_halves_pnl": [
+          14453.91615,
+          1990.9007
+        ],
+        "daily_profit_factor": 7.1537453787926,
+        "daily_sharpe_zero_rate": 5.167308091593705,
+        "expected_shortfall_975_daily_fraction": 0.00047575922826086954,
+        "fixed_capital_equivalent_cagr": 0.03134030831584811,
+        "leave_best_month_pnl": 12975.7412,
+        "leave_best_symbol_pnl": 13348.176899999999,
+        "max_drawdown": 470.4809000000005,
+        "max_drawdown_fraction": 0.004704809000000005,
+        "max_single_symbol_share": 0.18830492174195304,
+        "months_observed": 60,
+        "net_pnl": 16444.81685,
+        "net_return_fraction": 0.1644481685,
+        "pnl_by_symbol": {
+          "ADAUSDT": 1875.7039499999996,
+          "BCHUSDT": 2619.7625,
+          "BNBUSDT": 86.66034999999997,
+          "BTCUSDT": 1633.9553000000005,
+          "DOGEUSDT": 901.5688000000004,
+          "ETHUSDT": 1598.9103499999999,
+          "LINKUSDT": 3096.6399500000007,
+          "LTCUSDT": 2754.123949999997,
+          "SOLUSDT": 897.8785000000003,
+          "XRPUSDT": 979.6131999999997
+        },
+        "pnl_by_year": {
+          "2021": 14479.21674999998,
+          "2022": 0.0,
+          "2023": 328.24875000000003,
+          "2024": 1670.5235500000008,
+          "2025": -33.172200000000004
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 14,
+        "positive_months_fraction": 0.23333333333333334,
+        "positive_quarters": 7,
+        "positive_quarters_fraction": 0.35,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -129.17845,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 7,
+        "minimum_hold_days": 1,
+        "threshold_bps": 5.0
+      },
+      "switching_cost_pnl": 4464.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 248
+    },
+    {
+      "active_symbol_days": 15600,
+      "candidate_id": "CARRY-12f97f5fb73e",
+      "gross_funding_pnl": 30297.72530000015,
+      "metrics": {
+        "annualized_return_fraction": 0.03222333055396782,
+        "annualized_volatility_fraction": 0.008310743658325438,
+        "chronological_halves_pnl": [
+          13899.659600000003,
+          1998.0656999999997
+        ],
+        "daily_profit_factor": 2.1372810266970785,
+        "daily_sharpe_zero_rate": 3.877310127558502,
+        "expected_shortfall_975_daily_fraction": 0.0009360779782608693,
+        "fixed_capital_equivalent_cagr": 0.03035631479816625,
+        "leave_best_month_pnl": 12466.149650000003,
+        "leave_best_symbol_pnl": 12008.853850000003,
+        "max_drawdown": 4434.968199999979,
+        "max_drawdown_fraction": 0.04434968199999979,
+        "max_single_symbol_share": 0.24461810583681412,
+        "months_observed": 60,
+        "net_pnl": 15897.725300000002,
+        "net_return_fraction": 0.158977253,
+        "pnl_by_symbol": {
+          "ADAUSDT": 2240.188250000001,
+          "BCHUSDT": 2173.049249999999,
+          "BNBUSDT": -1691.1796000000008,
+          "BTCUSDT": 1623.7271500000006,
+          "DOGEUSDT": 1670.2253999999991,
+          "ETHUSDT": 2136.5769,
+          "LINKUSDT": 3888.871449999998,
+          "LTCUSDT": 3343.8262000000036,
+          "SOLUSDT": -740.3972499999996,
+          "XRPUSDT": 1252.8375500000016
+        },
+        "pnl_by_year": {
+          "2021": 17380.48854999998,
+          "2022": -3432.4763499999985,
+          "2023": 853.7656999999999,
+          "2024": 3117.68165,
+          "2025": -2021.7342499999993
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 25,
+        "positive_months_fraction": 0.4166666666666667,
+        "positive_quarters": 8,
+        "positive_quarters_fraction": 0.4,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -1875.1159000000002,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 1,
+        "minimum_hold_days": 28,
+        "threshold_bps": 2.0
+      },
+      "switching_cost_pnl": 14400.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 800
+    },
+    {
+      "active_symbol_days": 9205,
+      "candidate_id": "CARRY-3e8d8a2d5cdc",
+      "gross_funding_pnl": 30028.829650000058,
+      "metrics": {
+        "annualized_return_fraction": 0.03145939528114594,
+        "annualized_volatility_fraction": 0.007313131780583804,
+        "chronological_halves_pnl": [
+          14070.193599999999,
+          1450.6360500000003
+        ],
+        "daily_profit_factor": 2.3107105455813772,
+        "daily_sharpe_zero_rate": 4.3017678643054005,
+        "expected_shortfall_975_daily_fraction": 0.0006783633913043479,
+        "fixed_capital_equivalent_cagr": 0.029676277324562017,
+        "leave_best_month_pnl": 12051.753999999999,
+        "leave_best_symbol_pnl": 11997.269250000001,
+        "max_drawdown": 2888.0408499999958,
+        "max_drawdown_fraction": 0.028880408499999958,
+        "max_single_symbol_share": 0.22702139508373498,
+        "months_observed": 60,
+        "net_pnl": 15520.829649999998,
+        "net_return_fraction": 0.15520829649999998,
+        "pnl_by_symbol": {
+          "ADAUSDT": 1772.8569500000006,
+          "BCHUSDT": 2688.67705,
+          "BNBUSDT": -442.87964999999986,
+          "BTCUSDT": 1086.4336500000006,
+          "DOGEUSDT": 1329.9368,
+          "ETHUSDT": 1397.9857999999995,
+          "LINKUSDT": 3523.5603999999976,
+          "LTCUSDT": 2519.0773,
+          "SOLUSDT": 937.520549999999,
+          "XRPUSDT": 707.6608000000004
+        },
+        "pnl_by_year": {
+          "2021": 16062.622649999981,
+          "2022": -1977.2832999999987,
+          "2023": 1183.9860000000008,
+          "2024": 2958.1116000000015,
+          "2025": -2706.607299999999
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 22,
+        "positive_months_fraction": 0.36666666666666664,
+        "positive_quarters": 8,
+        "positive_quarters_fraction": 0.4,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -618.78755,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 7,
+        "minimum_hold_days": 1,
+        "threshold_bps": 2.0
+      },
+      "switching_cost_pnl": 14508.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 806
+    },
+    {
+      "active_symbol_days": 2686,
+      "candidate_id": "CARRY-69af5e4f9ad4",
+      "gross_funding_pnl": 22029.36979999998,
+      "metrics": {
+        "annualized_return_fraction": 0.031298336955882355,
+        "annualized_volatility_fraction": 0.006654308684161946,
+        "chronological_halves_pnl": [
+          13941.0313,
+          1500.3384999999998
+        ],
+        "daily_profit_factor": 5.017979696769103,
+        "daily_sharpe_zero_rate": 4.7034693521772075,
+        "expected_shortfall_975_daily_fraction": 0.0005384801847826087,
+        "fixed_capital_equivalent_cagr": 0.029532681203826572,
+        "leave_best_month_pnl": 12060.212150000001,
+        "leave_best_symbol_pnl": 12359.6031,
+        "max_drawdown": 784.8551499999958,
+        "max_drawdown_fraction": 0.007848551499999959,
+        "max_single_symbol_share": 0.1995785827239239,
+        "months_observed": 60,
+        "net_pnl": 15441.3698,
+        "net_return_fraction": 0.15441369800000002,
+        "pnl_by_symbol": {
+          "ADAUSDT": 1879.7342999999992,
+          "BCHUSDT": 2644.5213999999996,
+          "BNBUSDT": -61.649449999999966,
+          "BTCUSDT": 1348.0886000000005,
+          "DOGEUSDT": 806.3839500000005,
+          "ETHUSDT": 1538.6077000000002,
+          "LINKUSDT": 3081.7667,
+          "LTCUSDT": 2693.3692499999993,
+          "SOLUSDT": 635.7763500000004,
+          "XRPUSDT": 874.7709999999997
+        },
+        "pnl_by_year": {
+          "2021": 14201.6732,
+          "2022": -56.33415,
+          "2023": 47.558700000000016,
+          "2024": 1329.02615,
+          "2025": -80.5541
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 15,
+        "positive_months_fraction": 0.25,
+        "positive_quarters": 7,
+        "positive_quarters_fraction": 0.35,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -215.1938,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 3,
+        "minimum_hold_days": 7,
+        "threshold_bps": 5.0
+      },
+      "switching_cost_pnl": 6588.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 366
+    },
+    {
+      "active_symbol_days": 14374,
+      "candidate_id": "CARRY-3215702aed19",
+      "gross_funding_pnl": 33936.75959999996,
+      "metrics": {
+        "annualized_return_fraction": 0.027778376492230857,
+        "annualized_volatility_fraction": 0.00790062112029701,
+        "chronological_halves_pnl": [
+          13323.50435,
+          381.25525000000016
+        ],
+        "daily_profit_factor": 1.828079729362,
+        "daily_sharpe_zero_rate": 3.5159737531100057,
+        "expected_shortfall_975_daily_fraction": 0.0008185200434782609,
+        "fixed_capital_equivalent_cagr": 0.02637450223663662,
+        "leave_best_month_pnl": 10235.683950000002,
+        "leave_best_symbol_pnl": 9641.9842,
+        "max_drawdown": 4445.514550000007,
+        "max_drawdown_fraction": 0.04445514550000007,
+        "max_single_symbol_share": 0.29644995742938823,
+        "months_observed": 60,
+        "net_pnl": 13704.759600000001,
+        "net_return_fraction": 0.13704759600000002,
+        "pnl_by_symbol": {
+          "ADAUSDT": 1691.8047999999983,
+          "BCHUSDT": 1311.4607999999992,
+          "BNBUSDT": -2430.100950000002,
+          "BTCUSDT": 1293.5274500000025,
+          "DOGEUSDT": 1720.8796499999994,
+          "ETHUSDT": 1834.4683999999952,
+          "LINKUSDT": 4062.7754000000004,
+          "LTCUSDT": 3183.9090500000025,
+          "SOLUSDT": 181.6202500000009,
+          "XRPUSDT": 854.4147500000015
+        },
+        "pnl_by_year": {
+          "2021": 16804.28919999998,
+          "2022": -4146.219649999998,
+          "2023": 1708.325250000001,
+          "2024": 3555.4411,
+          "2025": -4217.076300000002
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 32,
+        "positive_months_fraction": 0.5333333333333333,
+        "positive_quarters": 11,
+        "positive_quarters_fraction": 0.55,
+        "positive_years": 3,
+        "quarters_observed": 20,
+        "worst_month_pnl": -914.8465000000002,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 3,
+        "minimum_hold_days": 1,
+        "threshold_bps": 0.0
+      },
+      "switching_cost_pnl": 20232.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 1124
+    },
+    {
+      "active_symbol_days": 2356,
+      "candidate_id": "CARRY-a1694738960d",
+      "gross_funding_pnl": 21419.367199999975,
+      "metrics": {
+        "annualized_return_fraction": 0.02758097042064373,
+        "annualized_volatility_fraction": 0.0067622777299535305,
+        "chronological_halves_pnl": [
+          13354.9231,
+          252.44410000000005
+        ],
+        "daily_profit_factor": 3.792177030532454,
+        "daily_sharpe_zero_rate": 4.078650940122399,
+        "expected_shortfall_975_daily_fraction": 0.0006467365543478262,
+        "fixed_capital_equivalent_cagr": 0.026196249559031548,
+        "leave_best_month_pnl": 10226.209550000001,
+        "leave_best_symbol_pnl": 10791.7008,
+        "max_drawdown": 1394.3210499999932,
+        "max_drawdown_fraction": 0.013943210499999931,
+        "max_single_symbol_share": 0.2069222031430151,
+        "months_observed": 60,
+        "net_pnl": 13607.3672,
+        "net_return_fraction": 0.136073672,
+        "pnl_by_symbol": {
+          "ADAUSDT": 1681.8853499999998,
+          "BCHUSDT": 2449.32675,
+          "BNBUSDT": -176.85259999999985,
+          "BTCUSDT": 1145.622000000001,
+          "DOGEUSDT": 514.0180999999999,
+          "ETHUSDT": 1447.2615000000003,
+          "LINKUSDT": 2815.6664000000005,
+          "LTCUSDT": 2484.1568999999995,
+          "SOLUSDT": 448.0514499999999,
+          "XRPUSDT": 798.2313499999997
+        },
+        "pnl_by_year": {
+          "2021": 13652.525749999997,
+          "2022": -33.0,
+          "2023": -506.62895,
+          "2024": 595.4778000000005,
+          "2025": -101.0074
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 12,
+        "positive_months_fraction": 0.2,
+        "positive_quarters": 6,
+        "positive_quarters_fraction": 0.3,
+        "positive_years": 2,
+        "quarters_observed": 20,
+        "worst_month_pnl": -305.48735000000005,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 3,
+        "minimum_hold_days": 1,
+        "threshold_bps": 5.0
+      },
+      "switching_cost_pnl": 7812.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 434
+    },
+    {
+      "active_symbol_days": 2913,
+      "candidate_id": "CARRY-0a395ca08ff2",
+      "gross_funding_pnl": 22574.306549999998,
+      "metrics": {
+        "annualized_return_fraction": 0.02649239438061876,
+        "annualized_volatility_fraction": 0.00690064632988936,
+        "chronological_halves_pnl": [
+          12309.52655,
+          760.7800000000001
+        ],
+        "daily_profit_factor": 3.2295932394450384,
+        "daily_sharpe_zero_rate": 3.8391178324659223,
+        "expected_shortfall_975_daily_fraction": 0.0006866566086956522,
+        "fixed_capital_equivalent_cagr": 0.025211098768658236,
+        "leave_best_month_pnl": 9790.862700000001,
+        "leave_best_symbol_pnl": 10341.251100000001,
+        "max_drawdown": 1186.9832999999908,
+        "max_drawdown_fraction": 0.011869832999999908,
+        "max_single_symbol_share": 0.20879812111216312,
+        "months_observed": 60,
+        "net_pnl": 13070.306550000001,
+        "net_return_fraction": 0.13070306550000002,
+        "pnl_by_symbol": {
+          "ADAUSDT": 1688.2558999999999,
+          "BCHUSDT": 2530.0930999999996,
+          "BNBUSDT": -401.55880000000025,
+          "BTCUSDT": 887.7081999999999,
+          "DOGEUSDT": 556.1540999999997,
+          "ETHUSDT": 1371.0241500000006,
+          "LINKUSDT": 2729.055449999999,
+          "LTCUSDT": 2473.2497499999977,
+          "SOLUSDT": 506.2264000000001,
+          "XRPUSDT": 730.0983
+        },
+        "pnl_by_year": {
+          "2021": 12750.503200000003,
+          "2022": -134.98975000000002,
+          "2023": -149.23835000000008,
+          "2024": 816.3828500000001,
+          "2025": -212.3514
+        },
+        "positive_chronological_halves": 2,
+        "positive_months": 13,
+        "positive_months_fraction": 0.21666666666666667,
+        "positive_quarters": 7,
+        "positive_quarters_fraction": 0.35,
+        "positive_years": 2,
+        "quarters_observed": 20,
+        "worst_month_pnl": -361.3422,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 1,
+        "minimum_hold_days": 7,
+        "threshold_bps": 5.0
+      },
+      "switching_cost_pnl": 9504.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 528
+    },
+    {
+      "active_symbol_days": 11100,
+      "candidate_id": "CARRY-8d1896fa84a3",
+      "gross_funding_pnl": 31651.05970000007,
+      "metrics": {
+        "annualized_return_fraction": 0.020299670118895677,
+        "annualized_volatility_fraction": 0.007836771172428826,
+        "chronological_halves_pnl": [
+          11841.833900000001,
+          -1826.7742
+        ],
+        "daily_profit_factor": 1.5698943255490803,
+        "daily_sharpe_zero_rate": 2.590310431713711,
+        "expected_shortfall_975_daily_fraction": 0.000770343956521739,
+        "fixed_capital_equivalent_cagr": 0.019534659243989116,
+        "leave_best_month_pnl": 6584.984050000003,
+        "leave_best_symbol_pnl": 6816.998300000003,
+        "max_drawdown": 6408.615249999999,
+        "max_drawdown_fraction": 0.0640861525,
+        "max_single_symbol_share": 0.3193252457596431,
+        "months_observed": 60,
+        "net_pnl": 10015.059700000002,
+        "net_return_fraction": 0.10015059700000002,
+        "pnl_by_symbol": {
+          "ADAUSDT": 1124.4869999999992,
+          "BCHUSDT": 2074.3406000000004,
+          "BNBUSDT": -1909.5118999999988,
+          "BTCUSDT": 508.96885000000145,
+          "DOGEUSDT": 843.7018499999996,
+          "ETHUSDT": 1181.7958499999986,
+          "LINKUSDT": 3198.0613999999982,
+          "LTCUSDT": 2419.200650000001,
+          "SOLUSDT": 208.14105000000092,
+          "XRPUSDT": 365.87434999999954
+        },
+        "pnl_by_year": {
+          "2021": 16290.867249999987,
+          "2022": -3693.920899999998,
+          "2023": -197.0082499999997,
+          "2024": 2127.28725,
+          "2025": -4512.165650000003
+        },
+        "positive_chronological_halves": 1,
+        "positive_months": 20,
+        "positive_months_fraction": 0.3333333333333333,
+        "positive_quarters": 7,
+        "positive_quarters_fraction": 0.35,
+        "positive_years": 2,
+        "quarters_observed": 20,
+        "worst_month_pnl": -635.1693999999998,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 3,
+        "minimum_hold_days": 7,
+        "threshold_bps": 2.0
+      },
+      "switching_cost_pnl": 21636.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 1202
+    },
+    {
+      "active_symbol_days": 2163,
+      "candidate_id": "CARRY-9e6e5e9efbaf",
+      "gross_funding_pnl": 21308.128899999978,
+      "metrics": {
+        "annualized_return_fraction": 0.013491404443534957,
+        "annualized_volatility_fraction": 0.007153469782407185,
+        "chronological_halves_pnl": [
+          9021.120099999998,
+          -2364.9912
+        ],
+        "daily_profit_factor": 1.6867890021311558,
+        "daily_sharpe_zero_rate": 1.8859944689659427,
+        "expected_shortfall_975_daily_fraction": 0.000902959043478261,
+        "fixed_capital_equivalent_cagr": 0.013147053926894747,
+        "leave_best_month_pnl": 3376.6850499999987,
+        "leave_best_symbol_pnl": 4592.719749999998,
+        "max_drawdown": 4195.979549999996,
+        "max_drawdown_fraction": 0.041959795499999966,
+        "max_single_symbol_share": 0.3100013808326339,
+        "months_observed": 60,
+        "net_pnl": 6656.128899999998,
+        "net_return_fraction": 0.06656128899999998,
+        "pnl_by_symbol": {
+          "ADAUSDT": 1099.0954999999997,
+          "BCHUSDT": 1983.9912000000008,
+          "BNBUSDT": -590.9885,
+          "BTCUSDT": -1.3109000000001458,
+          "DOGEUSDT": -406.74100000000016,
+          "ETHUSDT": 745.1654499999996,
+          "LINKUSDT": 2063.40915,
+          "LTCUSDT": 1816.8694499999997,
+          "SOLUSDT": -83.9219000000001,
+          "XRPUSDT": 30.56045000000023
+        },
+        "pnl_by_year": {
+          "2021": 9677.560999999998,
+          "2022": -101.65310000000001,
+          "2023": -1564.2458499999993,
+          "2024": -1010.02575,
+          "2025": -345.5074
+        },
+        "positive_chronological_halves": 1,
+        "positive_months": 10,
+        "positive_months_fraction": 0.16666666666666666,
+        "positive_quarters": 5,
+        "positive_quarters_fraction": 0.25,
+        "positive_years": 1,
+        "quarters_observed": 20,
+        "worst_month_pnl": -769.6581500000001,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 1,
+        "minimum_hold_days": 1,
+        "threshold_bps": 5.0
+      },
+      "switching_cost_pnl": 14652.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 814
+    },
+    {
+      "active_symbol_days": 15376,
+      "candidate_id": "CARRY-423e3ed149e9",
+      "gross_funding_pnl": 33213.2320500001,
+      "metrics": {
+        "annualized_return_fraction": 0.013104472842744167,
+        "annualized_volatility_fraction": 0.008558677528167422,
+        "chronological_halves_pnl": [
+          10821.139449999999,
+          -4355.9074
+        ],
+        "daily_profit_factor": 1.2810189969021606,
+        "daily_sharpe_zero_rate": 1.5311329115527603,
+        "expected_shortfall_975_daily_fraction": 0.0009702210869565215,
+        "fixed_capital_equivalent_cagr": 0.012779237627012607,
+        "leave_best_month_pnl": 3033.6563999999985,
+        "leave_best_symbol_pnl": 3205.399099999999,
+        "max_drawdown": 10373.353450000033,
+        "max_drawdown_fraction": 0.10373353450000034,
+        "max_single_symbol_share": 0.5042097367564711,
+        "months_observed": 60,
+        "net_pnl": 6465.232049999998,
+        "net_return_fraction": 0.06465232049999997,
+        "pnl_by_symbol": {
+          "ADAUSDT": 1096.337449999997,
+          "BCHUSDT": 310.2290999999991,
+          "BNBUSDT": -2866.6912500000035,
+          "BTCUSDT": 751.9793499999993,
+          "DOGEUSDT": 593.5054000000017,
+          "ETHUSDT": 1055.4193499999958,
+          "LINKUSDT": 3259.8329499999986,
+          "LTCUSDT": 2584.2158500000046,
+          "SOLUSDT": -544.4609,
+          "XRPUSDT": 224.86474999999982
+        },
+        "pnl_by_year": {
+          "2021": 16750.38829999998,
+          "2022": -5727.286400000001,
+          "2023": -242.59054999999984,
+          "2024": 1682.9422000000013,
+          "2025": -5998.221500000005
+        },
+        "positive_chronological_halves": 1,
+        "positive_months": 22,
+        "positive_months_fraction": 0.36666666666666664,
+        "positive_quarters": 8,
+        "positive_quarters_fraction": 0.4,
+        "positive_years": 2,
+        "quarters_observed": 20,
+        "worst_month_pnl": -967.4575999999998,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 1,
+        "minimum_hold_days": 7,
+        "threshold_bps": 0.0
+      },
+      "switching_cost_pnl": 26748.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 1486
+    },
+    {
+      "active_symbol_days": 9720,
+      "candidate_id": "CARRY-27d3ef53eb5a",
+      "gross_funding_pnl": 31532.011600000053,
+      "metrics": {
+        "annualized_return_fraction": 0.007580683889567152,
+        "annualized_volatility_fraction": 0.008261298956320088,
+        "chronological_halves_pnl": [
+          9107.437450000001,
+          -5367.4258500000005
+        ],
+        "daily_profit_factor": 1.1642881581899942,
+        "daily_sharpe_zero_rate": 0.9176140374108784,
+        "expected_shortfall_975_daily_fraction": 0.0008713599673913044,
+        "fixed_capital_equivalent_cagr": 0.007470126149776712,
+        "leave_best_month_pnl": 309.93595000000323,
+        "leave_best_symbol_pnl": 1256.988300000005,
+        "max_drawdown": 12305.100050000005,
+        "max_drawdown_fraction": 0.12305100050000005,
+        "max_single_symbol_share": 0.6639079140824045,
+        "months_observed": 60,
+        "net_pnl": 3740.0116000000025,
+        "net_return_fraction": 0.037400116000000025,
+        "pnl_by_symbol": {
+          "ADAUSDT": 485.5222999999997,
+          "BCHUSDT": 1791.3287500000022,
+          "BNBUSDT": -2236.724599999999,
+          "BTCUSDT": -305.60674999999776,
+          "DOGEUSDT": 399.50395000000054,
+          "ETHUSDT": 685.3898999999984,
+          "LINKUSDT": 2483.0232999999976,
+          "LTCUSDT": 1454.7670000000028,
+          "SOLUSDT": -450.49670000000054,
+          "XRPUSDT": -566.69555
+        },
+        "pnl_by_year": {
+          "2021": 15752.157849999985,
+          "2022": -5310.286399999999,
+          "2023": -1316.5185999999987,
+          "2024": 811.5709000000021,
+          "2025": -6196.912150000002
+        },
+        "positive_chronological_halves": 1,
+        "positive_months": 17,
+        "positive_months_fraction": 0.2833333333333333,
+        "positive_quarters": 7,
+        "positive_quarters_fraction": 0.35,
+        "positive_years": 2,
+        "quarters_observed": 20,
+        "worst_month_pnl": -909.13885,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 3,
+        "minimum_hold_days": 1,
+        "threshold_bps": 2.0
+      },
+      "switching_cost_pnl": 27792.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 1544
+    },
+    {
+      "active_symbol_days": 13201,
+      "candidate_id": "CARRY-ae118eaab9c0",
+      "gross_funding_pnl": 32565.481550000062,
+      "metrics": {
+        "annualized_return_fraction": -0.0014158372023446199,
+        "annualized_volatility_fraction": 0.008664222807516768,
+        "chronological_halves_pnl": [
+          7464.1703,
+          -8162.68875
+        ],
+        "daily_profit_factor": 0.9749535733177672,
+        "daily_sharpe_zero_rate": -0.16341191054277718,
+        "expected_shortfall_975_daily_fraction": 0.000866296543478261,
+        "fixed_capital_equivalent_cagr": -0.001419796427273301,
+        "leave_best_month_pnl": -4130.0941,
+        "leave_best_symbol_pnl": -2814.1870499999973,
+        "max_drawdown": 16724.17804999999,
+        "max_drawdown_fraction": 0.1672417804999999,
+        "max_single_symbol_share": null,
+        "months_observed": 60,
+        "net_pnl": -698.5184500000014,
+        "net_return_fraction": -0.006985184500000014,
+        "pnl_by_symbol": {
+          "ADAUSDT": 224.02779999999674,
+          "BCHUSDT": 974.3051499999993,
+          "BNBUSDT": -2797.3287000000014,
+          "BTCUSDT": -707.8643499999996,
+          "DOGEUSDT": -255.59524999999965,
+          "ETHUSDT": 237.05325000000155,
+          "LINKUSDT": 2115.668599999996,
+          "LTCUSDT": 1096.0811000000003,
+          "SOLUSDT": -767.2336000000004,
+          "XRPUSDT": -817.6324499999995
+        },
+        "pnl_by_year": {
+          "2021": 15864.406749999991,
+          "2022": -6545.333000000004,
+          "2023": -2311.069099999999,
+          "2024": -165.0411999999986,
+          "2025": -7541.481900000001
+        },
+        "positive_chronological_halves": 1,
+        "positive_months": 16,
+        "positive_months_fraction": 0.26666666666666666,
+        "positive_quarters": 7,
+        "positive_quarters_fraction": 0.35,
+        "positive_years": 1,
+        "quarters_observed": 20,
+        "worst_month_pnl": -990.37235,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 1,
+        "minimum_hold_days": 7,
+        "threshold_bps": 2.0
+      },
+      "switching_cost_pnl": 33264.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 1848
+    },
+    {
+      "active_symbol_days": 14128,
+      "candidate_id": "CARRY-badeaf211754",
+      "gross_funding_pnl": 34245.08115000005,
+      "metrics": {
+        "annualized_return_fraction": -0.025958530021989463,
+        "annualized_volatility_fraction": 0.009988494299630557,
+        "chronological_halves_pnl": [
+          2862.539499999997,
+          -15669.45835
+        ],
+        "daily_profit_factor": 0.6833915875160603,
+        "daily_sharpe_zero_rate": -2.5988431532618073,
+        "expected_shortfall_975_daily_fraction": 0.0011966769239130438,
+        "fixed_capital_equivalent_cagr": -0.027395633410018716,
+        "leave_best_month_pnl": -16238.494500000003,
+        "leave_best_symbol_pnl": -14520.386050000005,
+        "max_drawdown": 28617.52085,
+        "max_drawdown_fraction": 0.2861752085,
+        "max_single_symbol_share": null,
+        "months_observed": 60,
+        "net_pnl": -12806.918850000004,
+        "net_return_fraction": -0.12806918850000004,
+        "pnl_by_symbol": {
+          "ADAUSDT": -733.3750000000015,
+          "BCHUSDT": -1624.63765,
+          "BNBUSDT": -5510.011799999999,
+          "BTCUSDT": -1555.157949999997,
+          "DOGEUSDT": -440.06164999999964,
+          "ETHUSDT": -851.2195500000001,
+          "LINKUSDT": 1713.4672000000016,
+          "LTCUSDT": 553.7478999999975,
+          "SOLUSDT": -2588.180949999999,
+          "XRPUSDT": -1771.4894000000004
+        },
+        "pnl_by_year": {
+          "2021": 15635.27949999999,
+          "2022": -11550.508100000001,
+          "2023": -3032.261100000002,
+          "2024": -1344.6922999999979,
+          "2025": -12514.736850000005
+        },
+        "positive_chronological_halves": 1,
+        "positive_months": 17,
+        "positive_months_fraction": 0.2833333333333333,
+        "positive_quarters": 7,
+        "positive_quarters_fraction": 0.35,
+        "positive_years": 1,
+        "quarters_observed": 20,
+        "worst_month_pnl": -1934.7113999999997,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 1,
+        "minimum_hold_days": 1,
+        "threshold_bps": 0.0
+      },
+      "switching_cost_pnl": 47052.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 2614
+    },
+    {
+      "active_symbol_days": 10629,
+      "candidate_id": "CARRY-ce5412b670c1",
+      "gross_funding_pnl": 32600.269500000028,
+      "metrics": {
+        "annualized_return_fraction": -0.055634204024001106,
+        "annualized_volatility_fraction": 0.010517786288663478,
+        "chronological_halves_pnl": [
+          -2959.8091999999997,
+          -24487.921299999998
+        ],
+        "daily_profit_factor": 0.4800895193564527,
+        "daily_sharpe_zero_rate": -5.28953550653202,
+        "expected_shortfall_975_daily_fraction": 0.0012619174673913045,
+        "fixed_capital_equivalent_cagr": -0.06296643239999156,
+        "leave_best_month_pnl": -30879.306149999997,
+        "leave_best_symbol_pnl": -26770.9112,
+        "max_drawdown": 41893.44295,
+        "max_drawdown_fraction": 0.4189344295,
+        "max_single_symbol_share": null,
+        "months_observed": 60,
+        "net_pnl": -27447.730499999998,
+        "net_return_fraction": -0.274477305,
+        "pnl_by_symbol": {
+          "ADAUSDT": -2478.1157000000026,
+          "BCHUSDT": -848.0576000000004,
+          "BNBUSDT": -4641.78645,
+          "BTCUSDT": -4364.274949999997,
+          "DOGEUSDT": -2426.5307,
+          "ETHUSDT": -2983.7427000000007,
+          "LINKUSDT": -676.8192999999978,
+          "LTCUSDT": -2038.966400000001,
+          "SOLUSDT": -3013.80415,
+          "XRPUSDT": -3975.632550000001
+        },
+        "pnl_by_year": {
+          "2021": 14022.951799999986,
+          "2022": -12681.8403,
+          "2023": -7127.417349999995,
+          "2024": -5376.183249999996,
+          "2025": -16285.241400000014
+        },
+        "positive_chronological_halves": 0,
+        "positive_months": 15,
+        "positive_months_fraction": 0.25,
+        "positive_quarters": 6,
+        "positive_quarters_fraction": 0.3,
+        "positive_years": 1,
+        "quarters_observed": 20,
+        "worst_month_pnl": -1954.65605,
+        "years_observed": 5
+      },
+      "parameters": {
+        "lookback_days": 1,
+        "minimum_hold_days": 1,
+        "threshold_bps": 2.0
+      },
+      "switching_cost_pnl": 60048.0,
+      "transition_cost_bps": 18.0,
+      "transitions": 3336
+    }
+  ],
+  "symbols": [
+    "ADAUSDT",
+    "BCHUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "DOGEUSDT",
+    "ETHUSDT",
+    "LINKUSDT",
+    "LTCUSDT",
+    "SOLUSDT",
+    "XRPUSDT"
+  ]
+}

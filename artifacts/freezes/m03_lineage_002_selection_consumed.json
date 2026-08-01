@@ -8,6 +8,9 @@
   "candidate_hash": "20a93f1494311e780b461d1be49d4770730b8a542eff2394deaa818ded018174",
   "result_path": "artifacts/results/m03_lineage_002_selection.json",
   "result_sha256": "4c67be8dcbfcbc297e0997be9234a604fa27e1f4fafdf5ebc592aa6e753fe23a",
+  "result_sha256_scope": "GENERATED_WINDOWS_WORKTREE_BYTES_CRLF",
+  "versioned_result_sha256": "619a90ed6305855d18e53eb64361dd545ad327aacad57ceb5f157d83e180f652",
+  "versioned_result_sha256_scope": "GIT_NORMALIZED_CONTENT_BYTES_LF",
   "data": {
     "authorized_validation_files_opened": 35,
     "validation_source_aggregate_sha256": "14a1cea8e10dbb5ffb2a34074a9c66fe85cfa8fabd6d90e420d7254b7108438b",
