@@ -47,6 +47,6 @@ The engine now has fail-closed B10 split routing, checksum verification, causal 
 
 Pre-SELECTION freeze: `artifacts/freezes/m02_lineage_002_preselection_freeze.json`
 
-Freeze SHA-256: `967e097b2fa153ec7330e953b6e870211bf45d329396290609ba559cc0bb27a8`
+Freeze SHA-256: `a7f5be6b8fb9ca4e32f9dcf561e2cedbfa4d05e50f971529e2cb9e19c7da0782`
 
 Next priority: obtain explicit authorization for one opening of B10 VALIDATION only, then run the frozen SELECTION exactly once. B10 TEST/CONFIRMATION is outside that request and remains sealed. No B10 VALIDATION output currently exists.

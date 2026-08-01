@@ -97,6 +97,7 @@
     "unauthorized_sealed_files_opened": {"op": "==", "value": 0}
   },
   "code_sha256": {
+    ".gitattributes": "2827acad5a6363742e40630f6b1e0e3152a02ce2ca87e40becbbd16e9e2b484c",
     "alpha_engine/core.py": "3fe13ac3a95c069aed7a01c6891b565957960219392ba56175fe01de8d513d61",
     "alpha_engine/b10_data.py": "0dbcd0fcb4745ba4a48ad8973c931e58f41be673d231c954284e5edbf957dd0c",
     "alpha_engine/development_data.py": "79add4e2ef2ff1999244dffdc61073c1f60eb1fe5c77e55cd619870f439b8e8b",
