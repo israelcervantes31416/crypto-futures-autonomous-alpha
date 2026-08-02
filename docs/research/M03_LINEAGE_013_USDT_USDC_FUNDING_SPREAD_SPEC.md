@@ -2,7 +2,7 @@
 
 Date frozen before rate or price acquisition: 2026-08-01
 
-Status: `DEVELOPMENT_PREDECLARED`
+Status: `CLOSED_DEVELOPMENT_FAIL`
 
 Canonical DEVELOPMENT contract SHA-256:
 `5b2052f7f35e1d9805e552084fad6df130bf9faec8aa6d9c151291cbd83d6a63`
@@ -96,6 +96,10 @@ Failure closes the lineage without reading 2026 or changing Demo state. Passing
 freezes the candidate and then permits a reversible Binance Demo Multi-Assets
 Mode integration check under the user's existing Demo authorization; it still
 does not authorize orders, production credentials, TEST or CONFIRMATION.
+
+The frozen DEVELOPMENT evaluation failed and the lineage is closed. No 2026
+economic data was acquired and Demo state was not changed. See
+`artifacts/results/m03_lineage_013_funding_spread_checkpoint.md`.
 
 ## Independent reproduction
 
