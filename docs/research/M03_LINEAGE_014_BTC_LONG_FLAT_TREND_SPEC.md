@@ -2,7 +2,7 @@
 
 Date frozen before replay: 2026-08-01
 
-Status: `DEVELOPMENT_PREDECLARED`
+Status: `CLOSED_DEVELOPMENT_FAIL`
 
 Canonical DEVELOPMENT contract SHA-256:
 `316f9561e59ed86c30c2ed8662bdfa66b145489179fbdeb4c98991e6e96d7138`
@@ -83,5 +83,8 @@ Failure closes the exact candidate without opening 2026. Passing freezes the
 engine, rule, costs, benchmark, floors and a 2026 allowlist, then stops for human
 SELECTION authorization. It does not authorize Demo, orders, TEST, CONFIRMATION
 or capital.
+
+The frozen evaluation failed and the candidate is closed without opening 2026.
+See `artifacts/results/m03_lineage_014_btc_long_flat_checkpoint.md`.
 
 `independent_cross_agent_reproduction = PENDING`.
