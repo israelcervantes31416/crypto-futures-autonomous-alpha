@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from alpha_engine.lineage_015_partial_carry import DAY_MS, HOUR_MS, build_schedule
+from alpha_engine.lineage_015_partial_carry import DAY_MS, HOUR_MS, build_schedule, complete_spot_marks
 
 
 def _spot(days: int = 400) -> dict[str, np.ndarray]:
@@ -19,6 +19,24 @@ def _spot(days: int = 400) -> dict[str, np.ndarray]:
 
 
 class Lineage015PartialCarryTests(unittest.TestCase):
+    def test_nonsignal_gap_uses_only_prior_close_and_zero_volume(self) -> None:
+        spot = _spot(days=2)
+        keep = np.ones(spot["open_time_ms"].size, dtype=bool)
+        keep[4] = False
+        gapped = {key: value[keep] for key, value in spot.items()}
+        completed, quality = complete_spot_marks(gapped, end_ms=int(spot["open_time_ms"][-1]))
+        self.assertEqual(quality["spot_missing_hours"], 1)
+        self.assertEqual(completed["close"][4], spot["close"][3])
+        self.assertEqual(completed["quote_volume"][4], 0.0)
+
+    def test_missing_daily_signal_close_fails_closed(self) -> None:
+        spot = _spot(days=2)
+        keep = np.ones(spot["open_time_ms"].size, dtype=bool)
+        keep[23] = False
+        gapped = {key: value[keep] for key, value in spot.items()}
+        with self.assertRaisesRegex(ValueError, "signal close"):
+            complete_spot_marks(gapped, end_ms=int(spot["open_time_ms"][-1]))
+
     def test_rising_daily_history_creates_monday_entry_after_warmup(self) -> None:
         schedule = build_schedule(_spot())
         entries = [time for time, state in schedule.items() if state]

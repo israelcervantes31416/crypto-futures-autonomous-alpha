@@ -62,6 +62,13 @@ and use a smaller, overcollateralized futures short as both carry and hedge.
   slippage.
 - Each leg must be no more than 0.25% of the prior closed hour's quote volume;
   conservative scalable capital must respect both entry and exit.
+- A pre-economic integrity abort found 14 absent spot hours in the official
+  archive and zero futures gaps. The frozen corrective policy marks those
+  nonsignal hours at the last published spot close with zero reported volume,
+  rejects any missing daily signal close or futures hour, and permits no run of
+  more than 24 missing hours. This policy was fixed before any PnL was emitted.
+  Policy SHA-256:
+  `9feeb2d71d8112a13bf1aac33602782a54e60a5c82f2e4eebbad989c200909c4`.
 - Futures wallet starts every episode with fixed $50,000 reference cash. Mark the
   short at every hourly high, charge funding in event order and require
   equity/5%-maintenance buffer. Overall hourly equity combines spot and futures;

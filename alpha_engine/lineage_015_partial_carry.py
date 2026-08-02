@@ -81,6 +81,47 @@ def _value(series: Mapping[str, np.ndarray], field: str, timestamp: int) -> floa
     return float(series[field][_index(series, timestamp)])
 
 
+def complete_spot_marks(
+    spot: Mapping[str, np.ndarray], *, end_ms: int = END_MS,
+) -> tuple[dict[str, np.ndarray], dict[str, object]]:
+    """Fill nonsignal exchange gaps for marking, never for information."""
+    times = np.asarray(spot["open_time_ms"], dtype=np.int64)
+    if times.size == 0 or np.any(np.diff(times) <= 0):
+        raise ValueError("spot timestamps must be nonempty and strictly increasing")
+    expected = np.arange(int(times[0]), end_ms + HOUR_MS, HOUR_MS, dtype=np.int64)
+    positions = np.searchsorted(times, expected)
+    present = positions < times.size
+    present[present] &= times[positions[present]] == expected[present]
+    missing = expected[~present]
+    if np.any((missing // HOUR_MS) % 24 == 23):
+        raise ValueError("missing daily spot signal close")
+    if missing.size:
+        missing_indices = np.flatnonzero(~present)
+        breaks = np.flatnonzero(np.diff(missing_indices) > 1)
+        starts = np.concatenate(([0], breaks + 1))
+        stops = np.concatenate((breaks + 1, [missing_indices.size]))
+        if int(np.max(stops - starts)) > 24:
+            raise ValueError("spot gap exceeds frozen 24-hour limit")
+    previous = np.searchsorted(times, expected, side="right") - 1
+    if np.any(previous[~present] < 0):
+        raise ValueError("spot gap has no causal prior close")
+    completed: dict[str, np.ndarray] = {"open_time_ms": expected}
+    for field in ("open", "high", "low", "close"):
+        values = np.empty(expected.size, dtype=np.float64)
+        values[present] = np.asarray(spot[field], dtype=np.float64)[positions[present]]
+        values[~present] = np.asarray(spot["close"], dtype=np.float64)[previous[~present]]
+        completed[field] = values
+    for field in ("volume", "quote_volume"):
+        values = np.zeros(expected.size, dtype=np.float64)
+        values[present] = np.asarray(spot[field], dtype=np.float64)[positions[present]]
+        completed[field] = values
+    return completed, {
+        "spot_missing_hours": int(missing.size),
+        "spot_missing_timestamps_ms": [int(value) for value in missing],
+        "spot_gap_policy": "LAST_PUBLISHED_CLOSE_ZERO_VOLUME_NONSIGNAL_ONLY",
+    }
+
+
 def build_schedule(spot: Mapping[str, np.ndarray], *, delay_days: int = 0) -> dict[int, bool]:
     first_day = int(spot["open_time_ms"][0] // DAY_MS * DAY_MS)
     last_observed_day = int(spot["open_time_ms"][-1] // DAY_MS * DAY_MS)
@@ -263,7 +304,8 @@ def simulate(
 
 
 def evaluate(root: Path) -> dict[str, object]:
-    spot, future, funding, _ = load_verified(root)
+    raw_spot, future, funding, _ = load_verified(root)
+    spot, data_quality = complete_spot_marks(raw_spot)
     baseline = simulate(spot, future, funding, costs=BASELINE)
     adverse = simulate(spot, future, funding, costs=ADVERSE)
     zero = simulate(spot, future, funding, costs=BASELINE, zero_funding=True)
@@ -294,6 +336,7 @@ def evaluate(root: Path) -> dict[str, object]:
         "schema_version": "1.0", "candidate_id": "L015-BTC-SPOT50-PERP-SHORT25-SMA50-200",
         "phase": "DEVELOPMENT", "contract_sha256": CONTRACT_SHA256,
         "data_manifest_sha256": sha256_file(root / "manifest.json"), "parameters_optimized": False,
+        "data_quality": data_quality,
         "scenarios": {"baseline": baseline, "adverse": adverse, "zero_funding": zero, "funding_inverted": inverted, "delayed_adverse_7d": delayed, "spot_only_benchmark": benchmark},
         "floors": floors, "verdict": "DEVELOPMENT_PASS" if all(floors.values()) else "DEVELOPMENT_FAIL",
         "selection_2026_acquired": False,
