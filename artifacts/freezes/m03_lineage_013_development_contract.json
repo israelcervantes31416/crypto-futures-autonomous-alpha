@@ -1,0 +1,82 @@
+{
+  "candidate": {
+    "assets": ["BTC", "ETH"],
+    "entry_absolute_spread_bps_per_event": 1.0,
+    "exit_absolute_spread_bps_per_event": 0.5,
+    "minimum_hold_common_events": 21,
+    "reference_capital_usd": 100000.0,
+    "sleeve_capital_usd": 50000.0,
+    "trailing_common_events": 21
+  },
+  "costs": {
+    "adverse": {
+      "futures_fee_bps_per_delta": 5.0,
+      "futures_slippage_bps_per_delta": 5.0,
+      "usdc_conversion_bps_per_side": 5.0
+    },
+    "baseline": {
+      "futures_fee_bps_per_delta": 4.0,
+      "futures_slippage_bps_per_delta": 1.0,
+      "usdc_conversion_bps_per_side": 2.0
+    }
+  },
+  "created_before_rate_or_price_acquisition": true,
+  "development": {
+    "end_exclusive": "2026-01-01T00:00:00Z",
+    "funding_symbols": ["BTCUSDT", "BTCUSDC", "ETHUSDT", "ETHUSDC"],
+    "fx_symbol": "USDCUSDT",
+    "interval": "1h",
+    "source": "BINANCE_OFFICIAL_CHECKSUMMED_STATIC_ARCHIVE",
+    "start": "2024-01-01T00:00:00Z"
+  },
+  "execution": {
+    "fill_delay_hours_after_decision": 1,
+    "force_flat_utc": "2025-12-31T23:00:00Z",
+    "maximum_participation_of_prior_closed_hour": 0.005,
+    "no_compounding": true,
+    "no_leverage": true,
+    "quantity_equal_base": true
+  },
+  "floors": {
+    "adverse_annualized_return_minimum": 0.03,
+    "baseline_annualized_return_minimum": 0.05,
+    "baseline_daily_sharpe_minimum": 1.0,
+    "baseline_profit_factor_minimum": 1.2,
+    "both_assets_positive": true,
+    "both_chronological_halves_positive": true,
+    "both_years_positive": true,
+    "capacity_usd_minimum": 1000000.0,
+    "completed_campaigns_minimum": 4,
+    "delayed_adverse_both_halves_positive": true,
+    "direction_inversion_gross_negative": true,
+    "leave_best_campaign_positive": true,
+    "maximum_drawdown_fraction": 0.05,
+    "maximum_positive_asset_pnl_share": 0.7,
+    "minimum_depeg_buffer": 10.0,
+    "minimum_maintenance_buffer": 10.0,
+    "positive_months_minimum": 15,
+    "zero_funding_net_negative": true
+  },
+  "identity": {
+    "candidate_id": "L013-BTC-ETH-USDT-USDC-FUNDING-SPREAD-21E-1BP",
+    "lineage_id": "M03-LINEAGE-013-SAME-VENUE-USDT-USDC-FUNDING-SPREAD",
+    "mechanism": "SAME_ASSET_MULTI_COLLATERAL_PERPETUAL_FUNDING_DIFFERENTIAL"
+  },
+  "margin": {
+    "adverse_usdc_collateral_factor": 0.95,
+    "adverse_usdt_collateral_factor": 0.98,
+    "baseline_usdc_collateral_factor": 0.995,
+    "baseline_usdt_collateral_factor": 1.0,
+    "maintenance_rate": 0.05,
+    "usdc_depeg_stress_fraction": 0.05
+  },
+  "parameters_optimized": false,
+  "phase": "DEVELOPMENT_PREDECLARATION",
+  "schema_version": "1.0",
+  "sealed": {
+    "all_2026_prices_and_rates": "SEALED_UNACQUIRED_REQUIRES_HUMAN_AUTHORIZATION",
+    "consumed_splits": "PROHIBITED",
+    "confirmation": "SEALED_UNOPENED",
+    "test": "SEALED_UNOPENED"
+  }
+}
