@@ -3,8 +3,8 @@
 ## Mandato
 
 - Lleva este proyecto desde DEVELOPMENT hasta una operación de futuros de Binance netamente rentable, robusta, escalable y segura; no es una tesis ni una colección indefinida de backtests.
-- Misiones activas complementarias: `docs/missions/MISSION_03_AUTONOMOUS_ALPHA_TO_PROFITABLE_BINANCE_FUTURES_OPERATION.md` (objetivo económico) y `docs/missions/MISSION_04_AUTONOMOUS_RESEARCH_OS_AND_CANONICAL_VAULT_RECONCILIATION.md` (memoria y sistema operativo de investigación).
-- Punto de entrada permanente: `AGENTS.md` → `PROJECT_STATE.md` → misiones activas → manifests/artefactos focales → código estrictamente necesario.
+- Misiones activas complementarias: `docs/missions/MISSION_03_AUTONOMOUS_ALPHA_TO_PROFITABLE_BINANCE_FUTURES_OPERATION.md` (objetivo económico), `docs/missions/MISSION_04_AUTONOMOUS_RESEARCH_OS_AND_CANONICAL_VAULT_RECONCILIATION.md` (Research OS) y `docs/missions/MISSION_05_AUTONOMOUS_LLM_WIKI_IMPLEMENTATION_AND_REPAIR.md` (wiki incremental).
+- Punto de entrada permanente: `AGENTS.md` → `PROJECT_STATE.md` → `index.md` → página/manifests/artefactos focales → código estrictamente necesario.
 - Repositorio y bóveda Obsidian canónica comparten raíz en `C:\Users\israe\Desktop\crypto-futures-autonomous-alpha`; vault id `d9259a688e9cf941`. `C:\Users\israe\Desktop\Trading` es sólo el laboratorio legado, nunca el router del proyecto nuevo.
 - Codex controla ciencia, ingeniería, estrategia y decisiones reversibles dentro de DEVELOPMENT. Puede crear, corregir, simplificar, reemplazar o cerrar datos, lineages, modelos, señales, horizontes, universos, motores, riesgo, ejecución y arquitectura.
 - Trabaja con la máxima capacidad de razonamiento, creatividad, disciplina y autocorrección disponible: actúa sobre oportunidades reversibles de valor, cuestiona premisas y no espera que el usuario o ChatGPT diseñen el siguiente paso. Sus opiniones son asesoría no vinculante; la evidencia decide.
@@ -29,7 +29,8 @@
 
 - Usa `rg`, índices, manifests, allowlists, checksums, rutas explícitas y lecturas focales. No releas por defecto todo el repo, bóveda, legado, logs o trials.
 - No uses subagentes por defecto; solo si su valor esperado supera claramente contexto, tokens y créditos. Hasta reproducción real: `independent_cross_agent_reproduction = PENDING`.
-- Obsidian es memoria compacta co-localizada: `PROJECT_STATE.md` es el único estado durable canónico; `.obsidian/` es configuración local ignorada por Git. Nunca dupliques código, datasets, JSON, Parquet, logs, fills o ledgers en notas.
+- Obsidian es memoria compacta co-localizada: `PROJECT_STATE.md` es el único estado operativo canónico y `index.md` enruta la LLM Wiki; `.obsidian/` es configuración local ignorada por Git. Nunca dupliques código, datasets, JSON, Parquet, logs, fills o ledgers en notas.
+- Cuando una fuente o decisión cambie conocimiento durable, actualiza solo las páginas semánticas afectadas, `log.md` y, si cambia estado/gate, `PROJECT_STATE.md`. Preserva procedencia, marca contradicciones y ejecuta `python tools/wiki_lint.py` antes de cerrar.
 - Gestiona Git de extremo a extremo con commits/PR útiles. Preserva cambios ajenos y evita `git clean`, force-push, reescritura o borrado destructivo.
 - Continúa autónomamente hasta un checkpoint real: freeze limpio listo para autorización, candidato superior, CONFIRMATION pendiente, shadow/Demo pendiente o bloqueo material humano.
 - Antes de cada pausa actualiza `PROJECT_STATE.md` y reporta evidencia, opinión propia, críticas, riesgos ocultos, oportunidades, acciones autónomas y siguiente prioridad exacta.

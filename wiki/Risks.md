@@ -1,0 +1,22 @@
+---
+id: wiki-risks
+type: hub
+status: active
+updated: 2026-08-01
+sources:
+  - PROJECT_STATE.md
+  - docs/research/M03_LINEAGE_006_BINANCE_OPERABILITY_SPEC.md
+---
+
+# Risks
+
+- [[Liquidation Risk]] — equity coin, maintenance, tiers y funding debitado.
+- [[Capacity and Execution]] — participación, salidas extremas y sweep.
+- Riesgo de venue/custodia — interrupción, insolvencia, ADL y transferencias.
+- Riesgo científico — leakage, retuning, holdouts consumidos y floors post-hoc;
+  véase [[Splits and Gates]].
+- Riesgo de concentración — tres sleeves cripto correlacionados y dependencia de
+  regímenes de funding.
+
+Los riesgos operativos no demostrados impiden convertir un backtest en operación,
+aunque el mecanismo sea positivo.

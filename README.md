@@ -2,16 +2,20 @@
 
 Repositorio y bóveda Obsidian canónica para investigación verificable y eventual operación de un bot cuantitativo de futuros cripto. La configuración `.obsidian/` es local y está fuera de Git; datasets, credenciales y ledgers permanecen fuera del repositorio.
 
-Estado actual bajo MISSION-03 + MISSION-04:
+Estado actual bajo MISSION-03 + MISSION-04 + MISSION-05:
 
 - B24 y B10 VALIDATION fueron consumidas una vez; ambas lineages cerraron `NO_PASS` sin retuning.
 - Lineage-005 identificó carry lineal positivo, pero falló margen aislado y el
   screen conservador por sleeve de cross-collateral; quedó cerrada.
-- Lineage-006 inverse coin-collateral pasó economía y margen en Bybit DEVELOPMENT
-  (6.92% anualizado, DD 1.80%), pero la ejecución incondicional falló el peor día
-  de liquidez y el archivo estático de Binance tiene funding incompleto. Estado:
-  `BLOCKED_BY_DATA`, sin candidato congelado.
-- No existe candidato congelado ni autorización para TEST, CONFIRMATION, Demo, mainnet, credenciales, órdenes o capital.
+- Lineage-006 identificó inverse carry operable en Binance, pero quedó `NO_PASS`
+  al fallar el floor predeclarado de años positivos.
+- Lineage-007 añadió histéresis causal y pasó DEVELOPMENT/falsificación. Su freeze
+  2025 se preserva como historia; el usuario declaró la SELECTION cerrada, pero no
+  existe resultado local ingerido y no se infiere PASS/NO_PASS.
+- TEST y CONFIRMATION permanecen sellados. No hay autorización para Demo, mainnet
+  operativo, credenciales, órdenes, capital, shadow o procesos persistentes.
 - Bóveda canónica: esta raíz, vault id `d9259a688e9cf941`; `Trading` conserva sólo memoria del laboratorio legado.
+- LLM Wiki: `index.md` → hubs/páginas focales → fuentes/artefactos. `log.md` es
+  append-only y `python tools/wiki_lint.py` valida el grafo.
 
-Punto de entrada de Codex: `AGENTS.md` → `PROJECT_STATE.md` → misiones activas → manifests focales.
+Punto de entrada de Codex: `AGENTS.md` → `PROJECT_STATE.md` → `index.md` → contexto focal.

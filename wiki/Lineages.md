@@ -1,0 +1,23 @@
+---
+id: wiki-lineages
+type: hub
+status: active
+updated: 2026-08-01
+sources:
+  - PROJECT_STATE.md
+  - artifacts/results
+---
+
+# Lineages
+
+| Lineage | Mecanismo | Estado durable | Motivo principal |
+|---|---|---|---|
+| [[Lineage 002 - Idio Trend]] | trend idiosincrático | cerrada `NO_PASS` | expectativa neta negativa en B10 |
+| [[Lineage 003 - Cross Venue Funding]] | funding entre venues | cerrada | concentración y costes adversos |
+| [[Lineage 004 - Funding Persistence]] | timing de funding | cerrada | placebo temporal explicó 89.1% |
+| [[Lineage 005 - Linear Carry]] | spot long / linear perp short | cerrada | margen no operable |
+| [[Lineage 006 - Inverse Carry]] | coin collateral / inverse short | cerrada `NO_PASS` | floor de años positivos |
+| [[Lineage 007 - Funding Hysteresis]] | inverse carry condicionado | freeze histórico; selección cerrada | resultado de selección no ingerido |
+
+Los mecanismos compartidos viven en [[Funding Carry]]. Los gates y splits viven
+en [[Splits and Gates]].

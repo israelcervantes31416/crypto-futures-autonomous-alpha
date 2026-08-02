@@ -1,4 +1,16 @@
+---
+id: project-decisions
+type: decisions
+status: active
+updated: 2026-08-01
+sources:
+  - PROJECT_STATE.md
+  - artifacts/results
+---
+
 # Decisiones fundacionales
+
+Router: [[index]] · [[PROJECT_STATE]] · [[Splits and Gates]] · [[Lineages]]
 
 ## D-001 — Separación y autoridad
 
@@ -47,3 +59,11 @@ B33-09 y B33-10 conservaron expectativa positiva en SELECTION bajo costos ADVERS
 ## D-012 — Cierre económico de MISSION-01
 
 Las tres familias intradía nuevas agotaron presupuestos fijos de 32, 54 y 16 contratos usando solo DEVELOPMENT. El rank general fue negativo; los filtros extremos y funding produjeron edges pequeños e inestables que fallaron tiempo, concentración o capacidad. Continuar añadiendo parámetros tendría valor esperado negativo. Estado terminal: `NO_PASS`; no se crea misión sucesora.
+
+## D-013 — Cierre administrativo de SELECTION 2025
+
+El usuario declaró la SELECTION congelada cerrada al activar MISSION-05. No existe en la rama canónica un resultado o manifest de consumo posterior al freeze `5d591fa4…`; por integridad no se infiere PASS, NO_PASS ni apertura de arrays. El freeze se preserva como historia y no debe ejecutarse ni reabrirse. Véase [[Selection 2025]].
+
+## D-014 — LLM Wiki mínima
+
+La wiki es una capa de síntesis sobre fuentes raw, no una reorganización del repositorio. [[index]] y [[PROJECT_STATE]] enrutan; [[log]] es append-only; hubs y páginas focales usan wikilinks con procedencia. El lint detecta links rotos, basenames ambiguos, huérfanos wiki, frontmatter incompleto, estado obsoleto y `.obsidian` versionado. Véase [[Schema]].
