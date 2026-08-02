@@ -29,10 +29,16 @@ FRONTMATTER_FIELDS = ("id", "type", "status", "updated", "sources")
 
 
 def _markdown_files(root: Path) -> list[Path]:
+    """Markdown the vault owns.
+
+    Every dot-directory is skipped, not just .git and .obsidian: tool caches such
+    as .pytest_cache and .ruff_cache ship their own README.md and would otherwise
+    collide with a canonical page under DUPLICATE_BASENAME.
+    """
     return sorted(
         path
         for path in root.rglob("*.md")
-        if ".git" not in path.parts and ".obsidian" not in path.parts
+        if not any(part.startswith(".") for part in path.relative_to(root).parts)
     )
 
 
