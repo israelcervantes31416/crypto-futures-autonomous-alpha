@@ -162,8 +162,12 @@ def lint(root: Path) -> dict[str, object]:
     state = texts.get(root / "PROJECT_STATE.md", "")
     if "MISSION_05_AUTONOMOUS_LLM_WIKI_IMPLEMENTATION_AND_REPAIR.md" not in state:
         errors.append({"code": "MISSION_05_NOT_ACTIVE_IN_STATE"})
-    if "SEALED_UNACQUIRED_AWAITING_AUTHORIZATION" not in state:
-        errors.append({"code": "SELECTION_SEALED_STATE_NOT_RECORDED"})
+    if "CONSUMED_NO_PASS_LINEAGE_CLOSED" not in state:
+        errors.append({"code": "SELECTION_CONSUMED_STATE_NOT_RECORDED"})
+    if "230ee092da8b72ec31b81e9126ce1f954856594cca87fb2274873779bfabc1ff" not in state:
+        errors.append({"code": "SELECTION_RESULT_HASH_NOT_RECORDED"})
+    if "SELECTION 2025:** `SEALED_UNACQUIRED" in state:
+        errors.append({"code": "STALE_SELECTION_SEALED_STATE"})
     if "CLOSED_BY_USER" in state:
         errors.append({"code": "STALE_SELECTION_CLOSURE_STATE"})
     readme = texts.get(root / "README.md", "")

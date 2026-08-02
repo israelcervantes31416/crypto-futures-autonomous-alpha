@@ -32,9 +32,11 @@ o artefacto autoritativo → código estrictamente necesario.
 
 ## Foco actual
 
-La última estrategia documentada es [[Lineage 007 - Funding Hysteresis]]. Su
-[[Selection 2025]] permanece sellada y no adquirida, pendiente de autorización
-humana explícita bajo el freeze `5d591fa4…`. El candidato pasó el stress adicional
-de concentración y receipts 8/8, con una ventana anual residual negativa. No
-abrir el split desde el router ni confundir lenguaje administrativo con evidencia
-de ejecución.
+[[Lineage 007 - Funding Hysteresis]] quedó cerrada `NO_PASS` tras consumir una vez
+[[Selection 2025]] bajo el freeze `5d591fa4…`: fue positiva, pero falló actividad,
+consistencia trimestral y concentración. No reabrir ni retunear contra 2025. El
+trabajo posterior cerró [[Lineage 008 - Diversified Trend]] y
+[[Lineage 009 - OI Liquidation Reversal]]. El gate actual es
+`AWAITING_READ_ONLY_ACCOUNT_AUTHORIZATION`: resolver Portfolio Margin Binance
+account-specific antes de invertir más en carry lineal. TEST, CONFIRMATION y toda
+superficie operativa siguen sellados.

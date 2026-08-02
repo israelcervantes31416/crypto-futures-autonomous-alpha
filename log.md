@@ -64,3 +64,28 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   positivos (+$14,971) y bajo el peor outage de 14 días (+$29,670). La evidencia
   adversa fue una peor ventana anual de -$573 y 84.0% de ventanas positivas.
 - Checkpoint: [[artifacts/results/m03_lineage_007_reliability_checkpoint|Lineage-007 reliability checkpoint]].
+
+## 2026-08-01 — SELECTION 2025 consumida y Lineage-007 cerrada
+
+- El usuario autorizó después una única apertura exacta de [[Selection 2025]]. La
+  autorización posterior no borra la corrección de procedencia anterior: antes
+  de ella el split sí permanecía sellado y no adquirido.
+- El runner one-shot abrió una vez el scope congelado bajo `5d591fa4…`; 3,213
+  eventos funding archive/API coincidieron. Baseline dio +$1,170 y adverse +$930.
+- [[Lineage 007 - Funding Hysteresis]] quedó `NO_PASS`: falló consistencia
+  trimestral, actividad mínima ETH y concentración XRP. No se relajaron floors ni
+  se ajustaron parámetros; 2025 queda consumido y prohibido para retuning.
+- Checkpoint: [[artifacts/results/m03_lineage_007_selection_2025_checkpoint|Lineage-007 selection checkpoint]].
+
+## 2026-08-01 — pivots no-carry y gate de cuenta
+
+- [[Lineage 008 - Diversified Trend]] se fijó antes del resultado y quedó
+  `NO_PASS`: +$10,552 agregado ocultaba primera mitad -$11,482 y DD 52.77%.
+- [[Lineage 009 - OI Liquidation Reversal]] quedó `NO_PASS`: -$6,907 baseline;
+  su continuación invertida también fue negativa antes de costes. No se buscaron
+  umbrales, horizontes ni símbolos ganadores post-hoc.
+- La documentación oficial actual confirmó que account/balance de Portfolio
+  Margin son `USER_DATA`. El endpoint de collateral etiquetado `MARKET_DATA`
+  rechazó el GET sin clave con `-2014`; no devolvió datos y no se usó credencial.
+- Estado: `AWAITING_READ_ONLY_ACCOUNT_AUTHORIZATION`. Checkpoint:
+  [[artifacts/results/m03_post_selection_autonomous_checkpoint|post-selection autonomous checkpoint]].

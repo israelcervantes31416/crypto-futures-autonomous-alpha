@@ -14,12 +14,12 @@ sources:
 
 - B24 VALIDATION: consumida, `NO_PASS`, prohibida para retuning.
 - B10 VALIDATION: consumida, `NO_PASS`, prohibida para retuning.
+- [[Selection 2025]] de Lineage-007: autorizada y consumida exactamente una vez
+  bajo `5d591fa4…`; `NO_PASS`, lineage cerrada y prohibida para retuning.
 
 ## Sellados
 
 - B24/B10 TEST y CONFIRMATION permanecen `SEALED_UNOPENED`.
-- [[Selection 2025]] permanece `SEALED_UNACQUIRED_AWAITING_AUTHORIZATION` bajo el
-  freeze vigente `5d591fa4…`; no fue ejecutada ni cerrada.
 - Credenciales, cuenta/órdenes, Demo, mainnet operativo, capital, shadow y procesos
   persistentes requieren autorización humana explícita.
 
@@ -29,6 +29,7 @@ MISSION-05 registró inicialmente un cierre administrativo a partir de un prompt
 incorrecto generado por ChatGPT. El usuario negó explícitamente haber ejecutado o
 cerrado la evaluación y la auditoría no encontró adquisición, apertura ni consumo.
 D-013 está `SUPERSEDED`; D-015 restablece el gate humano. Un prompt o resumen no
-puede sustituir autorización y evidencia ejecutada.
+puede sustituir autorización y evidencia ejecutada. La autorización posterior y
+el resultado auditable sí cambiaron el estado; D-017 registra el consumo real.
 
 Relacionados: [[Decisions]], [[Datasets]], [[PROJECT_STATE]].

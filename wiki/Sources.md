@@ -21,11 +21,18 @@ sources:
 - [[docs/research/M03_LINEAGE_007_ROBUSTNESS_SPEC|Lineage-007 robustness spec]]
 - [[docs/research/M03_LINEAGE_007_RELIABILITY_STRESS_SPEC|Lineage-007 reliability spec]]
 - [[docs/research/M03_LINEAGE_007_SELECTION_FREEZE_SPEC|Lineage-007 freeze spec]]
+- [[docs/research/M03_LINEAGE_007_SELECTION_EXECUTION_PROTOCOL|Lineage-007 selection protocol]]
+- [[docs/research/M03_LINEAGE_008_DIVERSIFIED_TREND_SPEC|Lineage-008 trend spec]]
+- [[docs/research/M03_LINEAGE_009_OI_LIQUIDATION_REVERSAL_SPEC|Lineage-009 OI spec]]
 
 ## Resultados compactos
 
 - [[artifacts/results/m03_lineage_007_freeze_checkpoint|Lineage-007 freeze checkpoint]]
 - [[artifacts/results/m03_lineage_007_reliability_checkpoint|Lineage-007 reliability checkpoint]]
+- [[artifacts/results/m03_lineage_007_selection_2025_checkpoint|Lineage-007 selection checkpoint]]
+- [[artifacts/results/m03_lineage_008_checkpoint|Lineage-008 checkpoint]]
+- [[artifacts/results/m03_lineage_009_checkpoint|Lineage-009 checkpoint]]
+- [[artifacts/results/m03_post_selection_autonomous_checkpoint|Post-selection autonomous checkpoint]]
 - [[artifacts/results/m03_lineage_002_selection_checkpoint|B10 selection checkpoint]]
 - [[artifacts/results/m04_vault_reconciliation_checkpoint|Vault reconciliation checkpoint]]
 - [[artifacts/results/m05_llm_wiki_checkpoint|MISSION-05 wiki checkpoint]]

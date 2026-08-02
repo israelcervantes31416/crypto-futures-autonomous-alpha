@@ -17,7 +17,9 @@ sources:
 | [[Lineage 004 - Funding Persistence]] | timing de funding | cerrada | placebo temporal explicó 89.1% |
 | [[Lineage 005 - Linear Carry]] | spot long / linear perp short | cerrada | margen no operable |
 | [[Lineage 006 - Inverse Carry]] | coin collateral / inverse short | cerrada `NO_PASS` | floor de años positivos |
-| [[Lineage 007 - Funding Hysteresis]] | inverse carry condicionado | freeze histórico; selección cerrada | resultado de selección no ingerido |
+| [[Lineage 007 - Funding Hysteresis]] | inverse carry condicionado | cerrada `NO_PASS` | selección falló actividad/consistencia/concentración |
+| [[Lineage 008 - Diversified Trend]] | trend temporal diversificado | cerrada `NO_PASS` | primera mitad negativa y DD 52.77% |
+| [[Lineage 009 - OI Liquidation Reversal]] | reversión tras caída de OI | cerrada `NO_PASS` | reversión y continuación negativas |
 
 Los mecanismos compartidos viven en [[Funding Carry]]. Los gates y splits viven
 en [[Splits and Gates]].

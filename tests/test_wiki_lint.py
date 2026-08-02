@@ -34,6 +34,18 @@ class WikiLintTests(unittest.TestCase):
             codes = {row["code"] for row in report["errors"]}
             self.assertIn("STALE_SELECTION_CLOSURE_STATE", codes)
 
+    def test_stale_selection_sealed_state_is_detected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "PROJECT_STATE.md").write_text(
+                "MISSION_05_AUTONOMOUS_LLM_WIKI_IMPLEMENTATION_AND_REPAIR.md\n"
+                "SELECTION 2025:** `SEALED_UNACQUIRED_AWAITING_AUTHORIZATION\n",
+                encoding="utf-8",
+            )
+            report = lint(root)
+            codes = {row["code"] for row in report["errors"]}
+            self.assertIn("STALE_SELECTION_SEALED_STATE", codes)
+
 
 if __name__ == "__main__":
     unittest.main()

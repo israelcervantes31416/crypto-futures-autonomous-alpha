@@ -12,7 +12,11 @@ sources:
 
 - [[Funding Carry]] — mecanismo identificado con controles de signo y basis.
 - Trend direccional/idiosincrático — explorado en [[Lineage 002 - Idio Trend]];
-  la evidencia limpia fue negativa.
+  la evidencia limpia fue negativa. El trend temporal lento de
+  [[Lineage 008 - Diversified Trend]] ganó agregado, pero falló estabilidad y
+  riesgo; no diversifica de forma defendible.
+- Liquidación/OI intradía — [[Lineage 009 - OI Liquidation Reversal]] rechazó
+  tanto reversión como continuación bajo el mismo evento causal.
 - Persistencia temporal de funding — falsificada por [[Lineage 004 - Funding Persistence]].
 
 Un mecanismo no equivale a una estrategia promovible: debe sobrevivir [[Risks]],

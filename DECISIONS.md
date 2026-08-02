@@ -75,3 +75,15 @@ Un prompt, resumen o afirmación administrativa no demuestra autorización, adqu
 ## D-016 — Stress de fiabilidad conserva Lineage-007
 
 El stress predeclarado de concentración y receipts pasó 8/8 sin alterar candidato ni freeze. Sobre DEVELOPMENT 2021–2024, excluir 2021 dejó +$14,435, eliminar los cinco mejores días dejó +$31,713, reconocer solo 50% de receipts positivos dejó +$14,971 y el peor outage continuo de 14 días dejó +$29,670. El bootstrap circular 28d produjo q05 anual +$2,561, pero la peor ventana real de 365 días fue -$573; por ello el resultado aumenta confianza sin ser confirmación. Se conserva `AWAITING_SELECTION_AUTHORIZATION`; no se promueve ni retunea. Véase [[Lineage 007 - Funding Hysteresis]].
+
+## D-017 — SELECTION 2025 consume y cierra Lineage-007
+
+El usuario autorizó después, de forma inequívoca, una única apertura exacta de [[Selection 2025]]. Codex verificó el commit limpio `1696c097…`, autorización, freeze canónico `5d591fa4…`, allowlists y ausencia de outputs; adquirió el scope público checksummed y ejecutó una vez el evaluador congelado. Baseline fue +$1,170, 1.17% anualizado, Sharpe 2.47 y DD 0.269%; adverse +$930. Sin embargo falló tres floors inmutables: solo 2/4 trimestres positivos, ETH 42/90 días activos y XRP 71.07%/60% de concentración. Resultado `230ee092…`; consumo `5e7a44ec…`. La evaluación queda `CONSUMED_NO_PASS`, Lineage-007 cerrada y 2025 prohibido para retuning; TEST/CONFIRMATION permanecen sellados. La positividad agregada no concede waiver.
+
+## D-018 — Dos mecanismos no-carry cerrados sin búsqueda post-hoc
+
+Tras el `NO_PASS` de Lineage-007, Codex fijó y ejecutó dos pruebas separadas usando sólo DEVELOPMENT. [[Lineage 008 - Diversified Trend]] ganó +$10,552 agregado, pero falló primera mitad, Sharpe, PF, drawdown, trimestres y leave-best-year; no se buscó otro horizonte. [[Lineage 009 - OI Liquidation Reversal]] perdió $6,907 en reversión y su control de continuación también perdió antes de costes; además incumplió capacidad. Ambas lineages quedan cerradas. Estos resultados reducen el valor esperado de seguir minando señales direccionales en los mismos paneles; no constituyen reproducción entre agentes.
+
+## D-019 — Portfolio Margin account-specific es el siguiente gate
+
+El carry lineal de Lineage-005 sigue siendo el único mecanismo positivo, diversificado y repetido, pero su arquitectura aislada perdió hasta 155% del margen del short. Un buffer fully funded que respete el ceiling 50% reduce el retorno adverse estimado a ~0.94% anual; Portfolio Margin puede ser material, pero elegibilidad, netting, collateral y fees son account-specific. La documentación oficial clasifica `/papi/v1/account` y `/balance` como `USER_DATA`; una consulta sin credencial al endpoint de collateral etiquetado `MARKET_DATA` devolvió `-2014` sin datos. Se fija `AWAITING_READ_ONLY_ACCOUNT_AUTHORIZATION`: sólo una clave sin `TRADE` y endpoints GET allowlisted pueden resolver el gate. No autoriza Lineage-010, Demo, órdenes, capital ni operación.

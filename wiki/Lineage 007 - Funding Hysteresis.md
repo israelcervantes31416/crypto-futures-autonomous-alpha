@@ -1,7 +1,7 @@
 ---
 id: lineage-007-funding-hysteresis
 type: lineage
-status: frozen-awaiting-selection-authorization
+status: closed-no-pass-selection-consumed
 updated: 2026-08-01
 sources:
   - docs/research/M03_LINEAGE_007_CAUSAL_FUNDING_HYSTERESIS_SPEC.md
@@ -9,6 +9,8 @@ sources:
   - artifacts/results/m03_lineage_007_robustness.json
   - artifacts/results/m03_lineage_007_reliability_stress.json
   - artifacts/freezes/m03_lineage_007_selection_2025_freeze.json
+  - artifacts/results/m03_lineage_007_selection_2025.json
+  - artifacts/freezes/m03_lineage_007_selection_2025_consumed.json
 ---
 
 # Lineage 007 - Funding Hysteresis
@@ -35,9 +37,13 @@ peor outage de receipts de 14 días. Bootstrap circular de bloques 28d/20k:
 de 365 días fue -$573 y solo 84.0% fueron positivas. Véanse [[Risks]] y
 [[artifacts/results/m03_lineage_007_reliability_checkpoint|reliability checkpoint]].
 
-## Estado
+## SELECTION y cierre
 
-El freeze `5d591fa4…` permanece vigente e idéntico. [[Selection 2025]] está
-sellada, no adquirida y pendiente de autorización humana explícita; no fue abierta
-ni consumida. No promover antes de evaluarla. Riesgos pendientes:
-[[Liquidation Risk]], [[Capacity and Execution]] y concentración de régimen.
+[[Selection 2025]] se abrió exactamente una vez bajo el freeze inmutable
+`5d591fa4…`. Baseline: +$1,170, 1.17% anualizado, Sharpe 2.47, PF 1.846 y DD
+0.269%; adverse +$930. Pasaron capacidad, liquidación y margen estructural, pero
+el contrato global falló: 2/4 trimestres positivos (floor 3), ETH 42 días activos
+(floor 90) y XRP 71.07% del PnL (máximo 60%). Funding-zero perdió $701.
+
+Estado `NO_PASS_LINEAGE_CLOSED`: no reabrir, reponderar ni ajustar umbrales con
+conocimiento de 2025. Evidencia compacta: [[artifacts/results/m03_lineage_007_selection_2025_checkpoint|selection checkpoint]].

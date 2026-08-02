@@ -17,6 +17,9 @@ sources:
   y la peor entrada XRP fue 0.49% del volumen diario.
 - La histéresis de [[Lineage 007 - Funding Hysteresis]] no redistribuye capital
   entre sleeves, limitando selección y presión accidental.
+- [[Lineage 009 - OI Liquidation Reversal]] mostró que $5k por campaña era
+  excesivo en barras 5m de alts: 65 breaches, p95 1.38% y peor 6.02%. Reducir
+  notional después de ese resultado no rescata su expectativa negativa.
 
 ## Riesgo residual
 

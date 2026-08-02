@@ -17,9 +17,13 @@ sources:
 - Riesgo científico — leakage, retuning, holdouts consumidos y floors post-hoc;
   véase [[Splits and Gates]].
 - Riesgo de concentración — tres sleeves cripto correlacionados y dependencia de
-  regímenes de funding. [[Lineage 007 - Funding Hysteresis]] sobrevivió eliminar
-  2021, sus cinco mejores días y fallos severos de receipts, pero su peor ventana
-  móvil anual siguió negativa y 16% de ventanas no ganó.
+  regímenes de funding. [[Lineage 007 - Funding Hysteresis]] sobrevivió stresses
+  DEVELOPMENT, pero en SELECTION XRP explicó 71.07% del PnL y ETH no alcanzó el
+  floor de actividad. Una curva positiva no reparó esa fragilidad.
+- Riesgo de cuenta — Portfolio Margin, collateral tiers, fees y netting efectivos
+  son account-specific. La documentación pública etiqueta collateral rate como
+  market data, pero el endpoint rechazó una consulta sin key; no se infiere
+  elegibilidad sin autorización read-only.
 
 Los riesgos operativos no demostrados impiden convertir un backtest en operación,
 aunque el mecanismo sea positivo.

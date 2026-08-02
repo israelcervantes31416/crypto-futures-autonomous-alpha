@@ -23,11 +23,10 @@ Datos grandes y ledgers permanecen fuera de Git.
 
 ## Estado posterior
 
-El scope congelado de [[Selection 2025]] permanece `SEALED_UNACQUIRED`: no hay
-archivos COIN-M/spot/funding 2025 en el almacén del proyecto, los manifests
-autoritativos terminan en `2025-01-01` exclusivo y ambos declaran
-`sealed_holdout_acquired=false`. Una búsqueda filename-only encontró datos USDM
-2025 en un almacén legado separado; no coinciden con símbolos, fuentes ni contrato
-del freeze y no son evidencia de apertura.
+El scope separado de [[Selection 2025]] fue adquirido y consumido una vez bajo su
+freeze. Sus 3,213 eventos funding compartidos coincidieron exactamente entre
+archive oficial y API pública; manifest `78ce7b42…`. Está fuera de Git y no se
+mezcla con DEVELOPMENT 2021–2024. El resultado `NO_PASS` impide usarlo para
+retuning o presentarlo como holdout limpio de una sucesora.
 
 Relacionados: [[Datasets]], [[Funding Carry]], [[Sources]].
