@@ -1,0 +1,117 @@
+{
+  "candidate": {
+    "annualized_entry_basis_minimum": 0.1,
+    "contract_face_usd": 100.0,
+    "entry_decision_dte_days": 60,
+    "entry_transfer_delay_hours": 1,
+    "exit_before_expiry_hours": 8,
+    "exit_transfer_delay_hours": 1,
+    "expiry_time_utc": "08:00:00",
+    "reference_capital_usd": 100000.0
+  },
+  "costs": {
+    "adverse": {
+      "futures_fee_bps_per_fill": 5.0,
+      "futures_slippage_bps_per_fill": 10.0,
+      "spot_fee_bps_per_fill": 10.0,
+      "spot_slippage_bps_per_fill": 10.0,
+      "transfer_delay_hours_each_way": 6
+    },
+    "baseline": {
+      "futures_fee_bps_per_fill": 5.0,
+      "futures_slippage_bps_per_fill": 3.0,
+      "spot_fee_bps_per_fill": 10.0,
+      "spot_slippage_bps_per_fill": 2.0,
+      "transfer_delay_hours_each_way": 1
+    }
+  },
+  "created_before_price_acquisition": true,
+  "development": {
+    "asset": "BTC",
+    "delivery_symbols": [
+      "BTCUSD_200925",
+      "BTCUSD_201225",
+      "BTCUSD_210326",
+      "BTCUSD_210625",
+      "BTCUSD_210924",
+      "BTCUSD_211231",
+      "BTCUSD_220325",
+      "BTCUSD_220624",
+      "BTCUSD_220930",
+      "BTCUSD_221230",
+      "BTCUSD_230331",
+      "BTCUSD_230630",
+      "BTCUSD_230929",
+      "BTCUSD_231229",
+      "BTCUSD_240329",
+      "BTCUSD_240628",
+      "BTCUSD_240927",
+      "BTCUSD_241227"
+    ],
+    "interval": "1h",
+    "sealed_holdout_acquired": false,
+    "spot_symbol": "BTCUSDT"
+  },
+  "floors": {
+    "adverse_annualized_return_minimum": 0.04,
+    "adverse_positive_contract_fraction_minimum": 0.75,
+    "baseline_annualized_return_minimum": 0.06,
+    "both_chronological_halves_positive": true,
+    "capacity_usd_minimum": 500000.0,
+    "entered_contracts_minimum": 8,
+    "full_positive_years_2021_2024_minimum": 3,
+    "maintenance_buffer_minimum": 10.0,
+    "maximum_drawdown_fraction": 0.08,
+    "maximum_single_contract_positive_pnl_share": 0.3,
+    "net_pnl_positive_baseline_and_adverse": true,
+    "robustness_24h_entry_delay_adverse_positive": true,
+    "robustness_24h_preexpiry_exit_adverse_positive": true,
+    "reverse_position_control_negative": true
+  },
+  "identity": {
+    "candidate_id": "L011-BTC-COIN-M-DELIVERY-BASIS-60D-10PCT",
+    "lineage_id": "M03-LINEAGE-011-COIN-M-QUARTERLY-BASIS-CONVERGENCE",
+    "mechanism": "FULLY_FUNDED_LONG_SPOT_SHORT_INVERSE_DELIVERY_BASIS"
+  },
+  "parameters_optimized": false,
+  "phase": "DEVELOPMENT_PREDECLARATION",
+  "risk": {
+    "maintenance_rate": 0.05,
+    "maximum_participation_of_prior_closed_hour": 0.01,
+    "no_borrowing": true,
+    "no_funding": true,
+    "no_leverage": true,
+    "no_overlapping_contracts": true
+  },
+  "schema_version": "1.0",
+  "sealed": {
+    "all_btc_eth_at_or_after_2025_01_01": "SEALED_UNACQUIRED",
+    "eth_cross_asset_selection_symbols": [
+      "ETHUSD_200925",
+      "ETHUSD_201225",
+      "ETHUSD_210326",
+      "ETHUSD_210625",
+      "ETHUSD_210924",
+      "ETHUSD_211231",
+      "ETHUSD_220325",
+      "ETHUSD_220624",
+      "ETHUSD_220930",
+      "ETHUSD_221230",
+      "ETHUSD_230331",
+      "ETHUSD_230630",
+      "ETHUSD_230929",
+      "ETHUSD_231229",
+      "ETHUSD_240329",
+      "ETHUSD_240628",
+      "ETHUSD_240927",
+      "ETHUSD_241227"
+    ],
+    "eth_spot_symbol": "ETHUSDT",
+    "test": "SEALED_UNOPENED",
+    "confirmation": "SEALED_UNOPENED"
+  },
+  "sources": {
+    "coin_m_monthly_kline_template": "https://data.binance.vision/data/futures/cm/monthly/klines/{symbol}/1h/{symbol}-1h-{yyyy_mm}.zip",
+    "spot_monthly_kline_template": "https://data.binance.vision/data/spot/monthly/klines/{symbol}/1h/{symbol}-1h-{yyyy_mm}.zip"
+  }
+}
