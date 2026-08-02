@@ -1,0 +1,1895 @@
+{
+  "account_specific_endpoint_use": "PROHIBITED_NOT_CALLED",
+  "architecture": "GENERIC_CROSS_PRODUCT_PORTFOLIO_MARGIN_ENVELOPE",
+  "architecture_decision": "PORTFOLIO_MARGIN_STRUCTURALLY_REJECTED",
+  "b10_test_confirmation": "SEALED_UNOPENED",
+  "b10_validation_policy": "CONSUMED_PROHIBITED_NOT_READ",
+  "deployment_qualified": false,
+  "grid": [
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 9112.037883974623,
+          "minimum_maintenance_buffer": 342.413512285065,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 9178.602730819246,
+          "minimum_maintenance_buffer": 308.6880634139675,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 3463.105233541084,
+          "minimum_maintenance_buffer": 42.60199240510092,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 6908.44475240543,
+          "minimum_maintenance_buffer": 79.62110887309815,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1733702400000,
+          "minimum_equity": 8146.617455919115,
+          "minimum_maintenance_buffer": 189.39549546015934,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 8343.830881774606,
+          "minimum_maintenance_buffer": 158.82980528346968,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8318.003560302626,
+          "minimum_maintenance_buffer": 194.7287682650483,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8684.663958905745,
+          "minimum_maintenance_buffer": 196.80379534380074,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 8089.207602171133,
+          "minimum_maintenance_buffer": 193.80165168665752,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -4616.778549157254,
+          "minimum_maintenance_buffer": -36.313058273252956,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 1.0,
+      "core_envelope": true,
+      "maintenance_rate": 0.005,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 59005.171239022224,
+      "minimum_account_maintenance": 476.8973399728197,
+      "minimum_account_maintenance_buffer": 123.7271972252669,
+      "minimum_slot_equity": -4616.778549157254,
+      "minimum_slot_maintenance_buffer": -36.313058273252956,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 9112.037883974623,
+          "minimum_maintenance_buffer": 171.2067561425325,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 9178.602730819246,
+          "minimum_maintenance_buffer": 154.34403170698374,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 3463.105233541084,
+          "minimum_maintenance_buffer": 21.30099620255046,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 6908.44475240543,
+          "minimum_maintenance_buffer": 39.810554436549076,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1733702400000,
+          "minimum_equity": 8146.617455919115,
+          "minimum_maintenance_buffer": 94.69774773007967,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 8343.830881774606,
+          "minimum_maintenance_buffer": 79.41490264173484,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8318.003560302626,
+          "minimum_maintenance_buffer": 97.36438413252415,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8684.663958905745,
+          "minimum_maintenance_buffer": 98.40189767190037,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 8089.207602171133,
+          "minimum_maintenance_buffer": 96.90082584332876,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -4616.778549157254,
+          "minimum_maintenance_buffer": -18.156529136626478,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 1.0,
+      "core_envelope": true,
+      "maintenance_rate": 0.01,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 59005.171239022224,
+      "minimum_account_maintenance": 953.7946799456394,
+      "minimum_account_maintenance_buffer": 61.86359861263345,
+      "minimum_slot_equity": -4616.778549157254,
+      "minimum_slot_maintenance_buffer": -18.156529136626478,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 9112.037883974623,
+          "minimum_maintenance_buffer": 85.60337807126625,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 9178.602730819246,
+          "minimum_maintenance_buffer": 77.17201585349187,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 3463.105233541084,
+          "minimum_maintenance_buffer": 10.65049810127523,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 6908.44475240543,
+          "minimum_maintenance_buffer": 19.905277218274538,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1733702400000,
+          "minimum_equity": 8146.617455919115,
+          "minimum_maintenance_buffer": 47.348873865039835,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 8343.830881774606,
+          "minimum_maintenance_buffer": 39.70745132086742,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8318.003560302626,
+          "minimum_maintenance_buffer": 48.682192066262076,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8684.663958905745,
+          "minimum_maintenance_buffer": 49.200948835950186,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 8089.207602171133,
+          "minimum_maintenance_buffer": 48.45041292166438,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -4616.778549157254,
+          "minimum_maintenance_buffer": -9.078264568313239,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 1.0,
+      "core_envelope": true,
+      "maintenance_rate": 0.02,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 59005.171239022224,
+      "minimum_account_maintenance": 1907.5893598912787,
+      "minimum_account_maintenance_buffer": 30.931799306316726,
+      "minimum_slot_equity": -4616.778549157254,
+      "minimum_slot_maintenance_buffer": -9.078264568313239,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 9112.037883974623,
+          "minimum_maintenance_buffer": 34.241351228506495,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 9178.602730819246,
+          "minimum_maintenance_buffer": 30.868806341396745,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 3463.105233541084,
+          "minimum_maintenance_buffer": 4.260199240510093,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 6908.44475240543,
+          "minimum_maintenance_buffer": 7.962110887309816,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1733702400000,
+          "minimum_equity": 8146.617455919115,
+          "minimum_maintenance_buffer": 18.939549546015936,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 8343.830881774606,
+          "minimum_maintenance_buffer": 15.88298052834697,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8318.003560302626,
+          "minimum_maintenance_buffer": 19.47287682650483,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8684.663958905745,
+          "minimum_maintenance_buffer": 19.680379534380073,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 8089.207602171133,
+          "minimum_maintenance_buffer": 19.38016516866575,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -4616.778549157254,
+          "minimum_maintenance_buffer": -3.6313058273252956,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 1.0,
+      "core_envelope": false,
+      "maintenance_rate": 0.05,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 59005.171239022224,
+      "minimum_account_maintenance": 4768.9733997281965,
+      "minimum_account_maintenance_buffer": 12.372719722526691,
+      "minimum_slot_equity": -4616.778549157254,
+      "minimum_slot_maintenance_buffer": -3.6313058273252956,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8889.754803961841,
+          "minimum_maintenance_buffer": 334.0605257064448,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 8921.369310793238,
+          "minimum_maintenance_buffer": 300.03697690310236,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 2907.5214126303745,
+          "minimum_maintenance_buffer": 35.767381233140355,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 6183.58784026988,
+          "minimum_maintenance_buffer": 71.26699833346227,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1733702400000,
+          "minimum_equity": 7806.543926507349,
+          "minimum_maintenance_buffer": 181.48934361930802,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 7891.6061757152365,
+          "minimum_maintenance_buffer": 150.2214378530278,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 7962.195816644415,
+          "minimum_maintenance_buffer": 186.39912484046567,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8308.27523593358,
+          "minimum_maintenance_buffer": 188.2744233892799,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 7753.398508694714,
+          "minimum_maintenance_buffer": 185.75632015756418,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -5174.515683817466,
+          "minimum_maintenance_buffer": -40.6999139251816,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 0.95,
+      "core_envelope": true,
+      "maintenance_rate": 0.005,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 56109.8076876986,
+      "minimum_account_maintenance": 476.8973399728197,
+      "minimum_account_maintenance_buffer": 117.65594601743119,
+      "minimum_slot_equity": -5174.515683817466,
+      "minimum_slot_maintenance_buffer": -40.6999139251816,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8889.754803961841,
+          "minimum_maintenance_buffer": 167.0302628532224,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 8921.369310793238,
+          "minimum_maintenance_buffer": 150.01848845155118,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 2907.5214126303745,
+          "minimum_maintenance_buffer": 17.883690616570178,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 6183.58784026988,
+          "minimum_maintenance_buffer": 35.633499166731134,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1733702400000,
+          "minimum_equity": 7806.543926507349,
+          "minimum_maintenance_buffer": 90.74467180965401,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 7891.6061757152365,
+          "minimum_maintenance_buffer": 75.1107189265139,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 7962.195816644415,
+          "minimum_maintenance_buffer": 93.19956242023284,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8308.27523593358,
+          "minimum_maintenance_buffer": 94.13721169463994,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 7753.398508694714,
+          "minimum_maintenance_buffer": 92.87816007878209,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -5174.515683817466,
+          "minimum_maintenance_buffer": -20.3499569625908,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 0.95,
+      "core_envelope": true,
+      "maintenance_rate": 0.01,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 56109.8076876986,
+      "minimum_account_maintenance": 953.7946799456394,
+      "minimum_account_maintenance_buffer": 58.827973008715595,
+      "minimum_slot_equity": -5174.515683817466,
+      "minimum_slot_maintenance_buffer": -20.3499569625908,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8889.754803961841,
+          "minimum_maintenance_buffer": 83.5151314266112,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 8921.369310793238,
+          "minimum_maintenance_buffer": 75.00924422577559,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 2907.5214126303745,
+          "minimum_maintenance_buffer": 8.941845308285089,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 6183.58784026988,
+          "minimum_maintenance_buffer": 17.816749583365567,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1733702400000,
+          "minimum_equity": 7806.543926507349,
+          "minimum_maintenance_buffer": 45.372335904827004,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 7891.6061757152365,
+          "minimum_maintenance_buffer": 37.55535946325695,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 7962.195816644415,
+          "minimum_maintenance_buffer": 46.59978121011642,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8308.27523593358,
+          "minimum_maintenance_buffer": 47.06860584731997,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 7753.398508694714,
+          "minimum_maintenance_buffer": 46.439080039391044,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -5174.515683817466,
+          "minimum_maintenance_buffer": -10.1749784812954,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 0.95,
+      "core_envelope": true,
+      "maintenance_rate": 0.02,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 56109.8076876986,
+      "minimum_account_maintenance": 1907.5893598912787,
+      "minimum_account_maintenance_buffer": 29.413986504357798,
+      "minimum_slot_equity": -5174.515683817466,
+      "minimum_slot_maintenance_buffer": -10.1749784812954,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8889.754803961841,
+          "minimum_maintenance_buffer": 33.406052570644476,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 8921.369310793238,
+          "minimum_maintenance_buffer": 30.003697690310233,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 2907.5214126303745,
+          "minimum_maintenance_buffer": 3.576738123314036,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 6183.58784026988,
+          "minimum_maintenance_buffer": 7.126699833346228,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1733702400000,
+          "minimum_equity": 7806.543926507349,
+          "minimum_maintenance_buffer": 18.148934361930802,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 7891.6061757152365,
+          "minimum_maintenance_buffer": 15.022143785302779,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 7962.195816644415,
+          "minimum_maintenance_buffer": 18.639912484046565,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8308.27523593358,
+          "minimum_maintenance_buffer": 18.827442338927987,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 7753.398508694714,
+          "minimum_maintenance_buffer": 18.575632015756415,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -5174.515683817466,
+          "minimum_maintenance_buffer": -4.06999139251816,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 0.95,
+      "core_envelope": false,
+      "maintenance_rate": 0.05,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 56109.8076876986,
+      "minimum_account_maintenance": 4768.9733997281965,
+      "minimum_account_maintenance_buffer": 11.76559460174312,
+      "minimum_slot_equity": -5174.515683817466,
+      "minimum_slot_maintenance_buffer": -4.06999139251816,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8667.471723949062,
+          "minimum_maintenance_buffer": 325.7075391278247,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 8664.13589076723,
+          "minimum_maintenance_buffer": 291.38589039223723,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 2351.937591719665,
+          "minimum_maintenance_buffer": 28.932770061179788,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 5458.73092813433,
+          "minimum_maintenance_buffer": 62.912887793826386,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1733702400000,
+          "minimum_equity": 7466.470397095585,
+          "minimum_maintenance_buffer": 173.58319177845672,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 7439.3814696558675,
+          "minimum_maintenance_buffer": 141.61307042258588,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 7606.388072986205,
+          "minimum_maintenance_buffer": 178.0694814158831,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 7931.886512961413,
+          "minimum_maintenance_buffer": 179.74505143475903,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 7417.5894152182955,
+          "minimum_maintenance_buffer": 177.7109886284708,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -5732.252818477675,
+          "minimum_maintenance_buffer": -45.08676957711021,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 0.9,
+      "core_envelope": true,
+      "maintenance_rate": 0.005,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 53214.44413637498,
+      "minimum_account_maintenance": 476.8973399728197,
+      "minimum_account_maintenance_buffer": 111.58469480959548,
+      "minimum_slot_equity": -5732.252818477675,
+      "minimum_slot_maintenance_buffer": -45.08676957711021,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8667.471723949062,
+          "minimum_maintenance_buffer": 162.85376956391235,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 8664.13589076723,
+          "minimum_maintenance_buffer": 145.69294519611861,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 2351.937591719665,
+          "minimum_maintenance_buffer": 14.466385030589894,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 5458.73092813433,
+          "minimum_maintenance_buffer": 31.456443896913193,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1733702400000,
+          "minimum_equity": 7466.470397095585,
+          "minimum_maintenance_buffer": 86.79159588922836,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 7439.3814696558675,
+          "minimum_maintenance_buffer": 70.80653521129294,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 7606.388072986205,
+          "minimum_maintenance_buffer": 89.03474070794155,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 7931.886512961413,
+          "minimum_maintenance_buffer": 89.87252571737952,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 7417.5894152182955,
+          "minimum_maintenance_buffer": 88.8554943142354,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -5732.252818477675,
+          "minimum_maintenance_buffer": -22.543384788555105,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 0.9,
+      "core_envelope": true,
+      "maintenance_rate": 0.01,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 53214.44413637498,
+      "minimum_account_maintenance": 953.7946799456394,
+      "minimum_account_maintenance_buffer": 55.79234740479774,
+      "minimum_slot_equity": -5732.252818477675,
+      "minimum_slot_maintenance_buffer": -22.543384788555105,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8667.471723949062,
+          "minimum_maintenance_buffer": 81.42688478195618,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 8664.13589076723,
+          "minimum_maintenance_buffer": 72.84647259805931,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 2351.937591719665,
+          "minimum_maintenance_buffer": 7.233192515294947,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 5458.73092813433,
+          "minimum_maintenance_buffer": 15.728221948456596,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1733702400000,
+          "minimum_equity": 7466.470397095585,
+          "minimum_maintenance_buffer": 43.39579794461418,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 7439.3814696558675,
+          "minimum_maintenance_buffer": 35.40326760564647,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 7606.388072986205,
+          "minimum_maintenance_buffer": 44.517370353970776,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 7931.886512961413,
+          "minimum_maintenance_buffer": 44.93626285868976,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 7417.5894152182955,
+          "minimum_maintenance_buffer": 44.4277471571177,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -5732.252818477675,
+          "minimum_maintenance_buffer": -11.271692394277553,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 0.9,
+      "core_envelope": true,
+      "maintenance_rate": 0.02,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 53214.44413637498,
+      "minimum_account_maintenance": 1907.5893598912787,
+      "minimum_account_maintenance_buffer": 27.89617370239887,
+      "minimum_slot_equity": -5732.252818477675,
+      "minimum_slot_maintenance_buffer": -11.271692394277553,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8667.471723949062,
+          "minimum_maintenance_buffer": 32.57075391278247,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 8664.13589076723,
+          "minimum_maintenance_buffer": 29.138589039223717,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 2351.937591719665,
+          "minimum_maintenance_buffer": 2.8932770061179793,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 5458.73092813433,
+          "minimum_maintenance_buffer": 6.291288779382639,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1733702400000,
+          "minimum_equity": 7466.470397095585,
+          "minimum_maintenance_buffer": 17.358319177845676,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 7439.3814696558675,
+          "minimum_maintenance_buffer": 14.161307042258587,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 7606.388072986205,
+          "minimum_maintenance_buffer": 17.806948141588308,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 7931.886512961413,
+          "minimum_maintenance_buffer": 17.974505143475902,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 7417.5894152182955,
+          "minimum_maintenance_buffer": 17.77109886284708,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -5732.252818477675,
+          "minimum_maintenance_buffer": -4.508676957711021,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 0.9,
+      "core_envelope": false,
+      "maintenance_rate": 0.05,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 53214.44413637498,
+      "minimum_account_maintenance": 4768.9733997281965,
+      "minimum_account_maintenance_buffer": 11.158469480959548,
+      "minimum_slot_equity": -5732.252818477675,
+      "minimum_slot_maintenance_buffer": -4.508676957711021,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8222.905563923501,
+          "minimum_maintenance_buffer": 309.00156597058447,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 8149.669050715214,
+          "minimum_maintenance_buffer": 274.08371737050703,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 1240.7699498982456,
+          "minimum_maintenance_buffer": 15.263547717258653,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 4009.017103863229,
+          "minimum_maintenance_buffer": 46.20466671455463,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1733702400000,
+          "minimum_equity": 6786.3233382720555,
+          "minimum_maintenance_buffer": 157.7708880967541,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 6534.932057537133,
+          "minimum_maintenance_buffer": 124.39633556170213,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 6894.772585669782,
+          "minimum_maintenance_buffer": 161.41019456671788,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 7179.1090670170815,
+          "minimum_maintenance_buffer": 162.68630752571735,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 6745.971228265458,
+          "minimum_maintenance_buffer": 161.62032557028408,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -6847.727087798099,
+          "minimum_maintenance_buffer": -53.86048088096749,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 0.8,
+      "core_envelope": true,
+      "maintenance_rate": 0.005,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 47423.71703372773,
+      "minimum_account_maintenance": 476.8973399728197,
+      "minimum_account_maintenance_buffer": 99.44219239392402,
+      "minimum_slot_equity": -6847.727087798099,
+      "minimum_slot_maintenance_buffer": -53.86048088096749,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8222.905563923501,
+          "minimum_maintenance_buffer": 154.50078298529223,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 8149.669050715214,
+          "minimum_maintenance_buffer": 137.04185868525352,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 1240.7699498982456,
+          "minimum_maintenance_buffer": 7.631773858629327,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 4009.017103863229,
+          "minimum_maintenance_buffer": 23.102333357277313,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1733702400000,
+          "minimum_equity": 6786.3233382720555,
+          "minimum_maintenance_buffer": 78.88544404837705,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 6534.932057537133,
+          "minimum_maintenance_buffer": 62.198167780851065,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 6894.772585669782,
+          "minimum_maintenance_buffer": 80.70509728335894,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 7179.1090670170815,
+          "minimum_maintenance_buffer": 81.34315376285868,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 6745.971228265458,
+          "minimum_maintenance_buffer": 80.81016278514204,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -6847.727087798099,
+          "minimum_maintenance_buffer": -26.930240440483747,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 0.8,
+      "core_envelope": true,
+      "maintenance_rate": 0.01,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 47423.71703372773,
+      "minimum_account_maintenance": 953.7946799456394,
+      "minimum_account_maintenance_buffer": 49.72109619696201,
+      "minimum_slot_equity": -6847.727087798099,
+      "minimum_slot_maintenance_buffer": -26.930240440483747,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8222.905563923501,
+          "minimum_maintenance_buffer": 77.25039149264612,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 8149.669050715214,
+          "minimum_maintenance_buffer": 68.52092934262676,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 1240.7699498982456,
+          "minimum_maintenance_buffer": 3.8158869293146633,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 4009.017103863229,
+          "minimum_maintenance_buffer": 11.551166678638657,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1733702400000,
+          "minimum_equity": 6786.3233382720555,
+          "minimum_maintenance_buffer": 39.44272202418853,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 6534.932057537133,
+          "minimum_maintenance_buffer": 31.099083890425533,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 6894.772585669782,
+          "minimum_maintenance_buffer": 40.35254864167947,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 7179.1090670170815,
+          "minimum_maintenance_buffer": 40.67157688142934,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 6745.971228265458,
+          "minimum_maintenance_buffer": 40.40508139257102,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -6847.727087798099,
+          "minimum_maintenance_buffer": -13.465120220241873,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 0.8,
+      "core_envelope": true,
+      "maintenance_rate": 0.02,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 47423.71703372773,
+      "minimum_account_maintenance": 1907.5893598912787,
+      "minimum_account_maintenance_buffer": 24.860548098481004,
+      "minimum_slot_equity": -6847.727087798099,
+      "minimum_slot_maintenance_buffer": -13.465120220241873,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 8222.905563923501,
+          "minimum_maintenance_buffer": 30.90015659705844,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 8149.669050715214,
+          "minimum_maintenance_buffer": 27.4083717370507,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 1240.7699498982456,
+          "minimum_maintenance_buffer": 1.5263547717258656,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": 4009.017103863229,
+          "minimum_maintenance_buffer": 4.620466671455463,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1733702400000,
+          "minimum_equity": 6786.3233382720555,
+          "minimum_maintenance_buffer": 15.777088809675414,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 6534.932057537133,
+          "minimum_maintenance_buffer": 12.439633556170213,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 6894.772585669782,
+          "minimum_maintenance_buffer": 16.141019456671785,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 7179.1090670170815,
+          "minimum_maintenance_buffer": 16.268630752571735,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 6745.971228265458,
+          "minimum_maintenance_buffer": 16.162032557028407,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -6847.727087798099,
+          "minimum_maintenance_buffer": -5.386048088096749,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 0.8,
+      "core_envelope": false,
+      "maintenance_rate": 0.05,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 47423.71703372773,
+      "minimum_account_maintenance": 4768.9733997281965,
+      "minimum_account_maintenance_buffer": 9.944219239392403,
+      "minimum_slot_equity": -6847.727087798099,
+      "minimum_slot_maintenance_buffer": -5.386048088096749,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 6976.385868821033,
+          "minimum_maintenance_buffer": 257.11028722822664,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 6606.268530559168,
+          "minimum_maintenance_buffer": 222.17719830531638,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -2092.732975566012,
+          "minimum_maintenance_buffer": -25.74411931450475,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -340.12436895007886,
+          "minimum_maintenance_buffer": -3.919996523260717,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1732320000000,
+          "minimum_equity": 4821.065985330881,
+          "minimum_maintenance_buffer": 109.068447809199,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 3821.5838211809205,
+          "minimum_maintenance_buffer": 72.74613097905072,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 4759.9261237205155,
+          "minimum_maintenance_buffer": 111.43233401922222,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 4920.776729184086,
+          "minimum_maintenance_buffer": 111.51007579859228,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 4731.116667406943,
+          "minimum_maintenance_buffer": 113.34833639572385,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -10194.149895759369,
+          "minimum_maintenance_buffer": -80.18161479253932,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 0.5,
+      "core_envelope": false,
+      "maintenance_rate": 0.005,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 30051.535725785954,
+      "minimum_account_maintenance": 476.8973399728197,
+      "minimum_account_maintenance_buffer": 63.014685146909635,
+      "minimum_slot_equity": -10194.149895759369,
+      "minimum_slot_maintenance_buffer": -80.18161479253932,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 6976.385868821033,
+          "minimum_maintenance_buffer": 128.55514361411332,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 6606.268530559168,
+          "minimum_maintenance_buffer": 111.08859915265819,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -2092.732975566012,
+          "minimum_maintenance_buffer": -12.872059657252375,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -340.12436895007886,
+          "minimum_maintenance_buffer": -1.9599982616303584,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1732320000000,
+          "minimum_equity": 4821.065985330881,
+          "minimum_maintenance_buffer": 54.5342239045995,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 3821.5838211809205,
+          "minimum_maintenance_buffer": 36.37306548952536,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 4759.9261237205155,
+          "minimum_maintenance_buffer": 55.71616700961111,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 4920.776729184086,
+          "minimum_maintenance_buffer": 55.75503789929614,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 4731.116667406943,
+          "minimum_maintenance_buffer": 56.674168197861924,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -10194.149895759369,
+          "minimum_maintenance_buffer": -40.09080739626966,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 0.5,
+      "core_envelope": false,
+      "maintenance_rate": 0.01,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 30051.535725785954,
+      "minimum_account_maintenance": 953.7946799456394,
+      "minimum_account_maintenance_buffer": 31.507342573454817,
+      "minimum_slot_equity": -10194.149895759369,
+      "minimum_slot_maintenance_buffer": -40.09080739626966,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 6976.385868821033,
+          "minimum_maintenance_buffer": 64.27757180705666,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 6606.268530559168,
+          "minimum_maintenance_buffer": 55.544299576329095,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -2092.732975566012,
+          "minimum_maintenance_buffer": -6.436029828626188,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -340.12436895007886,
+          "minimum_maintenance_buffer": -0.9799991308151792,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1732320000000,
+          "minimum_equity": 4821.065985330881,
+          "minimum_maintenance_buffer": 27.26711195229975,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 3821.5838211809205,
+          "minimum_maintenance_buffer": 18.18653274476268,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 4759.9261237205155,
+          "minimum_maintenance_buffer": 27.858083504805556,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 4920.776729184086,
+          "minimum_maintenance_buffer": 27.87751894964807,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 4731.116667406943,
+          "minimum_maintenance_buffer": 28.337084098930962,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -10194.149895759369,
+          "minimum_maintenance_buffer": -20.04540369813483,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 0.5,
+      "core_envelope": false,
+      "maintenance_rate": 0.02,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 30051.535725785954,
+      "minimum_account_maintenance": 1907.5893598912787,
+      "minimum_account_maintenance_buffer": 15.753671286727409,
+      "minimum_slot_equity": -10194.149895759369,
+      "minimum_slot_maintenance_buffer": -20.04540369813483,
+      "passed": false
+    },
+    {
+      "active_symbols_at_account_minimum": 10,
+      "by_symbol": [
+        {
+          "conservative_funding_debits": 95.8541566821853,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 6976.385868821033,
+          "minimum_maintenance_buffer": 25.71102872282266,
+          "symbol": "ADAUSDT"
+        },
+        {
+          "conservative_funding_debits": 524.8852947374834,
+          "minimum_day_ms": 1636416000000,
+          "minimum_equity": 6606.268530559168,
+          "minimum_maintenance_buffer": 22.217719830531635,
+          "symbol": "BCHUSDT"
+        },
+        {
+          "conservative_funding_debits": 1657.0568946069711,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -2092.732975566012,
+          "minimum_maintenance_buffer": -2.5744119314504754,
+          "symbol": "BNBUSDT"
+        },
+        {
+          "conservative_funding_debits": 232.23367719661124,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -340.12436895007886,
+          "minimum_maintenance_buffer": -0.39199965232607176,
+          "symbol": "BTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 69.91745082720584,
+          "minimum_day_ms": 1732320000000,
+          "minimum_equity": 4821.065985330881,
+          "minimum_maintenance_buffer": 10.9068447809199,
+          "symbol": "DOGEUSDT"
+        },
+        {
+          "conservative_funding_debits": 191.74908009113767,
+          "minimum_day_ms": 1755820800000,
+          "minimum_equity": 3821.5838211809205,
+          "minimum_maintenance_buffer": 7.274613097905071,
+          "symbol": "ETHUSDT"
+        },
+        {
+          "conservative_funding_debits": 81.08028749888744,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 4759.9261237205155,
+          "minimum_maintenance_buffer": 11.143233401922222,
+          "symbol": "LINKUSDT"
+        },
+        {
+          "conservative_funding_debits": 56.73917836578668,
+          "minimum_day_ms": 1636502400000,
+          "minimum_equity": 4920.776729184086,
+          "minimum_maintenance_buffer": 11.151007579859227,
+          "symbol": "LTCUSDT"
+        },
+        {
+          "conservative_funding_debits": 385.97622694493106,
+          "minimum_day_ms": 1737244800000,
+          "minimum_equity": 4731.116667406943,
+          "minimum_maintenance_buffer": 11.334833639572384,
+          "symbol": "SOLUSDT"
+        },
+        {
+          "conservative_funding_debits": 485.36697018110107,
+          "minimum_day_ms": 1760054400000,
+          "minimum_equity": -10194.149895759369,
+          "minimum_maintenance_buffer": -8.018161479253932,
+          "symbol": "XRPUSDT"
+        }
+      ],
+      "collateral_haircut": 0.5,
+      "core_envelope": false,
+      "maintenance_rate": 0.05,
+      "minimum_account_day_ms": 1760054400000,
+      "minimum_account_equity": 30051.535725785954,
+      "minimum_account_maintenance": 4768.9733997281965,
+      "minimum_account_maintenance_buffer": 6.3014685146909635,
+      "minimum_slot_equity": -10194.149895759369,
+      "minimum_slot_maintenance_buffer": -8.018161479253932,
+      "passed": false
+    }
+  ],
+  "independent_cross_agent_reproduction": "PENDING",
+  "inverse_coin_m_status": "NOT_COMPARED_CLEAN_INVERSE_DATA_AND_CONTRACT_REQUIRED",
+  "lineage_id": "M03-LINEAGE-005-UNCONDITIONAL-CASH-CARRY",
+  "metadata": {
+    "coverage": {
+      "ADAUSDT": {
+        "common_days": 1509,
+        "first_day_ms": 1634774400000,
+        "last_day_ms": 1765065600000
+      },
+      "BCHUSDT": {
+        "common_days": 1520,
+        "first_day_ms": 1633824000000,
+        "last_day_ms": 1765065600000
+      },
+      "BNBUSDT": {
+        "common_days": 1369,
+        "first_day_ms": 1646870400000,
+        "last_day_ms": 1765065600000
+      },
+      "BTCUSDT": {
+        "common_days": 1617,
+        "first_day_ms": 1625443200000,
+        "last_day_ms": 1765065600000
+      },
+      "DOGEUSDT": {
+        "common_days": 1560,
+        "first_day_ms": 1630368000000,
+        "last_day_ms": 1765065600000
+      },
+      "ETHUSDT": {
+        "common_days": 1617,
+        "first_day_ms": 1625443200000,
+        "last_day_ms": 1765065600000
+      },
+      "LINKUSDT": {
+        "common_days": 1538,
+        "first_day_ms": 1632268800000,
+        "last_day_ms": 1765065600000
+      },
+      "LTCUSDT": {
+        "common_days": 1560,
+        "first_day_ms": 1630368000000,
+        "last_day_ms": 1765065600000
+      },
+      "SOLUSDT": {
+        "common_days": 1509,
+        "first_day_ms": 1634774400000,
+        "last_day_ms": 1765065600000
+      },
+      "XRPUSDT": {
+        "common_days": 1602,
+        "first_day_ms": 1626739200000,
+        "last_day_ms": 1765065600000
+      }
+    },
+    "funding_manifest_sha256": "5164b7b02a07c1e57a1ce81e7ce876e77460d6863c95a1c1b9482b89922435bb",
+    "kline_manifest_sha256": "7cc536b76ad324133ba3d018d3678ad5b7296e17ef5847ac0018b49fbc65bb48",
+    "period_ms": [
+      1609459200000,
+      1765152000000
+    ]
+  },
+  "official_documentation_reviewed": [
+    "https://developers.binance.com/en/docs/products/derivatives-trading-portfolio-margin/general-info",
+    "https://developers.binance.com/en/docs/products/derivatives-trading-portfolio-margin/quick-start",
+    "https://developers.binance.com/en/docs/catalog"
+  ],
+  "phase": "DEVELOPMENT_ACCOUNT_RISK_SCREEN",
+  "predeclared_grid": {
+    "collateral_haircuts": [
+      1.0,
+      0.95,
+      0.9,
+      0.8,
+      0.5
+    ],
+    "core_maximum_maintenance_rate": 0.02,
+    "core_minimum_haircut": 0.8,
+    "maintenance_rates": [
+      0.005,
+      0.01,
+      0.02,
+      0.05
+    ],
+    "minimum_account_buffer": 1.5,
+    "minimum_slot_buffer": 1.0,
+    "transition_cost_bps": 18.0
+  },
+  "qualification_status": "NOT_QUALIFIED_ACCOUNT_SPECIFIC_RULES_EVENT_TIME_AND_BINANCE_REPLICATION_REQUIRED",
+  "schema_version": "1.0",
+  "sealed_files_opened": 0,
+  "stress_contract": [
+    "EQUAL_BASE_SPOT_LONG_PERPETUAL_SHORT",
+    "DAILY_SPOT_LOW_AND_PERPETUAL_HIGH_JOINT_EXTREMA",
+    "POSITIVE_FUNDING_EXCLUDED",
+    "NEGATIVE_FUNDING_CHARGED_BEFORE_STRESS_MARK",
+    "INACTIVE_CAPITAL_EXCLUDED_FROM_ACCOUNT_BUFFER"
+  ],
+  "structural_screen_passed": false,
+  "worst_core_case": {
+    "active_symbols_at_account_minimum": 10,
+    "by_symbol": [
+      {
+        "conservative_funding_debits": 95.8541566821853,
+        "minimum_day_ms": 1636502400000,
+        "minimum_equity": 8222.905563923501,
+        "minimum_maintenance_buffer": 77.25039149264612,
+        "symbol": "ADAUSDT"
+      },
+      {
+        "conservative_funding_debits": 524.8852947374834,
+        "minimum_day_ms": 1636416000000,
+        "minimum_equity": 8149.669050715214,
+        "minimum_maintenance_buffer": 68.52092934262676,
+        "symbol": "BCHUSDT"
+      },
+      {
+        "conservative_funding_debits": 1657.0568946069711,
+        "minimum_day_ms": 1760054400000,
+        "minimum_equity": 1240.7699498982456,
+        "minimum_maintenance_buffer": 3.8158869293146633,
+        "symbol": "BNBUSDT"
+      },
+      {
+        "conservative_funding_debits": 232.23367719661124,
+        "minimum_day_ms": 1760054400000,
+        "minimum_equity": 4009.017103863229,
+        "minimum_maintenance_buffer": 11.551166678638657,
+        "symbol": "BTCUSDT"
+      },
+      {
+        "conservative_funding_debits": 69.91745082720584,
+        "minimum_day_ms": 1733702400000,
+        "minimum_equity": 6786.3233382720555,
+        "minimum_maintenance_buffer": 39.44272202418853,
+        "symbol": "DOGEUSDT"
+      },
+      {
+        "conservative_funding_debits": 191.74908009113767,
+        "minimum_day_ms": 1755820800000,
+        "minimum_equity": 6534.932057537133,
+        "minimum_maintenance_buffer": 31.099083890425533,
+        "symbol": "ETHUSDT"
+      },
+      {
+        "conservative_funding_debits": 81.08028749888744,
+        "minimum_day_ms": 1636502400000,
+        "minimum_equity": 6894.772585669782,
+        "minimum_maintenance_buffer": 40.35254864167947,
+        "symbol": "LINKUSDT"
+      },
+      {
+        "conservative_funding_debits": 56.73917836578668,
+        "minimum_day_ms": 1636502400000,
+        "minimum_equity": 7179.1090670170815,
+        "minimum_maintenance_buffer": 40.67157688142934,
+        "symbol": "LTCUSDT"
+      },
+      {
+        "conservative_funding_debits": 385.97622694493106,
+        "minimum_day_ms": 1737244800000,
+        "minimum_equity": 6745.971228265458,
+        "minimum_maintenance_buffer": 40.40508139257102,
+        "symbol": "SOLUSDT"
+      },
+      {
+        "conservative_funding_debits": 485.36697018110107,
+        "minimum_day_ms": 1760054400000,
+        "minimum_equity": -6847.727087798099,
+        "minimum_maintenance_buffer": -13.465120220241873,
+        "symbol": "XRPUSDT"
+      }
+    ],
+    "collateral_haircut": 0.8,
+    "core_envelope": true,
+    "maintenance_rate": 0.02,
+    "minimum_account_day_ms": 1760054400000,
+    "minimum_account_equity": 47423.71703372773,
+    "minimum_account_maintenance": 1907.5893598912787,
+    "minimum_account_maintenance_buffer": 24.860548098481004,
+    "minimum_slot_equity": -6847.727087798099,
+    "minimum_slot_maintenance_buffer": -13.465120220241873,
+    "passed": false
+  }
+}

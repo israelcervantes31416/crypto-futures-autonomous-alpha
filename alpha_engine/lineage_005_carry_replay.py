@@ -61,6 +61,7 @@ def load_panel(
     symbols = np.asarray([str(value) for value in funding_manifest["symbols"]])
     shape = (days.size, symbols.size)
     spot_open = np.full(shape, np.nan, dtype=np.float64)
+    spot_low = np.full(shape, np.nan, dtype=np.float64)
     perp_open = np.full(shape, np.nan, dtype=np.float64)
     perp_high = np.full(shape, np.nan, dtype=np.float64)
     funding_total = np.full(shape, np.nan, dtype=np.float64)
@@ -85,12 +86,15 @@ def load_panel(
             with np.load(path, allow_pickle=False) as source:
                 timestamps = source["open_time_ms"]
                 opens = source["open"]
+                lows = source["low"] if category == "spot" else None
                 highs = source["high"] if category == "linear" else None
             for source_row, (timestamp, value) in enumerate(zip(timestamps, opens)):
                 row = day_to_row.get(int(timestamp))
                 if row is not None:
                     target[row, column] = float(value)
-                    if category == "linear":
+                    if category == "spot":
+                        spot_low[row, column] = float(lows[source_row])
+                    else:
                         perp_high[row, column] = float(highs[source_row])
 
         funding_artifact = funding_artifacts[symbol]
@@ -136,6 +140,7 @@ def load_panel(
 
     panel = {
         "spot_open": spot_open,
+        "spot_low": spot_low,
         "perp_open": perp_open,
         "perp_high": perp_high,
         "funding_total": funding_total,

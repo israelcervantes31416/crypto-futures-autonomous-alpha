@@ -53,20 +53,27 @@ def _request(params: dict[str, str | int]) -> dict[str, object]:
     raise RuntimeError("Bybit public request failed after retries") from last_error
 
 
-def fetch_symbol(symbol: str, start_ms: int, end_ms_exclusive: int) -> dict[str, np.ndarray]:
+def fetch_symbol(
+    symbol: str,
+    start_ms: int,
+    end_ms_exclusive: int,
+    category: str = "linear",
+) -> dict[str, np.ndarray]:
+    if category not in {"linear", "inverse"}:
+        raise ValueError(f"unsupported funding category: {category}")
     cursor = end_ms_exclusive - 1
     rows: dict[int, float] = {}
     while cursor >= start_ms:
         payload = _request(
             {
-                "category": "linear",
+                "category": category,
                 "symbol": symbol,
                 "endTime": cursor,
                 "limit": MAX_PAGE,
             }
         )
         result = payload["result"]
-        if result.get("category") != "linear":
+        if result.get("category") != category:
             raise RuntimeError(f"unexpected Bybit category for {symbol}")
         batch = result.get("list", [])
         if not batch:
@@ -100,8 +107,15 @@ def fetch_symbol(symbol: str, start_ms: int, end_ms_exclusive: int) -> dict[str,
 
 
 def acquire(
-    *, output_root: Path, symbols: list[str], start_ms: int, end_ms_exclusive: int
+    *,
+    output_root: Path,
+    symbols: list[str],
+    start_ms: int,
+    end_ms_exclusive: int,
+    category: str = "linear",
 ) -> dict[str, object]:
+    if category not in {"linear", "inverse"}:
+        raise ValueError(f"unsupported funding category: {category}")
     if output_root.exists():
         raise FileExistsError(f"output root already exists: {output_root}")
     output_root.parent.mkdir(parents=True, exist_ok=True)
@@ -109,8 +123,8 @@ def acquire(
     partial.mkdir()
     artifacts: list[dict[str, object]] = []
     for symbol in symbols:
-        arrays = fetch_symbol(symbol, start_ms, end_ms_exclusive)
-        path = partial / f"DEVELOPMENT_{symbol}.npz"
+        arrays = fetch_symbol(symbol, start_ms, end_ms_exclusive, category=category)
+        path = partial / f"DEVELOPMENT_{category}_{symbol}.npz"
         np.savez_compressed(path, symbol=np.asarray(symbol), **arrays)
         artifacts.append(
             {
@@ -125,11 +139,12 @@ def acquire(
         )
     manifest: dict[str, object] = {
         "schema_version": "1.0",
-        "dataset_id": "m03_lineage_003_bybit_public_funding",
+        "dataset_id": f"bybit_public_{category}_funding",
         "phase": "DEVELOPMENT_OPEN",
         "source": "BYBIT_V5_PUBLIC_MARKET_API",
         "base_url": BASE_URL,
         "endpoint": ENDPOINT,
+        "category": category,
         "source_documentation": SOURCE_DOC,
         "credentials_used": False,
         "order_endpoints_used": False,
@@ -162,12 +177,14 @@ def main() -> None:
     parser.add_argument("--symbol", action="append", required=True)
     parser.add_argument("--start", required=True)
     parser.add_argument("--end-exclusive", required=True)
+    parser.add_argument("--category", choices=("linear", "inverse"), default="linear")
     args = parser.parse_args()
     result = acquire(
         output_root=args.output_root,
         symbols=sorted(set(args.symbol)),
         start_ms=_date_ms(args.start),
         end_ms_exclusive=_date_ms(args.end_exclusive),
+        category=args.category,
     )
     print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
 

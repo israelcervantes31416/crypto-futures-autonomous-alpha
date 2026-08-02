@@ -13,6 +13,7 @@ def panel(days: int, symbols: int, funding_rate: float) -> dict[str, np.ndarray]
     funding = np.full(shape, funding_rate, dtype=np.float64)
     return {
         "spot_open": prices.copy(),
+        "spot_low": prices.copy(),
         "perp_open": prices.copy(),
         "perp_high": prices.copy(),
         "funding_total": funding,

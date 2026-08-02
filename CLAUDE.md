@@ -3,8 +3,9 @@
 ## Mandato
 
 - Lleva este proyecto desde DEVELOPMENT hasta una operación de futuros de Binance netamente rentable, robusta, escalable y segura; no es una tesis ni una colección indefinida de backtests.
-- Misión activa permanente: `docs/missions/MISSION_03_AUTONOMOUS_ALPHA_TO_PROFITABLE_BINANCE_FUTURES_OPERATION.md`.
-- Punto de entrada: `CLAUDE.md` → `C:\Users\israe\Desktop\Trading\01_KNOWLEDGE\PROJECTS\crypto-futures-autonomous-alpha\PROJECT_STATE.md` → misión activa → manifests/artefactos focales → código estrictamente necesario. No necesitas leer `AGENTS.md`.
+- Misiones activas complementarias: `docs/missions/MISSION_03_AUTONOMOUS_ALPHA_TO_PROFITABLE_BINANCE_FUTURES_OPERATION.md` (objetivo económico) y `docs/missions/MISSION_04_AUTONOMOUS_RESEARCH_OS_AND_CANONICAL_VAULT_RECONCILIATION.md` (memoria y sistema operativo de investigación).
+- Punto de entrada permanente: `CLAUDE.md` → `PROJECT_STATE.md` → misiones activas → manifests/artefactos focales → código estrictamente necesario. No necesitas leer `AGENTS.md`.
+- Repositorio y bóveda Obsidian canónica comparten raíz en `C:\Users\israe\Desktop\crypto-futures-autonomous-alpha`; vault id `d9259a688e9cf941`. `C:\Users\israe\Desktop\Trading` es sólo el laboratorio legado, nunca el router del proyecto nuevo.
 - Claude Code controla ciencia, ingeniería, estrategia y decisiones reversibles dentro de DEVELOPMENT. Puede crear, corregir, simplificar, reemplazar o cerrar datos, lineages, modelos, señales, horizontes, universos, motores, riesgo, ejecución y arquitectura.
 - Su criterio propio sustentado por evidencia prevalece sobre recetas, preferencias o sistemas anteriores. Un `NO_PASS` parcial produce aprendizaje y siguiente acción; no detiene la misión si existe una vía defendible.
 
@@ -20,13 +21,13 @@
 
 - Requiere autorización humana explícita antes de abrir cualquier split sellado, SELECTION, TEST o CONFIRMATION; usar credenciales/endpoints de órdenes, Binance Demo, mainnet o capital; iniciar shadow/procesos persistentes, servicios, autoarranque o tareas programadas; ejecutar destrucción/irreversibilidad o asumir riesgo financiero.
 - Una autorización no se extiende a otro split, entorno o etapa. Durante una evaluación congelada no cambies candidato, parámetros, código económico, pesos, costes, floors, seeds, datos ni reglas.
-- B24 VALIDATION está consumida y prohibida para retuning. B10 VALIDATION, TEST y CONFIRMATION permanecen sellados hasta nueva autorización explícita.
+- B24 y B10 VALIDATION están consumidas y prohibidas para retuning. B24/B10 TEST y CONFIRMATION permanecen sellados hasta nueva autorización explícita.
 
 ## Forma de trabajo
 
 - Usa `rg`, índices, manifests, allowlists, checksums, rutas explícitas y lecturas focales. No releas por defecto todo el repo, bóveda, legado, logs o trials.
 - No uses subagentes por defecto; solo si su valor esperado supera claramente contexto, tokens y créditos. Para reproducción independiente, no inspecciones primero el código económico de Codex; parte de contratos, fixtures, datos y freezes. Hasta reproducción real: `independent_cross_agent_reproduction = PENDING`.
-- Obsidian es memoria externa compacta: guarda estado, decisiones, mecanismos, errores, riesgos, oportunidades, hashes, enlaces y reanudación; nunca dupliques código, datasets, JSON, Parquet, logs, fills o ledgers.
+- Obsidian es memoria compacta co-localizada: `PROJECT_STATE.md` es el único estado durable canónico; `.obsidian/` es configuración local ignorada por Git. Nunca dupliques código, datasets, JSON, Parquet, logs, fills o ledgers en notas.
 - Gestiona Git de extremo a extremo con commits/PR útiles. Preserva cambios ajenos y evita `git clean`, force-push, reescritura o borrado destructivo.
 - Continúa autónomamente hasta un checkpoint real: freeze limpio listo para autorización, candidato superior, CONFIRMATION pendiente, shadow/Demo pendiente o bloqueo material humano.
 - Antes de cada pausa actualiza `PROJECT_STATE.md` y reporta evidencia, opinión propia, críticas, riesgos ocultos, oportunidades, acciones autónomas y siguiente prioridad exacta.

@@ -21,7 +21,7 @@ ENDPOINT = "/v5/market/kline"
 SOURCE_DOC = "https://bybit-exchange.github.io/docs/v5/market/kline"
 MAX_PAGE = 1000
 REQUEST_DELAY_SECONDS = 0.10
-ALLOWED_CATEGORIES = {"spot", "linear"}
+ALLOWED_CATEGORIES = {"spot", "linear", "inverse"}
 
 
 def _sha256(path: Path) -> str:
@@ -112,15 +112,22 @@ def fetch_symbol(
 
 
 def acquire(
-    *, output_root: Path, symbols: list[str], start_ms: int, end_ms_exclusive: int
+    *,
+    output_root: Path,
+    symbols: list[str],
+    start_ms: int,
+    end_ms_exclusive: int,
+    categories: tuple[str, ...] = ("linear", "spot"),
 ) -> dict[str, object]:
+    if not categories or any(value not in ALLOWED_CATEGORIES for value in categories):
+        raise ValueError(f"unsupported kline categories: {categories}")
     if output_root.exists():
         raise FileExistsError(f"output root already exists: {output_root}")
     output_root.parent.mkdir(parents=True, exist_ok=True)
     partial = output_root.parent / f"{output_root.name}.partial-{uuid.uuid4().hex}"
     partial.mkdir()
     artifacts: list[dict[str, object]] = []
-    for category in ("linear", "spot"):
+    for category in categories:
         for symbol in symbols:
             arrays = fetch_symbol(category, symbol, start_ms, end_ms_exclusive)
             path = partial / f"DEVELOPMENT_{category}_{symbol}_D.npz"
@@ -146,7 +153,7 @@ def acquire(
             )
     manifest: dict[str, object] = {
         "schema_version": "1.0",
-        "dataset_id": "m03_lineage_005_bybit_public_daily_klines",
+        "dataset_id": "bybit_public_daily_klines",
         "phase": "DEVELOPMENT_OPEN",
         "source": "BYBIT_V5_PUBLIC_MARKET_API",
         "base_url": BASE_URL,
@@ -156,7 +163,7 @@ def acquire(
         "order_endpoints_used": False,
         "requested_period_ms": [start_ms, end_ms_exclusive],
         "symbols": symbols,
-        "categories": ["linear", "spot"],
+        "categories": list(categories),
         "interval": "D",
         "retrieved_utc": datetime.now(timezone.utc).isoformat(),
         "artifacts": artifacts,
@@ -185,12 +192,19 @@ def main() -> None:
     parser.add_argument("--symbol", action="append", required=True)
     parser.add_argument("--start", required=True)
     parser.add_argument("--end-exclusive", required=True)
+    parser.add_argument(
+        "--category",
+        action="append",
+        choices=tuple(sorted(ALLOWED_CATEGORIES)),
+        help="repeat to override the default linear+spot acquisition",
+    )
     args = parser.parse_args()
     result = acquire(
         output_root=args.output_root,
         symbols=sorted(set(args.symbol)),
         start_ms=_date_ms(args.start),
         end_ms_exclusive=_date_ms(args.end_exclusive),
+        categories=tuple(args.category) if args.category else ("linear", "spot"),
     )
     print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
 

@@ -2,7 +2,7 @@
 
 **Proyecto:** `crypto-futures-autonomous-alpha`  
 **Repositorio:** `C:\Users\israe\Desktop\crypto-futures-autonomous-alpha`  
-**Bóveda Obsidian:** `C:\Users\israe\Desktop\Trading`  
+**Bóveda Obsidian canónica:** `C:\Users\israe\Desktop\crypto-futures-autonomous-alpha` (vault id `d9259a688e9cf941`)
 **Agentes responsables:** Codex y Claude Code  
 **Mercado objetivo:** futuros de Binance  
 **Prioridad:** máxima  
