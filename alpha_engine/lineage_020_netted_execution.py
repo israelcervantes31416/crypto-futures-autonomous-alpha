@@ -17,7 +17,7 @@ from alpha_engine.multi_horizon import Candidate, _economic_metrics, _score
 CAPITAL = 100_000.0
 CAPACITY_CAPITAL = 1_000_000.0
 CACHE_SHA256 = "22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350"
-CONTRACT_SHA256 = "de143b5a063126e314fe29b21a93d2df00c46adc89327f85741e4ca74e7a0d47"
+CONTRACT_SHA256 = "9c713254b22664b24ecf2f50ddee897470550e1834364fe4cd132dca78f11274"
 EXECUTION_SLICES = 16
 CANDIDATE = Candidate("XS_MOMENTUM", "MOMENTUM", 7, 14, 4)
 INVERTED = Candidate("XS_REVERSAL", "REVERSAL", 7, 14, 4)
@@ -131,6 +131,7 @@ def _replay(
     partial_slices = 0
     unfilled_rebalances = 0
     capacity_breaches = 0
+    data_emergency_exits = 0
     total_requested = 0.0
     total_executed = 0.0
     total_fees = 0.0
@@ -139,6 +140,7 @@ def _replay(
     total_impact = 0.0
     maximum_requested_participation = 0.0
     maximum_realized_participation = 0.0
+    emergency_days = np.zeros((n_days, n_symbols), dtype=np.bool_)
     first_entry = max(candidate.lookback_days + 20, 21)
 
     funding_before = data["funding_cash_before_execution_per_unit"]
@@ -195,14 +197,81 @@ def _replay(
                     desired += vintage
                     expiries.setdefault(day + candidate.hold_days, []).append(vintage)
 
-        delta = desired - current
         close_today = data["close"][day]
         close_prior = data["close"][day - 1]
-        live = (np.abs(q_before) > 1e-12) | (np.abs(desired) > 1e-12)
+        emergency_pnl = np.zeros(n_symbols, dtype=np.float64)
+        needs_data = (np.abs(q_before) > 1e-12) | (np.abs(desired) > 1e-12)
+        invalid_live_data = needs_data & (
+            ~np.isfinite(close_today) | ~np.isfinite(close_prior)
+        )
+        for column in np.flatnonzero(invalid_live_data):
+            last_day = day - 1
+            while last_day >= 0 and (
+                not np.isfinite(data["close"][last_day, column])
+                or data["close"][last_day, column] <= 0
+            ):
+                last_day -= 1
+            if last_day < 0:
+                raise RuntimeError("live symbol has no causal emergency reference")
+            last_close = float(data["close"][last_day, column])
+            quantity = float(current[column])
+            if abs(quantity) > 1e-12:
+                reference = last_close * (0.90 if quantity > 0 else 1.10)
+                fill = model.taker_fill(
+                    side=-1 if quantity > 0 else 1,
+                    requested_quantity=abs(quantity),
+                    reference_price=reference,
+                    known_quote_volume=None,
+                    enforce_capacity=False,
+                )
+                assert fill is not None
+                emergency_pnl[column] = quantity * (fill.price - last_close) - fill.fee
+                current[column] += fill.signed_quantity
+                current[column] = 0.0 if abs(current[column]) <= 1e-10 else current[column]
+                if abs(current[column]) > 1e-10:
+                    raise AssertionError("emergency exit did not flatten the symbol")
+                requested_notional = abs(quantity) * reference
+                total_requested += requested_notional
+                total_executed += fill.executed_notional
+                total_fees += fill.fee
+                total_spread += fill.spread_cost
+                total_slippage += fill.slippage_cost
+                total_impact += fill.impact_cost
+                data_emergency_exits += 1
+                if collect_ledger:
+                    ledger.append({
+                        "day_ms": int(data["day_ms"][day]),
+                        "slice": -1,
+                        "symbol": symbols[column],
+                        "signed_quantity": float(fill.signed_quantity),
+                        "reference_price": reference,
+                        "fill_price": float(fill.price),
+                        "executed_notional": float(fill.executed_notional),
+                        "fee": float(fill.fee),
+                        "spread_cost": float(fill.spread_cost),
+                        "slippage_cost": float(fill.slippage_cost),
+                        "impact_cost": float(fill.impact_cost),
+                        "requested_participation": None,
+                        "realized_participation": 0.0,
+                        "position_after": 0.0,
+                        "emergency_data_exit": True,
+                    })
+            desired[column] = 0.0
+            for future_vintages in expiries.values():
+                for vintage in future_vintages:
+                    vintage[column] = 0.0
+            emergency_days[day, column] = True
+
+        q_for_mark = q_before.copy()
+        q_for_mark[invalid_live_data] = 0.0
+        delta = desired - current
+        live = (np.abs(q_for_mark) > 1e-12) | (np.abs(desired) > 1e-12)
         if np.any(live & (~np.isfinite(close_today) | ~np.isfinite(close_prior))):
             raise RuntimeError("missing close while a net position is live")
-        price_pnl = np.where(live, q_before * (close_today - close_prior), 0.0)
-        funding_pnl = q_before * funding_before[day]
+        price_pnl = emergency_pnl + np.where(
+            live, q_for_mark * (close_today - close_prior), 0.0
+        )
+        funding_pnl = q_for_mark * funding_before[day]
         fees = np.zeros(n_symbols, dtype=np.float64)
         remaining = delta.copy()
         requested_for_day = float(np.sum(np.abs(delta) * np.nan_to_num(data["execution_open"][day, :, 0])))
@@ -262,6 +331,7 @@ def _replay(
                         "requested_participation": requested_participation,
                         "realized_participation": float(fill.participation),
                         "position_after": float(current[column]),
+                        "emergency_data_exit": False,
                     })
             funding_pnl += current * funding_during[day, :, slice_index]
 
@@ -318,11 +388,17 @@ def _replay(
         low = data["low"][day]
         prior = data["close"][day - 1]
         live_stress = np.abs(qstress) > 1e-12
-        if np.any(live_stress & (~np.isfinite(high) | ~np.isfinite(low) | ~np.isfinite(prior))):
-            raise RuntimeError("missing stress price while a net position is live")
-        adverse_move = np.where(qstress > 0, qstress * (low - prior), qstress * (high - prior))
+        if np.any(live_stress & ~np.isfinite(prior)):
+            raise RuntimeError("missing prior stress reference while a net position is live")
+        stress_high = np.where(np.isfinite(high), high, prior * 1.10)
+        stress_low = np.where(np.isfinite(low), low, prior * 0.90)
+        adverse_move = np.where(
+            qstress > 0, qstress * (stress_low - prior), qstress * (stress_high - prior)
+        )
         equity = reference_capital + cumulative_before[day] + float(adverse_move.sum())
-        maintenance = 0.05 * float(np.sum(np.abs(qstress[live_stress]) * high[live_stress]))
+        maintenance = 0.05 * float(
+            np.sum(np.abs(qstress[live_stress]) * stress_high[live_stress])
+        )
         if maintenance > 0:
             minimum_margin_buffer = min(minimum_margin_buffer, equity / maintenance)
         marked_gross = float(np.sum(np.abs(q1) * np.nan_to_num(data["close"][day])))
@@ -349,6 +425,7 @@ def _replay(
         "intended_legs": intended_legs,
         "ex_ante_scaled_legs": ex_ante_scaled_legs,
         "capacity_breaches": capacity_breaches,
+        "data_emergency_exits": data_emergency_exits,
         "partial_slices": partial_slices,
         "unfilled_rebalances": unfilled_rebalances,
         "maximum_requested_participation": maximum_requested_participation,

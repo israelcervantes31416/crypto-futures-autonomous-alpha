@@ -3,7 +3,9 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from alpha_engine.lineage_020_netted_execution import CANDIDATE, load_cache
+from alpha_engine.lineage_020_netted_execution import (
+    CANDIDATE, CONTRACT_SHA256, load_cache, sha256_file,
+)
 
 
 class Lineage020NettedExecutionTests(unittest.TestCase):
@@ -20,6 +22,14 @@ class Lineage020NettedExecutionTests(unittest.TestCase):
         self.assertEqual(
             str(data["day_ms"][-1].astype("datetime64[ms]")),
             "2024-12-31T00:00:00.000",
+        )
+
+    def test_amended_contract_hash_is_frozen(self) -> None:
+        self.assertEqual(
+            sha256_file(
+                Path("artifacts/freezes/m03_lineage_020_netted_execution_development_contract.json")
+            ),
+            CONTRACT_SHA256,
         )
 
 

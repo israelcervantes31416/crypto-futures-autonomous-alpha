@@ -23,7 +23,7 @@
       "slippage_bps": 1.5
     }
   },
-  "created_before_economic_replay": true,
+  "created_before_successful_economic_replay": true,
   "data": {
     "cache_path": "data/derived/b24/train_execution_4h.npz",
     "cache_sha256": "22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350",
@@ -46,6 +46,16 @@
     "sizing_history_execution_windows": 20,
     "sizing_history_quantile": 0.1,
     "vintage_quantity_frozen_until_14D_EXPIRY": true
+  },
+  "fail_closed_data_policy": {
+    "activation": "LIVE_OR_DESIRED_SYMBOL_HAS_NO_FINITE_CURRENT_OR_PRIOR_DAILY_CLOSE",
+    "cancel_future_vintage_quantities_for_symbol": true,
+    "economic_output_from_aborted_attempt": false,
+    "exit": "FLATTEN_ACTUAL_POSITION_AT_LAST_FINITE_CAUSAL_CLOSE_WITH_10PCT_ADVERSE_PRICE_PENALTY_PLUS_SCENARIO_TAKER_COSTS",
+    "first_attempt_status": "ABORTED_BEFORE_METRICS_OR_OUTPUT_DUE_UNDECLARED_LIVE_CLOSE_GAP",
+    "funding_on_unknown_gap_interval": "ZERO",
+    "previous_contract_sha256": "de143b5a063126e314fe29b21a93d2df00c46adc89327f85741e4ca74e7a0d47",
+    "reentry": "ONLY_AFTER_NORMAL_SIGNAL_AND_ELIGIBILITY_RECOVER_CAUSALLY"
   },
   "floors": {
     "adverse_annualized_return_minimum": 0.03,

@@ -5,7 +5,7 @@ Date frozen before economic replay: 2026-08-01
 Status: `DEVELOPMENT_OPERATIONAL_ARCHITECTURE_PREDECLARED`
 
 Canonical DEVELOPMENT contract SHA-256:
-`de143b5a063126e314fe29b21a93d2df00c46adc89327f85741e4ca74e7a0d47`
+`9c713254b22664b24ecf2f50ddee897470550e1834364fe4cd132dca78f11274`
 
 ## Decision
 
@@ -44,6 +44,23 @@ observing Lineage-019; it is not a retrospective amendment to Lineage-019.
 - Funding is applied on the position actually live at every event. Price PnL is
   marked exactly from prior close through intraday fills to current close; every
   fee and adverse fill price enters account PnL and the external ledger.
+
+## Fail-closed amendment before successful replay
+
+The first engine invocation aborted before calculating metrics or writing a
+result/ledger because an official TRAIN discontinuity reached a live position.
+The original contract had not declared the response. The aborted invocation
+therefore supplied no economic observation and is preserved in the amended
+contract rather than hidden.
+
+For any live or desired symbol lacking a finite current/prior close, the engine
+now cancels that symbol from all active intended vintages and flattens the actual
+position at the last causally finite close with an additional 10% adverse price
+penalty, scenario taker spread/slippage and fee. No unknown-interval funding is
+credited. Re-entry requires ordinary causal signal and data eligibility to
+recover. This is deliberately harsher than forward-fill and matches the prior
+B24 emergency-exit principle. The replacement contract supersedes the aborted
+contract SHA `de143b5a…`. The amended canonical contract is `9c713254…`.
 
 ## Immutable falsification
 
