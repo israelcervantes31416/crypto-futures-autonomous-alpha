@@ -33,10 +33,11 @@ o artefacto autoritativo → código estrictamente necesario.
 ## Foco actual
 
 [[Lineage 007 - Funding Hysteresis]] quedó cerrada `NO_PASS` tras consumir una vez
-[[Selection 2025]] bajo el freeze `5d591fa4…`: fue positiva, pero falló actividad,
-consistencia trimestral y concentración. No reabrir ni retunear contra 2025. El
-trabajo posterior cerró [[Lineage 008 - Diversified Trend]] y
-[[Lineage 009 - OI Liquidation Reversal]]. El gate actual es
-`AWAITING_READ_ONLY_ACCOUNT_AUTHORIZATION`: resolver Portfolio Margin Binance
-account-specific antes de invertir más en carry lineal. TEST, CONFIRMATION y toda
-superficie operativa siguen sellados.
+[[Selection 2025]] bajo el freeze `5d591fa4…`; no reabrir ni retunear. Después se
+cerraron [[Lineage 008 - Diversified Trend]] y
+[[Lineage 009 - OI Liquidation Reversal]]. El preflight Binance Demo resolvió la
+integración USD-M pero no expuso Portfolio Margin; [[Lineage 005 - Linear Carry]]
+permanece cerrada y no justifica acceso productivo con ~0.94% anual adverse fully
+funded. Estado: `DEMO_PREFLIGHT_COMPLETE_LINEAR_CARRY_CLOSED`. La siguiente
+prioridad es DEVELOPMENT público, prospectivo y no-carry. TEST, CONFIRMATION y
+toda superficie productiva siguen sellados.

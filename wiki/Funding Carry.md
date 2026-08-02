@@ -25,6 +25,9 @@ Eso identifica funding, no dirección, como fuente económica principal.
   erosionan coin collateral; véase [[Liquidation Risk]].
 - La entrada/salida y el sweep consumen liquidez; véase [[Capacity and Execution]].
 - La evidencia de DEVELOPMENT no sustituye [[Splits and Gates]].
+- Demo puede validar firma e integración, pero no sustituye Portfolio Margin,
+  netting, collateral o fee tier productivos. En [[Lineage 005 - Linear Carry]],
+  mejor margen no compensó un retorno adverse fully funded de ~0.94% anual.
 
 ## Inferencia
 

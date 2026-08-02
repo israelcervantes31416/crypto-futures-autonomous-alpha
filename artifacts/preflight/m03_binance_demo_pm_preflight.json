@@ -1,0 +1,205 @@
+{
+  "capabilities": {
+    "demo_portfolio_collateral_schedule": false,
+    "demo_portfolio_margin_semantic_user_data": false,
+    "demo_usdm_signed_user_data": true,
+    "portfolio_margin_status": "DEMO_FAPI_PAPI_CATCHALL_ONLY_NOT_SEMANTICALLY_AVAILABLE"
+  },
+  "clock_offset_ms": 200,
+  "independent_cross_agent_reproduction": "PENDING",
+  "observations": [
+    {
+      "asset_count": 8,
+      "base_url": "https://demo-fapi.binance.com",
+      "can_trade": null,
+      "family": "usdm",
+      "fee_tier": null,
+      "http_status": 200,
+      "method": "GET",
+      "multi_assets_margin": null,
+      "name": "usdm_account_v3",
+      "path": "/fapi/v3/account",
+      "payload_kind": "object",
+      "position_count": 0,
+      "semantic_json": true,
+      "top_level_fields": [
+        "assets",
+        "availableBalance",
+        "maxWithdrawAmount",
+        "positions",
+        "totalCrossUnPnl",
+        "totalCrossWalletBalance",
+        "totalInitialMargin",
+        "totalMaintMargin",
+        "totalMarginBalance",
+        "totalOpenOrderInitialMargin",
+        "totalPositionInitialMargin",
+        "totalUnrealizedProfit",
+        "totalWalletBalance"
+      ]
+    },
+    {
+      "base_url": "https://demo-fapi.binance.com",
+      "can_trade": true,
+      "dual_side_position": false,
+      "family": "usdm",
+      "fee_tier": 0,
+      "http_status": 200,
+      "method": "GET",
+      "multi_assets_margin": false,
+      "name": "usdm_account_config",
+      "path": "/fapi/v1/accountConfig",
+      "payload_kind": "object",
+      "semantic_json": true,
+      "top_level_fields": [
+        "canDeposit",
+        "canTrade",
+        "canWithdraw",
+        "dualSidePosition",
+        "feeTier",
+        "multiAssetsMargin",
+        "tradeGroupId",
+        "updateTime"
+      ],
+      "trade_group_id": -1
+    },
+    {
+      "base_url": "https://demo-fapi.binance.com",
+      "family": "usdm",
+      "http_status": 200,
+      "method": "GET",
+      "multi_assets_margin": false,
+      "name": "usdm_multi_assets_mode",
+      "path": "/fapi/v1/multiAssetsMargin",
+      "payload_kind": "object",
+      "semantic_json": true,
+      "top_level_fields": [
+        "multiAssetsMargin"
+      ]
+    },
+    {
+      "base_url": "https://demo-fapi.binance.com",
+      "family": "usdm",
+      "http_status": 200,
+      "maker_commission_rate": "0.000200",
+      "method": "GET",
+      "name": "usdm_btc_commission",
+      "path": "/fapi/v1/commissionRate",
+      "payload_kind": "object",
+      "semantic_json": true,
+      "symbol": "BTCUSDT",
+      "taker_commission_rate": "0.000400",
+      "top_level_fields": [
+        "makerCommissionRate",
+        "rpiCommissionRate",
+        "symbol",
+        "takerCommissionRate"
+      ]
+    },
+    {
+      "base_url": "https://demo-fapi.binance.com",
+      "body_bytes": 2,
+      "body_sentinel": "OK",
+      "family": "portfolio",
+      "http_status": 200,
+      "method": "GET",
+      "name": "portfolio_account",
+      "path": "/papi/v1/account",
+      "payload_kind": "non_json",
+      "semantic_json": false
+    },
+    {
+      "base_url": "https://demo-fapi.binance.com",
+      "body_bytes": 2,
+      "body_sentinel": "OK",
+      "family": "portfolio",
+      "http_status": 200,
+      "method": "GET",
+      "name": "portfolio_balance",
+      "path": "/papi/v1/balance",
+      "payload_kind": "non_json",
+      "semantic_json": false
+    },
+    {
+      "base_url": "https://demo-fapi.binance.com",
+      "body_bytes": 2,
+      "body_sentinel": "OK",
+      "family": "portfolio",
+      "http_status": 200,
+      "method": "GET",
+      "name": "portfolio_um_account_config",
+      "path": "/papi/v1/um/accountConfig",
+      "payload_kind": "non_json",
+      "semantic_json": false
+    },
+    {
+      "base_url": "https://demo-fapi.binance.com",
+      "body_bytes": 2,
+      "body_sentinel": "OK",
+      "family": "portfolio",
+      "http_status": 200,
+      "method": "GET",
+      "name": "portfolio_um_btc_commission",
+      "path": "/papi/v1/um/commissionRate",
+      "payload_kind": "non_json",
+      "semantic_json": false
+    },
+    {
+      "base_url": "https://demo-fapi.binance.com",
+      "body_bytes": 2,
+      "body_sentinel": "OK",
+      "family": "control",
+      "http_status": 200,
+      "method": "GET",
+      "name": "portfolio_negative_control",
+      "path": "/papi/v1/codex-read-only-capability-control",
+      "payload_kind": "non_json",
+      "semantic_json": false
+    },
+    {
+      "base_url": "https://demo-api.binance.com",
+      "body_bytes": 146,
+      "body_sentinel": "REDACTED_NON_JSON",
+      "family": "collateral",
+      "http_status": 404,
+      "method": "GET",
+      "name": "portfolio_collateral_rate",
+      "path": "/sapi/v1/portfolio/collateralRate",
+      "payload_kind": "non_json",
+      "semantic_json": false
+    }
+  ],
+  "phase": "DEVELOPMENT_BINANCE_DEMO_READ_ONLY_PREFLIGHT",
+  "public_time": {
+    "base_url": "https://demo-fapi.binance.com",
+    "http_status": 200,
+    "method": "GET",
+    "name": "usdm_server_time",
+    "path": "/fapi/v1/time",
+    "semantic_json": true
+  },
+  "safety_contract": {
+    "credential_values_serialized": false,
+    "environment": "BINANCE_DEMO_TESTNET_ONLY",
+    "http_methods": [
+      "GET"
+    ],
+    "orders_or_state_changes": 0,
+    "persistent_processes": 0,
+    "production_endpoints": 0,
+    "raw_payloads_serialized": false,
+    "signatures_serialized": false
+  },
+  "schema_version": "1.0",
+  "sealed_data": {
+    "confirmation": "SEALED_UNOPENED",
+    "test": "SEALED_UNOPENED"
+  },
+  "transferability": {
+    "authentication_signing_and_parser": "TRANSFERABLE_IF_USDM_SIGNED_USER_DATA_TRUE",
+    "portfolio_margin_eligibility_and_netting": "NOT_TRANSFERABLE_FROM_DEMO",
+    "production_account_equity_and_maintenance": "NOT_TRANSFERABLE_FROM_DEMO",
+    "production_collateral_haircuts_and_tiers": "NOT_TRANSFERABLE_FROM_DEMO",
+    "production_fee_tier": "NOT_TRANSFERABLE_FROM_DEMO"
+  }
+}

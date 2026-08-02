@@ -21,9 +21,10 @@ sources:
   DEVELOPMENT, pero en SELECTION XRP explicó 71.07% del PnL y ETH no alcanzó el
   floor de actividad. Una curva positiva no reparó esa fragilidad.
 - Riesgo de cuenta — Portfolio Margin, collateral tiers, fees y netting efectivos
-  son account-specific. La documentación pública etiqueta collateral rate como
-  market data, pero el endpoint rechazó una consulta sin key; no se infiere
-  elegibilidad sin autorización read-only.
+  siguen siendo account-specific. Demo validó USD-M, pero `/papi` fue un catchall
+  no semántico y collateral `/sapi` no estuvo disponible. Esos datos faltantes no
+  justifican acceso productivo para el carry actual, que queda cerrado por baja
+  rentabilidad fully funded; sólo serían gate para un diseño futuro más fuerte.
 
 Los riesgos operativos no demostrados impiden convertir un backtest en operación,
 aunque el mecanismo sea positivo.

@@ -89,3 +89,19 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   rechazó el GET sin clave con `-2014`; no devolvió datos y no se usó credencial.
 - Estado: `AWAITING_READ_ONLY_ACCOUNT_AUTHORIZATION`. Checkpoint:
   [[artifacts/results/m03_post_selection_autonomous_checkpoint|post-selection autonomous checkpoint]].
+
+## 2026-08-01 — preflight Binance Demo y cierre del rescate Portfolio Margin
+
+- El usuario autorizó el archivo externo de credenciales sólo para Binance
+  Demo/Testnet. El preflight formal ejecutó un GET público de reloj y diez GET
+  firmados allowlisted sin mostrar, registrar, copiar ni versionar secretos,
+  firmas, URLs firmadas o payloads raw.
+- HMAC, reloj y parsers USD-M pasaron. Demo reportó tier 0, 2 bps maker, 4 bps
+  taker y Multi-Assets false.
+- Cuatro rutas `/papi` devolvieron el mismo `ok` no JSON que un control imposible;
+  collateral `/sapi` devolvió 404. Demo no demuestra Portfolio Margin, netting o
+  haircuts productivos.
+- [[Lineage 005 - Linear Carry]] permanece cerrada: su ~0.94% anual adverse con
+  buffer fully funded no justifica acceso productivo. No se crea Lineage-010 ni
+  se solicita credencial de producción. Checkpoint:
+  [[artifacts/results/m03_binance_demo_portfolio_margin_checkpoint|Binance Demo PM]].

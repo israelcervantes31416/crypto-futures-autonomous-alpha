@@ -16,11 +16,13 @@ Estado actual bajo MISSION-03 + MISSION-04 + MISSION-05:
 - Lineage-008 (trend semanal diversificado) y Lineage-009 (shock de OI 5m)
   quedaron `NO_PASS` sin búsqueda post-hoc: la primera falló estabilidad/DD y la
   segunda perdió en reversión y continuación.
-- Estado actual `AWAITING_READ_ONLY_ACCOUNT_AUTHORIZATION`: el siguiente paso de
-  mayor valor es verificar Portfolio Margin/fees de forma GET-only con clave sin
-  `TRADE`; no está autorizado todavía y no constituye permiso operativo.
-- TEST y CONFIRMATION permanecen sellados. No hay autorización para Demo, mainnet
-  operativo, credenciales, órdenes, capital, shadow o procesos persistentes.
+- El preflight autorizado Binance Demo confirmó autenticación/parsers USD-M,
+  pero no una superficie Portfolio Margin: `/papi` fue un catchall y collateral
+  `/sapi` no existió. La vía de rescate PM de Lineage-005 quedó cerrada; su retorno
+  adverse fully funded de ~0.94% anual no justifica pedir acceso productivo.
+- TEST y CONFIRMATION permanecen sellados. Existe autorización estrecha para las
+  credenciales Demo externas, nunca para producción, órdenes, capital, shadow o
+  procesos persistentes.
 - Bóveda canónica: esta raíz, vault id `d9259a688e9cf941`; `Trading` conserva sólo memoria del laboratorio legado.
 - LLM Wiki: `index.md` → hubs/páginas focales → fuentes/artefactos. `log.md` es
   append-only y `python tools/wiki_lint.py` valida el grafo.
