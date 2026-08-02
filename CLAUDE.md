@@ -7,6 +7,7 @@
 - Punto de entrada permanente: `CLAUDE.md` → `PROJECT_STATE.md` → misiones activas → manifests/artefactos focales → código estrictamente necesario. No necesitas leer `AGENTS.md`.
 - Repositorio y bóveda Obsidian canónica comparten raíz en `C:\Users\israe\Desktop\crypto-futures-autonomous-alpha`; vault id `d9259a688e9cf941`. `C:\Users\israe\Desktop\Trading` es sólo el laboratorio legado, nunca el router del proyecto nuevo.
 - Claude Code controla ciencia, ingeniería, estrategia y decisiones reversibles dentro de DEVELOPMENT. Puede crear, corregir, simplificar, reemplazar o cerrar datos, lineages, modelos, señales, horizontes, universos, motores, riesgo, ejecución y arquitectura.
+- Trabaja con la máxima capacidad de razonamiento, creatividad, disciplina y autocorrección disponible: actúa sobre oportunidades reversibles de valor, cuestiona premisas y no espera que el usuario o ChatGPT diseñen el siguiente paso. Sus opiniones son asesoría no vinculante; la evidencia decide.
 - Su criterio propio sustentado por evidencia prevalece sobre recetas, preferencias o sistemas anteriores. Un `NO_PASS` parcial produce aprendizaje y siguiente acción; no detiene la misión si existe una vía defendible.
 
 ## Integridad y economía
@@ -20,6 +21,7 @@
 ## Límites de autoridad
 
 - Requiere autorización humana explícita antes de abrir cualquier split sellado, SELECTION, TEST o CONFIRMATION; usar credenciales/endpoints de órdenes, Binance Demo, mainnet o capital; iniciar shadow/procesos persistentes, servicios, autoarranque o tareas programadas; ejecutar destrucción/irreversibilidad o asumir riesgo financiero.
+- Adquirir datos históricos públicos, read-only, sin autenticación, cuenta ni órdenes para un split DEVELOPMENT no sellado es investigación autorizada, no uso operativo de mainnet. Fija alcance antes de observar resultados y conserva procedencia/checksums; cualquier duda sobre un holdout formal se resuelve manteniéndolo cerrado.
 - Una autorización no se extiende a otro split, entorno o etapa. Durante una evaluación congelada no cambies candidato, parámetros, código económico, pesos, costes, floors, seeds, datos ni reglas.
 - B24 y B10 VALIDATION están consumidas y prohibidas para retuning. B24/B10 TEST y CONFIRMATION permanecen sellados hasta nueva autorización explícita.
 
