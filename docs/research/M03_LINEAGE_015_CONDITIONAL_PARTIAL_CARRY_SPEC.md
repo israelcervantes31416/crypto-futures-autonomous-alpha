@@ -26,9 +26,17 @@ and use a smaller, overcollateralized futures short as both carry and hedge.
 - DEVELOPMENT: BTCUSDT spot and USDⓈ-M perpetual hourly klines plus settled
   funding, `[2020-01-01, 2025-01-01)`. Calendar 2020 is signal warmup; score is
   2021–2024.
-- All BTCUSDT 2025 observations are already consumed elsewhere and prohibited.
+- All BTCUSDT 2025 observations are already consumed elsewhere and prohibited
+  from scoring, tuning or economic evaluation. If a later human authorization
+  opens 2026 SELECTION, 2025 may be acquired only as mechanical trailing
+  200-day signal context: it contributes no PnL and cannot change the rule.
 - All BTCUSDT 2026 price/rate observations are the new temporal SELECTION scope,
   `SEALED_UNACQUIRED`, and require explicit human authorization after a pass.
+- The pre-replay selection-context policy fixes the scored interval to
+  `[2026-01-01, 2026-07-01)` and force-flat boundary to 2026-06-30 23:00 UTC;
+  it does not authorize acquisition.
+  Policy SHA-256:
+  `a041c303e5efb561cd106bcca63739b1ff796225dc44ce65be9b35e7c80cef0e`.
 - TEST and CONFIRMATION remain sealed.
 
 ## One rule and execution
