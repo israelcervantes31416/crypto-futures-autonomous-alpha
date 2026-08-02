@@ -29,9 +29,10 @@ grid, leverage, stop, regime filter or use of later observations.
   `7cc536b76ad324133ba3d018d3678ad5b7296e17ef5847ac0018b49fbc65bb48`
   and funding manifest SHA-256
   `5164b7b02a07c1e57a1ce81e7ce876e77460d6863c95a1c1b9482b89922435bb`.
-- Dynamic eligibility requires the prior spot/perp close, current and next perp
-  opens, the live day's high/low, and 28 prior completed days of positive perp
-  turnover. Missing live data fails closed.
+- Dynamic eligibility requires the prior spot/perp close, current perp open, the
+  live day's high/low, and 28 prior completed days of positive perp turnover.
+  A missing next open while a position is live fails closed; it is never used to
+  admit a symbol.
 - Score from 2022-01-01; final flat at the 2025-12-07 open. This Bybit history is
   already open DEVELOPMENT, not a Binance sealed split.
 - Funding strictly inside an open-to-open holding interval is settled using the
