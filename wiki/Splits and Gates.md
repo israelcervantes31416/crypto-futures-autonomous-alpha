@@ -2,10 +2,11 @@
 id: governance-splits-gates
 type: governance
 status: active
-updated: 2026-08-01
+updated: 2026-08-02
 sources:
   - PROJECT_STATE.md
   - artifacts/freezes
+  - artifacts/results/m03_lineage_021_selection_2026h1_gate_power.json
 ---
 
 # Splits and Gates
@@ -26,6 +27,22 @@ sources:
   2025 como warmup.
 - Credenciales, cuenta/órdenes, Demo, mainnet operativo, capital, shadow y procesos
   persistentes requieren autorización humana explícita.
+
+## Poder del gate 2026H1
+
+Un gate debe medirse antes de gastarse. Barriendo las 1,553 ventanas contiguas de
+154 días del DEVELOPMENT reproducido y un nulo sin alpha, el freeze `cb5fe635…`
+tiene **poder 13.7% y tamaño 1.2%**: si 2026H1 se comporta exactamente como
+DEVELOPMENT, el gate devuelve `NO_PASS` el 86% de las veces. Alargar el holdout
+no lo corrige (365d → 9.9%; 730d → 30.8%). Dejar caer cualquier floor mueve el
+poder a lo sumo a 14.6%, salvo `maximum_positive_symbol_share` (23.6% con tamaño
+6.1%): los fallos se solapan, no hay un floor roto. Una re-especificación
+consciente del tamaño muestral fue construida y **rechazada** porque degrada
+poder/tamaño de 11.8x a 3.6x. No se relajan floors ni se altera el freeze.
+
+La causa real es el candidato: mediana de ventana 154d 3.47% anualizado, 30.1%
+negativas y 2023 aportando 53.1% del PnL. Véase
+[[Lineage 021 - Volatility Managed Momentum]].
 
 ## Corrección de procedencia
 

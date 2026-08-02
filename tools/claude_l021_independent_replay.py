@@ -1,0 +1,495 @@
+"""Independent Claude Code reproduction of Lineage-021 DEVELOPMENT.
+
+Written only from the frozen artefacts, never from the Codex economic engine:
+
+  - artifacts/freezes/m03_lineage_021_volatility_overlay_development_contract.json
+  - artifacts/freezes/m03_lineage_021_selection_2026h1_freeze.json
+  - docs/research/M03_LINEAGE_021_CAUSAL_VOLATILITY_OVERLAY_SPEC.md
+  - docs/research/M03_LINEAGE_020_BINANCE_NETTED_SLICED_EXECUTION_SPEC.md
+  - docs/research/M03_LINEAGE_019_BINANCE_BROAD_MOMENTUM_CAPACITY_SPEC.md
+  - data/derived/b24/train_execution_4h.npz (sha256 22f8733840ec...)
+
+Purpose is falsification, not confirmation: if the independently written engine
+disagrees materially with result 311d1f51..., the one-shot 2026H1 SELECTION must
+not be spent until the disagreement is explained.
+
+Declared interpretations of contract clauses that the prose under-determines are
+collected in INTERPRETATIONS below and are fixed before any number is read.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[1]
+CACHE = REPO / "data" / "derived" / "b24" / "train_execution_4h.npz"
+CACHE_SHA256 = "22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350"
+
+INTERPRETATIONS = {
+    "close_alignment": "close[i] is the UTC close ending day i; the last close known "
+                       "at the 00:30 open of day i is close[i-1].",
+    "momentum": "7-day cross-sectional simple return close[i-1]/close[i-8]-1.",
+    "vintage_life": "a vintage entered on day e is intended on days e..e+13 and is "
+                    "flattened on day e+14, so 14 vintages are active after each rebalance.",
+    "leg_notional": "capital*gross/(hold_days*legs_per_side*2) = one common notional per "
+                    "vintage, capped by the minimum liquidity bound across its 8 legs.",
+    "liquidity_bound": "0.25% of the 10th percentile of the trailing 20 daily execution-window "
+                       "quote volumes over days t-20..t-1.",
+    "impact": "impact_bps = impact_coefficient * 10000 * (fill_notional / slice_quote_volume), "
+              "linear in realised participation.",
+    "overlay_scope": "the risk multiplier scales the whole active-vintage account target on "
+                     "day t, not only the new vintage.",
+    "funding": "cash-per-unit fields are multiplied by the signed position live at the event.",
+    "annualisation": "365.25 calendar days; no compounding on fixed reference capital.",
+}
+
+BASELINE_COSTS = {"fee_bps": 5.5, "half_spread_bps": 1.0, "slippage_bps": 1.5, "impact_coefficient": 1.0}
+ADVERSE_COSTS = {"fee_bps": 6.0, "half_spread_bps": 2.0, "slippage_bps": 3.0, "impact_coefficient": 2.0}
+
+LOOKBACK_DAYS = 7
+HOLD_DAYS = 14
+LEGS_PER_SIDE = 4
+GROSS_FRACTION_RISK_ON = 0.5
+LIQUIDITY_SIZING_FRACTION = 0.0025
+SIZING_WINDOWS = 20
+SIZING_QUANTILE = 0.10
+N_SLICES = 16
+HARD_PARTICIPATION_PER_SLICE = 0.02
+RISK_WINDOW_DAYS = 28
+RISK_THRESHOLD_ANNUAL_VOL = 0.60
+RISK_OFF_MULTIPLIER = 0.25
+RISK_ON_MULTIPLIER = 1.0
+ANNUALIZATION_DAYS = 365.25
+GAP_EXIT_ADVERSE_FRACTION = 0.10
+
+
+@dataclass
+class Scenario:
+    name: str
+    capital: float = 100_000.0
+    costs: dict = field(default_factory=lambda: dict(BASELINE_COSTS))
+    zero_funding: bool = False
+    invert_signal: bool = False
+    zero_cost: bool = False
+    signal_delay_days: int = 0
+    volume_multiplier: float = 1.0
+
+
+def load_panel() -> dict:
+    digest = hashlib.sha256(CACHE.read_bytes()).hexdigest()
+    if digest != CACHE_SHA256:
+        raise SystemExit(f"cache sha256 mismatch: {digest}")
+    z = np.load(CACHE, allow_pickle=True)
+    return {
+        "day_ms": z["day_ms"],
+        "symbols": np.asarray(z["symbols"]),
+        "membership": z["membership"],
+        "close": z["close"],
+        "quote_volume": z["quote_volume"],
+        "execution_open": z["execution_open"],
+        "execution_quote_volume": z["execution_quote_volume"],
+        "funding_before": z["funding_cash_before_execution_per_unit"],
+        "funding_during": z["funding_cash_during_execution_per_unit"],
+        "funding_after": z["funding_cash_after_execution_per_unit"],
+        "cache_sha256": digest,
+    }
+
+
+def market_volatility_series(panel: dict) -> np.ndarray:
+    """Annualised sample stdev of the 28 cross-sectional median log returns ending at t-1."""
+    close = panel["close"]
+    member = panel["membership"]
+    n_days = close.shape[0]
+
+    prev = np.roll(close, 1, axis=0)
+    prev[0] = np.nan
+    with np.errstate(invalid="ignore", divide="ignore"):
+        log_ret = np.log(close / prev)
+    eligible = member & np.isfinite(log_ret)
+    masked = np.where(eligible, log_ret, np.nan)
+    with np.errstate(invalid="ignore"):
+        market_ret = np.nanmedian(masked, axis=1)
+
+    vol = np.full(n_days, np.nan)
+    for t in range(n_days):
+        lo = t - RISK_WINDOW_DAYS
+        if lo < 0:
+            continue
+        window = market_ret[lo:t]  # 28 returns ending at t-1
+        if not np.isfinite(window).all():
+            continue
+        vol[t] = np.std(window, ddof=1) * np.sqrt(ANNUALIZATION_DAYS)
+    return vol
+
+
+def liquidity_bound(panel: dict) -> np.ndarray:
+    """0.25% of the causal trailing 20-window 10th-percentile execution liquidity."""
+    eqv = panel["execution_quote_volume"]
+    with np.errstate(invalid="ignore"):
+        window_liquidity = np.nansum(np.where(np.isfinite(eqv), eqv, np.nan), axis=2)
+    all_nan = ~np.isfinite(eqv).any(axis=2)
+    window_liquidity[all_nan] = np.nan
+
+    n_days, n_sym = window_liquidity.shape
+    bound = np.full((n_days, n_sym), np.nan)
+    for t in range(SIZING_WINDOWS, n_days):
+        hist = window_liquidity[t - SIZING_WINDOWS:t]
+        ok = np.isfinite(hist).all(axis=0)
+        if not ok.any():
+            continue
+        q = np.quantile(hist[:, ok], SIZING_QUANTILE, axis=0)
+        bound[t, ok] = LIQUIDITY_SIZING_FRACTION * q
+    return bound
+
+
+def run(panel: dict, sc: Scenario) -> dict:
+    close = panel["close"]
+    member = panel["membership"]
+    exec_open = panel["execution_open"]
+    exec_qv = panel["execution_quote_volume"] * sc.volume_multiplier
+    f_before = panel["funding_before"]
+    f_during = panel["funding_during"]
+    f_after = panel["funding_after"]
+    symbols = panel["symbols"]
+    n_days, n_sym = close.shape
+
+    vol = market_volatility_series(panel)
+    liq = liquidity_bound(panel)
+
+    target_leg_notional = sc.capital * GROSS_FRACTION_RISK_ON / (HOLD_DAYS * LEGS_PER_SIDE * 2)
+
+    position = np.zeros(n_sym)
+    vintages: list[tuple[int, np.ndarray]] = []  # (entry_day, intended signed quantity)
+
+    daily_pnl = np.zeros(n_days)
+    symbol_daily_pnl = np.zeros((n_days, n_sym))
+    daily_price_pnl = np.zeros(n_days)
+    daily_cost = np.zeros(n_days)
+    daily_funding = np.zeros(n_days)
+    daily_gross = np.zeros(n_days)
+    symbol_pnl = np.zeros(n_sym)
+    campaigns = 0
+    risk_off_days = 0
+    scored_days = 0
+    capacity_breaches = 0
+    max_realized_participation = 0.0
+    partial_slices = 0
+    cancelled_remainders = 0
+    gap_exits = 0
+    emergency_exit_pnl = 0.0
+    margin_buffers: list[float] = []
+    first_active_day = None
+
+    fee_rate = 0.0 if sc.zero_cost else sc.costs["fee_bps"] / 1e4
+    spread_rate = 0.0 if sc.zero_cost else sc.costs["half_spread_bps"] / 1e4
+    slip_rate = 0.0 if sc.zero_cost else sc.costs["slippage_bps"] / 1e4
+    impact_coeff = 0.0 if sc.zero_cost else sc.costs["impact_coefficient"]
+
+    for t in range(1, n_days):
+        px_now = close[t]
+        px_prev = close[t - 1]
+        pnl_price = 0.0
+        pnl_cost = 0.0
+        pnl_funding = 0.0
+        sym_pnl_today = np.zeros(n_sym)
+
+        # ---- funding on the position carried into the day, before execution -------
+        if not sc.zero_funding:
+            contrib = position * f_before[t]
+            pnl_funding += contrib.sum()
+            sym_pnl_today += contrib
+
+        # ---- fail-closed gap policy ------------------------------------------------
+        stale = ~np.isfinite(px_now) | ~np.isfinite(px_prev)
+        gap_symbols = np.nonzero(stale & (position != 0.0))[0]
+        for s in gap_symbols:
+            last_px = px_prev[s]
+            if not np.isfinite(last_px):
+                back = t - 1
+                while back >= 0 and not np.isfinite(close[back, s]):
+                    back -= 1
+                if back < 0:
+                    position[s] = 0.0
+                    continue
+                last_px = close[back, s]
+            qty = position[s]
+            penalty = -GAP_EXIT_ADVERSE_FRACTION if qty > 0 else GAP_EXIT_ADVERSE_FRACTION
+            exit_px = last_px * (1.0 + penalty)
+            realised = qty * (exit_px - px_prev[s]) if np.isfinite(px_prev[s]) else qty * (exit_px - last_px)
+            cost = abs(qty) * exit_px * (fee_rate + spread_rate + slip_rate)
+            pnl_price += realised
+            pnl_cost += cost
+            sym_pnl_today[s] += realised - cost
+            emergency_exit_pnl += realised - cost
+            position[s] = 0.0
+            gap_exits += 1
+        for _, intended in vintages:
+            intended[stale] = 0.0
+
+        # ---- causal signal ---------------------------------------------------------
+        sig_day = t - 1 - sc.signal_delay_days
+        new_intended = np.zeros(n_sym)
+        if sig_day - LOOKBACK_DAYS >= 0:
+            ref_now = close[sig_day]
+            ref_then = close[sig_day - LOOKBACK_DAYS]
+            with np.errstate(invalid="ignore", divide="ignore"):
+                momentum = ref_now / ref_then - 1.0
+            eligible = (
+                member[t]
+                & np.isfinite(momentum)
+                & np.isfinite(exec_open[t, :, 0])
+                & (exec_open[t, :, 0] > 0)
+                & np.isfinite(liq[t])
+                & np.isfinite(px_now)
+                & np.isfinite(px_prev)
+            )
+            idx = np.nonzero(eligible)[0]
+            if idx.size >= 2 * LEGS_PER_SIDE:
+                order = idx[np.argsort(momentum[idx], kind="stable")]
+                losers = order[:LEGS_PER_SIDE]
+                winners = order[-LEGS_PER_SIDE:]
+                if sc.invert_signal:
+                    winners, losers = losers, winners
+                legs = np.concatenate([winners, losers])
+                notional = min(target_leg_notional, float(np.min(liq[t][legs])))
+                if notional > 0:
+                    new_intended[winners] = notional / exec_open[t, winners, 0]
+                    new_intended[losers] = -notional / exec_open[t, losers, 0]
+                    campaigns += 1
+                    if first_active_day is None:
+                        first_active_day = t
+
+        # ---- expiry and account-level netting --------------------------------------
+        vintages = [(e, q) for (e, q) in vintages if t - e < HOLD_DAYS]
+        vintages.append((t, new_intended))
+
+        multiplier = RISK_ON_MULTIPLIER
+        if np.isfinite(vol[t]) and vol[t] > RISK_THRESHOLD_ANNUAL_VOL:
+            multiplier = RISK_OFF_MULTIPLIER
+            risk_off_days += 1
+
+        desired = np.zeros(n_sym)
+        for _, q in vintages:
+            desired += q
+        desired *= multiplier
+        desired[stale] = 0.0
+
+        carried = position.copy()
+        delta = desired - position
+
+        # ---- 16 causal 15m slices ---------------------------------------------------
+        remaining = delta.copy()
+        tradeable = np.nonzero((np.abs(remaining) > 0) & ~stale)[0]
+        for s in range(N_SLICES):
+            if tradeable.size == 0:
+                break
+            slice_px = exec_open[t, :, s]
+            slice_qv = exec_qv[t, :, s]
+            left = N_SLICES - s
+            for j in tradeable:
+                rem = remaining[j]
+                if rem == 0.0:
+                    continue
+                px = slice_px[j]
+                qv = slice_qv[j]
+                if not np.isfinite(px) or px <= 0 or not np.isfinite(qv) or qv <= 0:
+                    continue
+                request = rem / left
+                cap_qty = HARD_PARTICIPATION_PER_SLICE * qv / px
+                fill = np.sign(request) * min(abs(request), cap_qty)
+                if fill == 0.0:
+                    continue
+                if abs(request) > cap_qty:
+                    partial_slices += 1
+                notional = abs(fill) * px
+                participation = notional / qv
+                max_realized_participation = max(max_realized_participation, participation)
+                if participation > HARD_PARTICIPATION_PER_SLICE + 1e-12:
+                    capacity_breaches += 1
+                impact_rate = impact_coeff * participation
+                cost = notional * (fee_rate + spread_rate + slip_rate + impact_rate)
+                realised = fill * (px_now[j] - px) if np.isfinite(px_now[j]) else 0.0
+                pnl_price += realised
+                pnl_cost += cost
+                sym_pnl_today[j] += realised - cost
+                daily_gross[t] += notional
+                position[j] += fill
+                remaining[j] = rem - fill
+                if not sc.zero_funding:
+                    fd = f_during[t, j, s]
+                    if fd != 0.0:
+                        c = position[j] * fd
+                        pnl_funding += c
+                        sym_pnl_today[j] += c
+            tradeable = tradeable[np.abs(remaining[tradeable]) > 0]
+        cancelled_remainders += int(np.count_nonzero(np.abs(remaining) > 1e-12))
+
+        # ---- mark the carried position from prior close to current close ------------
+        live = np.isfinite(px_now) & np.isfinite(px_prev)
+        contrib = np.where(live, carried * (px_now - px_prev), 0.0)
+        pnl_price += contrib.sum()
+        sym_pnl_today += contrib
+
+        if not sc.zero_funding:
+            contrib = position * f_after[t]
+            pnl_funding += contrib.sum()
+            sym_pnl_today += contrib
+
+        gross_notional = float(np.nansum(np.abs(position) * np.where(np.isfinite(px_now), px_now, 0.0)))
+        if gross_notional > 0:
+            margin_buffers.append(sc.capital / (gross_notional * 0.05))
+
+        daily_price_pnl[t] = pnl_price
+        daily_cost[t] = pnl_cost
+        daily_funding[t] = pnl_funding
+        daily_pnl[t] = pnl_price - pnl_cost + pnl_funding
+        symbol_daily_pnl[t] = sym_pnl_today
+        symbol_pnl += sym_pnl_today
+        if first_active_day is not None and t >= first_active_day:
+            scored_days += 1
+
+    start = first_active_day if first_active_day is not None else 1
+    pnl = daily_pnl[start:]
+    days = panel["day_ms"][start:]
+    years = len(pnl) / ANNUALIZATION_DAYS
+    total = float(pnl.sum())
+    equity = np.cumsum(pnl)
+    peak = np.maximum.accumulate(np.concatenate([[0.0], equity]))[1:]
+    drawdown = float(np.max(peak - equity)) / sc.capital if len(equity) else 0.0
+    sd = float(np.std(pnl, ddof=1)) if len(pnl) > 1 else 0.0
+    sharpe = float(np.mean(pnl)) / sd * np.sqrt(ANNUALIZATION_DAYS) if sd > 0 else 0.0
+    pos = float(pnl[pnl > 0].sum())
+    neg = float(-pnl[pnl < 0].sum())
+
+    dates = days.astype("datetime64[ms]").astype("datetime64[D]")
+    years_idx = dates.astype("datetime64[Y]").astype(int) + 1970
+    months_idx = dates.astype("datetime64[M]").astype(int)
+    quarters_idx = months_idx // 3
+    half = len(pnl) // 2
+
+    def bucket(keys):
+        out = {}
+        for k, v in zip(keys, pnl):
+            out[int(k)] = out.get(int(k), 0.0) + float(v)
+        return out
+
+    by_year = bucket(years_idx)
+    by_quarter = bucket(quarters_idx)
+    by_month = bucket(months_idx)
+
+    positive_share = 0.0
+    positive_total = float(symbol_pnl[symbol_pnl > 0].sum())
+    if positive_total > 0:
+        positive_share = float(symbol_pnl.max()) / positive_total
+    best_symbol = int(np.argmax(symbol_pnl))
+    best_year = max(by_year, key=by_year.get) if by_year else None
+
+    return {
+        "scenario": sc.name,
+        "capital": sc.capital,
+        "total_pnl": total,
+        "annualized_return": total / sc.capital / years if years > 0 else 0.0,
+        "daily_sharpe": sharpe,
+        "daily_profit_factor": pos / neg if neg > 0 else float("inf"),
+        "max_drawdown_fraction": drawdown,
+        "scored_days": int(len(pnl)),
+        "years": years,
+        "first_half_pnl": float(pnl[:half].sum()),
+        "second_half_pnl": float(pnl[half:].sum()),
+        "positive_years": sum(1 for v in by_year.values() if v > 0),
+        "total_years": len(by_year),
+        "positive_quarters": sum(1 for v in by_quarter.values() if v > 0),
+        "total_quarters": len(by_quarter),
+        "positive_months": sum(1 for v in by_month.values() if v > 0),
+        "total_months": len(by_month),
+        "by_year": {str(k): round(v, 2) for k, v in sorted(by_year.items())},
+        "campaigns": campaigns,
+        "risk_off_days": risk_off_days,
+        "max_positive_symbol_share": positive_share,
+        "best_symbol": str(symbols[best_symbol]),
+        "leave_best_symbol_pnl": total - float(symbol_pnl[best_symbol]),
+        "leave_best_year_pnl": total - by_year[best_year] if best_year is not None else total,
+        "price_pnl": float(daily_price_pnl[start:].sum()),
+        "cost_pnl": float(daily_cost[start:].sum()),
+        "funding_pnl": float(daily_funding[start:].sum()),
+        "gross_traded_notional": float(daily_gross[start:].sum()),
+        "capacity_breaches": capacity_breaches,
+        "max_realized_participation": max_realized_participation,
+        "partial_slices": partial_slices,
+        "cancelled_remainders": cancelled_remainders,
+        "gap_exits": gap_exits,
+        "emergency_exit_pnl": emergency_exit_pnl,
+        "min_margin_buffer": float(min(margin_buffers)) if margin_buffers else float("inf"),
+        "_daily_pnl": pnl,
+        "_symbol_daily_pnl": symbol_daily_pnl[start:],
+        "_days": days,
+        "_symbols": symbols,
+    }
+
+
+SCENARIOS = [
+    Scenario("BASELINE_100K"),
+    Scenario("ADVERSE_100K", costs=dict(ADVERSE_COSTS)),
+    Scenario("ZERO_FUNDING_100K", zero_funding=True),
+    Scenario("INVERTED_ZERO_COST_100K", invert_signal=True, zero_cost=True, zero_funding=False),
+    Scenario("DELAYED_SIGNAL_ONE_DAY_ADVERSE_100K", costs=dict(ADVERSE_COSTS), signal_delay_days=1),
+    Scenario("HALF_EXECUTION_VOLUME_BASELINE_100K", volume_multiplier=0.5),
+    Scenario("BASELINE_1M", capital=1_000_000.0),
+    Scenario("ADVERSE_1M", capital=1_000_000.0, costs=dict(ADVERSE_COSTS)),
+]
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--only", default=None, help="comma separated scenario names")
+    ap.add_argument("--dump-dir", default=None, help="directory for per-scenario daily npz dumps")
+    args = ap.parse_args()
+
+    panel = load_panel()
+    wanted = set(args.only.split(",")) if args.only else None
+    results = {}
+    for sc in SCENARIOS:
+        if wanted and sc.name not in wanted:
+            continue
+        r = run(panel, sc)
+        daily = r.pop("_daily_pnl")
+        sym_daily = r.pop("_symbol_daily_pnl")
+        days = r.pop("_days")
+        syms = r.pop("_symbols")
+        if args.dump_dir:
+            out = Path(args.dump_dir)
+            out.mkdir(parents=True, exist_ok=True)
+            np.savez_compressed(
+                out / f"{sc.name}.npz",
+                daily_pnl=daily,
+                symbol_daily_pnl=sym_daily,
+                day_ms=days,
+                symbols=syms,
+                capital=sc.capital,
+            )
+        results[sc.name] = r
+        print(
+            f"{sc.name:38s} pnl={r['total_pnl']:>12,.2f} "
+            f"ann={r['annualized_return']*100:6.2f}% sharpe={r['daily_sharpe']:5.3f} "
+            f"pf={r['daily_profit_factor']:5.3f} dd={r['max_drawdown_fraction']*100:5.2f}% "
+            f"yrs={r['positive_years']}/{r['total_years']} q={r['positive_quarters']}/{r['total_quarters']}"
+        )
+
+    payload = {
+        "interpretations": INTERPRETATIONS,
+        "cache_sha256": panel["cache_sha256"],
+        "results": results,
+    }
+    if args.out:
+        Path(args.out).write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

@@ -2,7 +2,7 @@
 id: wiki-log
 type: append-only-log
 status: active
-updated: 2026-08-01
+updated: 2026-08-02
 sources:
   - PROJECT_STATE.md
   - artifacts/results
@@ -122,3 +122,26 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   bot demostrado. La SELECTION pública 2026H1 está no adquirida bajo freeze
   `cb5fe635…` y requiere autorización humana. Checkpoint:
   [[artifacts/results/m03_lineages_015_021_checkpoint|Lineages 015–021]].
+
+## 2026-08-02 — reproducción independiente de Lineage-021 y poder del gate
+
+- Claude Code entró por primera vez al repositorio y escribió un segundo motor
+  económico partiendo sólo del contrato `2abc5d76…`, los specs 019/020/021 y el
+  cache verificado `22f87338…`, sin leer el motor de Codex.
+- La reproducción **corrobora 20/20 floors**: baseline $33,995.92 contra
+  $33,252.52 (+2.24%), adverse $31,415.81 contra $31,350.68 (+0.21%), Sharpe
+  1.153, PF 1.240, DD 8.37%, 5/5 años y 15 trimestres. Las diferencias restantes
+  son definicionales: el contrato no fija qué razón de share de símbolo ni qué
+  forma funcional de impacto usa. `independent_cross_agent_reproduction` pasa de
+  `PENDING` a `CORROBORATED_DEVELOPMENT_SCOPE`.
+- Dos hechos nuevos: el overlay está en risk-off 1,050 de 1,706 días (61.5%), así
+  que su efecto dominante es un des-apalancamiento permanente ~66%, no timing de
+  régimen; y 2023 aporta 53.1% del PnL en 20% de los días — sin 2023 el candidato
+  rinde 4.34% con Sharpe 0.868, por debajo de su propio floor de 5%.
+- El freeze `cb5fe635…` fue medido antes de gastarse: **poder 13.7%, tamaño
+  1.2%** sobre 1,553 ventanas de 154 días. Ningún floor está roto — quitar
+  cualquiera mueve el poder a lo sumo a 14.6%. Una re-especificación consciente
+  del tamaño muestral fue construida y **rechazada** por degradar poder/tamaño de
+  11.8x a 3.6x. No se relajó ningún floor y el freeze quedó intacto.
+- Ningún dato 2026 fue adquirido, abierto ni inferido. Checkpoint:
+  [[artifacts/results/m03_lineage_021_claude_independent_reproduction_checkpoint|reproducción independiente Lineage-021]].
