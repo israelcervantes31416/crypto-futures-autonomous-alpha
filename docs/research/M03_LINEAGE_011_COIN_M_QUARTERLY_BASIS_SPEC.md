@@ -1,5 +1,7 @@
 # M03 Lineage-011 — COIN-M quarterly basis convergence
 
+Status: `CLOSED_DEVELOPMENT_FAIL`
+
 Date frozen before price acquisition: 2026-08-01
 
 Canonical DEVELOPMENT contract SHA-256:
@@ -123,6 +125,10 @@ All must pass under the single frozen rule:
 Failure closes Lineage-011 without reading ETH or 2025+. Passing freezes code,
 candidate, costs, floors, DEVELOPMENT evidence and an exact ETH SELECTION scope,
 then stops for explicit human authorization.
+
+The frozen evaluation failed. The exact result and closure rationale are in
+`artifacts/results/m03_lineage_011_quarterly_basis_checkpoint.md`. ETH and every
+2025+ observation remain unacquired and prohibited for this lineage.
 
 ## Independent reproduction
 
