@@ -16,6 +16,11 @@ sources:
 - 2025 asociado al freeze de [[Lineage 007 - Funding Hysteresis]] — adquirido y
   consumido una vez como SELECTION `NO_PASS`; nunca es DEVELOPMENT ni holdout
   limpio de una sucesora. Véase [[Selection 2025]].
+- B24 TRAIN 15m 2020–2024 — fuente DEVELOPMENT del cache de ejecución 4h
+  `22f87338…`; 40 panels checksum-verified, sin resolver sealed arrays.
+- Binance 2026H1 para [[Lineage 021 - Volatility Managed Momentum]] —
+  `SEALED_UNACQUIRED_AWAITING_HUMAN_AUTHORIZATION`; scope y allowlist congelados
+  bajo `cb5fe635…`. No existe manifest, cache ni resultado todavía.
 
 Datasets, NPZ, JSON extensos y ledgers permanecen fuera de la wiki. Esta página
 solo enruta procedencia, integridad y estado de consumo.

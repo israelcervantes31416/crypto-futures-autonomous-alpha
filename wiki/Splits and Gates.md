@@ -20,6 +20,10 @@ sources:
 ## Sellados
 
 - B24/B10 TEST y CONFIRMATION permanecen `SEALED_UNOPENED`.
+- La SELECTION pública 2026H1 de [[Lineage 021 - Volatility Managed Momentum]]
+  permanece `SEALED_UNACQUIRED_AWAITING_HUMAN_AUTHORIZATION` bajo freeze
+  `cb5fe635…`. No adquirir 2026, no abrir arrays B24/B10 existentes y no usar
+  2025 como warmup.
 - Credenciales, cuenta/órdenes, Demo, mainnet operativo, capital, shadow y procesos
   persistentes requieren autorización humana explícita.
 

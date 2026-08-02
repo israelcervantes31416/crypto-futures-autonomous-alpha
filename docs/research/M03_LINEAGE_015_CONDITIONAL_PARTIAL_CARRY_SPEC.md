@@ -2,7 +2,7 @@
 
 Date frozen before price/rate acquisition: 2026-08-01
 
-Status: `DEVELOPMENT_PREDECLARED`
+Status: `DEVELOPMENT_FAIL_CLOSED`
 
 Canonical DEVELOPMENT contract SHA-256:
 `4e5da0fac4b7feaaa59cb2b90dbd61f408cb2ea73d8fdd053d768e7c4ffcd7ca`

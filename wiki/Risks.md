@@ -25,6 +25,13 @@ sources:
   no semántico y collateral `/sapi` no estuvo disponible. Esos datos faltantes no
   justifican acceso productivo para el carry actual, que queda cerrado por baja
   rentabilidad fully funded; sólo serían gate para un diseño futuro más fuerte.
+- Riesgo de régimen/selección — [[Lineage 021 - Volatility Managed Momentum]]
+  reduce gross cuando la volatilidad causal supera 60%, pero 2023 aporta una
+  fracción grande del PnL y el threshold se eligió tras cinco diagnósticos TRAIN.
+  Sólo una SELECTION 2026H1 puede decidir si es control económico o sobreajuste.
+- Riesgo operativo residual — baseline tuvo 43 partial slices, cuatro rebalances
+  incompletos y 12 emergency exits; los números incluyen su coste, pero bars 15m
+  no prueban cola, ADL, outages ni reconciliación real.
 
 Los riesgos operativos no demostrados impiden convertir un backtest en operación,
 aunque el mecanismo sea positivo.

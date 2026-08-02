@@ -25,6 +25,8 @@ sources:
 - [[docs/research/M03_LINEAGE_008_DIVERSIFIED_TREND_SPEC|Lineage-008 trend spec]]
 - [[docs/research/M03_LINEAGE_009_OI_LIQUIDATION_REVERSAL_SPEC|Lineage-009 OI spec]]
 - [[docs/research/M03_BINANCE_DEMO_PORTFOLIO_MARGIN_PREFLIGHT|Binance Demo PM preflight]]
+- [[docs/research/M03_LINEAGE_021_CAUSAL_VOLATILITY_OVERLAY_SPEC|Lineage-021 DEVELOPMENT spec]]
+- [[docs/research/M03_LINEAGE_021_SELECTION_2026H1_FREEZE_SPEC|Lineage-021 SELECTION freeze]]
 
 ## Resultados compactos
 
@@ -39,5 +41,6 @@ sources:
 - [[artifacts/results/m04_vault_reconciliation_checkpoint|Vault reconciliation checkpoint]]
 - [[artifacts/results/m05_llm_wiki_checkpoint|MISSION-05 wiki checkpoint]]
 - [[artifacts/results/m05_selection_2025_provenance_correction|SELECTION 2025 provenance correction]]
+- [[artifacts/results/m03_lineages_015_021_checkpoint|Lineages 015–021 checkpoint]]
 
 La síntesis vigente está en [[Lineages]], no en este catálogo.

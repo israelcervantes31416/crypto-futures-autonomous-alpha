@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import unittest
 from pathlib import Path
+import json
 
 import numpy as np
 
@@ -30,6 +31,19 @@ class Lineage021VolatilityOverlayTests(unittest.TestCase):
             str(data["day_ms"][-1].astype("datetime64[ms]")),
             "2024-12-31T00:00:00.000",
         )
+
+    def test_selection_freeze_is_exact_and_unacquired(self) -> None:
+        path = Path("artifacts/freezes/m03_lineage_021_selection_2026h1_freeze.json")
+        self.assertEqual(
+            sha256_file(path),
+            "cb5fe635a970ffcc237a6b64637e1f607d4c947c95f88baee2c34b6ff0081899",
+        )
+        freeze = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            freeze["split_state"]["binance_2026_selection"],
+            "SEALED_UNACQUIRED_AWAITING_HUMAN_AUTHORIZATION",
+        )
+        self.assertFalse(freeze["data_contract"]["existing_2025_files_may_be_opened"])
 
 
 if __name__ == "__main__":

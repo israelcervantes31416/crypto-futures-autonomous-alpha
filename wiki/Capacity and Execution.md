@@ -20,10 +20,17 @@ sources:
 - [[Lineage 009 - OI Liquidation Reversal]] mostró que $5k por campaña era
   excesivo en barras 5m de alts: 65 breaches, p95 1.38% y peor 6.02%. Reducir
   notional después de ese resultado no rescata su expectativa negativa.
+- Lineage-018 aisló el límite Bybit (~$139k). Lineage-019 mostró que una sola
+  barra Binance tampoco bastaba ($100k). El account netting y 16 slices de
+  [[Lineage 021 - Volatility Managed Momentum]] ejecutaron directamente el
+  replay a $1m: 6.35%/5.97% anual baseline/adverse, cero breaches, 100 partial
+  slices y nueve rebalances incompletos en baseline $1m. Esto demuestra capacidad
+  de barras, no profundidad/order book real.
 
 ## Riesgo residual
 
 Volumen diario no reproduce order book, cola, partial fills, outages ni slippage
-de una salida urgente. Antes de operación se necesitan límites por símbolo,
-reserva de salida, política de abort y observación prospectiva. Relacionados:
+de una salida urgente. El motor ya incluye salida fail-closed con penalización
+10% para gaps, pero antes de operación aún se necesitan límites por símbolo,
+reserva de salida y observación prospectiva. Relacionados:
 [[Liquidation Risk]] y [[Funding Carry]].

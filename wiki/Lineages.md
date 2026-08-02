@@ -20,6 +20,10 @@ sources:
 | [[Lineage 007 - Funding Hysteresis]] | inverse carry condicionado | cerrada `NO_PASS` | selección falló actividad/consistencia/concentración |
 | [[Lineage 008 - Diversified Trend]] | trend temporal diversificado | cerrada `NO_PASS` | primera mitad negativa y DD 52.77% |
 | [[Lineage 009 - OI Liquidation Reversal]] | reversión tras caída de OI | cerrada `NO_PASS` | reversión y continuación negativas |
+| 015–017 | carry parcial, relative trend, basis factor | cerradas `NO_PASS` | calidad/costes/capacidad |
+| 018–020 | broad momentum y ejecución | cerradas por floors | capacidad y luego PF/DD |
+| [[Lineage 021 - Volatility Managed Momentum]] | momentum cross-sectional + risk-off causal | DEVELOPMENT `PASS`; gate humano | SELECTION 2026H1 no adquirida |
 
 Los mecanismos compartidos viven en [[Funding Carry]]. Los gates y splits viven
-en [[Splits and Gates]].
+en [[Splits and Gates]]. La secuencia 015–021 y sus hashes está sintetizada en
+[[artifacts/results/m03_lineages_015_021_checkpoint|checkpoint 015–021]].

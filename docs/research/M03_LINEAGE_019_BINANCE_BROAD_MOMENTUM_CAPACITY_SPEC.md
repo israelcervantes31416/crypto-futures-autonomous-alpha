@@ -2,7 +2,7 @@
 
 Date frozen before current replay: 2026-08-01
 
-Status: `DEVELOPMENT_TARGET_VENUE_REPLICATION_PREDECLARED`
+Status: `DEVELOPMENT_FAIL_CLOSED`
 
 Canonical DEVELOPMENT contract SHA-256:
 `0d1fa8da6a3dce9d90100046dda91e56a33d4b3cef39ec7e9f4fc3997a4a7120`

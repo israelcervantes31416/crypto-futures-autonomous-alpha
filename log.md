@@ -105,3 +105,20 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   buffer fully funded no justifica acceso productivo. No se crea Lineage-010 ni
   se solicita credencial de producción. Checkpoint:
   [[artifacts/results/m03_binance_demo_portfolio_margin_checkpoint|Binance Demo PM]].
+
+## 2026-08-01 — broad momentum, ejecución y gate SELECTION 2026H1
+
+- Lineages 015–017 cerraron tres mecanismos que no sobrevivieron calidad,
+  costes o capacidad. [[Lineage 021 - Volatility Managed Momentum]] surgió de
+  una cadena trazable: replicación Bybit (018), réplica Binance (019), account
+  netting/16 slices (020) y overlay causal de riesgo (021).
+- Lineage-020 abortó una primera invocación antes de métricas/output por un gap
+  live; se congeló una salida fail-closed adversa 10% y el replay válido siguió
+  fallando PF/DD. El error no fue ocultado ni convertido en PASS.
+- Lineage-021 pasó 20/20 floors DEVELOPMENT: 7.12%/6.72% anual
+  baseline/adverse, PF 1.234, DD 8.32%, cinco años positivos, 15 trimestres y
+  direct $1m 6.35%/5.97%. Inversión, zero funding, delay y half-volume pasaron.
+- El overlay fue elegido tras cinco diagnósticos TRAIN; por eso no se promueve a
+  bot demostrado. La SELECTION pública 2026H1 está no adquirida bajo freeze
+  `cb5fe635…` y requiere autorización humana. Checkpoint:
+  [[artifacts/results/m03_lineages_015_021_checkpoint|Lineages 015–021]].

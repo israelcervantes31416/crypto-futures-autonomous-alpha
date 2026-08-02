@@ -32,12 +32,12 @@ o artefacto autoritativo → código estrictamente necesario.
 
 ## Foco actual
 
-[[Lineage 007 - Funding Hysteresis]] quedó cerrada `NO_PASS` tras consumir una vez
-[[Selection 2025]] bajo el freeze `5d591fa4…`; no reabrir ni retunear. Después se
-cerraron [[Lineage 008 - Diversified Trend]] y
-[[Lineage 009 - OI Liquidation Reversal]]. El preflight Binance Demo resolvió la
-integración USD-M pero no expuso Portfolio Margin; [[Lineage 005 - Linear Carry]]
-permanece cerrada y no justifica acceso productivo con ~0.94% anual adverse fully
-funded. Estado: `DEMO_PREFLIGHT_COMPLETE_LINEAR_CARRY_CLOSED`. La siguiente
-prioridad es DEVELOPMENT público, prospectivo y no-carry. TEST, CONFIRMATION y
-toda superficie productiva siguen sellados.
+[[Lineage 021 - Volatility Managed Momentum]] pasó 20/20 floors DEVELOPMENT
+después de que las arquitecturas 018–020 aislaran replicación, capacidad,
+ejecución neta y riesgo. El candidato conserva 7.12%/6.72% anual
+baseline/adverse, DD 8.32% y replays $1m 6.35%/5.97%, pero el overlay fue elegido
+sobre TRAIN y necesita evidencia limpia. Estado:
+`AWAITING_LINEAGE_021_SELECTION_2026H1_AUTHORIZATION`. La SELECTION pública
+2026H1 permanece no adquirida bajo freeze `cb5fe635…`; no abrir sin autorización.
+[[Selection 2025]] está consumida/prohibida y TEST, CONFIRMATION y toda superficie
+productiva siguen sellados.
