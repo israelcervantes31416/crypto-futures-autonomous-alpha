@@ -2,7 +2,7 @@
 
 Date frozen before replay: 2026-08-01
 
-Status: `DEVELOPMENT_PREDECLARED`
+Status: `CLOSED_DEVELOPMENT_FAIL_DATA_INVALID`
 
 Canonical DEVELOPMENT contract SHA-256:
 `b3290e7e7d4271f0ee528e4be0ca6717b55e55cd9136421df9be482e64b432c6`
@@ -93,6 +93,10 @@ All must pass for one candidate:
 Failure closes the family without opening 2026. Passing freezes the candidate,
 engine, costs, floors and a 2026 acquisition allowlist, then stops for human
 authorization. No result can modify this contract.
+
+The first frozen replay failed closed on a missing next execution price while six
+positions were live. No performance floor was evaluated and 2026 remains
+unacquired. See `artifacts/results/m03_lineage_012_slow_reversal_checkpoint.md`.
 
 ## Independent reproduction
 
