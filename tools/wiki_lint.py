@@ -162,10 +162,16 @@ def lint(root: Path) -> dict[str, object]:
     state = texts.get(root / "PROJECT_STATE.md", "")
     if "MISSION_05_AUTONOMOUS_LLM_WIKI_IMPLEMENTATION_AND_REPAIR.md" not in state:
         errors.append({"code": "MISSION_05_NOT_ACTIVE_IN_STATE"})
-    if "CLOSED_BY_USER" not in state:
-        errors.append({"code": "SELECTION_CLOSURE_NOT_RECORDED"})
+    if "SEALED_UNACQUIRED_AWAITING_AUTHORIZATION" not in state:
+        errors.append({"code": "SELECTION_SEALED_STATE_NOT_RECORDED"})
+    if "CLOSED_BY_USER" in state:
+        errors.append({"code": "STALE_SELECTION_CLOSURE_STATE"})
     readme = texts.get(root / "README.md", "")
-    for stale in ("BLOCKED_BY_DATA", "sin candidato congelado"):
+    for stale in (
+        "BLOCKED_BY_DATA",
+        "sin candidato congelado",
+        "usuario declaró la SELECTION cerrada",
+    ):
         if stale in readme:
             errors.append({"code": "STALE_README_STATE", "claim": stale})
 

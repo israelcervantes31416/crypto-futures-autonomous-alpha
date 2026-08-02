@@ -27,5 +27,6 @@ sources:
 - [[artifacts/results/m03_lineage_002_selection_checkpoint|B10 selection checkpoint]]
 - [[artifacts/results/m04_vault_reconciliation_checkpoint|Vault reconciliation checkpoint]]
 - [[artifacts/results/m05_llm_wiki_checkpoint|MISSION-05 wiki checkpoint]]
+- [[artifacts/results/m05_selection_2025_provenance_correction|SELECTION 2025 provenance correction]]
 
 La síntesis vigente está en [[Lineages]], no en este catálogo.

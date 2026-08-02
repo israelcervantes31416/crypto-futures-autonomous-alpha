@@ -1,7 +1,7 @@
 ---
 id: lineage-007-funding-hysteresis
 type: lineage
-status: selection-closed-result-uningested
+status: frozen-awaiting-selection-authorization
 updated: 2026-08-01
 sources:
   - docs/research/M03_LINEAGE_007_CAUSAL_FUNDING_HYSTERESIS_SPEC.md
@@ -27,7 +27,7 @@ ambas mitades; ninguna variante sustituyó al candidato.
 
 ## Estado
 
-Se preserva el freeze histórico `5d591fa4…`. El usuario declaró [[Selection 2025]]
-cerrada, pero no hay resultado local ingerido. No promover, reabrir ni inferir el
-outcome. Riesgos pendientes: [[Liquidation Risk]], [[Capacity and Execution]] y
-concentración de régimen.
+El freeze `5d591fa4…` permanece vigente e idéntico. [[Selection 2025]] está
+sellada, no adquirida y pendiente de autorización humana explícita; no fue abierta
+ni consumida. No promover antes de evaluarla. Riesgos pendientes:
+[[Liquidation Risk]], [[Capacity and Execution]] y concentración de régimen.

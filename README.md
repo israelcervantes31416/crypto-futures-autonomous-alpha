@@ -10,8 +10,8 @@ Estado actual bajo MISSION-03 + MISSION-04 + MISSION-05:
 - Lineage-006 identificó inverse carry operable en Binance, pero quedó `NO_PASS`
   al fallar el floor predeclarado de años positivos.
 - Lineage-007 añadió histéresis causal y pasó DEVELOPMENT/falsificación. Su freeze
-  2025 se preserva como historia; el usuario declaró la SELECTION cerrada, pero no
-  existe resultado local ingerido y no se infiere PASS/NO_PASS.
+  2025 permanece vigente e idéntico; la SELECTION está
+  `SEALED_UNACQUIRED_AWAITING_AUTHORIZATION` y no se ha abierto ni consumido.
 - TEST y CONFIRMATION permanecen sellados. No hay autorización para Demo, mainnet
   operativo, credenciales, órdenes, capital, shadow o procesos persistentes.
 - Bóveda canónica: esta raíz, vault id `d9259a688e9cf941`; `Trading` conserva sólo memoria del laboratorio legado.

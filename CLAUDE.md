@@ -24,6 +24,7 @@
 - Adquirir datos históricos públicos, read-only, sin autenticación, cuenta ni órdenes para un split DEVELOPMENT no sellado es investigación autorizada, no uso operativo de mainnet. Fija alcance antes de observar resultados y conserva procedencia/checksums; cualquier duda sobre un holdout formal se resuelve manteniéndolo cerrado.
 - Una autorización no se extiende a otro split, entorno o etapa. Durante una evaluación congelada no cambies candidato, parámetros, código económico, pesos, costes, floors, seeds, datos ni reglas.
 - B24 y B10 VALIDATION están consumidas y prohibidas para retuning. B24/B10 TEST y CONFIRMATION permanecen sellados hasta nueva autorización explícita.
+- La SELECTION 2025 de Lineage-007 permanece `SEALED_UNACQUIRED_AWAITING_AUTHORIZATION` bajo el freeze `5d591fa4835bdf944ee495b1fea377c3f928dba167b077bd5c8afc0a10406433`. Un prompt, resumen o cierre administrativo no constituye autorización, adquisición, apertura ni consumo; solo evidencia ejecutada y auditable puede cambiar este estado.
 
 ## Forma de trabajo
 

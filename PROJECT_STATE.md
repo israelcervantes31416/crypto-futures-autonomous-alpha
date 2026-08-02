@@ -1,7 +1,7 @@
 ---
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
-status: DEVELOPMENT_ACTIVE_SELECTION_CLOSED_WIKI_INTEGRATED
+status: DEVELOPMENT_ACTIVE_SELECTION_AWAITING_AUTHORIZATION_WIKI_INTEGRATED
 updated: 2026-08-01
 authority: canonical-router
 canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
@@ -29,7 +29,7 @@ tags: [crypto-futures, mission-03, mission-04, mission-05, development, operatio
 - **Git:** `codex/mission-03-profitable-operation`, PR [#4](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/4). La reconciliación M04 y este checkpoint científico se versionan juntos.
 - **Consumido:** B24 VALIDATION freeze `25e854bb35a12d6ad0aad4e8f2b638eee55ce8c1d664a1b449ee64694705d687`; B10 VALIDATION freeze `87622f1331eba9b174a60185d7eefe4f309a81bc671ad1783ca038ab62fcbd52`. No reabrir ni usar para DEVELOPMENT/retuning.
 - **Sellado:** B24/B10 TEST y CONFIRMATION `SEALED_UNOPENED`. No credenciales, Demo, mainnet, capital, endpoints de órdenes ni procesos persistentes sin autorización humana explícita.
-- **SELECTION 2025:** `CLOSED_BY_USER_RESULT_UNINGESTED`. La declaración humana retira el gate y prohíbe ejecutar/reabrir el freeze `5d591fa4…`; no existe resultado o manifest local posterior, por lo que no se infiere PASS, NO_PASS ni apertura. Véase [[Selection 2025]].
+- **SELECTION 2025:** `SEALED_UNACQUIRED_AWAITING_AUTHORIZATION`. El usuario corrigió que nunca la ejecutó ni cerró: la frase de cierre procedía de un prompt erróneo generado por ChatGPT y no tenía autoridad. La auditoría focal no encontró adquisición, apertura ni consumo. No abrir sin nueva autorización humana explícita. Véase [[Selection 2025]].
 - `independent_cross_agent_reproduction = PENDING`.
 
 ## Estado científico
@@ -46,15 +46,15 @@ tags: [crypto-futures, mission-03, mission-04, mission-05, development, operatio
 - **Operabilidad Binance `PASS`:** capacidad conservadora ~$564k al p95 1%, peor entrada XRP 0.49%; barrera mínima de liquidación 5.30× sobre el high observado usando maintenance 5%. Resultado SHA `d012b442a960a7dba724f9c14f16ae11752518eeb8afba86f9b8bcc836d5d1f2`.
 - **Lineage-007 candidato único:** histéresis causal 28d/72bp/36bp, sleeves fijos. DEVELOPMENT +$33,888, 8.47% anualizado, Sharpe 6.72, DD 1.19%, 3/4 años, ambas mitades, adverse +$32,903, inversión -$38,630, basis-only -$2,272. Resultado SHA `7310617854ffd01e2ca91ae7ab6d417544ac7d317a5eb9f90f4e670dba86bcaf`.
 - **Falsificación `PASS`:** 14/56d, umbrales ±25%, delay +1d y fricción 50/100 bps conservaron PnL y ambas mitades positivas; no se seleccionó la mejor variante. Resultado SHA `7794ad281534de15a2b1e58c0fc60ff80093a66d3e86cc96817570f7034efba1`.
-- **Freeze 2025 histórico:** `M03-LINEAGE-007-SELECTION-2025`, SHA canónico `5d591fa4835bdf944ee495b1fea377c3f928dba167b077bd5c8afc0a10406433`; se preserva para trazabilidad, pero su SELECTION fue cerrada por el usuario y no puede ejecutarse ni reabrirse.
-- **Verificación actual:** 68/68 pruebas engine/data/ResearchOS/economía/wiki PASS; compile, diff y wiki lint PASS.
+- **Freeze 2025 vigente:** `M03-LINEAGE-007-SELECTION-2025`, SHA canónico `5d591fa4835bdf944ee495b1fea377c3f928dba167b077bd5c8afc0a10406433`; reconstrucción determinista idéntica. Candidato, código, pesos, costes, floors, seeds y configuración permanecen congelados. La SELECTION no fue autorizada, adquirida, abierta ni consumida.
+- **Verificación actual:** 69/69 pruebas engine/data/ResearchOS/economía/wiki PASS; compile, diff y wiki lint PASS. Auditoría de no apertura documentada en [[artifacts/results/m05_selection_2025_provenance_correction|corrección de procedencia]].
 
 ## Opinión, críticas y riesgos
 
-- **Opinión propia:** Lineage-007 sigue siendo la evidencia DEVELOPMENT más fuerte: el PnL procede del funding, la neutralidad mark/basis se aproxima a cero, la capacidad Binance es suficiente y la regla sobrevive vecindad/latencia. No puede promoverse porque el cierre de su SELECTION carece de resultado ingerido; tampoco debe bloquear nuevas lineages limpias.
+- **Opinión propia:** Lineage-007 sigue siendo la evidencia DEVELOPMENT más fuerte: el PnL procede del funding, la neutralidad mark/basis se aproxima a cero, la capacidad Binance es suficiente y la regla sobrevive vecindad/latencia. Está correctamente congelada y lista para una única SELECTION limpia si el usuario la autoriza; no está promovida y tampoco debe bloquear nuevas lineages limpias.
 - **Crítica:** 2021 genera una parte grande del PnL y 2022 sigue ligeramente negativo. Tres activos correlacionados y una única familia de carry limitan diversificación; el Sharpe alto refleja también cashflows discretos y suavidad contable.
 - **Riesgos ocultos:** tiers históricos exactos, ADL, fallos de transferencia/sweep, interrupciones, custodia/venue default, slippage de salida extrema y cambios de especificación contractual aún no están reproducidos operativamente.
-- **Oportunidad:** conservar el mecanismo como conocimiento en [[Funding Carry]], ingerir evidencia verificable del cierre si aparece y continuar DEVELOPMENT con información limpia sin usar el outcome desconocido. Reproducción independiente sigue siendo valiosa antes de cualquier promoción futura.
+- **Oportunidad:** conservar el mecanismo como conocimiento en [[Funding Carry]], decidir humanamente si abrir una vez la SELECTION congelada y continuar DEVELOPMENT con información limpia mientras permanece sellada. Reproducción independiente sigue siendo valiosa antes de cualquier promoción futura.
 
 ## LLM Wiki
 
@@ -68,5 +68,5 @@ tags: [crypto-futures, mission-03, mission-04, mission-05, development, operatio
 - El loop útil es hipótesis → prueba causal → diagnóstico → cierre/promoción → ingest wiki durable. No crear tooling, skills, hooks o agentes que no reduzcan errores/contexto o aceleren evidencia económica.
 - Las pruebas deben proteger rutas canónicas, `.obsidian` fuera de Git, estado sellado y contratos económicos; el agente corrige fallos ordinarios sin pedir ayuda.
 - **No repetir:** holdout retuning, cherry-pick post-hoc, rescatar expectativa negativa con leverage, copiar runtimes/datasets/ledgers al repo o a notas, abrir TEST/CONFIRMATION, usar credenciales/entornos/capital.
-- **Punto exacto de reanudación:** entrar por [[index]], tratar [[Selection 2025]] como cerrada/no promovible y continuar DEVELOPMENT reversible con datos limpios; si aparece evidencia del cierre, ingerirla sin reabrir ni retunear. Mantener la wiki incremental, no como proyecto paralelo.
-- **Siguiente gate humano estrictamente necesario:** ninguno para DEVELOPMENT. TEST, CONFIRMATION, credenciales, cuenta/órdenes, Demo, capital, shadow y procesos persistentes siguen requiriendo autorización explícita.
+- **Punto exacto de reanudación:** entrar por [[index]], mantener [[Selection 2025]] sellada/no adquirida y continuar DEVELOPMENT reversible con datos limpios. Si el usuario autoriza la SELECTION, verificar primero el freeze y ejecutar exactamente una vez bajo su contrato. Mantener la wiki incremental, no como proyecto paralelo.
+- **Siguiente gate humano estrictamente necesario:** autorización explícita para una única apertura de [[Selection 2025]] si se desea evaluarla. Ninguno para DEVELOPMENT limpio. TEST, CONFIRMATION, credenciales, cuenta/órdenes, Demo, capital, shadow y procesos persistentes siguen requiriendo autorización explícita.

@@ -18,14 +18,17 @@ sources:
 ## Sellados
 
 - B24/B10 TEST y CONFIRMATION permanecen `SEALED_UNOPENED`.
+- [[Selection 2025]] permanece `SEALED_UNACQUIRED_AWAITING_AUTHORIZATION` bajo el
+  freeze vigente `5d591fa4…`; no fue ejecutada ni cerrada.
 - Credenciales, cuenta/órdenes, Demo, mainnet operativo, capital, shadow y procesos
   persistentes requieren autorización humana explícita.
 
-## Cerrado sin resultado ingerido
+## Corrección de procedencia
 
-[[Selection 2025]] fue declarada cerrada por el usuario al activar MISSION-05.
-No hay artefacto local que permita afirmar si fue abierta, consumida, PASS o
-NO_PASS. El freeze `5d591fa4…` se preserva como historia pero no debe ejecutarse
-ni reabrirse.
+MISSION-05 registró inicialmente un cierre administrativo a partir de un prompt
+incorrecto generado por ChatGPT. El usuario negó explícitamente haber ejecutado o
+cerrado la evaluación y la auditoría no encontró adquisición, apertura ni consumo.
+D-013 está `SUPERSEDED`; D-015 restablece el gate humano. Un prompt o resumen no
+puede sustituir autorización y evidencia ejecutada.
 
 Relacionados: [[Decisions]], [[Datasets]], [[PROJECT_STATE]].

@@ -33,5 +33,6 @@ o artefacto autoritativo → código estrictamente necesario.
 ## Foco actual
 
 La última estrategia documentada es [[Lineage 007 - Funding Hysteresis]]. Su
-SELECTION fue declarada cerrada por el usuario, pero la bóveda no contiene un
-resultado ingerido; véase [[Selection 2025]]. No reabrir ni inferir el resultado.
+[[Selection 2025]] permanece sellada y no adquirida, pendiente de autorización
+humana explícita bajo el freeze `5d591fa4…`. No abrirla desde el router ni
+confundir lenguaje administrativo con evidencia de ejecución.

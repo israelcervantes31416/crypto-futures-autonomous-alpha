@@ -60,10 +60,14 @@ B33-09 y B33-10 conservaron expectativa positiva en SELECTION bajo costos ADVERS
 
 Las tres familias intradía nuevas agotaron presupuestos fijos de 32, 54 y 16 contratos usando solo DEVELOPMENT. El rank general fue negativo; los filtros extremos y funding produjeron edges pequeños e inestables que fallaron tiempo, concentración o capacidad. Continuar añadiendo parámetros tendría valor esperado negativo. Estado terminal: `NO_PASS`; no se crea misión sucesora.
 
-## D-013 — Cierre administrativo de SELECTION 2025
+## D-013 — Cierre administrativo de SELECTION 2025 (`SUPERSEDED`)
 
-El usuario declaró la SELECTION congelada cerrada al activar MISSION-05. No existe en la rama canónica un resultado o manifest de consumo posterior al freeze `5d591fa4…`; por integridad no se infiere PASS, NO_PASS ni apertura de arrays. El freeze se preserva como historia y no debe ejecutarse ni reabrirse. Véase [[Selection 2025]].
+El checkpoint M05 interpretó la frase «La SELECTION congelada ya está cerrada» como una declaración humana efectiva y registró un cierre administrativo sin resultado. El usuario aclaró después que la frase provenía de un prompt incorrecto generado por ChatGPT y que nunca ejecutó ni cerró la evaluación. Esta decisión carecía de autoridad y queda sustituida íntegramente por D-015; se conserva para hacer visible el error de procedencia. Véase [[Selection 2025]].
 
 ## D-014 — LLM Wiki mínima
 
 La wiki es una capa de síntesis sobre fuentes raw, no una reorganización del repositorio. [[index]] y [[PROJECT_STATE]] enrutan; [[log]] es append-only; hubs y páginas focales usan wikilinks con procedencia. El lint detecta links rotos, basenames ambiguos, huérfanos wiki, frontmatter incompleto, estado obsoleto y `.obsidian` versionado. Véase [[Schema]].
+
+## D-015 — Autoridad y estado de SELECTION 2025
+
+Un prompt, resumen o afirmación administrativa no demuestra autorización, adquisición, apertura, consumo ni cierre de un holdout. La auditoría focal no encontró runner de apertura Lineage-007, archivos del scope COIN-M/spot/funding 2025, resultado, manifest de consumo ni commit de evaluación. Los manifests canónicos terminan en `2025-01-01` exclusivo y declaran `sealed_holdout_acquired=false`. Por tanto [[Selection 2025]] permanece `SEALED_UNACQUIRED_AWAITING_AUTHORIZATION` bajo el freeze vigente `5d591fa4835bdf944ee495b1fea377c3f928dba167b077bd5c8afc0a10406433`. Solo autorización humana explícita y evidencia auditable pueden cambiar ese estado.

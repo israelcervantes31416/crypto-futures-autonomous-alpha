@@ -38,3 +38,17 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
 - Se añadió lint determinista para wikilinks, huérfanos, duplicados, frontmatter,
   estado canónico y `.obsidian` fuera de Git.
 - Checkpoint autoritativo: [[artifacts/results/m05_llm_wiki_checkpoint|M05 wiki checkpoint]].
+
+## 2026-08-01 — corrección de autoridad de SELECTION 2025
+
+- El usuario aclaró que no ejecutó ni cerró [[Selection 2025]]; la frase usada al
+  activar MISSION-05 provenía de un prompt incorrecto generado por ChatGPT, no de
+  una acción o decisión humana real. La entrada anterior se conserva como
+  historial del error y queda sustituida por esta corrección.
+- Una auditoría limitada a Git, nombres de archivos, manifests, índices y hashes
+  no encontró adquisición, apertura, resultado ni manifest de consumo del scope
+  congelado. Los manifests DEVELOPMENT terminan en `2025-01-01` exclusivo y
+  declaran `sealed_holdout_acquired=false`.
+- La SELECTION vuelve a su estado correcto:
+  `SEALED_UNACQUIRED_AWAITING_AUTHORIZATION`. El freeze `5d591fa4…` permanece
+  vigente e idéntico. Evidencia: [[artifacts/results/m05_selection_2025_provenance_correction|corrección de procedencia]].

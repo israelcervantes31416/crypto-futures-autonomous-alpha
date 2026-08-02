@@ -22,6 +22,13 @@ Toda afirmación material debe poder distinguirse como hecho observado, resultad
 experimental, inferencia, hipótesis, opinión o decisión. Las páginas enlazan su
 procedencia en frontmatter y, cuando importe, junto al claim.
 
+Para gates humanos, separar texto del prompt, autoridad y evidencia ejecutada. Un
+prompt o resumen puede transmitir contexto, pero no prueba por sí solo que hubo
+autorización, adquisición, apertura, consumo o cierre. Los cambios de estado de un
+holdout requieren una instrucción humana inequívoca y el artefacto auditable
+correspondiente; si difieren, prevalece el estado más conservador y se registra la
+contradicción sin borrar el historial.
+
 ## Ingest incremental
 
 1. Preservar la fuente raw y su hash/procedencia.

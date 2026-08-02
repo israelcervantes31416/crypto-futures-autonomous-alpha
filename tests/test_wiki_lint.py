@@ -22,6 +22,18 @@ class WikiLintTests(unittest.TestCase):
             codes = {row["code"] for row in report["errors"]}
             self.assertIn("BROKEN_WIKILINK", codes)
 
+    def test_stale_selection_closure_is_detected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "PROJECT_STATE.md").write_text(
+                "MISSION_05_AUTONOMOUS_LLM_WIKI_IMPLEMENTATION_AND_REPAIR.md\n"
+                "CLOSED_BY_USER_RESULT_UNINGESTED\n",
+                encoding="utf-8",
+            )
+            report = lint(root)
+            codes = {row["code"] for row in report["errors"]}
+            self.assertIn("STALE_SELECTION_CLOSURE_STATE", codes)
+
 
 if __name__ == "__main__":
     unittest.main()
