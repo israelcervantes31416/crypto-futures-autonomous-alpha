@@ -34,5 +34,7 @@ o artefacto autoritativo → código estrictamente necesario.
 
 La última estrategia documentada es [[Lineage 007 - Funding Hysteresis]]. Su
 [[Selection 2025]] permanece sellada y no adquirida, pendiente de autorización
-humana explícita bajo el freeze `5d591fa4…`. No abrirla desde el router ni
-confundir lenguaje administrativo con evidencia de ejecución.
+humana explícita bajo el freeze `5d591fa4…`. El candidato pasó el stress adicional
+de concentración y receipts 8/8, con una ventana anual residual negativa. No
+abrir el split desde el router ni confundir lenguaje administrativo con evidencia
+de ejecución.

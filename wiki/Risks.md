@@ -6,6 +6,7 @@ updated: 2026-08-01
 sources:
   - PROJECT_STATE.md
   - docs/research/M03_LINEAGE_006_BINANCE_OPERABILITY_SPEC.md
+  - docs/research/M03_LINEAGE_007_RELIABILITY_STRESS_SPEC.md
 ---
 
 # Risks
@@ -16,7 +17,9 @@ sources:
 - Riesgo científico — leakage, retuning, holdouts consumidos y floors post-hoc;
   véase [[Splits and Gates]].
 - Riesgo de concentración — tres sleeves cripto correlacionados y dependencia de
-  regímenes de funding.
+  regímenes de funding. [[Lineage 007 - Funding Hysteresis]] sobrevivió eliminar
+  2021, sus cinco mejores días y fallos severos de receipts, pero su peor ventana
+  móvil anual siguió negativa y 16% de ventanas no ganó.
 
 Los riesgos operativos no demostrados impiden convertir un backtest en operación,
 aunque el mecanismo sea positivo.

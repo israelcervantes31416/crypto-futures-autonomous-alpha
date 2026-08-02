@@ -30,6 +30,7 @@
 
 - Usa `rg`, índices, manifests, allowlists, checksums, rutas explícitas y lecturas focales. No releas por defecto todo el repo, bóveda, legado, logs o trials.
 - No uses subagentes por defecto; solo si su valor esperado supera claramente contexto, tokens y créditos. Para reproducción independiente, no inspecciones primero el código económico de Codex; parte de contratos, fixtures, datos y freezes. Hasta reproducción real: `independent_cross_agent_reproduction = PENDING`.
+- Si Claude Code no está disponible, Codex continúa DEVELOPMENT sin bloqueo. Al regresar, Claude retoma desde `PROJECT_STATE.md` y prioriza crítica o reproducción verdaderamente independiente de los puntos allí marcados; el trabajo previo de Codex no cuenta como reproducción cruzada.
 - Obsidian es memoria compacta co-localizada: `PROJECT_STATE.md` es el único estado operativo canónico y `index.md` enruta la LLM Wiki; `.obsidian/` es configuración local ignorada por Git. Nunca dupliques código, datasets, JSON, Parquet, logs, fills o ledgers en notas.
 - Cuando una fuente o decisión cambie conocimiento durable, actualiza solo las páginas semánticas afectadas, `log.md` y, si cambia estado/gate, `PROJECT_STATE.md`. Preserva procedencia, marca contradicciones y ejecuta `python tools/wiki_lint.py` antes de cerrar.
 - Gestiona Git de extremo a extremo con commits/PR útiles. Preserva cambios ajenos y evita `git clean`, force-push, reescritura o borrado destructivo.

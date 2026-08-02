@@ -19,11 +19,13 @@ sources:
 - [[docs/research/M03_LINEAGE_006_BINANCE_OPERABILITY_SPEC|Binance operability spec]]
 - [[docs/research/M03_LINEAGE_007_CAUSAL_FUNDING_HYSTERESIS_SPEC|Lineage-007 spec]]
 - [[docs/research/M03_LINEAGE_007_ROBUSTNESS_SPEC|Lineage-007 robustness spec]]
+- [[docs/research/M03_LINEAGE_007_RELIABILITY_STRESS_SPEC|Lineage-007 reliability spec]]
 - [[docs/research/M03_LINEAGE_007_SELECTION_FREEZE_SPEC|Lineage-007 freeze spec]]
 
 ## Resultados compactos
 
 - [[artifacts/results/m03_lineage_007_freeze_checkpoint|Lineage-007 freeze checkpoint]]
+- [[artifacts/results/m03_lineage_007_reliability_checkpoint|Lineage-007 reliability checkpoint]]
 - [[artifacts/results/m03_lineage_002_selection_checkpoint|B10 selection checkpoint]]
 - [[artifacts/results/m04_vault_reconciliation_checkpoint|Vault reconciliation checkpoint]]
 - [[artifacts/results/m05_llm_wiki_checkpoint|MISSION-05 wiki checkpoint]]

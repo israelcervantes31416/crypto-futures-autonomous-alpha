@@ -7,6 +7,7 @@ sources:
   - docs/research/M03_LINEAGE_007_CAUSAL_FUNDING_HYSTERESIS_SPEC.md
   - artifacts/results/m03_lineage_007_funding_hysteresis.json
   - artifacts/results/m03_lineage_007_robustness.json
+  - artifacts/results/m03_lineage_007_reliability_stress.json
   - artifacts/freezes/m03_lineage_007_selection_2025_freeze.json
 ---
 
@@ -24,6 +25,15 @@ día actual ni redistribuye capital. Véase [[Funding Carry]].
 adverse +$32,903, funding invertido -$38,630 y basis-only -$2,272. Horizontes
 14/56d, umbrales ±25%, delay +1d y fricción extrema mantuvieron PnL positivo en
 ambas mitades; ninguna variante sustituyó al candidato.
+
+## Fiabilidad y receipts
+
+El stress fijo pasó 8/8: +$14,435 sin 2021, +$31,713 tras quitar los cinco mejores
+días, +$14,971 reconociendo solo la mitad de receipts positivos y +$29,670 en el
+peor outage de receipts de 14 días. Bootstrap circular de bloques 28d/20k:
+99.835% positivo y q05 +$2,561. La debilidad no desaparece: la peor ventana real
+de 365 días fue -$573 y solo 84.0% fueron positivas. Véanse [[Risks]] y
+[[artifacts/results/m03_lineage_007_reliability_checkpoint|reliability checkpoint]].
 
 ## Estado
 

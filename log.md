@@ -52,3 +52,15 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
 - La SELECTION vuelve a su estado correcto:
   `SEALED_UNACQUIRED_AWAITING_AUTHORIZATION`. El freeze `5d591fa4…` permanece
   vigente e idéntico. Evidencia: [[artifacts/results/m05_selection_2025_provenance_correction|corrección de procedencia]].
+
+## 2026-08-01 — stress de fiabilidad Lineage-007
+
+- Codex continuó DEVELOPMENT sin Claude Code; esto no cambia
+  `independent_cross_agent_reproduction = PENDING`.
+- Se predeclaró y ejecutó sobre el ledger 2021–2024 un stress de concentración,
+  receipts, ventanas móviles y bootstrap circular. [[Lineage 007 - Funding Hysteresis]]
+  pasó 8/8 sin cambiar parámetros ni freeze.
+- La evidencia fuerte fue supervivencia sin 2021 (+$14,435), con 50% de receipts
+  positivos (+$14,971) y bajo el peor outage de 14 días (+$29,670). La evidencia
+  adversa fue una peor ventana anual de -$573 y 84.0% de ventanas positivas.
+- Checkpoint: [[artifacts/results/m03_lineage_007_reliability_checkpoint|Lineage-007 reliability checkpoint]].

@@ -71,3 +71,7 @@ La wiki es una capa de síntesis sobre fuentes raw, no una reorganización del r
 ## D-015 — Autoridad y estado de SELECTION 2025
 
 Un prompt, resumen o afirmación administrativa no demuestra autorización, adquisición, apertura, consumo ni cierre de un holdout. La auditoría focal no encontró runner de apertura Lineage-007, archivos del scope COIN-M/spot/funding 2025, resultado, manifest de consumo ni commit de evaluación. Los manifests canónicos terminan en `2025-01-01` exclusivo y declaran `sealed_holdout_acquired=false`. Por tanto [[Selection 2025]] permanece `SEALED_UNACQUIRED_AWAITING_AUTHORIZATION` bajo el freeze vigente `5d591fa4835bdf944ee495b1fea377c3f928dba167b077bd5c8afc0a10406433`. Solo autorización humana explícita y evidencia auditable pueden cambiar ese estado.
+
+## D-016 — Stress de fiabilidad conserva Lineage-007
+
+El stress predeclarado de concentración y receipts pasó 8/8 sin alterar candidato ni freeze. Sobre DEVELOPMENT 2021–2024, excluir 2021 dejó +$14,435, eliminar los cinco mejores días dejó +$31,713, reconocer solo 50% de receipts positivos dejó +$14,971 y el peor outage continuo de 14 días dejó +$29,670. El bootstrap circular 28d produjo q05 anual +$2,561, pero la peor ventana real de 365 días fue -$573; por ello el resultado aumenta confianza sin ser confirmación. Se conserva `AWAITING_SELECTION_AUTHORIZATION`; no se promueve ni retunea. Véase [[Lineage 007 - Funding Hysteresis]].
