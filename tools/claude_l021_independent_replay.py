@@ -228,7 +228,10 @@ def mechanism_weights(mech: str, sig_day: int, panel: dict, base_eligible: np.nd
 
 def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         mechanisms: tuple[str, ...] | None = None,
-        mechanism_alphas: dict[str, float] | None = None) -> dict:
+        mechanism_alphas: dict[str, float] | None = None,
+        lookback_days: int = LOOKBACK_DAYS,
+        hold_days: int = HOLD_DAYS,
+        overlay: bool = True) -> dict:
     close = panel["close"]
     member = panel["membership"]
     exec_open = panel["execution_open"]
@@ -242,7 +245,7 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
     vol = market_volatility_series(panel)
     liq = liquidity_bound(panel)
 
-    vintage_gross_budget = sc.capital * GROSS_FRACTION_RISK_ON / HOLD_DAYS
+    vintage_gross_budget = sc.capital * GROSS_FRACTION_RISK_ON / hold_days
     target_leg_notional = vintage_gross_budget / (LEGS_PER_SIDE * 2)
     liquidity_capped_symbols = 0
     gross_shortfall = 0.0
@@ -318,9 +321,9 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         # ---- causal signal ---------------------------------------------------------
         sig_day = t - 1 - sc.signal_delay_days
         new_intended = np.zeros(n_sym)
-        if sig_day - LOOKBACK_DAYS >= 0:
+        if sig_day - lookback_days >= 0:
             ref_now = close[sig_day]
-            ref_then = close[sig_day - LOOKBACK_DAYS]
+            ref_then = close[sig_day - lookback_days]
             with np.errstate(invalid="ignore", divide="ignore"):
                 momentum = ref_now / ref_then - 1.0
             eligible = (
@@ -389,11 +392,11 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
                             first_active_day = t
 
         # ---- expiry and account-level netting --------------------------------------
-        vintages = [(e, q) for (e, q) in vintages if t - e < HOLD_DAYS]
+        vintages = [(e, q) for (e, q) in vintages if t - e < hold_days]
         vintages.append((t, new_intended))
 
         multiplier = RISK_ON_MULTIPLIER
-        if np.isfinite(vol[t]) and vol[t] > RISK_THRESHOLD_ANNUAL_VOL:
+        if overlay and np.isfinite(vol[t]) and vol[t] > RISK_THRESHOLD_ANNUAL_VOL:
             multiplier = RISK_OFF_MULTIPLIER
             risk_off_days += 1
 
