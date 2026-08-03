@@ -26,6 +26,7 @@ o artefacto autoritativo → código estrictamente necesario.
 
 - [[Prospective Runtime]] — el bot shadow persistente, sus invariantes y lo que ya midió.
 - [[Intraday Panel and Expectancy]] — el panel de 15m (6.27M barras), el modelo de expectativa y lo que refutó.
+- [[BTC Execution Universe]] — el pivote a BTCUSDT: sensores nuevos, arquitectura direccional y su veredicto.
 - [[Lineages]] — mapa de hipótesis, resultados y cierres.
 - [[Mechanisms]] — mecanismos económicos identificados.
 - [[Datasets]] y [[Sources]] — procedencia y contratos de datos.
@@ -43,6 +44,8 @@ $100k; la fee real es 4.0 bp contra 5.5 cobrados, así que la economía está su
 1.03 pp/año. Decisión objetiva de micro-canario: **`NO_GO`, y el bloqueo es tamaño** —
 la cuenta Demo tiene $4,996 y a ese tamaño el venue rechaza la orden hija en 37 de 37
 símbolos.
+
+**El pivote a BTC está medido y cerrado.** [[BTC Execution Universe]] separó el universo de ejecución (BTCUSDT) del de información (los 40 nombres como sensores), adquirió **open interest, posicionamiento de top-traders y basis** —tres sensores que el proyecto nunca tuvo— y construyó una arquitectura direccional de 59 features con objetivos distribucionales en seis horizontes. Veredicto `NO_PASS`: **el alpha es indistinguible de un cruce de media móvil de 100 días, y ambos de cero**. La magnitud no informa, así que el sizing por magnitud y confianza no está sustentado. Y el hallazgo que sobrevive: **el poder predictivo colapsa en 2023-2024, observado ya dos veces con arquitecturas distintas** — cualquier candidato validado sobre 2020-2024 debe revisarse por concentración en 2021-2022.
 
 **El panel diario está agotado y ahora hay uno intradía.** [[Intraday Panel and Expectancy]] adquirió **6.27M barras de 15 minutos** con order flow y separación de saltos. Un modelo ajustado walk-forward **gana como señal** (IC +0.0291 contra +0.0178) y **pierde como libro** — maximizar IC transversal es el objetivo equivocado para un libro de colas. Y dos hallazgos durables: **00:30 UTC es la mejor de cinco ventanas** con decaimiento de −0.0703 pp/hora, y **la frecuencia queda refutada** (correlación de PnL entre ventanas 0.968–0.995). La regla de universo —top 20 por liquidez— vale **2.41 pp/año** y nadie la había preciado.
 

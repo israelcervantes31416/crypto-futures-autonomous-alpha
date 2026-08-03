@@ -638,3 +638,43 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   dos días quedan retractados**: se produjeron con el universo equivocado. El warmup real
   de L024 sube de 29 a **49 días**, así que con 31 días post-sello ningún candidato es
   elegible y el runtime lo dice en vez de operar. Primer día liquidable ~2026-08-21.
+
+## 2026-08-03 — MISSION-07 tercera ronda: el pivote a BTC
+
+- **`UNIVERSO DE EJECUCIÓN SEPARADO DEL DE INFORMACIÓN`**, como se instruyó. Ejecución =
+  BTCUSDT; información = los 40 nombres como sensores causales del estado de BTC. **No es
+  una reducción de L028**: un rank transversal no existe con un instrumento, así que la
+  arquitectura es de series temporales y microestructura desde cero. Página:
+  [[BTC Execution Universe]].
+- **Tres sensores nuevos adquiridos**, ninguno presente antes en el repo: `metrics`
+  (open interest a 5m + ratio long/short de top-traders por tamaño de posición),
+  `premiumIndexKlines` (basis del perpetuo) y `fundingRate` (funding exacto a 8h). 3016
+  objetos verificados por checksum. **Las liquidaciones no están archivadas
+  públicamente** (404 en toda fecha), así que el cuarto sensor del mandato no existe y la
+  sustitución por funding + posicionamiento se declara.
+- **Lineage-032 `NO_PASS` en 3/3 variantes.** A igual presupuesto de p95 drawdown:
+  buy-and-hold 1.16% (alpha −0.39%, t −18, que es el control de cordura correcto — es
+  beta puro más arrastre); trend long/flat de 100d **2.95%**; el mejor modelo 2.69%.
+  **Cincuenta y nueve features dan alpha indistinguible de un cruce de media móvil, y
+  ambos de cero** (t +0.80 contra +0.83).
+- **La magnitud no informa.** El decil superior de predicciones realiza retornos
+  **menores** que el inferior. La petición arquitectónica central del mandato —dimensionar
+  por magnitud y confianza— **no está sustentada** en este instrumento y muestra.
+- **El lado corto empeora todo**, como su contrato predijo: 1.06% contra 2.69% con peor
+  drawdown. Una sola tendencia alcista no sostiene un sleeve corto ajustado sobre ella.
+- **Pero los features son coherentes y estables**: `BREADTH_MA21` −0.302 con acuerdo de
+  signo 1.00 (la amplitud amplia predice retornos **menores** — los extremos marcan
+  euforia), `FUNDING_21` −0.254 signo 1.00 (crowding de libro de texto), `TOPTRADER_LS`
+  −0.165 (incluso el dinero listo es contrario). **Existencia de señal y viabilidad
+  económica son afirmaciones distintas.**
+- **`EL HALLAZGO QUE SOBREVIVE`: el poder predictivo colapsa en 2023-2024, y ya son DOS
+  observaciones independientes** con arquitecturas y features completamente distintos.
+  L030 transversal +0.043 → +0.016; L032 direccional horizonte 5 **+0.110 → +0.000** y
+  horizonte 21 **+0.201 → −0.088**. Más probablemente propiedad de la **muestra** que de
+  los modelos. **Cualquier candidato validado sobre 2020-2024 debe revisarse por
+  concentración en 2021-2022**; L028 tiene la firma opuesta (1.419 temprano, 1.720
+  tardío), que es evidencia leve a su favor.
+- **Corrección declarada:** la escalera de exposición se extendió hacia abajo (piso 0.10 →
+  0.02) porque a 0.10 ningún libro entraba en el presupuesto de drawdown, ni
+  buy-and-hold. Simétrica entre benchmarks y variantes; se registra porque cambiar una
+  escalera declarada después de correr debe ser visible.
