@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "version": "1.0",
+  "identity": {
+    "lineage_id": "M03-LINEAGE-029-DISPERSION-CONDITIONAL-VOLATILITY-OVERLAY",
+    "mechanism": "MARKET_VOLATILITY_IS_ONLY_TOXIC_WHEN_CROSS_SECTIONAL_DISPERSION_IS_ABSENT",
+    "predeclared_before_any_measurement": true,
+    "committed_before_running": true
+  },
+  "why_now": {
+    "unexamined_inheritance": "the 28d/60%/0.25 market-volatility overlay was fitted on Lineage-021, whose book was lookback 7 / hold 14 and which traded every single day. Lineages 026 and 028 added a cross-sectional dispersion state that already stands the book down 734 of 1826 days. The overlay has never been re-examined in the presence of that gate, and PROJECT_STATE has carried it as the largest single unexplored lever for three lineages.",
+    "measured_cost": "on Lineage-024 the overlay cost 6.3 points of annual return (16.07% -> 9.79%) to move drawdown from 23.35% to 7.08%. That trade was priced for a book with no dispersion gate.",
+    "prior_evidence_that_it_is_misspecified": [
+      "the state-space map found exactly ONE consistently negative joint cell: LOW idiosyncratic dispersion combined with HIGH market volatility (-46 bp full sample, -33 and -117 by window, n=278). High volatility per se was never measured as negative.",
+      "the per-day tail spread is largest in the HIGH dispersion state (58.9 bp at hold 1, decaying to 26.4 at hold 21) -- the state the overlay currently de-levers indiscriminately.",
+      "the exposure attribution showed the overlay SUPPRESSED 2021, which was a good year (98.1% risk-off, 27.4% return on exposure).",
+      "MISSION-07 section 7 states the mandate directly: volatility must be distinguished into 'high volatility with no reliable edge' versus 'high volatility with strong cross-sectional edge'. The current overlay cannot express that distinction."
+    ]
+  },
+  "control": {
+    "name": "S0_LINEAGE_028_UNCONDITIONAL_OVERLAY",
+    "config": {
+      "signal": "CROSS_SECTIONAL_MOMENTUM",
+      "lookback_days": 14,
+      "hold_days_budget_divisor": 5,
+      "legs_per_side": 4,
+      "gross_fraction_risk_on": 0.5,
+      "state_hold_mapping": {"low_tercile": 0, "mid_tercile": 10, "high_tercile": 3},
+      "state_terciles": [0.3333333333333333, 0.6666666666666666],
+      "overlay": "risk_off multiplier 0.25 whenever 28d annualised market volatility > 0.60",
+      "causal_volume_sizing": true,
+      "idio_gate": null
+    },
+    "reproduced_this_session": {
+      "baseline_annualized_return": 0.1154,
+      "baseline_daily_sharpe": 1.532,
+      "baseline_daily_profit_factor": 1.358,
+      "max_drawdown_fraction": 0.0877,
+      "days_by_hold": {"0_flat": 734, "3": 594, "10": 498},
+      "note": "matches the Lineage-028 contract to four significant figures; all comparisons below are against this internally consistent reproduction."
+    }
+  },
+  "specifications_declared_ex_ante": {
+    "count": 4,
+    "new_free_parameters_introduced": 0,
+    "S1_DISPERSION_CONDITIONAL": {
+      "rule": "the risk-off multiplier 0.25 applies only when 28d market volatility > 0.60 AND the dispersion state is NOT the top tercile. In the top dispersion tercile the multiplier stays 1.0 regardless of market volatility.",
+      "parameters_reused": "0.60 volatility threshold from Lineage-021; 2/3 tercile boundary from Lineage-028. Both already fitted; neither is re-tuned here.",
+      "mechanism": "toxic volatility requires the absence of cross-sectional dispersion. When dispersion is in its top third, the conditional distribution the map measured is the most favourable in the sample, so de-levering there discards the project's strongest measured edge."
+    },
+    "S2_OVERLAY_REMOVED": {
+      "rule": "multiplier is always 1.0. The market-volatility overlay is deleted entirely.",
+      "parameters_reused": "none. Zero parameters.",
+      "mechanism": "the dispersion gate may already subsume the overlay's entire risk-management function, in which case the overlay is pure return destruction. This is the null that tests whether the overlay does anything net-positive at all in a state-dependent book."
+    },
+    "S3_PLACEBO_INVERTED_CONDITIONING": {
+      "rule": "the risk-off multiplier 0.25 applies ONLY when 28d market volatility > 0.60 AND the dispersion state IS the top tercile. The exact opposite conditioning to S1.",
+      "role": "PLACEBO, NOT A CANDIDATE. Declared before measurement and never promotable regardless of result.",
+      "falsification_logic": "if S1's mechanism is real, S3 must be materially WORSE than S0, because it de-levers precisely where the edge is strongest and levers up precisely where the only measured-negative cell lives. If S3 is comparable to or better than S1, the mechanism claim is refuted and S1's result is exposure luck."
+    }
+  },
+  "decision_rule_declared_before_measurement": {
+    "primary": "annualised return at the RISK-HONEST GROSS, defined exactly as the project already defines it: the largest gross on the ladder [0.25, 0.30, 0.35, 0.40, 0.50, 0.60] whose stationary-block-bootstrap p95 maximum drawdown over five years is <= 10%, block length 20 days, 20000 resamples, seed fixed before running. A specification is promotable only if it beats Lineage-028's 9.24% at equal risk.",
+    "why_this_and_not_raw_return": "S1, S2 and S3 all RAISE exposure relative to S0, so raw annual return and raw drawdown must both rise. Comparing raw return would be measuring leverage, not skill. This is the exact error made and corrected inside Lineage-025 and it is not repeated.",
+    "confirmatory_must_also_hold": [
+      "walk-forward Sharpe must improve or match in BOTH windows 2020-01..2022-12 and 2023-01..2024-12. This is the standard that retired RANGE_POS, closed Lineage-025, and validated Lineage-026 and Lineage-028.",
+      "20/20 frozen floors must pass at the specification's own operating gross, with no floor relaxed, reworded or removed.",
+      "$1m adverse annualised return must not be worse than Lineage-028's 5.54%, and $1m adverse drawdown must not be worse than Lineage-028's 15.44%."
+    ],
+    "explicit_failure_condition": "a specification that improves the primary metric but fails any confirmatory condition is declared NO_PASS and is NOT promoted. Partial improvement is predeclared as failure.",
+    "no_grid": "four specifications total, each with an ex-ante economic mechanism and zero new free parameters. No threshold, window, tercile or multiplier is searched. If none of S1/S2 passes, the overlay stands unchanged and Lineage-029 closes NO_PASS.",
+    "selection_accounting": "three promotable-or-not tests (S1, S2, and the S3 placebo which cannot be promoted) on top of the project's existing search. Because no parameter is tuned, the multiple-testing load added is 2 correlated specification choices, and it will be reported rather than ignored."
+  },
+  "costs": {
+    "baseline": {"fee_bps": 5.5, "half_spread_bps": 1.0, "slippage_bps": 1.5, "impact_coefficient": 1.0},
+    "adverse": {"fee_bps": 6.0, "half_spread_bps": 2.0, "slippage_bps": 3.0, "impact_coefficient": 2.0}
+  },
+  "data": {
+    "cache_path": "data/derived/b24/train_execution_4h.npz",
+    "cache_sha256": "22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350",
+    "split": "TRAIN_ONLY"
+  },
+  "sealed": {
+    "all_2025_binance": "CONSUMED_PROHIBITED",
+    "binance_2026_selection": "SEALED_UNACQUIRED_HUMAN_DECLINED_RELEASE_2026_08_02",
+    "tradfi_perpetual_2026h1": "NOT_AUTHORISED_HUMAN_DECLINED_2026_08_02",
+    "test": "SEALED_UNOPENED",
+    "confirmation": "SEALED_UNOPENED",
+    "nothing_sealed_is_read_by_this_lineage": true
+  },
+  "declared_risks_before_running": {
+    "most_likely_failure_mode": "S1 and S2 raise exposure in high-volatility regimes, which is where clustered stress lives. The stationary bootstrap will price that, and the operating gross should fall to compensate. If it falls proportionally to the return gain, the risk-honest return is unchanged and the lever is an illusion.",
+    "second_failure_mode": "the dispersion state is measured on the same 28-day correlation window that market volatility is measured on, so the two conditioners are not independent. S1 may simply be a noisier version of S0.",
+    "third_failure_mode": "$1m adverse is already the weakest point of Lineage-028 at 15.44% drawdown. Any specification that raises exposure in volatile regimes will attack exactly that number, and the confirmatory condition is written to catch it.",
+    "epistemic_standing_if_it_passes": "the conditioning variable and both thresholds are already-fitted TRAIN constants reused without re-tuning, so a pass would carry FEWER rounds of TRAIN selection than Lineage-026 or Lineage-028, not more. It would still not be a clean out-of-sample result."
+  }
+}
