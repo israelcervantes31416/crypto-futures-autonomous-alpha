@@ -710,3 +710,12 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
 - **Corrijo una afirmación falsa mía:** el warmup de 64 días vía normalización intrínseca
   **no se implementó** — el código leyó valores ya z-scoreados. Sigue vigente el de 315
   días y la pregunta queda abierta con diseño concreto.
+- **Stage 3, la prueba que el mecanismo nombró: barreras de porcentaje fijo. REFUTADA.** El
+  retorno por unidad de p95 DD **sube al ensanchar el stop**: −0.086 al 3%, 0.040 al 5%,
+  0.224 al 8%, 0.232 al 12%. El mejor «stop» es uno que casi nunca dispara. **Y el negativo
+  decisivo:** el stop del 3% da alpha **−1.16%/año con t = −3.83** — uno de los pocos
+  resultados significativos del proyecto, y significativamente **negativo**. Los stop-loss
+  ajustados en BTC son un **coste, no un seguro**.
+- **Síntesis:** truncar pérdidas **operación por operación** pierde dinero; evitar
+  **regímenes** adversos completos sí reduce riesgo. El filtro de tendencia de 100 días
+  sigue siendo el mejor libro BTC de todo lo probado (0.306 contra 0.232, 0.165 y 0.150).
