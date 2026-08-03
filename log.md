@@ -362,3 +362,28 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
 - **No repetir screening amplio sobre este panel.** [[Lineage 024 - Horizon Ridge]]
   sigue vigente sin cambios. Checkpoint:
   [[artifacts/results/m03_signal_factory_screening_does_not_work|el screening industrial no funciona]].
+
+## 2026-08-02 — walk-forward del horizonte: la familia es la alpha
+
+- Se aplicó al mapa de horizontes —mi propio hallazgo— el mismo estándar que
+  retiró RANGE_POS, y sobre el **motor completo**, no el proxy.
+- **Sí generaliza:** correlación in/out **+0.454** contra −0.016 del screen de
+  señales, **19/20** configuraciones con OOS positivo contra 45/90, y la elección
+  ciega rinde **+1.293 (+13.28% anual)** en vez de perder dinero.
+- **Pero el ranking interno casi no tiene habilidad:** top-5 contra el resto es
+  +0.056 hacia adelante y +0.039 en el split inverso. Elegir el horizonte compra
+  cuatro centésimas de Sharpe.
+- **Lo robusto es la familia:** media Sharpe +0.715 con **20/20 positivas en
+  2020-22** y +1.132 con 19/20 en 2023-24. Es la evidencia más fuerte del proyecto
+  para su mecanismo central, y salió de testear lo ya construido. Confound
+  declarado: la ventana tardía es +0.417 Sharpe más rica.
+- **Revisión de [[Lineage 024 - Horizon Ridge]]:** por ventana empata con L021 en
+  Sharpe (1.194 contra 1.151 de media) aunque gana en retorno OOS (15.27% contra
+  11.97%). Es una configuración modestamente mejor de la misma familia, **no una
+  estrategia materialmente mejor**; la brecha in-sample la sobreestimaba.
+- **Síntesis de la sesión:** veinticuatro lineages de búsqueda de configuración
+  han estado optimizando ruido sobre un mecanismo modesto pero genuino que vale
+  ~6% anual con presupuesto de drawdown realmente controlado. Las palancas que
+  quedan exigen **datos nuevos** —bid/ask para la reversión intradía de t=−30.3—,
+  **recolección prospectiva** o **más venues y símbolos**. Checkpoint:
+  [[artifacts/results/m03_horizon_walk_forward_the_family_is_the_alpha|la familia es la alpha]].

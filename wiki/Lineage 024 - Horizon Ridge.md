@@ -59,6 +59,20 @@ A causal audit of the execution router left every number above unchanged to the
 cent, so the alpha never depended on the look-ahead it removed. See
 [[artifacts/results/m03_mission06_causal_audit_checkpoint|causal audit]].
 
+## Revisión walk-forward: mejora modesta, no material
+
+Aplicando el mismo estándar que retiró RANGE_POS, sobre el motor completo y con
+split declarado: L021 (7,14) da Sharpe +0.763 en 2020-22 y +1.538 en 2023-24;
+L024 (14,5) da +0.883 y +1.504. Cada uno gana una ventana y promedian 1.151
+contra 1.194 — empatados. **El retorno de L024 sobrevive (15.27% OOS contra
+11.97%), su Sharpe no.** La brecha in-sample de 9.79% contra 7.28% sobreestimaba
+la mejora, como haría cualquier horizonte elegido sobre la muestra completa.
+
+Lo robusto no es la configuración sino la familia: **20/20 configuraciones de
+horizonte positivas en 2020-22 y 19/20 en 2023-24**. Elegir el horizonte compra
+~0.04 de Sharpe, que es ruido. Véase
+[[artifacts/results/m03_horizon_walk_forward_the_family_is_the_alpha|la familia es la alpha]].
+
 ## Standing
 
 TRAIN-selected, exactly like the Lineage-021 overlay. The first reality check
