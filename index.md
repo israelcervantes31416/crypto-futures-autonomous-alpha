@@ -27,6 +27,7 @@ o artefacto autoritativo → código estrictamente necesario.
 - [[Prospective Runtime]] — el bot shadow persistente, sus invariantes y lo que ya midió.
 - [[Intraday Panel and Expectancy]] — el panel de 15m (6.27M barras), el modelo de expectativa y lo que refutó.
 - [[BTC Execution Universe]] — el pivote a BTCUSDT: sensores nuevos, arquitectura direccional y su veredicto.
+- [[Barrier Events and Regime Diagnosis]] — eventos de primer paso, motor con stop y target, y la retractación del colapso 2023-24.
 - [[Lineages]] — mapa de hipótesis, resultados y cierres.
 - [[Mechanisms]] — mecanismos económicos identificados.
 - [[Datasets]] y [[Sources]] — procedencia y contratos de datos.
@@ -44,6 +45,10 @@ $100k; la fee real es 4.0 bp contra 5.5 cobrados, así que la economía está su
 1.03 pp/año. Decisión objetiva de micro-canario: **`NO_GO`, y el bloqueo es tamaño** —
 la cuenta Demo tiene $4,996 y a ese tamaño el venue rechaza la orden hija en 37 de 37
 símbolos.
+
+**El colapso 2023-24 que reporté queda RETRACTADO.** [[Barrier Events and Regime Diagnosis]] lo sometió a seis pruebas predeclaradas: el IC temprano de +0.110 tiene intervalo bootstrap **[−0.012, +0.221]**, no excluye cero y **solapa** con el tardío. Quitar 10% de días destruye el 91% del IC temprano, y el trasplante de coeficientes da 0.436 in-sample contra **0.027 out-of-sample** con similitud coseno 0.86 — sobreajuste, no cambio de régimen. Los datos **mejoraron** (cobertura 0.843→0.968). **Mi error fue comparar si cada mitad era significativa en vez de si su diferencia lo era**; la amenaza que levanté contra L028 queda retirada.
+
+**La arquitectura de eventos está construida y refutada estrechamente.** El modelo de `P(objetivo antes que stop)` es **anti-predictivo** (AUC 0.486, Brier peor que la tasa base, curva de fiabilidad invertida) y las políticas rinden peor que buy-and-hold. Mecanismo hallado: barreras en unidades de sigma **no truncan la cola en porcentaje**, así que el beneficio que probaba quedó diseñado fuera del experimento. Barreras de porcentaje fijo son la prueba siguiente.
 
 **El pivote a BTC está medido y cerrado.** [[BTC Execution Universe]] separó el universo de ejecución (BTCUSDT) del de información (los 40 nombres como sensores), adquirió **open interest, posicionamiento de top-traders y basis** —tres sensores que el proyecto nunca tuvo— y construyó una arquitectura direccional de 59 features con objetivos distribucionales en seis horizontes. Veredicto `NO_PASS`: **el alpha es indistinguible de un cruce de media móvil de 100 días, y ambos de cero**. La magnitud no informa, así que el sizing por magnitud y confianza no está sustentado. Y el hallazgo que sobrevive: **el poder predictivo colapsa en 2023-2024, observado ya dos veces con arquitecturas distintas** — cualquier candidato validado sobre 2020-2024 debe revisarse por concentración en 2021-2022.
 

@@ -1,0 +1,113 @@
+{
+  "barrier_definition": "barriers in units of trailing 21-day daily volatility, causal, so they adapt to regime instead of being fixed percentages",
+  "configurations": {
+    "SYM_1x1_H10": {
+      "config": {
+        "down": 1.0,
+        "horizon": 10,
+        "name": "SYM_1x1_H10",
+        "up": 1.0
+      },
+      "unconditional": {
+        "ambiguous_bars_resolved_adversely": 0,
+        "breakeven_p_up_needed": 0.525577163165042,
+        "edge_over_breakeven": -0.0155325203078992,
+        "implied_annualised_if_always_on": -0.24156755190291618,
+        "mean_days_to_barrier": 1.4266183035714286,
+        "mean_realised_return": 0.000656469018224117,
+        "mean_trailing_daily_vol": 0.03127790188606266,
+        "n": 1795,
+        "net_expectancy_per_campaign": -0.0009435309817758831,
+        "net_expectancy_per_day_bp": -6.613759121229738,
+        "p_down_first": 0.4891364902506964,
+        "p_timeout": 0.001671309192200557,
+        "p_up_first": 0.509192200557103,
+        "p_up_first_2020_22": 0.49162011173184356,
+        "p_up_first_2023_24": 0.5353675450762829
+      }
+    },
+    "SYM_2x2_H10": {
+      "config": {
+        "down": 2.0,
+        "horizon": 10,
+        "name": "SYM_2x2_H10",
+        "up": 2.0
+      },
+      "unconditional": {
+        "ambiguous_bars_resolved_adversely": 0,
+        "breakeven_p_up_needed": 0.512788581582521,
+        "edge_over_breakeven": 0.04649995596688605,
+        "implied_annualised_if_always_on": 0.5458646756298118,
+        "mean_days_to_barrier": 3.4082468708827403,
+        "mean_realised_return": 0.0066936114240677014,
+        "mean_trailing_daily_vol": 0.03127790188606266,
+        "n": 1795,
+        "net_expectancy_per_campaign": 0.005093611424067702,
+        "net_expectancy_per_day_bp": 14.944960318406892,
+        "p_down_first": 0.37270194986072425,
+        "p_timeout": 0.1543175487465181,
+        "p_up_first": 0.47298050139275766,
+        "p_up_first_2020_22": 0.45251396648044695,
+        "p_up_first_2023_24": 0.5034674063800277
+      }
+    },
+    "TAIL_2x1_H10": {
+      "config": {
+        "down": 1.0,
+        "horizon": 10,
+        "name": "TAIL_2x1_H10",
+        "up": 2.0
+      },
+      "unconditional": {
+        "ambiguous_bars_resolved_adversely": 0,
+        "breakeven_p_up_needed": 0.35038477544336133,
+        "edge_over_breakeven": 0.0013273545624425398,
+        "implied_annualised_if_always_on": 0.02620366281708952,
+        "mean_days_to_barrier": 2.2797446314567615,
+        "mean_realised_return": 0.001763552798444252,
+        "mean_trailing_daily_vol": 0.03127790188606266,
+        "n": 1795,
+        "net_expectancy_per_campaign": 0.00016355279844425187,
+        "net_expectancy_per_day_bp": 0.7174171886951272,
+        "p_down_first": 0.6222841225626741,
+        "p_timeout": 0.04011142061281337,
+        "p_up_first": 0.3376044568245125,
+        "p_up_first_2020_22": 0.31098696461824954,
+        "p_up_first_2023_24": 0.37725381414701803
+      }
+    },
+    "TAIL_3x1p5_H10": {
+      "config": {
+        "down": 1.5,
+        "horizon": 10,
+        "name": "TAIL_3x1p5_H10",
+        "up": 3.0
+      },
+      "unconditional": {
+        "ambiguous_bars_resolved_adversely": 0,
+        "breakeven_p_up_needed": 0.34470096140668527,
+        "edge_over_breakeven": 0.0006668860047588376,
+        "implied_annualised_if_always_on": 0.34767117559137906,
+        "mean_days_to_barrier": 3.366229564032697,
+        "mean_realised_return": 0.004804219000240118,
+        "mean_trailing_daily_vol": 0.03127790188606266,
+        "n": 1795,
+        "net_expectancy_per_campaign": 0.003204219000240118,
+        "net_expectancy_per_day_bp": 9.518718017560001,
+        "p_down_first": 0.5353760445682452,
+        "p_timeout": 0.18217270194986074,
+        "p_up_first": 0.28245125348189415,
+        "p_up_first_2020_22": 0.26536312849162014,
+        "p_up_first_2023_24": 0.3079056865464632
+      }
+    }
+  },
+  "execution_universe": [
+    "BTCUSDT"
+  ],
+  "lineage": "M03-LINEAGE-033-BARRIER-EVENTS",
+  "path_resolution": "bar-by-bar on 15-minute highs and lows from the 00:30 entry; same-bar ambiguity resolves ADVERSELY, declared",
+  "purpose": "measure the first-passage label structure BEFORE fitting anything, so a conditional model is not built on sand",
+  "round_trip_cost_bps": 16.0,
+  "stage": "1_unconditional_label_measurement"
+}

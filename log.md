@@ -678,3 +678,35 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   0.02) porque a 0.10 ningún libro entraba en el presupuesto de drawdown, ni
   buy-and-hold. Simétrica entre benchmarks y variantes; se registra porque cambiar una
   escalera declarada después de correr debe ser visible.
+
+## 2026-08-03 — MISSION-07 cuarta ronda: retractación y eventos de primer paso
+
+- **`RETRACTO` el colapso de predictibilidad 2023-2024 que reporté.** Seis pruebas
+  predeclaradas. El IC temprano de +0.110 tiene intervalo bootstrap **[−0.012, +0.221]**:
+  no excluye cero y **solapa** con el tardío. Quitar 10% de días destruye el **91%** del
+  IC temprano. El trasplante de coeficientes da 0.436 in-sample contra **0.027
+  out-of-sample** con similitud coseno 0.86 — los coeficientes nunca cambiaron, el ajuste
+  nunca fue real. Los datos **mejoraron** (cobertura 0.843→0.968, símbolos 16.95→20.00).
+  **Concentración más especificación, no régimen y desde luego no datos.**
+- **Mi error, nombrado:** comparé si cada mitad era significativa por separado en vez de
+  probar si su **diferencia** lo era. **La amenaza que levanté contra L028 queda
+  retirada.** Regla durable: toda comparación de ICs entre sub-ventanas debe bootstrapear
+  la diferencia. También retracto la comparación entre un libro direccional de un activo y
+  la cartera transversal market-neutral: no son equivalentes.
+- **Lineage-033 construida y `NO_PASS`.** Tres cosas nuevas que conservan valor: etiquetas
+  de primer paso resueltas sobre la **ruta intradía** (cero barras ambiguas en 1795
+  campañas), **el primer motor con stop y target reales**, y la estructura incondicional de
+  cuatro configuraciones de barrera. Página:
+  [[Barrier Events and Regime Diagnosis]].
+- **El modelo condicional es anti-predictivo**: AUC **0.486**, Brier 0.291 contra 0.249 de
+  la tasa base, curva de fiabilidad **invertida**. Abstenerse en 27% de los días **bajó**
+  el retorno. `P(objetivo antes que stop)` no es predecible desde estos 32 features.
+- **El stop no gana su sustento, y el mecanismo importa:** retorno por unidad de p95 DD de
+  0.150 contra 0.165 de buy-and-hold y 0.306 de una media móvil. Barreras en unidades de σ
+  son correctas para equilibrar la etiqueta y **equivocadas** para truncar cola — la peor
+  campaña perdió **13.63%**, que son 2σ de un día de 6.8% de vol. **El beneficio que
+  probaba quedó diseñado fuera del experimento.** Barreras de porcentaje fijo son la
+  prueba siguiente.
+- **Corrijo una afirmación falsa mía:** el warmup de 64 días vía normalización intrínseca
+  **no se implementó** — el código leyó valores ya z-scoreados. Sigue vigente el de 315
+  días y la pregunta queda abierta con diseño concreto.
