@@ -296,6 +296,38 @@ class IndependentReplayContractTests(unittest.TestCase):
         self.assertTrue(seen[0].isascii(), f"unencoded path would fail: {seen[0]!r}")
         self.assertIn(urllib.parse.quote("龙虾USDT", safe=""), seen[0])
 
+    def test_state_dependent_hold_expires_each_vintage_on_its_own_clock(self) -> None:
+        """A variable hold is only correct if each vintage expires on the hold it entered with."""
+        import inspect
+
+        sig = inspect.signature(rep.run)
+        self.assertIsNone(sig.parameters["state_hold"].default)
+        src = inspect.getsource(rep.run)
+        # Fixed-hold path must survive untouched alongside the variable one.
+        self.assertIn("if t - e < hold_days", src)
+        self.assertIn("if t - e < h", src)
+        # A variable hold makes the active count fluctuate, so gross must be renormalised.
+        self.assertIn("GROSS_FRACTION_RISK_ON) / total", src)
+
+    def test_lineage_028_contract_records_its_three_rounds_of_selection(self) -> None:
+        c = json.loads(
+            (REPO / "artifacts" / "freezes"
+             / "m03_lineage_028_state_hold_turnover_balanced_development_contract.json")
+            .read_text(encoding="utf-8")
+        )
+        self.assertEqual(c["candidate"]["state_hold_mapping"],
+                         {"high_tercile": 3, "low_tercile": 0, "mid_tercile": 10})
+        self.assertIn("three rounds", c["provenance"]["honest_status"])
+        self.assertIn("CLOSED_NO_PASS", c["provenance"]["lineage_027_verdict"])
+        # The scale risk that killed the predecessor must stay on the record.
+        self.assertIn("15.44%", c["risks"]["one_million_adverse_drawdown"])
+        self.assertEqual(c["data"]["cache_sha256"], rep.CACHE_SHA256)
+        self.assertEqual(c["floors"], self.contract["floors"])
+        self.assertEqual(
+            c["sealed"]["binance_2026_selection"],
+            "SEALED_UNACQUIRED_HUMAN_DECLINED_RELEASE_2026_08_02",
+        )
+
     def test_reproduction_reads_only_the_train_execution_cache(self) -> None:
         """The engine must have exactly one data ingress, and it must be the TRAIN cache."""
         path = REPO / "tools" / "claude_l021_independent_replay.py"

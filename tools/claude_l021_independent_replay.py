@@ -362,7 +362,8 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         conviction: bool = False,
         conviction_cache: np.ndarray | None = None,
         idio_gate: float | None = None,
-        idio_rank_cache: np.ndarray | None = None) -> dict:
+        idio_rank_cache: np.ndarray | None = None,
+        state_hold: dict | None = None) -> dict:
     close = panel["close"]
     member = panel["membership"]
     exec_open = panel["execution_open"]
@@ -385,6 +386,9 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
     if idio_gate is not None:
         idio_rank = idio_rank_cache if idio_rank_cache is not None else idio_share_rank(panel)
     idio_gated_days = 0
+    if state_hold is not None and idio_rank is None:
+        idio_rank = idio_rank_cache if idio_rank_cache is not None else idio_share_rank(panel)
+    state_hold_counts: dict[int, int] = {}
 
     vintage_gross_budget = sc.capital * GROSS_FRACTION_RISK_ON / hold_days
     target_leg_notional = vintage_gross_budget / (LEGS_PER_SIDE * 2)
@@ -456,8 +460,10 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
             emergency_exit_pnl += realised - cost
             position[s] = 0.0
             gap_exits += 1
-        for _, intended in vintages:
-            intended[stale] = 0.0
+        # Vintages are (entry, weights) with a fixed hold and (entry, weights, hold)
+        # with a state-dependent one, so index rather than unpack.
+        for entry in vintages:
+            entry[1][stale] = 0.0
 
         # ---- causal signal ---------------------------------------------------------
         sig_day = t - 1 - sc.signal_delay_days
@@ -539,8 +545,21 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
                             first_active_day = t
 
         # ---- expiry and account-level netting --------------------------------------
-        vintages = [(e, q) for (e, q) in vintages if t - e < hold_days]
-        vintages.append((t, new_intended))
+        if state_hold is None:
+            vintages = [(e, q) for (e, q) in vintages if t - e < hold_days]
+            vintages.append((t, new_intended))
+        else:
+            # Each vintage carries the hold chosen by the state on its own entry day.
+            vintages = [(e, q, h) for (e, q, h) in vintages if t - e < h]
+            r_t = idio_rank[t]
+            chosen = 0
+            if np.isfinite(r_t):
+                lo, hi = state_hold["terciles"]
+                chosen = (state_hold["low"] if r_t < lo
+                          else state_hold["mid"] if r_t < hi else state_hold["high"])
+            state_hold_counts[chosen] = state_hold_counts.get(chosen, 0) + 1
+            if chosen > 0:
+                vintages.append((t, new_intended, chosen))
 
         multiplier = RISK_ON_MULTIPLIER
         if conviction:
@@ -561,8 +580,21 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
             idio_gated_days += 1
 
         desired = np.zeros(n_sym)
-        for _, q in vintages:
-            desired += q
+        if state_hold is None:
+            for _, q in vintages:
+                desired += q
+        else:
+            for entry in vintages:
+                desired += entry[1]
+            # A variable hold makes the active-vintage count fluctuate, so rescale
+            # the aggregate to the gross budget. Without this, gross would drift
+            # with the state instead of staying controlled.
+            px0 = exec_open[t, :, 0]
+            with np.errstate(invalid="ignore"):
+                notional = np.abs(desired) * np.where(np.isfinite(px0), px0, 0.0)
+            total = float(np.nansum(notional))
+            if total > 0:
+                desired *= (sc.capital * GROSS_FRACTION_RISK_ON) / total
         desired *= multiplier
         desired[stale] = 0.0
 
@@ -714,6 +746,7 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         "risk_off_days": risk_off_days,
         "conviction_days": conviction_days,
         "idio_gated_days": idio_gated_days,
+        "state_hold_counts": {str(k): v for k, v in sorted(state_hold_counts.items())},
         "mean_conviction_multiplier": conviction_sum / conviction_days if conviction_days else 0.0,
         "max_positive_symbol_share": positive_share,
         "best_symbol": str(symbols[best_symbol]),

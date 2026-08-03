@@ -401,6 +401,38 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   el edge de 1.92 bp tendría que sobrevivir 4 bp de fee maker. Línea cerrada.
   Checkpoint: [[artifacts/results/m03_cost_and_liquidity_model_validated_against_real_books|costes y liquidez validados]].
 
+## 2026-08-02 — el horizonte debe depender del estado: L027 falla, L028 es el candidato
+
+- Se preguntó al estado idiosincrático lo que L026 no usó. **Signo:** sólo una celda
+  conjunta es negativa y consistente entre ventanas (idio bajo por vol alta, −46 bp,
+  n=278); real pero pequeña, no perseguida. **Persistencia:** autocorrelación 0.98 a
+  1 día y 0.764 a 10, así que el estado es anticipable y condicionar no es
+  look-ahead. **Duración:** 58.9 bp por día a h1 en idio alto decayendo a 26.4 en
+  h21; máximo en h10 en idio medio; **negativo pasado h2** en idio bajo.
+- **Todos los barridos de horizonte del proyecto variaron un hold FIJO.** Un hold
+  dependiente del estado nunca se había probado.
+- **[[Lineage 027 - State Hold Fast Arm]] cerrada `NO_PASS`, donde su contrato dijo.**
+  Con brazo alto = 1 alcanzó Sharpe 1.430 a $100k pero rompió el floor de drawdown
+  (10.63%) y **perdió dinero a $1m adverse** (−1.72%, DD 33.23%). El contrato había
+  registrado antes de correr que rotar el libro a diario a escala era el modo de
+  fallo más probable.
+- **[[Lineage 028 - State Dependent Hold]] pasa 20/20 y es el candidato vigente.** La
+  tabla por día daba el trade: 50.6 bp a h3 contra 58.9 a h1, un tercio de la
+  rotación. Baseline **11.54%**, **Sharpe 1.532**, PF 1.358, DD 8.77%, y **$1m 9.02%
+  con adverse 5.54%** — los dos floors que mataron a L027 pasan con margen. El
+  turnover **baja** a $9.2M contra $10.2M.
+- **A riesgo igualado: L021 5.12%, L024 6.13%, L026 7.08%, L028 9.24%** con Sharpe
+  1.534 y p95 DD 8.86%. **+30.5% sobre L026 y +80% sobre L021**, con mayor Sharpe y
+  menor drawdown. Walk-forward mejora en **ambas** ventanas: 1.419 y 1.720.
+- Efectos no buscados: la **escala mejora** ($1m 9.02% contra 6.35%) y la
+  **concentración temporal también** — 2023 cae de 54% a 44.7% y 2021 sube de $4,260
+  a $10,171. Es la concentración que ni breadth ni carry pudieron mover.
+- Coste declarado: el tercio de baja dispersión está plano 734 de 1,826 días y el
+  **DD a $1m adverse es 15.44%**, mayor que en cualquier candidato previo — el
+  obstáculo más claro para operar a tamaño. TRAIN-informed en tres rondas.
+  Checkpoint:
+  [[artifacts/results/m03_lineage_028_state_dependent_hold_checkpoint|Lineage-028 checkpoint]].
+
 ## 2026-08-02 — volatilidad como información: L025 falla, L026 pasa y es el candidato
 
 - El usuario mantuvo el sello 2026H1 y declinó la excepción TradFi; cross-asset

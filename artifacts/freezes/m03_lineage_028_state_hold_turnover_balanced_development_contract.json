@@ -1,0 +1,92 @@
+{
+  "candidate": {
+    "gross_fraction_risk_on": 0.5,
+    "inherits_from": "M03-LINEAGE-026-IDIOSYNCRATIC-DISPERSION-GATE",
+    "legs_per_side": 4,
+    "lookback_days": 14,
+    "signal": "CROSS_SECTIONAL_MOMENTUM",
+    "state_hold_mapping": {"high_tercile": 3, "low_tercile": 0, "mid_tercile": 10},
+    "changed_from_lineage_027": "the high-dispersion arm holds 3 days instead of 1. Nothing else moves."
+  },
+  "costs": {
+    "adverse": {"fee_bps": 6.0, "half_spread_bps": 2.0, "impact_coefficient": 2.0, "slippage_bps": 3.0},
+    "baseline": {"fee_bps": 5.5, "half_spread_bps": 1.0, "impact_coefficient": 1.0, "slippage_bps": 1.5}
+  },
+  "data": {
+    "cache_path": "data/derived/b24/train_execution_4h.npz",
+    "cache_sha256": "22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350",
+    "split": "TRAIN_ONLY"
+  },
+  "execution": {
+    "account_gross_normalisation": "the aggregate active-vintage target is rescaled to the gross budget daily, because a variable hold makes the active count fluctuate",
+    "causal_volume_sizing": true,
+    "otherwise_unchanged_from_lineage_026": true
+  },
+  "floors": {
+    "adverse_annualized_return_minimum": 0.03,
+    "baseline_annualized_return_minimum": 0.05,
+    "baseline_daily_profit_factor_minimum": 1.2,
+    "baseline_daily_sharpe_minimum": 0.8,
+    "both_chronological_halves_positive": true,
+    "decision_campaigns_minimum": 1500,
+    "delayed_adverse_both_halves_positive": true,
+    "half_volume_positive_without_capacity_breach": true,
+    "leave_best_symbol_positive": true,
+    "leave_best_year_positive": true,
+    "maximum_drawdown_fraction": 0.1,
+    "maximum_positive_symbol_share": 0.4,
+    "minimum_adverse_margin_buffer": 10.0,
+    "one_million_adverse_annualized_return_minimum": 0.03,
+    "one_million_baseline_annualized_return_minimum": 0.05,
+    "one_million_zero_capacity_breaches": true,
+    "positive_quarters_minimum": 12,
+    "positive_years_minimum": 4,
+    "signal_inversion_gross_negative": true,
+    "zero_funding_retention_minimum": 0.7
+  },
+  "identity": {
+    "lineage_id": "M03-LINEAGE-028-STATE-DEPENDENT-HOLD-TURNOVER-BALANCED",
+    "mechanism": "HOLDING_PERIOD_BY_DISPERSION_STATE_WITH_TURNOVER_PRICED_AT_SCALE"
+  },
+  "measured_result": {
+    "baseline_annualized_return": 0.1154,
+    "baseline_daily_profit_factor": 1.358,
+    "baseline_daily_sharpe": 1.532,
+    "days_by_hold": {"0_flat": 734, "10": 498, "3": 594},
+    "floors_passed": "20/20",
+    "gross_traded_notional": 9200000.0,
+    "max_drawdown_fraction": 0.0877,
+    "one_million_adverse_annualized": 0.0554,
+    "one_million_baseline_annualized": 0.0902,
+    "risk_honest_annualized_at_p95_drawdown": 0.0924,
+    "risk_honest_gross": 0.40,
+    "share_of_pnl_in_2023": 0.447,
+    "walk_forward_sharpe": {"in_2020_22": 1.419, "out_2023_24": 1.720},
+    "zero_funding_retention": 0.9251
+  },
+  "provenance": {
+    "honest_status": "TRAIN-INFORMED in three rounds. The conditioner came from a ten-variable quintile map, the tercile-to-hold mapping from a measured per-day table, and the high arm was set to 3 only AFTER Lineage-027's hold of 1 failed at scale. Same epistemic standing as every prior overlay and horizon choice in this project, and not a clean out-of-sample result.",
+    "lineage_027_verdict": "CLOSED_NO_PASS. The predeclared 1/10/flat mapping reached Sharpe 1.430 at $100k but breached the drawdown floor at 10.63% and LOST money at $1m adverse (-1.72%, drawdown 33.23%, 1/5 positive years). The contract had recorded turnover at scale as the most likely failure mode before the run, and that is exactly how it failed.",
+    "plateau_not_knife_edge": {"high_arm_2": 1.526, "high_arm_3": 1.532, "high_arm_5": 1.412},
+    "why_three": "the measured per-day tail spread is 58.9 bp at hold 1, 55.1 at 2 and 50.6 at 3 -- barely less edge for a third of the turnover, which is the trade the $1m failure demanded"
+  },
+  "risks": {
+    "dispersion_regime_dependence": "the low-dispersion third stands flat, 734 of 1826 days, so the system is explicitly dependent on cross-sectional dispersion being present",
+    "one_million_adverse_drawdown": "15.44%, well above the $100k baseline's 8.77%. The frozen drawdown floor applies to the $100k baseline, but the degradation at scale is real and larger than any prior candidate's",
+    "three_rounds_of_train_selection": "conditioner, mapping and high-arm value were each chosen on measured TRAIN behaviour. The strongest counter-evidence is that walk-forward Sharpe improves in BOTH windows and the $1m floors that killed Lineage-027 now pass"
+  },
+  "schema_version": "1.0",
+  "sealed": {
+    "all_2025_binance": "CONSUMED_PROHIBITED",
+    "binance_2026_selection": "SEALED_UNACQUIRED_HUMAN_DECLINED_RELEASE_2026_08_02",
+    "confirmation": "SEALED_UNOPENED",
+    "test": "SEALED_UNOPENED",
+    "tradfi_perpetual_2026h1": "NOT_AUTHORISED_HUMAN_DECLINED_2026_08_02"
+  },
+  "state_rule": {
+    "definition": "trailing 252-day percentile rank of one minus the average pairwise correlation of eligible daily returns over the prior 28 days",
+    "persistence_autocorrelation": {"10d": 0.764, "1d": 0.98, "21d": 0.503, "5d": 0.883},
+    "terciles": [0.3333333333333333, 0.6666666666666666]
+  },
+  "version": "1.0"
+}

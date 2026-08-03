@@ -52,7 +52,9 @@ La tesis de que la búsqueda estaba terminada quedó **retirada**: trataba prueb
 correlacionadas como independientes. El White reality check mide 34.4 intentos
 efectivos sobre 144 celdas, y una sola pasada produjo un candidato mejor.
 
-[[Lineage 026 - Idiosyncratic Gate]] es el **candidato vigente**: [[Lineage 024 - Horizon Ridge]] con una sola adición — el libro se queda plano donde el edge ajustado por riesgo mide **0.002**, sin añadir apalancamiento. Sharpe 1.222 contra 1.189, 16/19 trimestres, y **7.08% anual a riesgo igualado** contra 6.13% de L024 y 5.12% de L021. Es la primera intervención cuyo Sharpe walk-forward mejora en **ambas** ventanas. [[Lineage 025 - Conviction Sizing]] intentó apalancar la misma señal condicional y perdió contra el overlay binario crudo.
+[[Lineage 028 - State Dependent Hold]] es el **candidato vigente**: el horizonte de tenencia lo elige el estado de dispersion idiosincratica —3 dias en el tercio alto, 10 en el medio, plano en el bajo— en vez de estar fijo. Todos los barridos previos variaron un hold **fijo**. Sharpe **1.532** contra 1.222, y **9.24% anual a riesgo igualado** contra 7.08% de L026, 6.13% de L024 y 5.12% de L021. Mejora tambien escala ($1m 9.02%) y concentracion temporal (2023 baja de 54% a 44.7%). [[Lineage 027 - State Hold Fast Arm]] probo primero un brazo alto de 1 dia y **perdio dinero a $1m adverse**, como su contrato habia advertido.
+
+Antecedente: [[Lineage 026 - Idiosyncratic Gate]]: [[Lineage 024 - Horizon Ridge]] con una sola adición — el libro se queda plano donde el edge ajustado por riesgo mide **0.002**, sin añadir apalancamiento. Sharpe 1.222 contra 1.189, 16/19 trimestres, y **7.08% anual a riesgo igualado** contra 6.13% de L024 y 5.12% de L021. Es la primera intervención cuyo Sharpe walk-forward mejora en **ambas** ventanas. [[Lineage 025 - Conviction Sizing]] intentó apalancar la misma señal condicional y perdió contra el overlay binario crudo.
 
 Antecedente: [[Lineage 024 - Horizon Ridge]]: cambia dos enteros
 frente a L021 —lookback 7→14, hold 14→5— y pasa 20/20 floors con **9.79% anual,
@@ -60,7 +62,7 @@ Sharpe 1.189 y DD 7.08%** contra 7.28%, 1.153 y 8.37%. Es el primero cuya median
 de ventana 154d (5.07%) y ex-mejor-año (5.73%) cruzan ambos el 5%. Salió de mapear
 la economía por horizonte, algo que ninguna de las 23 lineages previas hizo.
 
-Estado: `LINEAGE_026_DEVELOPMENT_PASS_STANDING_CANDIDATE`. Todos los candidatos
+Estado: `LINEAGE_028_DEVELOPMENT_PASS_STANDING_CANDIDATE`. Todos los candidatos
 siguen TRAIN-informed; el reality check sobre las series del motor da p=0.030 para
 la búsqueda de horizontes y 0.083 cargando el mapa de scouting. La SELECTION 2026H1
 sigue no adquirida bajo freeze `cb5fe635…`, que nombra a L021 y **no** se redirige.

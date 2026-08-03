@@ -27,7 +27,9 @@ sources:
 | [[Lineage 023 - Multi Mechanism Book]] | mezcla equirriesgo de cuatro mecanismos | cerrada `NO_PASS` | error de especificación: 1/vol dio 50.7% del riesgo al único leg perdedor |
 | [[Lineage 024 - Horizon Ridge]] | mismo sistema con lookback 14 y hold 5 | DEVELOPMENT `PASS` 20/20 | mejora modesta, no material: empata en Sharpe walk-forward |
 | [[Lineage 025 - Conviction Sizing]] | overlay binario sustituido por score continuo | cerrada `NO_PASS` | apalancó donde la varianza también sube; perdió a exposición y riesgo igualados |
-| [[Lineage 026 - Idiosyncratic Gate]] | L024 en flat donde el edge ajustado por riesgo es 0.002 | DEVELOPMENT `PASS` 20/20; **candidato vigente** | Sharpe 1.222, **7.08% a riesgo igualado** (+15.5% sobre L024); mejora walk-forward en ambas ventanas |
+| [[Lineage 026 - Idiosyncratic Gate]] | L024 en flat donde el edge ajustado por riesgo es 0.002 | DEVELOPMENT `PASS` 20/20 | Sharpe 1.222, 7.08% a riesgo igualado |
+| [[Lineage 027 - State Hold Fast Arm]] | hold dependiente del estado, brazo alto = 1 | cerrada `NO_PASS` | Sharpe 1.430 a $100k pero **perdio dinero a $1m adverse**; la rotacion diaria a escala, como advirtio su contrato |
+| [[Lineage 028 - State Dependent Hold]] | hold por estado 3/10/flat | DEVELOPMENT `PASS` 20/20; **candidato vigente** | **Sharpe 1.532**, **9.24% a riesgo igualado** (+30.5% sobre L026, +80% sobre L021); mejora escala y concentracion temporal |
 
 Los mecanismos compartidos viven en [[Funding Carry]]. Los gates y splits viven
 en [[Splits and Gates]]. La secuencia 015–021 y sus hashes está sintetizada en
