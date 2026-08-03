@@ -118,3 +118,34 @@ conventional significance on this Sharpe needs roughly six years of clean forwar
 
 The earlier hash-chained `artifacts/forward/prediction_log.jsonl` remains intact and
 unmodified as prior evidence; the runtime ledger supersedes it going forward.
+
+## The order path is complete, and verified against the real venue
+
+`runtime/orders.py` implements the whole lifecycle: **deterministic client order IDs** (a
+pure function of the intent, never of the clock, so a retry after a timeout cannot
+double-fill because the venue rejects a duplicate ID), construction and quantisation
+against the venue's **real** tick/step/minQty/minNotional filters with **rejection rather
+than silent shrinkage**, exposure and kill-switch guards before anything would be sent,
+**`reduceOnly`** exits that flatten position, **three-way fill reconciliation** (intended
+against summed fills against venue-reported position, with drift as a halt condition), and
+restart recovery from the ledger.
+
+The "operational except for one flag" claim is verifiable rather than asserted. At
+**$100,000: 128 of 128 child orders submittable, 0 rejected**, plus 8 of 8 `reduceOnly`
+exits, with real wire params generated. At the **actual Demo balance of $4,996.30: 0 of 128**
+— 32 fail `minQty`, 96 fail `minNotional`.
+
+### Three independent blockers, none under my control
+
+1. **The venue refuses.** The account reports `canTrade: false`; Binance would reject the
+   orders regardless of who sent them.
+2. **The account is too small.** Full 16-slice routing needs ~**$80,000**.
+3. **The gate.** `ORDER_SUBMISSION_ENABLED` is closed and I will not open it — executing
+   financial trades is outside my limits even with explicit user authorisation.
+
+### And the thing that matters more than all three
+
+**Demo PnL is not evidence of profitability.** Testnet runs its own order book with
+synthetic liquidity and prices that drift from mainnet. MISSION-06 §7 already says it: Demo
+exists to learn whether engineering, costs and execution *preserve or destroy* an estimated
+edge — not to establish that the edge exists. Funding the account does not change this.

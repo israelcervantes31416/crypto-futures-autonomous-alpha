@@ -46,6 +46,10 @@ $100k; la fee real es 4.0 bp contra 5.5 cobrados, así que la economía está su
 la cuenta Demo tiene $4,996 y a ese tamaño el venue rechaza la orden hija en 37 de 37
 símbolos.
 
+**La ruta de órdenes está completa y verificada contra el venue real**, y el gate es humano. A $100k son **128 de 128 órdenes hijas enviables**; al balance real de Demo de $4,996 son **0 de 128**. Tres bloqueos independientes, ninguno bajo mi control: el venue reporta `canTrade: false`, la cuenta necesita **~$80,000**, y no abro el gate de órdenes. Y lo que importa más: **el PnL de Demo no es evidencia de rentabilidad** — testnet tiene su propio libro con liquidez sintética, como ya dice MISSION-06 §7. Detalle en [[Prospective Runtime]].
+
+**El warmup de 281 días queda refutado por tercera vía.** Referencias híbridas: **ningún k es robusto**, cada uno pasa 2 de 4 orígenes. Y la primera versión de esa prueba estaba **contaminada** —evalué sobre la ventana que ya sabía favorable— lo cual queda registrado junto con la versión corregida.
+
 **El colapso 2023-24 que reporté queda RETRACTADO.** [[Barrier Events and Regime Diagnosis]] lo sometió a seis pruebas predeclaradas: el IC temprano de +0.110 tiene intervalo bootstrap **[−0.012, +0.221]**, no excluye cero y **solapa** con el tardío. Quitar 10% de días destruye el 91% del IC temprano, y el trasplante de coeficientes da 0.436 in-sample contra **0.027 out-of-sample** con similitud coseno 0.86 — sobreajuste, no cambio de régimen. Los datos **mejoraron** (cobertura 0.843→0.968). **Mi error fue comparar si cada mitad era significativa en vez de si su diferencia lo era**; la amenaza que levanté contra L028 queda retirada.
 
 **La arquitectura de eventos está construida y refutada estrechamente.** El modelo de `P(objetivo antes que stop)` es **anti-predictivo** (AUC 0.486, Brier peor que la tasa base, curva de fiabilidad invertida) y las políticas rinden peor que buy-and-hold. Mecanismo hallado: barreras en unidades de sigma **no truncan la cola en porcentaje**, así que el beneficio que probaba quedó diseñado fuera del experimento. Barreras de porcentaje fijo son la prueba siguiente.

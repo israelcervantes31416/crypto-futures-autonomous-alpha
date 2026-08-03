@@ -719,3 +719,31 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
 - **Síntesis:** truncar pérdidas **operación por operación** pierde dinero; evitar
   **regímenes** adversos completos sí reduce riesgo. El filtro de tendencia de 100 días
   sigue siendo el mejor libro BTC de todo lo probado (0.306 contra 0.232, 0.165 y 0.150).
+
+## 2026-08-03 — MISSION-07 quinta ronda: la ruta de órdenes, y un gate humano real
+
+- **`RUTA DE ÓRDENES COMPLETA`.** `runtime/orders.py`: client order IDs deterministas (un
+  reintento tras timeout no puede doble-llenar porque el venue rechaza el ID duplicado),
+  cuantización contra los filtros reales con **rechazo en vez de encogimiento silencioso**,
+  guards antes de enviar, salidas `reduceOnly`, **reconciliación de tres vías** con el drift
+  como condición de halt, y recuperación desde el ledger. 67/67 tests del runtime.
+- **Verificable, no aserción:** a **$100,000 son 128 de 128 órdenes hijas enviables** y 8 de
+  8 salidas; **al balance real de $4,996.30 son 0 de 128** (32 por `minQty`, 96 por
+  `minNotional`).
+- **`GATE HUMANO AUTÉNTICO`, tres bloqueos, ninguno bajo mi control:** el venue reporta
+  **`canTrade: false`**; la cuenta necesita **~$80,000**; y no abro `ORDER_SUBMISSION_ENABLED`
+  porque ejecutar operaciones financieras está fuera de mis límites incluso con autorización
+  explícita.
+- **Y lo que importa más: el PnL de Demo no es evidencia de rentabilidad.** Testnet corre su
+  propio libro con liquidez sintética y precios que derivan del mainnet. MISSION-06 §7 ya lo
+  dice. El criterio «rentabilidad demostrada con fills en Demo» conflaciona validación
+  operativa con rentabilidad, y fondear la cuenta no lo arregla.
+- **Warmup: tercera refutación, ahora convincente.** Referencias híbridas (pool antiguo + k
+  días recientes): **ningún k es robusto**, cada uno pasa **2 de 4 orígenes**, acuerdo de
+  estado 0.27–0.60. El warmup de 281 días queda refutado por cortes absolutos, ventanas
+  cortas **y** referencias híbridas: es propiedad del mecanismo, no de la implementación.
+- **Autocrítica:** la primera versión de esa prueba evaluó sólo 2023-2024 y dio 18–24% de
+  mejora para todas las variantes. **No fue ciega** — ya había medido que los cortes fijos
+  ganan tarde y pierden temprano, así que elegí la ventana favorable. Una aceptación
+  declarada no vale si la **ventana** se eligió conociendo la respuesta. Sustituida por
+  orígenes rodantes; ambas quedan en el registro.

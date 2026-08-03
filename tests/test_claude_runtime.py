@@ -16,7 +16,7 @@ sys.path.insert(0, str(REPO / "tools"))
 
 import claude_l021_independent_replay as rep  # noqa: E402
 from runtime import ORDER_SUBMISSION_ENABLED, SEAL_END_EXCLUSIVE  # noqa: E402
-from runtime import ledger, marketdata, policy, venue  # noqa: E402
+from runtime import ledger, marketdata, orders, policy, venue  # noqa: E402
 
 L029_CONTRACT = REPO / "artifacts" / "freezes" / \
     "m03_lineage_029_dispersion_conditional_overlay_development_contract.json"
@@ -425,3 +425,140 @@ class PointInTimeUniverseTests(unittest.TestCase):
         rebuilt = marketdata.point_in_time_membership(qv, self.frozen["day_ms"]) & printed
         self.assertLess(rebuilt.sum(), printed.sum())
         self.assertLess(float(rebuilt.sum(axis=1).mean()), float(printed.sum(axis=1).mean()))
+
+
+class OrderLifecycleTests(unittest.TestCase):
+    """The order path must be complete and safe without a venue, because the venue is closed.
+
+    Three things block real Demo fills and only the last is the gate: the account reports
+    canTrade false, its $4,996 balance puts child orders under the minimum notional on every
+    panel symbol, and ORDER_SUBMISSION_ENABLED is False.
+    """
+
+    def setUp(self) -> None:
+        self.filters = {
+            "BTCUSDT": venue.SymbolFilters("BTCUSDT", 0.1, 0.001, 0.001, 50.0),
+            "ADAUSDT": venue.SymbolFilters("ADAUSDT", 0.0001, 1.0, 1.0, 5.0),
+        }
+        self.px = {"BTCUSDT": 60_000.0, "ADAUSDT": 0.50}
+
+    def _children(self, notional, slices=16, capital=100_000.0):
+        return orders.build_children("L028", "2026-08-04", notional, self.px,
+                                     self.filters, capital, slices)
+
+    def test_client_order_id_is_deterministic_and_venue_legal(self) -> None:
+        a = orders.client_order_id("L028", "2026-08-04", "BTCUSDT", 3, False)
+        b = orders.client_order_id("L028", "2026-08-04", "BTCUSDT", 3, False)
+        self.assertEqual(a, b)
+        self.assertLessEqual(len(a), 36)
+        self.assertTrue(a.isalnum())
+
+    def test_client_order_id_separates_every_dimension(self) -> None:
+        base = ("L028", "2026-08-04", "BTCUSDT", 3, False)
+        variants = [("L024",) + base[1:], base[:1] + ("2026-08-05",) + base[2:],
+                    base[:2] + ("ETHUSDT",) + base[3:], base[:3] + (4, False),
+                    base[:4] + (True,)]
+        ids = {orders.client_order_id(*base)} | {orders.client_order_id(*v) for v in variants}
+        self.assertEqual(len(ids), 6)
+
+    def test_a_retry_cannot_double_fill(self) -> None:
+        first = self._children({"BTCUSDT": 8000.0})
+        second = self._children({"BTCUSDT": 8000.0})
+        self.assertEqual([c.client_order_id for c in first],
+                         [c.client_order_id for c in second])
+
+    def test_children_are_quantised_to_the_venue_step(self) -> None:
+        for c in self._children({"ADAUSDT": 8000.0}):
+            if c.submittable:
+                self.assertAlmostEqual(c.quantity % 1.0, 0.0, places=9)
+
+    def test_a_child_below_the_venue_minimum_is_rejected_not_shrunk(self) -> None:
+        # For BTCUSDT minQty binds first: 0.001 BTC is $60 at a $60k price, above the $50
+        # minimum notional. Either rejection is the venue refusing, which is the point.
+        ch = self._children({"BTCUSDT": 50.0})
+        self.assertTrue(all(not c.submittable for c in ch))
+        self.assertTrue(all(c.reject in (orders.Reject.BELOW_MIN_QTY,
+                                         orders.Reject.BELOW_MIN_NOTIONAL) for c in ch))
+
+    def test_minimum_notional_is_the_binding_filter_when_step_is_coarse(self) -> None:
+        # ADAUSDT step is 1 unit at $0.50, so a $2 child clears minQty and fails notional.
+        ch = self._children({"ADAUSDT": 32.0})
+        self.assertTrue(all(not c.submittable for c in ch))
+        self.assertIn(orders.Reject.BELOW_MIN_NOTIONAL, {c.reject for c in ch})
+
+    def test_exposure_limit_rejects_an_oversized_leg(self) -> None:
+        ch = self._children({"BTCUSDT": 90_000.0})
+        self.assertTrue(any(c.reject is orders.Reject.EXPOSURE_LIMIT for c in ch))
+
+    def test_short_leg_becomes_a_sell(self) -> None:
+        ch = self._children({"BTCUSDT": -8000.0})
+        self.assertTrue(all(c.side is orders.Side.SELL for c in ch))
+        self.assertTrue(all(c.quantity >= 0 for c in ch))
+
+    def test_wire_params_are_market_and_carry_the_client_id(self) -> None:
+        ch = [c for c in self._children({"BTCUSDT": 8000.0}) if c.submittable]
+        p = ch[0].to_params()
+        self.assertEqual(p["type"], "MARKET")
+        self.assertEqual(p["side"], "BUY")
+        self.assertEqual(p["newClientOrderId"], ch[0].client_order_id)
+        self.assertNotIn("reduceOnly", p)
+
+    def test_rejected_order_refuses_to_produce_wire_params(self) -> None:
+        with self.assertRaises(ValueError):
+            self._children({"BTCUSDT": 50.0})[0].to_params()
+
+    def test_exit_orders_are_reduce_only_and_flatten(self) -> None:
+        ex = orders.build_exit("L028", "2026-08-04", {"ADAUSDT": 20_000.0}, self.px,
+                               self.filters, 100_000.0)
+        self.assertTrue(ex)
+        for c in ex:
+            self.assertTrue(c.reduce_only)
+            self.assertIs(c.side, orders.Side.SELL)
+            if c.submittable:
+                self.assertEqual(c.to_params()["reduceOnly"], "true")
+
+    def test_reconciliation_detects_position_drift(self) -> None:
+        ch = [c for c in self._children({"ADAUSDT": 8000.0}) if c.submittable]
+        fills = {c.client_order_id: c.quantity for c in ch}
+        total = sum(fills.values())
+        self.assertTrue(orders.reconcile_fills(ch, fills, {"ADAUSDT": total})["reconciled"])
+        drifted = orders.reconcile_fills(ch, fills, {"ADAUSDT": total * 2})
+        self.assertFalse(drifted["reconciled"])
+        self.assertIn("ADAUSDT", drifted["position_drift"])
+
+    def test_reconciliation_flags_unknown_client_order_ids(self) -> None:
+        ch = [c for c in self._children({"ADAUSDT": 8000.0}) if c.submittable]
+        r = orders.reconcile_fills(ch, {"cfaSOMETHINGELSE": 5.0}, {})
+        self.assertFalse(r["reconciled"])
+        self.assertEqual(r["unknown_client_order_ids"], ["cfaSOMETHINGELSE"])
+
+    def test_partial_fills_are_reported_as_unfilled_remainder(self) -> None:
+        ch = [c for c in self._children({"ADAUSDT": 8000.0}) if c.submittable]
+        half = {c.client_order_id: c.quantity for c in ch[:len(ch) // 2]}
+        r = orders.reconcile_fills(ch, half, {"ADAUSDT": sum(half.values())})
+        self.assertIn("ADAUSDT", r["unfilled"])
+        self.assertGreater(r["unfilled"]["ADAUSDT"], 0)
+
+    def test_preflight_runs_every_guard_without_a_venue(self) -> None:
+        ch = self._children({"ADAUSDT": 8000.0})
+        s = orders.Submitter(ledger.Guard(100_000.0), self.filters)
+        report = s.preflight(ch, {"ADAUSDT": 8000.0})
+        self.assertGreater(report["submittable"], 0)
+        self.assertEqual(report["duplicate_client_order_ids"], [])
+        self.assertFalse(report["order_submission_enabled"])
+
+    def test_preflight_halts_when_the_kill_switch_is_present(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sw = Path(tmp) / "KILL_SWITCH"
+            sw.write_text("stop", encoding="utf-8")
+            with mock.patch.object(ledger, "KILL_SWITCH", sw):
+                s = orders.Submitter(ledger.Guard(100_000.0), self.filters)
+                with self.assertRaises(ledger.Halted):
+                    s.preflight([], {})
+
+    def test_submit_raises_and_sends_nothing(self) -> None:
+        ch = [c for c in self._children({"ADAUSDT": 8000.0}) if c.submittable]
+        s = orders.Submitter(ledger.Guard(100_000.0), self.filters)
+        with self.assertRaises(venue.OrderSubmissionDisabled):
+            s.submit(ch[0])
+        self.assertEqual(s.submitted, [])
