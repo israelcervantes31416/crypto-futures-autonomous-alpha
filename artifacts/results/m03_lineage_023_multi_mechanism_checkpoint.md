@@ -94,6 +94,33 @@ concentration that my simpler criteria missed.** That is direct evidence that
 freeze `cb5fe635…` is a better-designed decision rule than the re-specification I
 proposed and rejected earlier, and it further vindicates refusing to relax it.
 
+## Decomposition: the carry sleeve adds a coupon, not price alpha
+
+Result `6d2c1418…`. Separating funding income from price PnL settles what the
+combination is actually buying.
+
+| Book | Total | Funding | Funding share | Ex-funding residual |
+| --- | --- | --- | --- | --- |
+| `XS_CARRY` standalone | $21,865 | $11,666 | **53.4%** | 2.18%, Sharpe 0.321 |
+| `XS_MOM`+`XS_CARRY` | $33,448 | $9,544 | 28.5% | **5.12%, Sharpe 0.879** |
+| Lineage-021 alone | $33,996 | $4,179 | 12.3% | **6.38%, Sharpe 1.023** |
+
+Adding the carry sleeve **lowers** pure price alpha from 6.38% to 5.12% and
+Sharpe from 1.023 to 0.879. The drawdown and capacity improvements are not extra
+alpha; they come from replacing part of the price bet with a funding coupon that
+smooths the equity curve. Half the carry sleeve's own return is the coupon
+itself, and its ex-funding residual is weak at Sharpe 0.321.
+
+Funding carry is a real premium, not a fake one. But it is a **different
+business** with different risks — exchange funding policy, regime compression and
+crowding — and this project already closed Lineage-005, 006 and 007 on carry for
+defensible reasons. The frozen `zero_funding_retention_minimum` floor exists
+precisely to stop a candidate being carried by the coupon, and at 71.47% this
+book barely clears it.
+
+This closes the Lineage-024 sketch below on its own terms: a performance-blind
+combination rule would inherit exactly this dilution.
+
 ## Opinion and next priority
 
 Three lineages have now been predeclared and closed honestly against

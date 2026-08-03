@@ -49,4 +49,17 @@ income rather than price alpha. The frozen twenty-floor gate caught what the fiv
 simpler consistency criteria missed, which is evidence for [[Splits and Gates]]
 keeping freeze `cb5fe635…` exactly as it is.
 
+## Lo que el carry realmente aporta
+
+Separando funding de precio: el sleeve de carry es **53.4% ingreso de funding**,
+con residual ex-funding débil (2.18%, Sharpe 0.321). Añadirlo **baja** el alpha
+de precio puro de 6.38% a 5.12% y el Sharpe de 1.023 a 0.879. La mejora de
+drawdown y capacidad no es alpha extra: es sustituir apuesta de precio por un
+cupón que suaviza la curva.
+
+El carry es una prima real, no falsa, pero es otro negocio —política de funding
+del exchange, compresión de régimen, crowding— y [[Funding Carry]] ya se cerró
+tres veces por razones defendibles. Esto descarta una combinación ciega al
+desempeño como sucesora: heredaría la misma dilución.
+
 Evidence: [[artifacts/results/m03_lineage_023_multi_mechanism_checkpoint|Lineage-023 checkpoint]].
