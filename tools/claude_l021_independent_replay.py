@@ -109,6 +109,8 @@ def load_panel() -> dict:
         "symbols": np.asarray(z["symbols"]),
         "membership": z["membership"],
         "close": z["close"],
+        "high": z["high"],
+        "low": z["low"],
         "quote_volume": z["quote_volume"],
         "execution_open": z["execution_open"],
         "execution_quote_volume": z["execution_quote_volume"],
@@ -256,7 +258,8 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         lookback_days: int = LOOKBACK_DAYS,
         hold_days: int = HOLD_DAYS,
         overlay: bool = True,
-        causal_volume: bool = False) -> dict:
+        causal_volume: bool = False,
+        signal_matrix: np.ndarray | None = None) -> dict:
     close = panel["close"]
     member = panel["membership"]
     exec_open = panel["execution_open"]
@@ -348,10 +351,16 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         sig_day = t - 1 - sc.signal_delay_days
         new_intended = np.zeros(n_sym)
         if sig_day - lookback_days >= 0:
-            ref_now = close[sig_day]
-            ref_then = close[sig_day - lookback_days]
-            with np.errstate(invalid="ignore", divide="ignore"):
-                momentum = ref_now / ref_then - 1.0
+            if signal_matrix is not None:
+                # Precomputed ranking statistic, already causal and indexed by trade
+                # day. The delay scenario shifts it exactly as it shifts momentum.
+                src = t - sc.signal_delay_days
+                momentum = signal_matrix[src] if src >= 0 else np.full(n_sym, np.nan)
+            else:
+                ref_now = close[sig_day]
+                ref_then = close[sig_day - lookback_days]
+                with np.errstate(invalid="ignore", divide="ignore"):
+                    momentum = ref_now / ref_then - 1.0
             eligible = (
                 member[t]
                 & np.isfinite(momentum)

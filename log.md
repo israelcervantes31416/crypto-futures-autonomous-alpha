@@ -332,3 +332,33 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   es tautológico y `maximum_drawdown_fraction` prueba una realización. No se
   modifica ninguno; reformular un floor congelado es gobernanza. Checkpoint:
   [[artifacts/results/m03_drawdown_budget_is_satisfied_by_luck|el floor de drawdown se satisface por suerte]].
+
+## 2026-08-02 — el screening industrial no funciona sobre este panel
+
+- Se abandonó artesanar una lineage 25 y se construyó una fábrica: **18 familias
+  de señal × 5 lookbacks = 90 configuraciones**, todas causales y con racional
+  económico *ex ante*, usando `high`, `low`, `quote_volume`, barras intradía y
+  funding, que 24 lineages nunca habían usado como predictores.
+- `RANGE_POS` encabezó con Sharpe proxy 1.220 contra 0.848 del momentum crudo, y
+  en el motor completo dio **11.10% con Sharpe 1.623** y gross honesto 0.40 →
+  **9.10% anual**. Habría sido el mejor candidato del proyecto.
+- **No sobrevive.** Reality check sobre el screen: **p = 0.3237**, con 70.9
+  intentos independientes efectivos de 90 — las familias son mucho menos
+  correlacionadas de lo que supuse, así que el screen gastó casi todo su
+  presupuesto de pruebas múltiples.
+- **La validación walk-forward lo cierra.** Seleccionando sólo con 2020–2022 y
+  evaluando en 2023–2024, la elección **ciega** del screen (`DISTANCE_HIGH` L=60)
+  rinde **−0.252 OOS** mientras el control incumbente (`MOM` L=28) rinde **+0.497
+  (+12.74%)**. La correlación rango in-sample vs OOS sobre las 90 configuraciones
+  es **−0.016** y sólo 45 de 90 tienen OOS positivo, con media −0.040. El Sharpe
+  in-sample no informa del OOS en este panel.
+- `RANGE_POS_28` sí sobrevive OOS (+0.953), pero era rango 2: ninguna regla ciega
+  lo habría elegido. **Retirado; no es candidato.**
+- Pista registrada sin reclamarla como evidencia: las familias con forma de
+  tendencia tienen media OOS positiva y `DISTANCE_HIGH` —un **nivel**, no una
+  tendencia normalizada— es la única claramente mala y la que el screen eligió.
+  `MOM_RISK_ADJ` L=14 tiene el mayor OOS de todo (+1.178) y `MOM` L=14, el
+  lookback de [[Lineage 024 - Horizon Ridge]], el mejor de su familia (+0.993).
+- **No repetir screening amplio sobre este panel.** [[Lineage 024 - Horizon Ridge]]
+  sigue vigente sin cambios. Checkpoint:
+  [[artifacts/results/m03_signal_factory_screening_does_not_work|el screening industrial no funciona]].

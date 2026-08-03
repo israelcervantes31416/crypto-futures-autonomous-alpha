@@ -44,5 +44,25 @@ significancia. Muestra que el edge es **estable entre años**, no que sea grande
 ni probado. Evidencia:
 [[artifacts/results/m03_momentum_signal_ic_diagnostic_checkpoint|diagnóstico IC del momentum]].
 
+## El screening amplio no funciona sobre este panel
+
+Se probaron 18 familias de señal × 5 lookbacks —rango high-low, volatilidad,
+volumen, iliquidez, skew, MAX, intradía, overnight, funding, Parkinson y otras—
+todas causales y con racional *ex ante*. `RANGE_POS` encabezó y en el motor
+completo dio Sharpe 1.623, pero **no sobrevive**: reality check p = 0.3237 con
+70.9 intentos independientes efectivos de 90, y la validación walk-forward es
+demoledora — la elección **ciega** del screen pierde dinero fuera de muestra
+(−5.90% anual) mientras el momentum crudo gana 12.74%, con correlación rango
+in-sample/out-of-sample de **−0.016** y sólo 45 de 90 configuraciones positivas.
+
+El Sharpe in-sample no informa del out-of-sample aquí. Cinco años y cuarenta
+símbolos no bastan para separar dieciocho familias, y añadir familias empeora la
+barra en vez de mejorar el hallazgo. Las familias con forma de tendencia
+—`MOM`, `MOM_RISK_ADJ`, `RESID_MOM`, `RANGE_POS`— sí tienen media OOS positiva,
+mientras `DISTANCE_HIGH`, un **nivel** y no una tendencia normalizada, es la única
+claramente negativa y fue justo la elegida por el procedimiento ciego. Eso es
+agrupación post-hoc y queda como pista, no como evidencia. Véase
+[[artifacts/results/m03_signal_factory_screening_does_not_work|el screening industrial no funciona]].
+
 Un mecanismo no equivale a una estrategia promovible: debe sobrevivir [[Risks]],
 costes, capacidad y un split limpio descrito en [[Splits and Gates]].
