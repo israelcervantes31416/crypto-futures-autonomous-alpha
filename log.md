@@ -381,6 +381,28 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   Sharpe (1.194 contra 1.151 de media) aunque gana en retorno OOS (15.27% contra
   11.97%). Es una configuración modestamente mejor de la misma familia, **no una
   estrategia materialmente mejor**; la brecha in-sample la sobreestimaba.
+## 2026-08-02 — microestructura: el modelo de costes y liquidez, validado
+
+- Se adquirieron archivos públicos `bookDepth` y `bookTicker` de Binance Vision
+  (2023-06, read-only, sin autenticación): **186 archivos, 587.7 MB, 185
+  verificados por checksum**. Sin credenciales, cuenta, órdenes ni mainnet.
+- **Liquidez conservadora:** dentro del 1% del mid, en la ventana 00:30–04:15 UTC,
+  cada leg es a lo sumo **1.23%** de la profundidad del percentil-5 a $100k. A $1m
+  sólo TRBUSDT supera el 10% (12.31%), y repartido en 16 slices queda en ~0.8%.
+  Las afirmaciones de capacidad sobreviven al contacto con libros reales.
+- **Spread conservador salvo dos nombres:** BTCUSDT **0.019 bp** contra 1 bp
+  cobrado (53× de sobrecargo), SOLUSDT 0.242, KAVAUSDT 0.500, FTMUSDT 1.587,
+  **TRBUSDT 4.325**. Además el motor cobra 5.5 bp de fee taker cuando el preflight
+  Demo registró 4 bp en tier 0.
+- **Ambas validaciones favorecen al candidato**: la economía está si acaso
+  subestimada. Cautela compositiva: FTMUSDT y TRBUSDT son justo donde el modelo
+  subcobra y ambos figuran entre los mayores contribuyentes de PnL.
+- La reversión intradía queda **peor**: sin spread que capturar (0.019 bp en BTC),
+  el edge de 1.92 bp tendría que sobrevivir 4 bp de fee maker. Línea cerrada.
+  Checkpoint: [[artifacts/results/m03_cost_and_liquidity_model_validated_against_real_books|costes y liquidez validados]].
+
+## 2026-08-02 — walk-forward del horizonte (continuación)
+
 - **Síntesis de la sesión:** veinticuatro lineages de búsqueda de configuración
   han estado optimizando ruido sobre un mecanismo modesto pero genuino que vale
   ~6% anual con presupuesto de drawdown realmente controlado. Las palancas que

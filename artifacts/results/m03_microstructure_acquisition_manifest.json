@@ -1,0 +1,1684 @@
+{
+  "access": "public, read-only, unauthenticated; no credentials, account, orders or mainnet trading surface",
+  "checksum_verified": 185,
+  "files": [
+    {
+      "bytes": 337443,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-01",
+      "file": "BTCUSDT-bookDepth-2023-06-01.zip",
+      "sha256": "1941910cc37a2dbc48cba58a93bdb0b5d93cd797b26816c0c3e668525c168e1c",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 475323,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-02",
+      "file": "BTCUSDT-bookDepth-2023-06-02.zip",
+      "sha256": "02b3fffaaae21ec02ac7ec6b30dcb034e6718a878e0e44a164fe584e7d3bce97",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 474022,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-03",
+      "file": "BTCUSDT-bookDepth-2023-06-03.zip",
+      "sha256": "8305f67d0fe806b57cc43974dfe94bf3937475689ea9d5392f9613e35db39b6a",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 473673,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-04",
+      "file": "BTCUSDT-bookDepth-2023-06-04.zip",
+      "sha256": "c9199a4313b4c3be407a09314b0e6fd9d5765bb47f70b7e7dbe6a1f088ff766f",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 476185,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-05",
+      "file": "BTCUSDT-bookDepth-2023-06-05.zip",
+      "sha256": "1e306a4673d572b8b94635299cb501104cbbb1da3aa8f3f1dc08567bb411d6e6",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 468348,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-06",
+      "file": "BTCUSDT-bookDepth-2023-06-06.zip",
+      "sha256": "7fd76822d7cf55233e4903a268163f84b63024f6e79d872e6bda7a797508b0e6",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 477023,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-07",
+      "file": "BTCUSDT-bookDepth-2023-06-07.zip",
+      "sha256": "8fd23f1f5cdf759961965480d4932e6704a56bad1b19f2c224d8b3887f3daf63",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 472446,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-08",
+      "file": "BTCUSDT-bookDepth-2023-06-08.zip",
+      "sha256": "3fba220f9a18ea3bc0eb90e2afb4d714498b7a42d4063112af45ae540f6d938b",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 478637,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-09",
+      "file": "BTCUSDT-bookDepth-2023-06-09.zip",
+      "sha256": "c4ca7510042aa1ce1d2ce5d7a11bb096e2c815e8e33af5e78b1e8553e6f88f42",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 479088,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-10",
+      "file": "BTCUSDT-bookDepth-2023-06-10.zip",
+      "sha256": "11cbd71c1d879ead0adfbee89dfee57e3111e7b6531fa018b587005a2ec1f53f",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 475164,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-11",
+      "file": "BTCUSDT-bookDepth-2023-06-11.zip",
+      "sha256": "8ad4f3a9479872d59f205553a44b565db8b92d563c920c95a1d3d24e28971e3b",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 473279,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-12",
+      "file": "BTCUSDT-bookDepth-2023-06-12.zip",
+      "sha256": "1859344c5ebfd7f9740b9b689f69e7d4d6eea1d93b42c6ff25f05b7a4a19aa57",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 478385,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-13",
+      "file": "BTCUSDT-bookDepth-2023-06-13.zip",
+      "sha256": "a2ead8eb4d44cc6aab4279d45739418b44923c27c5ce31f3dfc2677eaafa749b",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 477844,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-14",
+      "file": "BTCUSDT-bookDepth-2023-06-14.zip",
+      "sha256": "8431173f282257bb36b78ce24eb6f0cffb233a21870cb8ba211992a03431608f",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 347050,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-01",
+      "file": "ETHUSDT-bookDepth-2023-06-01.zip",
+      "sha256": "96bb147722a3b1e3f4570cbf24058d1bdc8f58fb9c7db86782227011a4b35754",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "bytes": 488118,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-02",
+      "file": "ETHUSDT-bookDepth-2023-06-02.zip",
+      "sha256": "4cdfed4cf78d6ab496bef7492ac28f0b7ac70d5487ce542c81d759dc2d3fd6e0",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "bytes": 487905,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-03",
+      "file": "ETHUSDT-bookDepth-2023-06-03.zip",
+      "sha256": "2d93bf89fb40bce9f94a0693dca04e5ac248a362cf9dd2db1ed291476f026800",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "bytes": 486351,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-04",
+      "file": "ETHUSDT-bookDepth-2023-06-04.zip",
+      "sha256": "741717d6dc5518cd60d4cad9410a0086129fa1bab013715716f3337a370c3f5f",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "bytes": 486525,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-05",
+      "file": "ETHUSDT-bookDepth-2023-06-05.zip",
+      "sha256": "d497471d0a2dde44b09f2582dbdec48df86064f7a02f36733ad23e599e9fa491",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "bytes": 477591,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-06",
+      "file": "ETHUSDT-bookDepth-2023-06-06.zip",
+      "sha256": "20f8154b4272e45828646afe11a9a5e6b5139814218a3166ef01a358765f0512",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "bytes": 488926,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-07",
+      "file": "ETHUSDT-bookDepth-2023-06-07.zip",
+      "sha256": "891171d856a5eec5a755c5862d19dc27fe21ffb068a4593cf0d3e3ecbd570b5d",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "bytes": 484677,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-08",
+      "file": "ETHUSDT-bookDepth-2023-06-08.zip",
+      "sha256": "3489b6ba21e0898e65c0661ba7621c9f8bed953644b5b3fe22c9ff668538d8a0",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "bytes": 490478,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-09",
+      "file": "ETHUSDT-bookDepth-2023-06-09.zip",
+      "sha256": "b6106a3ed4880817ad8d57601abc4882c771f706b894ea3388d906e55c270acd",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "bytes": 490895,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-10",
+      "file": "ETHUSDT-bookDepth-2023-06-10.zip",
+      "sha256": "7ef294ca28fe12dbad060dbc0f3f1ef4d330e4accd3a012a4c8ca816fa28fca4",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "bytes": 487443,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-11",
+      "file": "ETHUSDT-bookDepth-2023-06-11.zip",
+      "sha256": "4172f85d3e2f558670ee9d8fb7fcb30cc84c9717c477a37b6dece1bf3aad8a59",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "bytes": 486260,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-12",
+      "file": "ETHUSDT-bookDepth-2023-06-12.zip",
+      "sha256": "f4421c50cdf1c192045fac4f5511561a2f5f5dd8b798c23820ceb903e2e05abe",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "bytes": 491665,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-13",
+      "file": "ETHUSDT-bookDepth-2023-06-13.zip",
+      "sha256": "5556e8b28f32fc09739a7ca30a6f05c28201dfa6a2f1bd5e91f2da7b72d7abeb",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "bytes": 489498,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-14",
+      "file": "ETHUSDT-bookDepth-2023-06-14.zip",
+      "sha256": "5750ed876e786dc88f766b5d2c388ccc1bd7fe1f4acb8f13dc60c96c4a6a23d3",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "bytes": 281168,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-01",
+      "file": "SOLUSDT-bookDepth-2023-06-01.zip",
+      "sha256": "8bd86d5ded478611f5d2200b7d74837d25af283a8b14e1c225e7aba61f1ae137",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 395180,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-02",
+      "file": "SOLUSDT-bookDepth-2023-06-02.zip",
+      "sha256": "2e9afa0f62f6cabe610f2f7b7a4f8aed6df7caa7052477085399c15343a0c588",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 397809,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-03",
+      "file": "SOLUSDT-bookDepth-2023-06-03.zip",
+      "sha256": "8480fb1e6fbcbe7c1310c10101cdcc1dcb3729fa6e5027c7b150104b717663cf",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 399609,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-04",
+      "file": "SOLUSDT-bookDepth-2023-06-04.zip",
+      "sha256": "c918f6b29ca62a1ad455724dfcc854cb8cb64104f9ff9874dc543e2261959ace",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 398141,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-05",
+      "file": "SOLUSDT-bookDepth-2023-06-05.zip",
+      "sha256": "07b33705e44af4db799dc74ae3ed9db1028185f5bb349217dd05ddc051503db3",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 390203,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-06",
+      "file": "SOLUSDT-bookDepth-2023-06-06.zip",
+      "sha256": "7de3cb3e9ddbe2eac79ede87b64dbb1c0fbf6c66de463579e551e94865b7f77a",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 397041,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-07",
+      "file": "SOLUSDT-bookDepth-2023-06-07.zip",
+      "sha256": "1e9dfe64a77ee1f6a9b8145babe3a25c1680d542d3f08df7ddfda3b86ff3ff17",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 394600,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-08",
+      "file": "SOLUSDT-bookDepth-2023-06-08.zip",
+      "sha256": "2704cc750b3bd3f3e2fa76fd2a186f24ec54b2ca9b8a52ffa5f0ea473bd28ccb",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 403308,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-09",
+      "file": "SOLUSDT-bookDepth-2023-06-09.zip",
+      "sha256": "6cb8d419924cff61c0994a6edf3561524b65f047bc45dd9e0414652c5dea0353",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 402026,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-10",
+      "file": "SOLUSDT-bookDepth-2023-06-10.zip",
+      "sha256": "bb861c234c8ab33900a6106a57d97bdfe8e474ffdceab9ebb5f1bfb1e03027f8",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 402404,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-11",
+      "file": "SOLUSDT-bookDepth-2023-06-11.zip",
+      "sha256": "eb34d2af200308794b30fd17aedc83a18edf3fbd47d844f4ed5292dffb1ed1fd",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 395434,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-12",
+      "file": "SOLUSDT-bookDepth-2023-06-12.zip",
+      "sha256": "156318c7e59155d94e5d4723c784c22aee9323c8801f415a2781478b8ebb267d",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 398898,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-13",
+      "file": "SOLUSDT-bookDepth-2023-06-13.zip",
+      "sha256": "2124a8427b6b32ba03df773418cc97e9c6664841767001abca9f817a43619f85",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 397478,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-14",
+      "file": "SOLUSDT-bookDepth-2023-06-14.zip",
+      "sha256": "a9ebe3c545a6fdf9aa8c5bdf61f5c145be2089f6ed70da6c1a41bacf6800d14b",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 310556,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-01",
+      "file": "ADAUSDT-bookDepth-2023-06-01.zip",
+      "sha256": "e6e6f45278ffa78bb174b76e0e93945b52825221f0210d081a337687d416a9aa",
+      "symbol": "ADAUSDT"
+    },
+    {
+      "bytes": 436474,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-02",
+      "file": "ADAUSDT-bookDepth-2023-06-02.zip",
+      "sha256": "099f2f134c7ada53bd04834a62d0c391aadb93e574ef802b4a4dd7d7cddff7dc",
+      "symbol": "ADAUSDT"
+    },
+    {
+      "bytes": 435142,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-03",
+      "file": "ADAUSDT-bookDepth-2023-06-03.zip",
+      "sha256": "69c8af2dc5246e06fb7afab822d79f1092264ee83b2ad3f1d5916f35603b286b",
+      "symbol": "ADAUSDT"
+    },
+    {
+      "bytes": 435790,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-04",
+      "file": "ADAUSDT-bookDepth-2023-06-04.zip",
+      "sha256": "af0e47655876c742fddebe7662871e79ab1184bd4547865f885c5e7a38f90e59",
+      "symbol": "ADAUSDT"
+    },
+    {
+      "bytes": 434786,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-05",
+      "file": "ADAUSDT-bookDepth-2023-06-05.zip",
+      "sha256": "7aadf3dccbcdb049808574a3335db7f5db47b114fde8f7354acf1d4d7507dfeb",
+      "symbol": "ADAUSDT"
+    },
+    {
+      "bytes": 428556,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-06",
+      "file": "ADAUSDT-bookDepth-2023-06-06.zip",
+      "sha256": "5b36fe37f5c768df1622468f520aef6782d7964566c314a201ba2a5f9b11ab88",
+      "symbol": "ADAUSDT"
+    },
+    {
+      "bytes": 437899,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-07",
+      "file": "ADAUSDT-bookDepth-2023-06-07.zip",
+      "sha256": "6059f53d95b2abf109fbe29c1c9f3cde0df1c5cad8064530486f5e3b43f1567f",
+      "symbol": "ADAUSDT"
+    },
+    {
+      "bytes": 436152,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-08",
+      "file": "ADAUSDT-bookDepth-2023-06-08.zip",
+      "sha256": "3d0807844c7a38a6eaefce69ffffbae0e63f47fac6d42ddff0066d1df3771e23",
+      "symbol": "ADAUSDT"
+    },
+    {
+      "bytes": 443890,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-09",
+      "file": "ADAUSDT-bookDepth-2023-06-09.zip",
+      "sha256": "5ec08e1f2107ec14d9aa29ca72e1f7fc13424f7b96980a2f6cdcf1ec72861c28",
+      "symbol": "ADAUSDT"
+    },
+    {
+      "bytes": 442314,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-10",
+      "file": "ADAUSDT-bookDepth-2023-06-10.zip",
+      "sha256": "a79a049d4cb31b4782cc8d0a954c5c101894022225dc0c7e0ea031da28fb6915",
+      "symbol": "ADAUSDT"
+    },
+    {
+      "bytes": 441464,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-11",
+      "file": "ADAUSDT-bookDepth-2023-06-11.zip",
+      "sha256": "d9ded6ec8cbf329852c3490f62e71a8447858c30e22e80283661c31ecd3ea6c5",
+      "symbol": "ADAUSDT"
+    },
+    {
+      "bytes": 438165,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-12",
+      "file": "ADAUSDT-bookDepth-2023-06-12.zip",
+      "sha256": "520f360ec8e6bc91d2d2dc711e5d8baecf2455c3ce2f5f3b9a24c9c7d6ae9d09",
+      "symbol": "ADAUSDT"
+    },
+    {
+      "bytes": 440534,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-13",
+      "file": "ADAUSDT-bookDepth-2023-06-13.zip",
+      "sha256": "29f035f73ebdce41f282ed8bee074e4e2f3e40b2d3601bdb35639364b1a3182b",
+      "symbol": "ADAUSDT"
+    },
+    {
+      "bytes": 440486,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-14",
+      "file": "ADAUSDT-bookDepth-2023-06-14.zip",
+      "sha256": "b9c8d4566485d1b70cbdf422ff6f246630cfe5f25acaaeafd05e909dbf2da470",
+      "symbol": "ADAUSDT"
+    },
+    {
+      "bytes": 331908,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-01",
+      "file": "DOGEUSDT-bookDepth-2023-06-01.zip",
+      "sha256": "e2474006c00d70b0c61bc19f84fe48b16a9bdb587173c142c85b724c233bbb3c",
+      "symbol": "DOGEUSDT"
+    },
+    {
+      "bytes": 467076,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-02",
+      "file": "DOGEUSDT-bookDepth-2023-06-02.zip",
+      "sha256": "757eaefa5dfaec2145ffa15a5e5620ad7501ad7d114968bccfccd06429ab8d8a",
+      "symbol": "DOGEUSDT"
+    },
+    {
+      "bytes": 469013,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-03",
+      "file": "DOGEUSDT-bookDepth-2023-06-03.zip",
+      "sha256": "395245accdcc4967d75daa45be4f895cd973447a2be5b9b2475b3120d717026e",
+      "symbol": "DOGEUSDT"
+    },
+    {
+      "bytes": 467042,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-04",
+      "file": "DOGEUSDT-bookDepth-2023-06-04.zip",
+      "sha256": "3a333c3ea417584fcd47a4f2a26094e6c81da40eb62d61e7b4d4ea338d299495",
+      "symbol": "DOGEUSDT"
+    },
+    {
+      "bytes": 464798,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-05",
+      "file": "DOGEUSDT-bookDepth-2023-06-05.zip",
+      "sha256": "ac5ddc2d8536514670064e5c2d2d4281d84702aef9eaf98e3be76400c873cbb0",
+      "symbol": "DOGEUSDT"
+    },
+    {
+      "bytes": 456808,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-06",
+      "file": "DOGEUSDT-bookDepth-2023-06-06.zip",
+      "sha256": "845d50bb1fd2b20f1455c47db3ca20bd3f1c117223d5abb4e6bb947dd3f3efbc",
+      "symbol": "DOGEUSDT"
+    },
+    {
+      "bytes": 465308,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-07",
+      "file": "DOGEUSDT-bookDepth-2023-06-07.zip",
+      "sha256": "1ec74e58e5d736bedab290f48bc17384a63999d76d83465d5669b27c670096a6",
+      "symbol": "DOGEUSDT"
+    },
+    {
+      "bytes": 462690,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-08",
+      "file": "DOGEUSDT-bookDepth-2023-06-08.zip",
+      "sha256": "6da88f122425052c972a12ada98dbb8a919fec6888ef30e57e7077e9db9ab52d",
+      "symbol": "DOGEUSDT"
+    },
+    {
+      "bytes": 469072,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-09",
+      "file": "DOGEUSDT-bookDepth-2023-06-09.zip",
+      "sha256": "542ca4f6930f4b5244089b32986bd14c4192e68c53573a8bc32142069518d835",
+      "symbol": "DOGEUSDT"
+    },
+    {
+      "bytes": 467585,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-10",
+      "file": "DOGEUSDT-bookDepth-2023-06-10.zip",
+      "sha256": "4a14d232d3e693c534711ad738595c3f611e2b96f216b862e6a24b5f3c98b1b9",
+      "symbol": "DOGEUSDT"
+    },
+    {
+      "bytes": 464642,
+      "checksum_verified": "absent",
+      "dataset": "bookDepth",
+      "date": "2023-06-11",
+      "file": "DOGEUSDT-bookDepth-2023-06-11.zip",
+      "sha256": "ae848fac6c75d90ee563d7737b512368ace103cc3168ccf0bb42098b1f336f5e",
+      "symbol": "DOGEUSDT"
+    },
+    {
+      "bytes": 462069,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-12",
+      "file": "DOGEUSDT-bookDepth-2023-06-12.zip",
+      "sha256": "04d7baabb32cf35058bef2b6b272a6848b28d20ca1b680d96a02a46b229bfd5f",
+      "symbol": "DOGEUSDT"
+    },
+    {
+      "bytes": 466122,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-13",
+      "file": "DOGEUSDT-bookDepth-2023-06-13.zip",
+      "sha256": "0d9f79bc4dcf3a661d95c746ec8f3f8a8e97c18587c470f385d0bf5758898daa",
+      "symbol": "DOGEUSDT"
+    },
+    {
+      "bytes": 465814,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-14",
+      "file": "DOGEUSDT-bookDepth-2023-06-14.zip",
+      "sha256": "7d3b13b61bd4428d19b8bdb15ae496a94d483161314f01ff028723fe934981ba",
+      "symbol": "DOGEUSDT"
+    },
+    {
+      "bytes": 328627,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-01",
+      "file": "LINKUSDT-bookDepth-2023-06-01.zip",
+      "sha256": "3a1e5c83d9796d88a6f8ec96d35a85470c901fdfcb353d98f839180ef532cdc5",
+      "symbol": "LINKUSDT"
+    },
+    {
+      "bytes": 463459,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-02",
+      "file": "LINKUSDT-bookDepth-2023-06-02.zip",
+      "sha256": "e7585ac50eb9483a158a95157f108247055dbabb2f1805caf9cc3c4f831e6305",
+      "symbol": "LINKUSDT"
+    },
+    {
+      "bytes": 465221,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-03",
+      "file": "LINKUSDT-bookDepth-2023-06-03.zip",
+      "sha256": "df8e8f2e7e33cbb24fd2a54d70a04e7bb0e512246c4289089feb0bd529fa43f9",
+      "symbol": "LINKUSDT"
+    },
+    {
+      "bytes": 463290,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-04",
+      "file": "LINKUSDT-bookDepth-2023-06-04.zip",
+      "sha256": "485ebc0d69c11ddb1b676ec6266543a38c3ff676304a8e67f572115ce9f91b08",
+      "symbol": "LINKUSDT"
+    },
+    {
+      "bytes": 463471,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-05",
+      "file": "LINKUSDT-bookDepth-2023-06-05.zip",
+      "sha256": "5743336a29bf882045b4df1c74632c8784fe8ebd4a18be55c5c4bdf953175edf",
+      "symbol": "LINKUSDT"
+    },
+    {
+      "bytes": 456254,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-06",
+      "file": "LINKUSDT-bookDepth-2023-06-06.zip",
+      "sha256": "44e0714e6cac7120380254a6afe32a57b92c04f0b0c8a5420f0a4e718a3dd421",
+      "symbol": "LINKUSDT"
+    },
+    {
+      "bytes": 463886,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-07",
+      "file": "LINKUSDT-bookDepth-2023-06-07.zip",
+      "sha256": "98844b7779afbc9cffa3faa9c9037603df84399b209936bddb3220591205c903",
+      "symbol": "LINKUSDT"
+    },
+    {
+      "bytes": 461244,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-08",
+      "file": "LINKUSDT-bookDepth-2023-06-08.zip",
+      "sha256": "17e68348903f7175e8687032a41569a9764979578c3d5cc42fb32cc1cf75d7dc",
+      "symbol": "LINKUSDT"
+    },
+    {
+      "bytes": 467153,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-09",
+      "file": "LINKUSDT-bookDepth-2023-06-09.zip",
+      "sha256": "660dd982482fcb90f2cc307a6ae1f02be508a2453e9dc2560575892353a93561",
+      "symbol": "LINKUSDT"
+    },
+    {
+      "bytes": 464631,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-10",
+      "file": "LINKUSDT-bookDepth-2023-06-10.zip",
+      "sha256": "c258f990423de7807fcad51c7b022f496eadc06908962c192c8830209e24201a",
+      "symbol": "LINKUSDT"
+    },
+    {
+      "bytes": 460801,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-11",
+      "file": "LINKUSDT-bookDepth-2023-06-11.zip",
+      "sha256": "1ea0d4dc138fcabb3134206c0f07598a2cce7f3afa0c21199b096570608cd8d3",
+      "symbol": "LINKUSDT"
+    },
+    {
+      "bytes": 458726,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-12",
+      "file": "LINKUSDT-bookDepth-2023-06-12.zip",
+      "sha256": "8f5f3c6b57d4106d71ffc14f216162f1cb15c742d8bcc28874a037bf6c095863",
+      "symbol": "LINKUSDT"
+    },
+    {
+      "bytes": 463723,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-13",
+      "file": "LINKUSDT-bookDepth-2023-06-13.zip",
+      "sha256": "c665802455e670e91220e9563fb36282ee5107254cac0640e84aba5779c2450d",
+      "symbol": "LINKUSDT"
+    },
+    {
+      "bytes": 463640,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-14",
+      "file": "LINKUSDT-bookDepth-2023-06-14.zip",
+      "sha256": "7a4b48a99cb48c520d0b5dc584a6e808128321b9acf73a9470c0c91ae2d1d5b7",
+      "symbol": "LINKUSDT"
+    },
+    {
+      "bytes": 306325,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-01",
+      "file": "FTMUSDT-bookDepth-2023-06-01.zip",
+      "sha256": "b33b44fe95186cb59b6ff178c374241bda5a6cb62fbecda27d02cfe7996745ae",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 429706,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-02",
+      "file": "FTMUSDT-bookDepth-2023-06-02.zip",
+      "sha256": "adf1b1b6e19aa41c6d9375179ebff5566a964b70cabfe45d81ba237287d45ec3",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 429356,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-03",
+      "file": "FTMUSDT-bookDepth-2023-06-03.zip",
+      "sha256": "65f598b776b7e10fa5b851797d691776b49e7fe957fe0c2a5622d11ca01826e0",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 429111,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-04",
+      "file": "FTMUSDT-bookDepth-2023-06-04.zip",
+      "sha256": "c17b9aea2071a7afe464921502cda68a1142c62fa50ef20a69c80797f19c70cb",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 428694,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-05",
+      "file": "FTMUSDT-bookDepth-2023-06-05.zip",
+      "sha256": "e4da1a9e18894b2ff92e44d039707b365036143f414351b65533d8c0f3122e3b",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 419970,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-06",
+      "file": "FTMUSDT-bookDepth-2023-06-06.zip",
+      "sha256": "fc88c35d6c76ece67d841fd35c3b01432585f6c05f5ca33c8128dd1b5f2c5b3b",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 426683,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-07",
+      "file": "FTMUSDT-bookDepth-2023-06-07.zip",
+      "sha256": "b4b7543c6b891e2d5be5fcabc9d77691f1628cda97c7c7f96bb83ac15b823271",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 425656,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-08",
+      "file": "FTMUSDT-bookDepth-2023-06-08.zip",
+      "sha256": "c434cc9b64682d75a3fddda15580f5cef887faa3c1728c9e9b3128d64da3b135",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 430722,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-09",
+      "file": "FTMUSDT-bookDepth-2023-06-09.zip",
+      "sha256": "1f455f5b42a90815774993e50ac42d97993e7901bd54502f20a3b096e0859151",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 428270,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-10",
+      "file": "FTMUSDT-bookDepth-2023-06-10.zip",
+      "sha256": "3de0f8c0030d211af6e60aceab05a6bedc6b85e111a1158c66c45b7b479a61bf",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 427254,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-11",
+      "file": "FTMUSDT-bookDepth-2023-06-11.zip",
+      "sha256": "0cbb672d762c724b34039d579abf9f2d2205fec405d25f4af51717349be711c8",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 426068,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-12",
+      "file": "FTMUSDT-bookDepth-2023-06-12.zip",
+      "sha256": "23124980d66e2ff7bfab647a182d1cac86c0907ae9389d520f38803ca8c415d8",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 429883,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-13",
+      "file": "FTMUSDT-bookDepth-2023-06-13.zip",
+      "sha256": "5d76510a7405d0365d809e19d7061ecdfa9ff9331c45dd9c669f3783aa5cd4c0",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 429042,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-14",
+      "file": "FTMUSDT-bookDepth-2023-06-14.zip",
+      "sha256": "a3c946903266816534015e69600df6bad62d2ed1a6414faaab8a2a27cfc1be79",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 265640,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-01",
+      "file": "TRBUSDT-bookDepth-2023-06-01.zip",
+      "sha256": "3721ed4877591db59bec12a23398c2de60646ed5009f2992f6fd348b54100568",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 374166,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-02",
+      "file": "TRBUSDT-bookDepth-2023-06-02.zip",
+      "sha256": "0618f09d199000097bd5d976ea23361d410d106d4f5cd073abd912f35ae38b5e",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 377885,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-03",
+      "file": "TRBUSDT-bookDepth-2023-06-03.zip",
+      "sha256": "1bf872a668ef91a4c6ef7e00405f2914c28d309c1869fca372ba8667a67a3fc0",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 375819,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-04",
+      "file": "TRBUSDT-bookDepth-2023-06-04.zip",
+      "sha256": "fff601179c2a9102233c65527d7462d9c53b09e2cd4d40dccf68f12b7409eb57",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 376116,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-05",
+      "file": "TRBUSDT-bookDepth-2023-06-05.zip",
+      "sha256": "143fb758e709ae45e91630ee5660970cf8dee531029d53e859e3438dd4c18668",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 367525,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-06",
+      "file": "TRBUSDT-bookDepth-2023-06-06.zip",
+      "sha256": "444e5299611ef891467c01ac7507e55beb957d85ec1a4d6d44e659627e61531a",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 377100,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-07",
+      "file": "TRBUSDT-bookDepth-2023-06-07.zip",
+      "sha256": "885cb46c78b7c2abaf5f0531b561c2b6619e90df6d064e1e895e0367c101356d",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 373513,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-08",
+      "file": "TRBUSDT-bookDepth-2023-06-08.zip",
+      "sha256": "2221e3e1be700eeceb3be0b8e5e6ad37aa4816ec3bb8d9d052760457d5074858",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 379912,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-09",
+      "file": "TRBUSDT-bookDepth-2023-06-09.zip",
+      "sha256": "f8ac14f823fe03c268fd380edeebdac0f3ba8ac8a473a39474e877c81ef53c18",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 376830,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-10",
+      "file": "TRBUSDT-bookDepth-2023-06-10.zip",
+      "sha256": "354a27b514c7ae0d82804c8696b4b09554faed9b70ab34045a51fe96b69d05df",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 375063,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-11",
+      "file": "TRBUSDT-bookDepth-2023-06-11.zip",
+      "sha256": "d0bc4564586c0792bc619c81a3a67c5348dc0805585b21f27266857f8e5e43c5",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 373482,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-12",
+      "file": "TRBUSDT-bookDepth-2023-06-12.zip",
+      "sha256": "4c35f92690ed65b3faa03c48531696e8106c178368a968f84c67e37c2b5c9cfb",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 375347,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-13",
+      "file": "TRBUSDT-bookDepth-2023-06-13.zip",
+      "sha256": "20603a0bf73f8a49bf69ac8e2ae18f07f8dc0ae491ddda6f094e5de4adc60519",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 376725,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-14",
+      "file": "TRBUSDT-bookDepth-2023-06-14.zip",
+      "sha256": "7d3b595ed938df376fc7365501458aa2043d6df7e17001aafadb9f033c1480a7",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 312402,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-01",
+      "file": "KAVAUSDT-bookDepth-2023-06-01.zip",
+      "sha256": "e3daf4e767f4c11565e939e63e416f21e82394514c53e66887768532d3f31d92",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 438501,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-02",
+      "file": "KAVAUSDT-bookDepth-2023-06-02.zip",
+      "sha256": "640dd89f4645b0f24b56c13c29c12138d0e00ed3572edb97640545ad75f23c44",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 436794,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-03",
+      "file": "KAVAUSDT-bookDepth-2023-06-03.zip",
+      "sha256": "4d1f7ffbc7f501aebd591172d9595e68266aa63987fcee8243c99b62ffe2cb94",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 436158,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-04",
+      "file": "KAVAUSDT-bookDepth-2023-06-04.zip",
+      "sha256": "1e644f089b01c594da01d299ad6729e1d9087f36be7d26b4ba8d6b633b3d05c8",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 441313,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-05",
+      "file": "KAVAUSDT-bookDepth-2023-06-05.zip",
+      "sha256": "5aac7783e905ba06bad772c2c7fcd2eb2366d7b4048c8f0abbe2d87f9b809b15",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 437944,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-06",
+      "file": "KAVAUSDT-bookDepth-2023-06-06.zip",
+      "sha256": "1e4bcc5c1cca6078068814c4989b32c997040c9475c8df313ba603b14c406f46",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 445576,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-07",
+      "file": "KAVAUSDT-bookDepth-2023-06-07.zip",
+      "sha256": "fffa1617e4e8349aee8fa1321fbfebdba27dff24fdd34f1b422eac8f6061ee96",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 442411,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-08",
+      "file": "KAVAUSDT-bookDepth-2023-06-08.zip",
+      "sha256": "afe5a22afebd9283e7a5c0b4df476eb007ae88dc8c835e3beee99e4b99494643",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 443820,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-09",
+      "file": "KAVAUSDT-bookDepth-2023-06-09.zip",
+      "sha256": "850f48c121d0ad33b7367b8e77908b5ac8c18faf70a222a900782bf743207924",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 442226,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-10",
+      "file": "KAVAUSDT-bookDepth-2023-06-10.zip",
+      "sha256": "33e87cac78a7a86708615db4839c452c2bc85e0dd1032946f2b3d670d233f591",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 440376,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-11",
+      "file": "KAVAUSDT-bookDepth-2023-06-11.zip",
+      "sha256": "078e70dbe235f5f8c374d035e150083f04bedd83dd7df1745a35c6d4353fc4a2",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 436585,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-12",
+      "file": "KAVAUSDT-bookDepth-2023-06-12.zip",
+      "sha256": "6381cadcd60ec64e08f5c2b61142fbecfbc501d95932d484281ff328d9b85158",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 440366,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-13",
+      "file": "KAVAUSDT-bookDepth-2023-06-13.zip",
+      "sha256": "a467aec3459d8d8f80e80f143510da790f7a68149cd1962fee3d4980a7c16721",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 440312,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-14",
+      "file": "KAVAUSDT-bookDepth-2023-06-14.zip",
+      "sha256": "2446f7ce0fe6eec106c980f343bfb5b3b9ee9a01b9a8d481f75c7b2bd145c011",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 297376,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-01",
+      "file": "SNXUSDT-bookDepth-2023-06-01.zip",
+      "sha256": "9694e6d9a2c7bbf2f6484668753b1197d249fc402f6dbec8f666778f720ce3c1",
+      "symbol": "SNXUSDT"
+    },
+    {
+      "bytes": 415836,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-02",
+      "file": "SNXUSDT-bookDepth-2023-06-02.zip",
+      "sha256": "708a4aee7cb9be10210cd46c77fbad635592ed4dbba0f3b55f934a002d97500b",
+      "symbol": "SNXUSDT"
+    },
+    {
+      "bytes": 421429,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-03",
+      "file": "SNXUSDT-bookDepth-2023-06-03.zip",
+      "sha256": "016aa67028d9325b7b5ec83c0cb329ee642bd63ec3561acc3453f45300f4e64d",
+      "symbol": "SNXUSDT"
+    },
+    {
+      "bytes": 416599,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-04",
+      "file": "SNXUSDT-bookDepth-2023-06-04.zip",
+      "sha256": "a9a51ebc22f1f916fd6bf287fc965be23ac39951adadcb57a2b0f896e4d09d0e",
+      "symbol": "SNXUSDT"
+    },
+    {
+      "bytes": 417068,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-05",
+      "file": "SNXUSDT-bookDepth-2023-06-05.zip",
+      "sha256": "84a1671e8e77476d682edc6e5bf64fcc6115c48eee0eca915eefa39e28c561fe",
+      "symbol": "SNXUSDT"
+    },
+    {
+      "bytes": 408813,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-06",
+      "file": "SNXUSDT-bookDepth-2023-06-06.zip",
+      "sha256": "34397fc899bcbacc63f73cee86f4b0a8398033399f82448a57ee5c5577877495",
+      "symbol": "SNXUSDT"
+    },
+    {
+      "bytes": 416502,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-07",
+      "file": "SNXUSDT-bookDepth-2023-06-07.zip",
+      "sha256": "e6f176239b01664d2f9c1cbbe431a4c24d6f28176a6cbfa65cc026aaa0acd526",
+      "symbol": "SNXUSDT"
+    },
+    {
+      "bytes": 414862,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-08",
+      "file": "SNXUSDT-bookDepth-2023-06-08.zip",
+      "sha256": "df4efd698427a6eb56c0a589e639c0578c3efd66124401ea2e9ac23e7bc24a5a",
+      "symbol": "SNXUSDT"
+    },
+    {
+      "bytes": 420576,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-09",
+      "file": "SNXUSDT-bookDepth-2023-06-09.zip",
+      "sha256": "b712080a896a138f00462083cd62514e4877e64f59ebf06d965fb592f8e2f015",
+      "symbol": "SNXUSDT"
+    },
+    {
+      "bytes": 417517,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-10",
+      "file": "SNXUSDT-bookDepth-2023-06-10.zip",
+      "sha256": "c3abcf4fd0a633130837769750c719c83fa5f5be7eee134ee12ae41121770e51",
+      "symbol": "SNXUSDT"
+    },
+    {
+      "bytes": 416588,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-11",
+      "file": "SNXUSDT-bookDepth-2023-06-11.zip",
+      "sha256": "769ff2f8dac57fb363d5c6034ae14ede6f3fe987d953eac642b04f905ba5b3a8",
+      "symbol": "SNXUSDT"
+    },
+    {
+      "bytes": 415990,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-12",
+      "file": "SNXUSDT-bookDepth-2023-06-12.zip",
+      "sha256": "9e9ac18ea8564891cec846ebe0f9659b98f853f727448673a177d00136e48d91",
+      "symbol": "SNXUSDT"
+    },
+    {
+      "bytes": 417537,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-13",
+      "file": "SNXUSDT-bookDepth-2023-06-13.zip",
+      "sha256": "ef8416b360f9b18e24968be12979caf7b2d7d48fe1cdc06ded07d44aeece9fa3",
+      "symbol": "SNXUSDT"
+    },
+    {
+      "bytes": 417519,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-14",
+      "file": "SNXUSDT-bookDepth-2023-06-14.zip",
+      "sha256": "a39916923f0ef4111703102747b52aca8defeb77afd93de06c4664a3d2bdaa65",
+      "symbol": "SNXUSDT"
+    },
+    {
+      "bytes": 308311,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-01",
+      "file": "WAVESUSDT-bookDepth-2023-06-01.zip",
+      "sha256": "c6c35ca6d5c660cbb9e728cd311f54b9d15515cc50ea4303d03882200e136e89",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "bytes": 434656,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-02",
+      "file": "WAVESUSDT-bookDepth-2023-06-02.zip",
+      "sha256": "0090d5ad9dded44651c36c3ef69ae02a583c6852aaf3df15b8f90b4acd38e8f2",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "bytes": 435801,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-03",
+      "file": "WAVESUSDT-bookDepth-2023-06-03.zip",
+      "sha256": "e8d46034ec799e1aec7e60b6555ed507b8be3e7a4e87aba2e7449720fab26151",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "bytes": 434272,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-04",
+      "file": "WAVESUSDT-bookDepth-2023-06-04.zip",
+      "sha256": "7de9e3594b9c5294b32801f43f60aa858ff4f6147804121f614e7b1e05bc737f",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "bytes": 431358,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-05",
+      "file": "WAVESUSDT-bookDepth-2023-06-05.zip",
+      "sha256": "3d320c0417887227ab479a1d6cbd67abe92244f20f34d664292e2a348976f86d",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "bytes": 423638,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-06",
+      "file": "WAVESUSDT-bookDepth-2023-06-06.zip",
+      "sha256": "236744554dbf3caf1da7c4a5fa78091795df3d498ced5e51d55b268501d0691a",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "bytes": 434682,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-07",
+      "file": "WAVESUSDT-bookDepth-2023-06-07.zip",
+      "sha256": "ebc900ddb68ebe1510fae4993e458a9867f18fa7166216cf96a8782ff92c4f84",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "bytes": 429653,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-08",
+      "file": "WAVESUSDT-bookDepth-2023-06-08.zip",
+      "sha256": "4e932e6b0ecf20525a06a24e746910908b8be240b058d23641a8b8df80cd7589",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "bytes": 440637,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-09",
+      "file": "WAVESUSDT-bookDepth-2023-06-09.zip",
+      "sha256": "c7c894471edad2e934cf7bc546fc13669915c344604daf4426f0d7783e4854da",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "bytes": 439024,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-10",
+      "file": "WAVESUSDT-bookDepth-2023-06-10.zip",
+      "sha256": "95edfd66ed1e4b4ae10b7483022c0500a38aea6ef27348805bad0c37fcd4e9ec",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "bytes": 434241,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-11",
+      "file": "WAVESUSDT-bookDepth-2023-06-11.zip",
+      "sha256": "a66a9af28ccb53af94b672454a279f998a39e111ed4dc5757f36aeff2610e88b",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "bytes": 431417,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-12",
+      "file": "WAVESUSDT-bookDepth-2023-06-12.zip",
+      "sha256": "a03c506fbe819ea048cc2ccae9ff7d6df104260abff21af0f8e5a6c86fc98e7a",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "bytes": 434199,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-13",
+      "file": "WAVESUSDT-bookDepth-2023-06-13.zip",
+      "sha256": "c31a76c51c349ed87ea18c32475414ba4a81c29e5f08581247b61db061624949",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "bytes": 433496,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-14",
+      "file": "WAVESUSDT-bookDepth-2023-06-14.zip",
+      "sha256": "a8037854f42ea28a3c563adac449f817f30d696114f4d996a34a66d283083606",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "bytes": 339206,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-01",
+      "file": "XRPUSDT-bookDepth-2023-06-01.zip",
+      "sha256": "2a8f209da31e27be1072621891bc8009893b69805ecab88a57db00300e98d62a",
+      "symbol": "XRPUSDT"
+    },
+    {
+      "bytes": 476270,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-02",
+      "file": "XRPUSDT-bookDepth-2023-06-02.zip",
+      "sha256": "8c46114ad0f81b5b089be773afb8163807b8e097e0e0ead44935513f4580a0d6",
+      "symbol": "XRPUSDT"
+    },
+    {
+      "bytes": 478884,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-03",
+      "file": "XRPUSDT-bookDepth-2023-06-03.zip",
+      "sha256": "d4395da0159866aa6eb69c50f4aac4a4eef5930890032ebbc06345f41387934a",
+      "symbol": "XRPUSDT"
+    },
+    {
+      "bytes": 477546,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-04",
+      "file": "XRPUSDT-bookDepth-2023-06-04.zip",
+      "sha256": "e446251264155edfab8d790acdfd6747143a5fed7ff01d965c5491a657db5174",
+      "symbol": "XRPUSDT"
+    },
+    {
+      "bytes": 476683,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-05",
+      "file": "XRPUSDT-bookDepth-2023-06-05.zip",
+      "sha256": "25fcc73e01a699de4af2af1a10a73cf800a1500eece675b1443d5ac952cb8878",
+      "symbol": "XRPUSDT"
+    },
+    {
+      "bytes": 467627,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-06",
+      "file": "XRPUSDT-bookDepth-2023-06-06.zip",
+      "sha256": "1fcf5791eb72ede376154abdfe525d0c62b6f42cb609f809af4e95edb9276d47",
+      "symbol": "XRPUSDT"
+    },
+    {
+      "bytes": 476111,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-07",
+      "file": "XRPUSDT-bookDepth-2023-06-07.zip",
+      "sha256": "bed38541583bcec3e479cf57adb4819c779ec9c9b91f34de852ceda4e277dd8d",
+      "symbol": "XRPUSDT"
+    },
+    {
+      "bytes": 474176,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-08",
+      "file": "XRPUSDT-bookDepth-2023-06-08.zip",
+      "sha256": "b032d031154302fd669732e4e2b8b4fc3d17c74deeb29b61d827d79ca9bbc96d",
+      "symbol": "XRPUSDT"
+    },
+    {
+      "bytes": 480587,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-09",
+      "file": "XRPUSDT-bookDepth-2023-06-09.zip",
+      "sha256": "019362811ba41b5011d71effba6e1a76ce3f476101aeea67affc2fab83ae532a",
+      "symbol": "XRPUSDT"
+    },
+    {
+      "bytes": 477432,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-10",
+      "file": "XRPUSDT-bookDepth-2023-06-10.zip",
+      "sha256": "9ee372f8061160367c119eff2960838bbc323c289a0a5018f2d71c73e766f0ba",
+      "symbol": "XRPUSDT"
+    },
+    {
+      "bytes": 475989,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-11",
+      "file": "XRPUSDT-bookDepth-2023-06-11.zip",
+      "sha256": "605bc2418437ffabd03f5845aff3d1cc7f38dd3817d662b1fcdb75c067d748eb",
+      "symbol": "XRPUSDT"
+    },
+    {
+      "bytes": 473904,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-12",
+      "file": "XRPUSDT-bookDepth-2023-06-12.zip",
+      "sha256": "a918f52d6d353b10ae81eaf1d62df8b56418af82b35cdf8f1e5b22f2e407a4b1",
+      "symbol": "XRPUSDT"
+    },
+    {
+      "bytes": 478481,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-13",
+      "file": "XRPUSDT-bookDepth-2023-06-13.zip",
+      "sha256": "e2b06b5d19808dafe75ae8fc1a0db825fabcbaed773e6c6bc9a763d3c6397485",
+      "symbol": "XRPUSDT"
+    },
+    {
+      "bytes": 478881,
+      "checksum_verified": "MATCH",
+      "dataset": "bookDepth",
+      "date": "2023-06-14",
+      "file": "XRPUSDT-bookDepth-2023-06-14.zip",
+      "sha256": "e08b4a2db583c041bf4f206fb2b68bc99f0689f5ca438171c2364e45527a8790",
+      "symbol": "XRPUSDT"
+    },
+    {
+      "bytes": 139629837,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-01",
+      "file": "BTCUSDT-bookTicker-2023-06-01.zip",
+      "sha256": "4c2eacb52de302de717cf7c7d4193cb80ae1bc7da4bfa1c1dcfd60a9b32ae28c",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 118699142,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-02",
+      "file": "BTCUSDT-bookTicker-2023-06-02.zip",
+      "sha256": "be6a14111858534314f38fc6e87ff1706b1dda9ac2fbe65842e9381e58860780",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 79679899,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-03",
+      "file": "BTCUSDT-bookTicker-2023-06-03.zip",
+      "sha256": "545fb3f4148083f163662358d2f2ba22a20350458e143169af84d8aee65b07ae",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "bytes": 23040983,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-01",
+      "file": "SOLUSDT-bookTicker-2023-06-01.zip",
+      "sha256": "845f4bdf808c49ed80e78bcb36a8b249af10c433605c8f8bf1cb53eef99a156a",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 25464484,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-02",
+      "file": "SOLUSDT-bookTicker-2023-06-02.zip",
+      "sha256": "5a2c1595dbe78170fa2f54b06cd4beae5f56e450ab94001149677f97f5fd9bb6",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 15747529,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-03",
+      "file": "SOLUSDT-bookTicker-2023-06-03.zip",
+      "sha256": "81bb105f3d6a69b487b7628d5902204213cfc237713ca16fd87a897cc45ac5c9",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "bytes": 16057843,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-01",
+      "file": "FTMUSDT-bookTicker-2023-06-01.zip",
+      "sha256": "40f96adb16ec849a78e37d01281e3659d0bf5e18cf881333ddaf410d12e1d0b2",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 15881834,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-02",
+      "file": "FTMUSDT-bookTicker-2023-06-02.zip",
+      "sha256": "6a78fecdb5e45dc318e6cf11bc0696b9ab0957455521c0ce44b5563b2bd915a1",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 11380112,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-03",
+      "file": "FTMUSDT-bookTicker-2023-06-03.zip",
+      "sha256": "df855324120cc13e616c4db984e18c8de3be0c20ddaef8b699275d322f285ee2",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "bytes": 5573253,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-01",
+      "file": "TRBUSDT-bookTicker-2023-06-01.zip",
+      "sha256": "de206526676c4f521c14fdbbbda37dd375924a79f9bf25da6c2132ce124b568e",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 5501249,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-02",
+      "file": "TRBUSDT-bookTicker-2023-06-02.zip",
+      "sha256": "96edb9e1092cccb5610e384f62241efc4dfae2d0dcb47f238c3992695c3c84d4",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 4127401,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-03",
+      "file": "TRBUSDT-bookTicker-2023-06-03.zip",
+      "sha256": "33ea04c43fda2cadf9b48ebd965abf462f08dc14e67310976c1470765a262b0a",
+      "symbol": "TRBUSDT"
+    },
+    {
+      "bytes": 12402346,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-01",
+      "file": "KAVAUSDT-bookTicker-2023-06-01.zip",
+      "sha256": "d8715bb4fd68abb598d611b6f3b8733d87f7a12515e5e05dfc798795ef0c9e99",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 12145411,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-02",
+      "file": "KAVAUSDT-bookTicker-2023-06-02.zip",
+      "sha256": "e15bff4cc9b659def67017a3fabf6e73065ea07ffe13343f1886dc66cf148f77",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 7394798,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-03",
+      "file": "KAVAUSDT-bookTicker-2023-06-03.zip",
+      "sha256": "d65b86196146c69afbea9f06c88ee6f62f7826aa87ca0e32e22377e49088ad55",
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "bytes": 8183448,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-01",
+      "file": "WAVESUSDT-bookTicker-2023-06-01.zip",
+      "sha256": "5dea3ed18e8c335cead13af9b3dbb1aacee9fef8bf3ea4b27a478844d0175c00",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "bytes": 8325272,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-02",
+      "file": "WAVESUSDT-bookTicker-2023-06-02.zip",
+      "sha256": "c06d1f83b8762a32099622fd0ad4d497e6a4cffa1d9717801b012cf7d0590b5f",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "bytes": 5872533,
+      "checksum_verified": "MATCH",
+      "dataset": "bookTicker",
+      "date": "2023-06-03",
+      "file": "WAVESUSDT-bookTicker-2023-06-03.zip",
+      "sha256": "92c77d33003e29d30da76f3d0046bc46360091bb0383e2e36ec475955acaab27",
+      "symbol": "WAVESUSDT"
+    }
+  ],
+  "month": "2023-06",
+  "purpose": "validate the assumed 1-2 bp half-spread cost model and the liquidity bound against real quotes and real book depth",
+  "source": "https://data.binance.vision/data/futures/um/daily",
+  "total_bytes": 587725217
+}

@@ -1,0 +1,141 @@
+{
+  "band": "1% of mid",
+  "execution_window_utc": "00:30-04:15",
+  "gross": 0.5,
+  "hold": 5,
+  "legs_per_side": 4,
+  "rows": [
+    {
+      "depth_1pct_median": 2113264.8290999997,
+      "depth_1pct_p05": 1406214.677915,
+      "depth_1pct_p95": 2596645.8853399996,
+      "leg_notional_100000": 1250.0,
+      "leg_notional_1000000": 12500.0,
+      "share_of_p05_depth_100000": 0.0008889112164960332,
+      "share_of_p05_depth_1000000": 0.008889112164960331,
+      "snapshots": 11722,
+      "symbol": "ADAUSDT"
+    },
+    {
+      "depth_1pct_median": 98373702.12624,
+      "depth_1pct_p05": 74235651.68963699,
+      "depth_1pct_p95": 150903250.70568395,
+      "leg_notional_100000": 1250.0,
+      "leg_notional_1000000": 12500.0,
+      "share_of_p05_depth_100000": 1.6838270716959236e-05,
+      "share_of_p05_depth_1000000": 0.00016838270716959238,
+      "snapshots": 11722,
+      "symbol": "BTCUSDT"
+    },
+    {
+      "depth_1pct_median": 2965487.897635,
+      "depth_1pct_p05": 2360155.2986495,
+      "depth_1pct_p95": 4489333.491172,
+      "leg_notional_100000": 1250.0,
+      "leg_notional_1000000": 12500.0,
+      "share_of_p05_depth_100000": 0.0005296261651575471,
+      "share_of_p05_depth_1000000": 0.005296261651575471,
+      "snapshots": 11722,
+      "symbol": "DOGEUSDT"
+    },
+    {
+      "depth_1pct_median": 51863271.650570005,
+      "depth_1pct_p05": 39805230.475012004,
+      "depth_1pct_p95": 65539511.84932999,
+      "leg_notional_100000": 1250.0,
+      "leg_notional_1000000": 12500.0,
+      "share_of_p05_depth_100000": 3.1402908238019015e-05,
+      "share_of_p05_depth_1000000": 0.00031402908238019014,
+      "snapshots": 11722,
+      "symbol": "ETHUSDT"
+    },
+    {
+      "depth_1pct_median": 1106437.1779999998,
+      "depth_1pct_p05": 753448.08618,
+      "depth_1pct_p95": 1428341.9849099996,
+      "leg_notional_100000": 1250.0,
+      "leg_notional_1000000": 12500.0,
+      "share_of_p05_depth_100000": 0.0016590393192682062,
+      "share_of_p05_depth_1000000": 0.016590393192682063,
+      "snapshots": 11722,
+      "symbol": "FTMUSDT"
+    },
+    {
+      "depth_1pct_median": 331321.307355,
+      "depth_1pct_p05": 222806.22824149998,
+      "depth_1pct_p95": 484352.9037584999,
+      "leg_notional_100000": 1250.0,
+      "leg_notional_1000000": 12500.0,
+      "share_of_p05_depth_100000": 0.0056102560950186875,
+      "share_of_p05_depth_1000000": 0.05610256095018687,
+      "snapshots": 11722,
+      "symbol": "KAVAUSDT"
+    },
+    {
+      "depth_1pct_median": 1743443.2693699999,
+      "depth_1pct_p05": 1285456.3152370001,
+      "depth_1pct_p95": 2127597.1744679995,
+      "leg_notional_100000": 1250.0,
+      "leg_notional_1000000": 12500.0,
+      "share_of_p05_depth_100000": 0.000972417331638016,
+      "share_of_p05_depth_1000000": 0.00972417331638016,
+      "snapshots": 11722,
+      "symbol": "LINKUSDT"
+    },
+    {
+      "depth_1pct_median": 338729.63365,
+      "depth_1pct_p05": 234587.498095,
+      "depth_1pct_p95": 434242.28305499995,
+      "leg_notional_100000": 1250.0,
+      "leg_notional_1000000": 12500.0,
+      "share_of_p05_depth_100000": 0.005328502201314208,
+      "share_of_p05_depth_1000000": 0.05328502201314208,
+      "snapshots": 11722,
+      "symbol": "SNXUSDT"
+    },
+    {
+      "depth_1pct_median": 2050119.633,
+      "depth_1pct_p05": 1412416.66075,
+      "depth_1pct_p95": 3466596.1219999995,
+      "leg_notional_100000": 1250.0,
+      "leg_notional_1000000": 12500.0,
+      "share_of_p05_depth_100000": 0.0008850079687790173,
+      "share_of_p05_depth_1000000": 0.008850079687790174,
+      "snapshots": 11722,
+      "symbol": "SOLUSDT"
+    },
+    {
+      "depth_1pct_median": 130918.32949999999,
+      "depth_1pct_p05": 101509.9021,
+      "depth_1pct_p95": 181392.61609999996,
+      "leg_notional_100000": 1250.0,
+      "leg_notional_1000000": 12500.0,
+      "share_of_p05_depth_100000": 0.012314069604446993,
+      "share_of_p05_depth_1000000": 0.12314069604446992,
+      "snapshots": 11722,
+      "symbol": "TRBUSDT"
+    },
+    {
+      "depth_1pct_median": 380810.89567,
+      "depth_1pct_p05": 285225.679873,
+      "depth_1pct_p95": 558977.292387,
+      "leg_notional_100000": 1250.0,
+      "leg_notional_1000000": 12500.0,
+      "share_of_p05_depth_100000": 0.00438249459360243,
+      "share_of_p05_depth_1000000": 0.0438249459360243,
+      "snapshots": 11722,
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "depth_1pct_median": 4643125.576205,
+      "depth_1pct_p05": 3830354.0604925,
+      "depth_1pct_p95": 5670972.198562,
+      "leg_notional_100000": 1250.0,
+      "leg_notional_1000000": 12500.0,
+      "share_of_p05_depth_100000": 0.0003263405889530946,
+      "share_of_p05_depth_1000000": 0.0032634058895309463,
+      "snapshots": 11722,
+      "symbol": "XRPUSDT"
+    }
+  ]
+}
