@@ -1,0 +1,168 @@
+{
+  "combination_rule": {
+    "blend_level": "SIGNAL_LEVEL_SINGLE_NETTED_BOOK",
+    "every_declared_mechanism_receives_its_full_risk_budget": true,
+    "no_mechanism_may_be_dropped_reweighted_or_replaced_after_observation": true,
+    "no_subset_may_be_promoted": true,
+    "pass_one": "replay each mechanism standalone on TRAIN, record daily PnL standard deviation",
+    "pass_two": "blend with weights proportional to inverse standard deviation, rescaled to Lineage-021 total gross",
+    "risk_parity_uses_train": true,
+    "risk_parity_is_blind_to_profitability": true,
+    "weighting": "EQUAL_RISK_ACROSS_ALL_FOUR_DECLARED_MECHANISMS"
+  },
+  "costs": {
+    "adverse": {
+      "fee_bps": 6.0,
+      "half_spread_bps": 2.0,
+      "impact_coefficient": 2.0,
+      "slippage_bps": 3.0
+    },
+    "baseline": {
+      "fee_bps": 5.5,
+      "half_spread_bps": 1.0,
+      "impact_coefficient": 1.0,
+      "slippage_bps": 1.5
+    }
+  },
+  "created_before_lineage_023_economic_replay": true,
+  "data": {
+    "cache_path": "data/derived/b24/train_execution_4h.npz",
+    "cache_sha256": "22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350",
+    "score_end": "2024-12-31T00:00:00Z",
+    "split": "TRAIN_ONLY"
+  },
+  "declared_interpretations": {
+    "impact": "impact_bps = impact_coefficient * 10000 * (fill_notional / slice_quote_volume)",
+    "symbol_share_definition": "best_symbol_pnl / total_pnl"
+  },
+  "execution": {
+    "account_level_netting": true,
+    "execution_bars": "00:30_THROUGH_04:15_UTC_16X15M_OPEN",
+    "fail_closed_data_gap_policy": "LINEAGE_020_AMENDED_10PCT_ADVERSE_EMERGENCY_EXIT",
+    "gross_fraction_risk_on": 0.5,
+    "hard_realized_participation_per_slice": 0.02,
+    "liquidity_sizing_fraction": 0.0025,
+    "no_compounding": true,
+    "partial_fill_policy": "CAUSAL_REMAINING_QUANTITY_DIVIDED_BY_REMAINING_SLICES",
+    "sizing_history_execution_windows": 20,
+    "sizing_history_quantile": 0.1,
+    "unchanged_from_lineage_021": true
+  },
+  "floors": {
+    "adverse_annualized_return_minimum": 0.03,
+    "baseline_annualized_return_minimum": 0.05,
+    "baseline_daily_profit_factor_minimum": 1.2,
+    "baseline_daily_sharpe_minimum": 0.8,
+    "both_chronological_halves_positive": true,
+    "decision_campaigns_minimum": 1500,
+    "delayed_adverse_both_halves_positive": true,
+    "half_volume_positive_without_capacity_breach": true,
+    "leave_best_symbol_positive": true,
+    "leave_best_year_positive": true,
+    "maximum_drawdown_fraction": 0.1,
+    "maximum_positive_symbol_share": 0.4,
+    "minimum_adverse_margin_buffer": 10.0,
+    "one_million_adverse_annualized_return_minimum": 0.03,
+    "one_million_baseline_annualized_return_minimum": 0.05,
+    "one_million_zero_capacity_breaches": true,
+    "positive_quarters_minimum": 12,
+    "positive_years_minimum": 4,
+    "signal_inversion_gross_negative": true,
+    "zero_funding_retention_minimum": 0.7
+  },
+  "horizon_discipline": {
+    "hold_days_all_mechanisms": 14,
+    "rule": "every horizon is inherited from an existing freeze or is the canonical minimum; none was selected by comparison",
+    "ts_mom_lookback_source": "28-day window frozen in the Lineage-021 volatility overlay",
+    "xs_carry_lookback_source": "same 7 as the frozen momentum lookback",
+    "xs_mom_lookback_source": "frozen Lineage-021 candidate",
+    "xs_rev_lookback_source": "1 is the shortest possible lookback and admits no choice"
+  },
+  "identity": {
+    "lineage_id": "M03-LINEAGE-023-MULTI-MECHANISM-EQUAL-RISK-BOOK",
+    "mechanism": "EQUAL_RISK_BLEND_OF_FOUR_PREDECLARED_MECHANISMS_ON_ONE_NETTED_BOOK"
+  },
+  "mechanisms": [
+    {
+      "hold_days": 14,
+      "id": "XS_MOM",
+      "legs_per_side": 4,
+      "lookback_days": 7,
+      "rationale": "the reproduced Lineage-021 tail bet",
+      "signal": "CROSS_SECTIONAL_SIMPLE_RETURN"
+    },
+    {
+      "hold_days": 14,
+      "id": "XS_REV",
+      "legs_per_side": 4,
+      "lookback_days": 1,
+      "rationale": "overreaction and liquidity provision; mechanically opposed to momentum",
+      "signal": "CROSS_SECTIONAL_SIMPLE_RETURN_NEGATED"
+    },
+    {
+      "hold_days": 14,
+      "id": "XS_CARRY",
+      "legs_per_side": 4,
+      "lookback_days": 7,
+      "rationale": "a realised cash flow rather than a price forecast",
+      "signal": "CROSS_SECTIONAL_TRAILING_FUNDING_CASH_PER_UNIT_NOTIONAL_NEGATED"
+    },
+    {
+      "hold_days": 14,
+      "id": "TS_MOM",
+      "legs_per_side": null,
+      "lookback_days": 28,
+      "rationale": "directional trend premium rather than a cross-sectional one",
+      "signal": "TIME_SERIES_SIGN_OF_TRAILING_RETURN_EQUAL_WEIGHT"
+    }
+  ],
+  "promotion_rule": {
+    "all_lineage_021_floors_must_pass": true,
+    "correlation_matrix_is_diagnostic_not_criterion": true,
+    "gate_power_154d_minimum": 0.137,
+    "gate_size_154d_maximum": 0.02,
+    "leave_best_year_annualized_return_minimum": 0.05,
+    "median_154d_annualized_return_minimum": 0.05,
+    "negative_154d_window_fraction_maximum": 0.2,
+    "partial_improvement_is_failure": true
+  },
+  "provenance": {
+    "lineage_021_measured_ex_best_year_annualized": 0.0434,
+    "lineage_021_measured_gate_power_154d": 0.137,
+    "lineage_021_measured_median_154d_annualized": 0.0347,
+    "lineage_021_measured_negative_154d_fraction": 0.301,
+    "lineage_021_measured_tail_spread_bp_per_fortnight": 206.4,
+    "lineage_022_verdict": "CLOSED_NO_PASS_BREADTH_DILUTES_TAILS",
+    "mechanisms_declared_before_any_was_measured": true,
+    "no_grid_or_fallback_rule": true,
+    "prediction_source": "PORTFOLIO_SHARPE_SCALES_WITH_SQRT_OF_INDEPENDENT_MECHANISMS",
+    "rejected_alternative_inverse_vol_sizing": "would move capital toward high-volatility periods where the measured tail spread is 144bp against 305bp",
+    "rejected_alternative_threshold_retune": "the 60% threshold has already absorbed five TRAIN diagnostics"
+  },
+  "risk_overlay": {
+    "annualization_days": 365.25,
+    "risk_off_gross_multiplier": 0.25,
+    "risk_on_gross_multiplier": 1.0,
+    "threshold_annualized_volatility": 0.6,
+    "unchanged_from_lineage_021": true,
+    "window_days": 28
+  },
+  "scenarios": [
+    "BASELINE_100K",
+    "ADVERSE_100K",
+    "ZERO_FUNDING_100K",
+    "INVERTED_ZERO_COST_100K",
+    "DELAYED_SIGNAL_ONE_DAY_ADVERSE_100K",
+    "HALF_EXECUTION_VOLUME_BASELINE_100K",
+    "BASELINE_1M",
+    "ADVERSE_1M"
+  ],
+  "schema_version": "1.0",
+  "sealed": {
+    "all_2025_binance": "CONSUMED_PROHIBITED",
+    "binance_2026_selection": "SEALED_UNACQUIRED_REQUIRES_HUMAN_AUTHORIZATION",
+    "confirmation": "SEALED_UNOPENED",
+    "lineage_021_selection_freeze_untouched": "cb5fe635a970ffcc237a6b64637e1f607d4c947c95f88baee2c34b6ff0081899",
+    "test": "SEALED_UNOPENED"
+  }
+}
