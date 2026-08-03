@@ -401,6 +401,37 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   el edge de 1.92 bp tendría que sobrevivir 4 bp de fee maker. Línea cerrada.
   Checkpoint: [[artifacts/results/m03_cost_and_liquidity_model_validated_against_real_books|costes y liquidez validados]].
 
+## 2026-08-02 — breadth refutada, log prospectivo arrancado, cripto ya no es el universo
+
+- Se adquirió el **universo público completo**: 9,706 archivos, todos verificados
+  por checksum, 0 mismatches. Panel de **1,827 días × 396 símbolos**, media 158.2
+  vivos por día contra 18.17 del panel de 40 — 8.7× la amplitud bruta.
+- **La hipótesis de breadth queda refutada.** Con selectividad constante el Sharpe
+  sube hasta N≈60 (0.567) y luego **colapsa** a 0.210 en N=250, entregando el
+  **14%** de lo que predice √(N/20) y volviéndose **negativo out-of-sample**
+  (−0.285 en 2023-24). Con 4 legs fijos es plano. Los símbolos 60–396 son más
+  delgados, más correlacionados con los mayores y con IC más débil: breadth
+  contado en tickers no es breadth contado en apuestas independientes.
+- **Validación inesperada:** el óptimo está en 40–60 símbolos, esencialmente donde
+  el proyecto ya estaba. El panel de 40 cae cerca del pico de la curva.
+- **Log de predicción prospectiva ARRANCADO.** Primera entrada comprometida para
+  **2026-08-03** (largo ETH/BNB/AAVE/UNI, corto ZEC/NEAR/DOT/XLM, risk-on), cadena
+  íntegra. Usa sólo julio 2026 en adelante: el sello 2026H1 termina en 2026-07-01
+  **exclusivo** y la ventana de 28 días arranca en 2026-07-03. **2026-01..06 no fue
+  tocado.** El lag de 3 días queda declarado en la entrada (`matches_candidate_lag
+  = false`) porque el archivo del 08-02 no estaba publicado; en régimen será 1.
+- **Descubrimiento que obligó a corregir la regla de universo:** rankear las 801
+  perps por liquidez **ya no selecciona cripto**. Binance USD-M lista ahora
+  perpetuos de materias primas e índices, y el top-20 devolvió **XAGUSDT, CLUSDT,
+  BZUSDT y SOXLUSDT**. La primera entrada del log se descartó y la cadena se
+  reinició contra el panel congelado — inicialización, no revisión de evidencia.
+- **Reformula la idea de breadth en vez de cerrarla:** existe hoy un universo
+  genuinamente diversificador en el mismo venue y en otra clase de activo, que es
+  justo la diversificación de mecanismos no correlacionados que
+  [[Lineage 023 - Multi Mechanism Book]] buscó sin éxito dentro de cripto. Línea
+  nueva, exige contrato propio, no iniciada. Checkpoint:
+  [[artifacts/results/m03_breadth_from_new_symbols_is_refuted|más símbolos no es más breadth]].
+
 ## 2026-08-02 — walk-forward del horizonte (continuación)
 
 - **Síntesis de la sesión:** veinticuatro lineages de búsqueda de configuración

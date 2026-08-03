@@ -32,6 +32,20 @@ LOG = REPO / "artifacts" / "forward" / "prediction_log.jsonl"
 GENESIS = "0" * 64
 
 # The standing candidate, per PROJECT_STATE.
+# The frozen candidate universe. Ranking the whole 801-symbol archive by liquidity
+# no longer selects crypto: Binance USD-M now lists commodity and equity-index
+# perpetuals, and a naive top-twenty returns XAGUSDT, CLUSDT, BZUSDT and SOXLUSDT.
+# Those are a different asset class from the one the candidate was developed on, so
+# the forward log stays inside the frozen panel to remain evidence about it.
+PANEL_UNIVERSE = [
+    "AAVEUSDT", "ADAUSDT", "ALGOUSDT", "ATOMUSDT", "AVAXUSDT", "BCHUSDT", "BNBUSDT",
+    "BTCUSDT", "COMPUSDT", "CRVUSDT", "DOGEUSDT", "DOTUSDT", "EGLDUSDT", "EOSUSDT",
+    "ETCUSDT", "ETHUSDT", "FILUSDT", "FTMUSDT", "IOTAUSDT", "KAVAUSDT", "LINKUSDT",
+    "LTCUSDT", "LUNAUSDT", "MKRUSDT", "NEARUSDT", "RUNEUSDT", "SNXUSDT", "SOLUSDT",
+    "SRMUSDT", "SUSHIUSDT", "THETAUSDT", "TRBUSDT", "TRXUSDT", "UNIUSDT", "WAVESUSDT",
+    "XEMUSDT", "XLMUSDT", "XRPUSDT", "YFIUSDT", "ZECUSDT",
+]
+
 CANDIDATE = {
     "lineage": "M03-LINEAGE-024-HORIZON-RIDGE-STABLE-SIGNAL-FAST-REBALANCE",
     "contract_sha256": "0ba606fd37cfa2c89ff8c1e921e14f313cbf25afecee0c714f2bf957ad838e09",
@@ -73,19 +87,25 @@ def build_book(panel_path: Path, as_of: str) -> dict:
 
     cutoff = np.datetime64(as_of)
     usable = int(np.searchsorted(days, cutoff))  # strictly before as_of
-    if usable < 40:
-        raise SystemExit(f"not enough history before {as_of}")
+    # The binding requirement is the overlay: 28 market returns need 29 closes.
+    # Momentum needs 15 and the liquidity screen 20, so 29 is the floor.
+    needed = max(CANDIDATE["risk_overlay"]["window_days"] + 1,
+                 CANDIDATE["lookback_days"] + 1, 20)
+    if usable < needed:
+        raise SystemExit(f"need {needed} closes before {as_of}, panel has {usable}")
 
     lb = CANDIDATE["lookback_days"]
     legs = CANDIDATE["legs_per_side"]
     sig = close[usable - 1] / close[usable - 1 - lb] - 1.0
     liq = np.nanmedian(dvol[usable - 20:usable], axis=0)
-    ok = np.isfinite(sig) & np.isfinite(liq) & (liq > 0) & np.isfinite(close[usable - 1])
+    in_panel = np.array([s in set(PANEL_UNIVERSE) for s in symbols])
+    ok = (in_panel & np.isfinite(sig) & np.isfinite(liq) & (liq > 0)
+          & np.isfinite(close[usable - 1]))
     idx = np.nonzero(ok)[0]
     if idx.size < 2 * legs:
         raise SystemExit("insufficient eligible symbols")
 
-    # Point-in-time universe: the twenty most liquid eligible names, matching the panel.
+    # Point-in-time universe: the twenty most liquid still-listed panel names.
     take = idx[np.argsort(liq[idx])[::-1][:20]]
     order = take[np.argsort(sig[take], kind="stable")]
 
@@ -98,9 +118,18 @@ def build_book(panel_path: Path, as_of: str) -> dict:
     mult = CANDIDATE["risk_overlay"]["risk_off_gross_multiplier"] if risk_off else 1.0
 
     per_leg = CANDIDATE["gross_fraction_risk_on"] * mult / (CANDIDATE["hold_days"] * legs * 2)
+    last_close = days[usable - 1]
+    lag = int((np.datetime64(as_of) - last_close).astype(int))
     return {
         "as_of_utc": as_of,
-        "last_close_day": str(days[usable - 1]),
+        "last_close_day": str(last_close),
+        # The candidate trades at 00:30 on the day after the close it reads, so a
+        # steady-state lag is 1. Anything larger means the archive had not yet
+        # published, and the entry is a staler rule than the frozen candidate.
+        "signal_lag_days": lag,
+        "matches_candidate_lag": lag == 1,
+        "universe_rule": "twenty most liquid still-listed names of the frozen 40-symbol "
+                         "panel, by trailing 20-day median dollar volume",
         "market_volatility_annualized": vol,
         "risk_off": risk_off,
         "gross_multiplier": mult,

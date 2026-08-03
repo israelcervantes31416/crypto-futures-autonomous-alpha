@@ -200,7 +200,9 @@ def main() -> None:
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
     print(f"wrote {out} ({out.stat().st_size/1e6:.1f} MB) sha256 {digest[:16]}...")
 
-    (out.parent / "manifest.json").write_text(json.dumps({
+    # One manifest per panel. A shared "manifest.json" silently overwrote the
+    # previous acquisition's provenance the moment a second window was fetched.
+    (out.with_suffix("").with_suffix(".manifest.json")).write_text(json.dumps({
         "source": "https://data.binance.vision/data/futures/um/monthly/klines/{symbol}/1d",
         "access": "public, read-only, unauthenticated; no credentials, account, orders or mainnet",
         "purpose": "point-in-time universe far wider than the 40-symbol panel, to test whether "
