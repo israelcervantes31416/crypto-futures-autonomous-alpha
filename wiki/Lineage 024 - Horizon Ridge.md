@@ -55,11 +55,19 @@ drawdown 10.21% against 5.80%); 2023 still carries 54.0% of PnL; and gate power
 is unchanged at 13.6%, which says the 2026H1 instrument does not reward the
 improvements that matter. See [[Risks]] and [[Splits and Gates]].
 
+A causal audit of the execution router left every number above unchanged to the
+cent, so the alpha never depended on the look-ahead it removed. See
+[[artifacts/results/m03_mission06_causal_audit_checkpoint|causal audit]].
+
 ## Standing
 
-TRAIN-selected, exactly like the Lineage-021 overlay. White reality check over
-the searched grid gives **p = 0.187** against 0.006 unadjusted, with 34.4
-effective independent tries out of 144 cells. A better candidate at the same
+TRAIN-selected, exactly like the Lineage-021 overlay. The first reality check
+used a tail-spread proxy that undercharges high-turnover configurations and
+misranked hold 1 first, so its p of 0.187 was attached to the wrong object.
+Recomputed on the promotable engine's series over the twenty (L, H) pairs
+actually replayed: single-configuration p **0.0025**, reality-check p **0.0295**,
+12 effective independent tries of 20, and a conservative **0.083** if the
+144-cell scouting map is charged as well. A better candidate at the same
 epistemic standing, not a validated one.
 
 Freeze `cb5fe635…` names Lineage-021 and is **not** redirected here. Evidence:

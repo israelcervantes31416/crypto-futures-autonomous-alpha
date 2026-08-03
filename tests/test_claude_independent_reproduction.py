@@ -162,6 +162,35 @@ class IndependentReplayContractTests(unittest.TestCase):
         self.assertEqual(sig.parameters["weighting"].default, rep.WEIGHTING_TOP_K)
         self.assertIsNone(sig.parameters["mechanisms"].default)
 
+    def test_causal_volume_sizing_is_available_and_default_off(self) -> None:
+        """The look-ahead fix must stay reachable and must not silently alter the frozen path."""
+        import inspect
+
+        self.assertIs(inspect.signature(rep.run).parameters["causal_volume"].default, False)
+        self.assertTrue(callable(rep.causal_slice_volume))
+
+    def test_causal_slice_volume_uses_only_prior_days(self) -> None:
+        """A slice volume estimate must never see the day it is used on."""
+        import numpy as np
+
+        rng = np.random.default_rng(0)
+        days, syms, slices = 40, 3, 16
+        eqv = rng.uniform(1.0, 2.0, size=(days, syms, slices))
+        panel = {"execution_quote_volume": eqv}
+        out = rep.causal_slice_volume(panel, window=5)
+
+        # Warm-up rows carry no estimate at all.
+        self.assertTrue(np.isnan(out[:5]).all())
+        # Each estimate equals the median of the PRIOR window only.
+        for t in (10, 25, 39):
+            expected = np.median(eqv[t - 5:t], axis=0)
+            np.testing.assert_allclose(out[t], expected)
+        # Perturbing a day must not change that day's own estimate.
+        eqv2 = eqv.copy()
+        eqv2[25] *= 100.0
+        out2 = rep.causal_slice_volume({"execution_quote_volume": eqv2}, window=5)
+        np.testing.assert_allclose(out[25], out2[25])
+
     def test_reproduction_reads_only_the_train_execution_cache(self) -> None:
         """The engine must have exactly one data ingress, and it must be the TRAIN cache."""
         path = REPO / "tools" / "claude_l021_independent_replay.py"

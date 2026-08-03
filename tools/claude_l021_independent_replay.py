@@ -146,6 +146,30 @@ def market_volatility_series(panel: dict) -> np.ndarray:
     return vol
 
 
+def causal_slice_volume(panel: dict, window: int = SIZING_WINDOWS) -> np.ndarray:
+    """Volume an order router could actually know before a 15m bar opens.
+
+    The frozen engine sizes each slice against that slice's OWN quote volume, but
+    a bar's volume is not known until it closes. That is look-ahead, and it has a
+    worse consequence than a small bias: realised participation is then measured
+    against the same perfectly known volume, so it is bounded by the cap by
+    construction and `capacity_breaches` can never be non-zero. The zero-breach
+    floor is vacuous as implemented.
+
+    The causal replacement is the trailing median of the same slice index over the
+    prior `window` days, which respects intraday volume seasonality and is
+    knowable in advance.
+    """
+    eqv = panel["execution_quote_volume"]
+    n_days, n_sym, n_slice = eqv.shape
+    out = np.full_like(eqv, np.nan)
+    for t in range(window, n_days):
+        hist = eqv[t - window:t]
+        with np.errstate(invalid="ignore"):
+            out[t] = np.nanmedian(hist, axis=0)
+    return out
+
+
 def liquidity_bound(panel: dict) -> np.ndarray:
     """0.25% of the causal trailing 20-window 10th-percentile execution liquidity."""
     eqv = panel["execution_quote_volume"]
@@ -231,7 +255,8 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         mechanism_alphas: dict[str, float] | None = None,
         lookback_days: int = LOOKBACK_DAYS,
         hold_days: int = HOLD_DAYS,
-        overlay: bool = True) -> dict:
+        overlay: bool = True,
+        causal_volume: bool = False) -> dict:
     close = panel["close"]
     member = panel["membership"]
     exec_open = panel["execution_open"]
@@ -244,6 +269,7 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
 
     vol = market_volatility_series(panel)
     liq = liquidity_bound(panel)
+    causal_qv = causal_slice_volume(panel) if causal_volume else None
 
     vintage_gross_budget = sc.capital * GROSS_FRACTION_RISK_ON / hold_days
     target_leg_notional = vintage_gross_budget / (LEGS_PER_SIDE * 2)
@@ -416,7 +442,8 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
             if tradeable.size == 0:
                 break
             slice_px = exec_open[t, :, s]
-            slice_qv = exec_qv[t, :, s]
+            slice_qv = exec_qv[t, :, s]                       # realised, known only at bar close
+            sizing_qv = causal_qv[t, :, s] if causal_volume else slice_qv
             left = N_SLICES - s
             for j in tradeable:
                 rem = remaining[j]
@@ -424,10 +451,21 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
                     continue
                 px = slice_px[j]
                 qv = slice_qv[j]
+                size_qv = sizing_qv[j]
                 if not np.isfinite(px) or px <= 0 or not np.isfinite(qv) or qv <= 0:
                     continue
+                if not np.isfinite(size_qv) or size_qv <= 0:
+                    continue
                 request = rem / left
-                cap_qty = HARD_PARTICIPATION_PER_SLICE * qv / px
+                # Physically honest routing. The child order is sized against a
+                # volume estimate knowable before the bar opens, but no order can
+                # fill more than the market actually prints, so the realised bar
+                # volume caps the fill too. Neither bound uses foresight to decide
+                # what to send; the unfilled remainder simply carries forward,
+                # which is where the real economic cost of thin bars shows up.
+                cap_causal = HARD_PARTICIPATION_PER_SLICE * size_qv / px
+                cap_realized = HARD_PARTICIPATION_PER_SLICE * qv / px
+                cap_qty = min(cap_causal, cap_realized) if causal_volume else cap_realized
                 fill = np.sign(request) * min(abs(request), cap_qty)
                 if fill == 0.0:
                     continue

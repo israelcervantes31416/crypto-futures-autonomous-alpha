@@ -2,7 +2,7 @@
 id: wiki-missions
 type: hub
 status: active
-updated: 2026-08-01
+updated: 2026-08-02
 sources:
   - docs/missions
 ---
@@ -11,6 +11,7 @@ sources:
 
 ## Activas y complementarias
 
+- [[docs/missions/MISSION_06_MAXIMUM_AMBITION_AUTONOMOUS_ALPHA_AND_DEMO_LEARNING|MISSION-06]] — delta de mandato: ambición máxima en DEVELOPMENT, el sesgo de selección se **mide y administra** en vez de prohibir, y autorización para Binance Demo/Testnet y procesos persistentes read-only, replay prospectivo o shadow sin capital real.
 - [[docs/missions/MISSION_03_AUTONOMOUS_ALPHA_TO_PROFITABLE_BINANCE_FUTURES_OPERATION|MISSION-03]] — objetivo económico continuo.
 - [[docs/missions/MISSION_04_AUTONOMOUS_RESEARCH_OS_AND_CANONICAL_VAULT_RECONCILIATION|MISSION-04]] — Research OS y autoridad de bóveda; reconciliación integrada.
 - [[docs/missions/MISSION_05_AUTONOMOUS_LLM_WIKI_IMPLEMENTATION_AND_REPAIR|MISSION-05]] — wiki incremental y reparación de contexto.

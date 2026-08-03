@@ -282,3 +282,53 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   que el overlay de L021; reality check p=0.187. El freeze `cb5fe635…` nombra a
   L021 y **no** se redirige. Checkpoint:
   [[artifacts/results/m03_lineage_024_horizon_ridge_checkpoint|Lineage-024 checkpoint]].
+
+## 2026-08-02 — MISSION-06 integrada; auditoría causal y reality check corregido
+
+- MISSION-06 queda integrada como delta durable en `CLAUDE.md`, `AGENTS.md` y
+  [[Missions]] sin duplicar su texto. Cambio material: **§7 amplía los límites de
+  autoridad** — Binance Demo/Testnet reversible y procesos persistentes de
+  recolección read-only, replay prospectivo o shadow quedan autorizados por
+  criterio del agente, sin capital real ni mainnet.
+- Se resolvieron contradicciones de estado: ambas autoridades declaraban
+  `SEARCH_TERMINATED`, p=0.137 y valor esperado negativo; `AGENTS.md` y `CLAUDE.md`
+  seguían con `reproduction = PENDING`. Corregidas simétricamente. La colisión del
+  identificador Lineage-024 se resolvió: el ID pertenece **sólo** al horizon ridge
+  (contrato `0ba606fd…`); la propuesta de combinación ciega nunca tuvo ID.
+- **§8.2 tenía razón y era un bug real.** El motor dimensionaba cada slice contra
+  el volumen de esa misma barra, desconocido hasta su cierre. Lo grave no era el
+  PnL sino que la participación se medía contra el mismo volumen, dejando
+  `one_million_zero_capacity_breaches` como **tautología incapaz de fallar**.
+  Corregido a mediana causal por índice de slice con llenado acotado por lo
+  impreso. **Económicamente inerte**: PnL idéntico, participación 2%, 0 breaches.
+  El cuello real es el bound de tamaño de posición, no el cap de participación.
+- **§8.5 también tenía razón.** El primer reality check usaba un proxy que
+  subcobra la alta rotación y **misrankea** (ponía H=1 primero; el motor lo deja en
+  6.18% y 0.93% a $1m). Recalculado sobre las series del motor promovible:
+  p única 0.0025, **reality check 0.0295**, 12 intentos efectivos de 20, y cota
+  conservadora **0.083** cargando el mapa de scouting. El 0.187 estaba adherido al
+  objeto equivocado, y L024 queda mejor evidenciada de lo que se había publicado.
+- Checkpoint: [[artifacts/results/m03_mission06_causal_audit_checkpoint|auditoría causal y reality check]].
+
+## 2026-08-02 — el floor de drawdown se satisface por suerte
+
+- El presupuesto de riesgo nunca se re-derivó: el gross 0.50 se heredó de L018.
+  Subirlo al máximo que pasa los 20 floors da 0.70 y **13.28% anual** con DD
+  9.99%. Parecía retorno gratis.
+- **Es incorrecto y la hipótesis queda retirada.** El floor prueba el máximo de
+  *una* trayectoria realizada, que subestima la distribución. Bootstrap
+  estacionario con bloques de 20 días: al gross **congelado y sin cambiar**, L024
+  tiene **30.6%** de probabilidad de romper el 10% en cinco años y L021 **20.6%**.
+  A gross 0.70 sería 71.8%.
+- **Todo candidato promovido por este proyecto cruzó el floor de drawdown en una
+  trayectoria mientras cargaba entre 1/5 y 1/3 de violarlo en operación.** Es un
+  defecto de gobernanza, no de un candidato concreto.
+- Puntos de operación honestos bajo la regla predeclarada p95 ≤ 10%: L021 gross
+  0.35 → **5.12%**; L024 gross 0.30 → **6.13%**. Los retornos titulares estaban
+  sobreestimados 30–37%. **La ventaja de [[Lineage 024 - Horizon Ridge]] sobrevive
+  y se refuerza**: a riesgo igualado rinde 20% más que L021 con menor p95 DD y
+  mayor Sharpe.
+- Dos de los veinte floors no prueban lo que dicen: `one_million_zero_capacity_breaches`
+  es tautológico y `maximum_drawdown_fraction` prueba una realización. No se
+  modifica ninguno; reformular un floor congelado es gobernanza. Checkpoint:
+  [[artifacts/results/m03_drawdown_budget_is_satisfied_by_luck|el floor de drawdown se satisface por suerte]].

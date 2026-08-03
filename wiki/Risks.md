@@ -2,7 +2,7 @@
 id: wiki-risks
 type: hub
 status: active
-updated: 2026-08-01
+updated: 2026-08-02
 sources:
   - PROJECT_STATE.md
   - docs/research/M03_LINEAGE_006_BINANCE_OPERABILITY_SPEC.md
@@ -32,6 +32,24 @@ sources:
 - Riesgo operativo residual — baseline tuvo 43 partial slices, cuatro rebalances
   incompletos y 12 emergency exits; los números incluyen su coste, pero bars 15m
   no prueban cola, ADL, outages ni reconciliación real.
+
+## El floor de drawdown mide una realización, no un riesgo
+
+`maximum_drawdown_fraction` prueba el máximo de **una** trayectoria de cinco años,
+y el máximo de una trayectoria subestima su distribución. Con bootstrap
+estacionario de bloques de 20 días, al gross congelado de 0.50
+[[Lineage 024 - Horizon Ridge]] tiene **30.6%** de probabilidad de romper el 10%
+y [[Lineage 021 - Volatility Managed Momentum]] **20.6%**, pese a drawdowns
+realizados de 7.08% y 8.37%. Todo candidato promovido cruzó el floor con una
+trayectoria afortunada.
+
+Bajo una regla distribucional —mayor gross cuyo p95 de DD ≤ 10%— los puntos
+honestos son gross 0.30 para L024 (6.13% anual) y 0.35 para L021 (5.12%), así que
+los retornos titulares están sobreestimados 30–37%. La ventaja de L024 sobrevive
+a riesgo igualado. Junto con `one_million_zero_capacity_breaches`, que es
+tautológico bajo el modelo de ejecución causal, **dos de los veinte floors no
+prueban lo que declaran**. Véase
+[[artifacts/results/m03_drawdown_budget_is_satisfied_by_luck|el floor se satisface por suerte]].
 
 Los riesgos operativos no demostrados impiden convertir un backtest en operación,
 aunque el mecanismo sea positivo.
