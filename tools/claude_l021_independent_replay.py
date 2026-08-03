@@ -172,6 +172,105 @@ def causal_slice_volume(panel: dict, window: int = SIZING_WINDOWS) -> np.ndarray
     return out
 
 
+CONVICTION_PERCENTILE_WINDOW = 252
+# Bottom quintile of idiosyncratic share carries a measured mean/stdev of 0.002 --
+# no risk-adjusted edge at all. The gate stands the book down there rather than
+# levering up elsewhere.
+IDIO_GATE_PERCENTILE = 0.20
+
+
+def idio_share_rank(panel: dict, window: int = CONVICTION_PERCENTILE_WINDOW) -> np.ndarray:
+    """Trailing percentile rank of one minus the average pairwise return correlation.
+
+    Causal by construction: the correlation window ends at the prior close and the
+    percentile is taken against the prior `window` days only.
+    """
+    close = panel["close"]
+    member = panel["membership"]
+    n_days = close.shape[0]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        ret1 = close / np.roll(close, 1, axis=0) - 1.0
+    ret1[0] = np.nan
+
+    raw = np.full(n_days, np.nan)
+    for t in range(RISK_WINDOW_DAYS + 2, n_days):
+        s = t - 1
+        elig = np.nonzero(member[t])[0]
+        if elig.size < 6:
+            continue
+        block = ret1[s - RISK_WINDOW_DAYS + 1:s + 1][:, elig]
+        good = np.isfinite(block).all(axis=0)
+        if good.sum() < 6:
+            continue
+        cm = np.corrcoef(block[:, good].T)
+        raw[t] = 1.0 - np.nanmean(cm[np.triu_indices_from(cm, k=1)])
+
+    rank = np.full(n_days, np.nan)
+    for t in range(window, n_days):
+        hist = raw[t - window:t]
+        hist = hist[np.isfinite(hist)]
+        if hist.size >= window // 4 and np.isfinite(raw[t]):
+            rank[t] = float((hist <= raw[t]).mean())
+    return rank
+
+
+def conviction_score(panel: dict, window: int = CONVICTION_PERCENTILE_WINDOW) -> np.ndarray:
+    """Continuous causal conviction in [0,1] from the three surviving conditioners.
+
+    Replaces the binary 28d/60%/0.25 overlay. IDIO_SHARE is one minus the average
+    pairwise return correlation, LIQUIDITY_STATE is short-over-long median dollar
+    volume, and MKT_VOL enters inverted. Each is converted to a trailing percentile
+    rank over the prior `window` days -- causal, so no full-sample quantile leaks --
+    and the score is their unweighted mean.
+    """
+    close = panel["close"]
+    member = panel["membership"]
+    qv = panel["quote_volume"]
+    n_days = close.shape[0]
+
+    with np.errstate(invalid="ignore", divide="ignore"):
+        ret1 = close / np.roll(close, 1, axis=0) - 1.0
+        logret = np.log(close / np.roll(close, 1, axis=0))
+    ret1[0] = np.nan
+    logret[0] = np.nan
+    market = np.nanmedian(np.where(member & np.isfinite(logret), logret, np.nan), axis=1)
+
+    raw = np.full((n_days, 3), np.nan)
+    for t in range(RISK_WINDOW_DAYS + 32, n_days):
+        s = t - 1  # everything ends at the prior close
+        elig = np.nonzero(member[t])[0]
+        if elig.size < 6:
+            continue
+
+        block = ret1[s - RISK_WINDOW_DAYS + 1:s + 1][:, elig]
+        good = np.isfinite(block).all(axis=0)
+        if good.sum() >= 6:
+            cm = np.corrcoef(block[:, good].T)
+            raw[t, 0] = 1.0 - np.nanmean(cm[np.triu_indices_from(cm, k=1)])
+
+        short = np.nanmedian(qv[s - 6:s + 1][:, elig])
+        long = np.nanmedian(qv[s - 59:s + 1][:, elig]) if s >= 59 else np.nan
+        if np.isfinite(short) and np.isfinite(long) and long > 0:
+            raw[t, 1] = short / long
+
+        win = market[s - RISK_WINDOW_DAYS + 1:s + 1]
+        if np.isfinite(win).all():
+            raw[t, 2] = -float(np.std(win, ddof=1) * np.sqrt(ANNUALIZATION_DAYS))
+
+    score = np.full(n_days, np.nan)
+    for t in range(window, n_days):
+        ranks = []
+        for k in range(3):
+            hist = raw[t - window:t, k]
+            hist = hist[np.isfinite(hist)]
+            if hist.size < window // 4 or not np.isfinite(raw[t, k]):
+                continue
+            ranks.append(float((hist <= raw[t, k]).mean()))
+        if len(ranks) == 3:
+            score[t] = float(np.mean(ranks))
+    return score
+
+
 def liquidity_bound(panel: dict) -> np.ndarray:
     """0.25% of the causal trailing 20-window 10th-percentile execution liquidity."""
     eqv = panel["execution_quote_volume"]
@@ -259,7 +358,11 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         hold_days: int = HOLD_DAYS,
         overlay: bool = True,
         causal_volume: bool = False,
-        signal_matrix: np.ndarray | None = None) -> dict:
+        signal_matrix: np.ndarray | None = None,
+        conviction: bool = False,
+        conviction_cache: np.ndarray | None = None,
+        idio_gate: float | None = None,
+        idio_rank_cache: np.ndarray | None = None) -> dict:
     close = panel["close"]
     member = panel["membership"]
     exec_open = panel["execution_open"]
@@ -273,6 +376,15 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
     vol = market_volatility_series(panel)
     liq = liquidity_bound(panel)
     causal_qv = causal_slice_volume(panel) if causal_volume else None
+    conv = None
+    if conviction:
+        conv = conviction_cache if conviction_cache is not None else conviction_score(panel)
+    conviction_days = 0
+    conviction_sum = 0.0
+    idio_rank = None
+    if idio_gate is not None:
+        idio_rank = idio_rank_cache if idio_rank_cache is not None else idio_share_rank(panel)
+    idio_gated_days = 0
 
     vintage_gross_budget = sc.capital * GROSS_FRACTION_RISK_ON / hold_days
     target_leg_notional = vintage_gross_budget / (LEGS_PER_SIDE * 2)
@@ -431,9 +543,22 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         vintages.append((t, new_intended))
 
         multiplier = RISK_ON_MULTIPLIER
-        if overlay and np.isfinite(vol[t]) and vol[t] > RISK_THRESHOLD_ANNUAL_VOL:
+        if conviction:
+            # Continuous conviction replaces the binary switch. 2 * score makes the
+            # expected multiplier one, so average gross is preserved by construction
+            # and any gain is redistribution of risk rather than added leverage.
+            multiplier = 2.0 * conv[t] if np.isfinite(conv[t]) else 0.0
+            if np.isfinite(conv[t]):
+                conviction_days += 1
+                conviction_sum += multiplier
+        elif overlay and np.isfinite(vol[t]) and vol[t] > RISK_THRESHOLD_ANNUAL_VOL:
             multiplier = RISK_OFF_MULTIPLIER
             risk_off_days += 1
+
+        if idio_gate is not None and np.isfinite(idio_rank[t]) and idio_rank[t] < idio_gate:
+            # No measurable risk-adjusted edge here; stand the book down entirely.
+            multiplier = 0.0
+            idio_gated_days += 1
 
         desired = np.zeros(n_sym)
         for _, q in vintages:
@@ -587,6 +712,9 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         "by_year": {str(k): round(v, 2) for k, v in sorted(by_year.items())},
         "campaigns": campaigns,
         "risk_off_days": risk_off_days,
+        "conviction_days": conviction_days,
+        "idio_gated_days": idio_gated_days,
+        "mean_conviction_multiplier": conviction_sum / conviction_days if conviction_days else 0.0,
         "max_positive_symbol_share": positive_share,
         "best_symbol": str(symbols[best_symbol]),
         "leave_best_symbol_pnl": total - float(symbol_pnl[best_symbol]),

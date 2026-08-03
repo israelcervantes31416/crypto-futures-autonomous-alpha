@@ -401,6 +401,38 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   el edge de 1.92 bp tendría que sobrevivir 4 bp de fee maker. Línea cerrada.
   Checkpoint: [[artifacts/results/m03_cost_and_liquidity_model_validated_against_real_books|costes y liquidez validados]].
 
+## 2026-08-02 — volatilidad como información: L025 falla, L026 pasa y es el candidato
+
+- El usuario mantuvo el sello 2026H1 y declinó la excepción TradFi; cross-asset
+  queda documentado como oportunidad futura. Alcance: futuros cripto de Binance.
+- **Mapa condicional del edge.** El tail spread realizado a 5 días tiene media 101 bp
+  y desviación **796 bp**, con `E[x²]/E[x] = 6,378 bp` contra 101 bp del sizing
+  constante. Se mapearon 10 condicionadores causales exigiendo transferencia de
+  signo walk-forward; sobrevivieron **IDIO_SHARE** (monotonía 0.97, gap OOS +503 bp),
+  LIQUIDITY_STATE y MKT_VOL. La disciplina atrapó dos impostores: SPREAD_WIDTH y
+  DISPERSION son monótonos in-sample pero su signo no transfiere.
+- **[[Lineage 025 - Conviction Sizing]] cerrada `NO_PASS`.** El sizing continuo
+  perdió contra el overlay binario crudo a exposición igualada (Sharpe 1.035 contra
+  1.189) y a riesgo igualado (5.32% contra 6.13%). Dos errores propios registrados:
+  preservé el gross medio contra el nominal 0.5 en vez del efectivo 0.539 de L024,
+  así que la primera corrida llevaba doble exposición; y mi explicación mecánica era
+  falsa — el ratio media/desviación **no** es plano (IDIO_SHARE va 0.002 → 0.211,
+  monotonía 0.95). Falló por construcción, no por premisa.
+- **[[Lineage 026 - Idiosyncratic Gate]] pasa 20/20 y es el candidato vigente.** La
+  intervención opuesta: el quintil inferior de share idiosincrático tiene edge
+  ajustado por riesgo de **0.002**, así que **no se opera ahí**; sin añadir leverage.
+  Sharpe **1.222** contra 1.189, PF 1.262, **16/19 trimestres contra 15**, 305 días
+  en flat. **El Sharpe walk-forward mejora en ambas ventanas en los cuatro umbrales
+  probados** — el estándar que retiró RANGE_POS y cerró L025, y la primera
+  intervención que lo pasa.
+- **A riesgo igualado: L021 5.12%, L024 6.13%, L026 7.08%** — +15.5% sobre L024 y
+  +38% sobre L021, por un Sharpe mayor que soporta más gross dentro del mismo
+  presupuesto de drawdown.
+- Coste declarado: el gate hace al sistema dependiente de la dispersión transversal
+  y 2022 cae de $3,053 a **$588**, porque un bear correlacionado es justo cuando se
+  para. Estado epistémico TRAIN-informed en dos rondas. Checkpoint:
+  [[artifacts/results/m03_lineage_026_idiosyncratic_gate_checkpoint|Lineage-026 checkpoint]].
+
 ## 2026-08-02 — cross-asset encontrado, liquido, diversificador y bloqueado por el sello
 
 - Binance USD-M corre un `contractType` nunca mirado: **`TRADIFI_PERPETUAL`**, 151

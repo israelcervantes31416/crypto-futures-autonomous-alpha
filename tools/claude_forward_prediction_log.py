@@ -58,6 +58,13 @@ CANDIDATE = {
                      "risk_off_gross_multiplier": 0.25},
     "note": "TRAIN-selected; the log exists to accumulate clean forward evidence, "
             "not to assert the candidate is validated",
+    "standing_candidate_is_now_lineage_026": (
+        "Lineage-026 adds an idiosyncratic-dispersion gate on top of this rule and is the "
+        "standing candidate. It CANNOT be logged forward yet: the gate needs a 252-day "
+        "trailing percentile of a 28-day correlation, about 280 days of history, and only "
+        "post-seal data may be used. Entries stay on the Lineage-024 rule until enough "
+        "post-2026-07-01 history exists, and each entry records which candidate it is for."
+    ),
 }
 
 
