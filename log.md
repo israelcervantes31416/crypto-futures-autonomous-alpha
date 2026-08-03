@@ -401,6 +401,28 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   el edge de 1.92 bp tendría que sobrevivir 4 bp de fee maker. Línea cerrada.
   Checkpoint: [[artifacts/results/m03_cost_and_liquidity_model_validated_against_real_books|costes y liquidez validados]].
 
+## 2026-08-02 — cross-asset encontrado, liquido, diversificador y bloqueado por el sello
+
+- Binance USD-M corre un `contractType` nunca mirado: **`TRADIFI_PERPETUAL`**, 151
+  contratos — 8 materias primas, **131 acciones US**, 7 de Hong Kong, 3 de Corea y
+  2 pre-market (ANTHROPICUSDT, OPENAIUSDT), en el mismo venue y settlement. Un
+  filtro por `contractType == "PERPETUAL"` los ocultaba.
+- **Los dos screens baratos pasan**, medidos sólo con julio 2026 post-sello.
+  Liquidez: materias primas $117.7M y acciones coreanas $123.5M de volumen diario
+  mediano, **más líquidas que la cripto mediana** ($2.10M). Diversificación contra
+  el factor cripto: **EQUITY 0.298** y PREMARKET 0.172 frente a **0.528** de cripto
+  contra sí misma. Límite: 31 días de un mes; la correlación es indicativa.
+- **Gate humano real.** Todos se onboardearon entre 2025-12-11 y 2026-06-22, así que
+  la historia fuera del sello es un mes pre-sello (sólo XAUUSDT) más un mes
+  post-sello. La vía queda bloqueada hasta ~mediados de 2027 salvo que se autorice
+  adquirir 2026H1 **sólo para `TRADIFI_PERPETUAL`** — ninguno de los 151 está en el
+  array de 40 símbolos del freeze.
+- Argumento en contra declarado, no enterrado: estudiar 2026H1 enseña el régimen
+  macro y la correlación de 0.298 implica algo de información sobre cripto en esa
+  ventana. La pregunta más aguda es si el holdout cripto merece preservarse con
+  poder medido de 13.6%. **Nada dentro del sello fue tocado.** Checkpoint:
+  [[artifacts/results/m03_tradfi_cross_asset_found_and_blocked|cross-asset encontrado y bloqueado]].
+
 ## 2026-08-02 — breadth refutada, log prospectivo arrancado, cripto ya no es el universo
 
 - Se adquirió el **universo público completo**: 9,706 archivos, todos verificados

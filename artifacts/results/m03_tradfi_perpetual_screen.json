@@ -1,0 +1,85 @@
+{
+  "correlation_with_crypto_factor": {
+    "COMMODITY": {
+      "median_rho": 0.4231309732566224,
+      "n": 8,
+      "p90_abs_rho": 0.5456930103419627,
+      "share_abs_rho_gt_half": 0.25
+    },
+    "CRYPTO": {
+      "median_rho": 0.5282032768485188,
+      "n": 530,
+      "p90_abs_rho": 0.7855057485101966,
+      "share_abs_rho_gt_half": 0.5433962264150943
+    },
+    "EQUITY": {
+      "median_rho": 0.29787768755414357,
+      "n": 120,
+      "p90_abs_rho": 0.5361149138175669,
+      "share_abs_rho_gt_half": 0.15833333333333333
+    },
+    "KR_EQUITY": {
+      "median_rho": 0.5324467167144676,
+      "n": 3,
+      "p90_abs_rho": 0.5329439803457842,
+      "share_abs_rho_gt_half": 1.0
+    },
+    "PREMARKET": {
+      "median_rho": 0.17245971157460463,
+      "n": 2,
+      "p90_abs_rho": 0.2281311894202149,
+      "share_abs_rho_gt_half": 0.0
+    }
+  },
+  "leg_notional_100k": 1250.0,
+  "leg_notional_1m": 12500.0,
+  "liquidity": [
+    {
+      "class": "CRYPTO",
+      "median_daily_dollar_volume": 2101853.3510875497,
+      "n": 530,
+      "p10_daily_dollar_volume": 726030.68158662,
+      "tradeable_at_1m": 497
+    },
+    {
+      "class": "COMMODITY",
+      "median_daily_dollar_volume": 117725235.0581,
+      "n": 8,
+      "p10_daily_dollar_volume": 4592938.164603,
+      "tradeable_at_1m": 8
+    },
+    {
+      "class": "EQUITY",
+      "median_daily_dollar_volume": 1951419.8847750002,
+      "n": 130,
+      "p10_daily_dollar_volume": 339459.95886,
+      "tradeable_at_1m": 92
+    },
+    {
+      "class": "HK_EQUITY",
+      "median_daily_dollar_volume": 2469641.0805750005,
+      "n": 6,
+      "p10_daily_dollar_volume": 918852.846,
+      "tradeable_at_1m": 5
+    },
+    {
+      "class": "KR_EQUITY",
+      "median_daily_dollar_volume": 123543773.9735,
+      "n": 3,
+      "p10_daily_dollar_volume": 26201639.153020002,
+      "tradeable_at_1m": 3
+    },
+    {
+      "class": "PREMARKET",
+      "median_daily_dollar_volume": 2036206.5961,
+      "n": 2,
+      "p10_daily_dollar_volume": 1961174.13914,
+      "tradeable_at_1m": 2
+    }
+  ],
+  "note": "post-seal July 2026 only; 31 days makes liquidity reliable and correlation indicative",
+  "window": [
+    "2026-07-01",
+    "2026-07-31"
+  ]
+}
