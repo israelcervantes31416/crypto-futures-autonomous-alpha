@@ -107,3 +107,32 @@ That is the real gate. It is a business decision about whether a market-neutral,
 independently reproduced, cost- and capacity-validated Sharpe-1.15 crypto alpha
 with a suggestive but unproven selection-adjusted p-value is worth operating at
 small size to find out — not a research question that more backtesting can answer.
+
+## What forward evidence can and cannot deliver
+
+The same arithmetic applies to shadow operation, and it must not be oversold.
+Forward data accrues at one year per year, so reaching t ≥ 2.84 at Sharpe 1.15
+would take about **six years of shadow running**. Shadow trading will not prove
+this strategy statistically on any useful timescale.
+
+What it resolves quickly is different, and is exactly what a bar backtest cannot
+touch:
+
+| Question | Time to answer |
+| --- | --- |
+| Does the data path and scheduling work at all | days |
+| Do real fills match the 16-slice model, and at what slippage | weeks |
+| Does realised participation stay inside the 2% cap | weeks |
+| Funding settlement, partial fills, reconciliation to the cent | weeks |
+| Outages, API limits, delistings, emergency exits | months |
+| Is live PnL in the same distribution as the backtest | months |
+
+So the honest decision is not "operate once proven". It is: **operate at a size
+where being wrong is survivable, treat the first months as operational validation
+rather than statistical proof, and accept that the statistical question stays
+open for years.** Anyone who expects a shadow run to settle whether the alpha is
+real has misread the arithmetic above.
+
+If that trade is unattractive, the correct action is to shelve the line rather
+than generate a twenty-fourth lineage, because another lineage lowers the
+adjusted significance of whatever survives it.
