@@ -168,3 +168,26 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   sobre esta señal queda evidenciada como vía muerta.
 - Lineage-021 sigue siendo el candidato vigente y el freeze `cb5fe635…` intacto.
   Checkpoint: [[artifacts/results/m03_lineage_022_maximum_breadth_checkpoint|Lineage-022 checkpoint]].
+
+## 2026-08-02 — corrección: la concentración está en el sizing, no en la señal
+
+- El checkpoint de Lineage-022 concluyó "dependencia temporal de régimen". Una
+  medición directa lo corrige; la entrada anterior se conserva.
+- IC de toda la sección cruzada: indistinguible de cero en los cinco años y
+  negativo en 2021. Pero el spread top-4 menos bottom-4 —la apuesta real— es
+  **positivo en los cinco años**: +206 bp por quincena en el sample completo,
+  **+212 bp excluyendo 2023** y +185 bp en 2023 mismo.
+- Por tanto la señal **no** está concentrada en 2023; la concentración del PnL se
+  introduce aguas abajo, por sizing de notional constante interactuando con
+  volatilidad realizada variable. Eso es reparable sin tocar la señal, a
+  diferencia de una decadencia de señal, que cerraría la familia.
+- El edge vive en las colas, no en la sección cruzada: explica mecánicamente por
+  qué [[Lineage 022 - Maximum Breadth Momentum]] perdió 12.6% de retorno al
+  diluir una apuesta de cola con un centro sin información. El diseño top-k era
+  correcto.
+- El overlay captura estructura condicional real: +305 bp en risk-on contra +144
+  bp en risk-off; la crítica sobre su procedencia TRAIN sigue en pie.
+- Límite honesto: t = 1.54 con ~121 observaciones efectivas no es significancia.
+  El edge es **estable entre años**, no grande ni probado. No cambia el poder
+  13.7% del gate ni promueve nada. Checkpoint:
+  [[artifacts/results/m03_momentum_signal_ic_diagnostic_checkpoint|diagnóstico IC del momentum]].
