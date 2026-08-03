@@ -111,7 +111,11 @@ def _settle(panel: dict, candidate: policy.Candidate, complete_through: date) ->
     sub = {k: (v[:keep] if isinstance(v, np.ndarray) and v.shape and v.shape[0] == len(days) else v)
            for k, v in panel.items()}
     original = policy.rep.GROSS_FRACTION_RISK_ON
+    original_legs = policy.rep.LEGS_PER_SIDE
+    original_min = policy.rep.MINIMUM_ELIGIBLE_SYMBOLS
     policy.rep.GROSS_FRACTION_RISK_ON = candidate.gross_fraction
+    policy.rep.LEGS_PER_SIDE = candidate.legs_per_side
+    policy.rep.MINIMUM_ELIGIBLE_SYMBOLS = 2 * candidate.legs_per_side
     try:
         # overlay_fail_closed is the live posture: during the overlay's own warmup the
         # backtest traded at full gross with the risk control inert, which is only
@@ -120,6 +124,8 @@ def _settle(panel: dict, candidate: policy.Candidate, complete_through: date) ->
                            trace=True, overlay_fail_closed=True, **candidate.run_kwargs())
     finally:
         policy.rep.GROSS_FRACTION_RISK_ON = original
+        policy.rep.LEGS_PER_SIDE = original_legs
+        policy.rep.MINIMUM_ELIGIBLE_SYMBOLS = original_min
 
     trace = [row for row in r["_trace"] if row["fills"] or row["position_notional"] > 0]
     fills = [f for row in trace for f in row["fills"]]
@@ -127,6 +133,7 @@ def _settle(panel: dict, candidate: policy.Candidate, complete_through: date) ->
         "candidate": candidate.name,
         "lineage": candidate.lineage,
         "gross_fraction": candidate.gross_fraction,
+        "legs_per_side": candidate.legs_per_side,
         "capital": SHADOW_CAPITAL,
         "days": [row["day"] for row in trace],
         "active_days": len(trace),

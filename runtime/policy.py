@@ -62,6 +62,7 @@ class Candidate:
     note: str
     lookback_days: int = 14
     hold_budget_divisor: int = 5
+    legs_per_side: int = 4
     overlay: bool = True
     overlay_mode: str = rep.OVERLAY_UNCONDITIONAL
     state_hold: dict | None = None
@@ -75,6 +76,8 @@ class Candidate:
             or self.overlay_mode != rep.OVERLAY_UNCONDITIONAL
 
     def run_kwargs(self) -> dict:
+        # legs_per_side is a module constant in the shared engine, so it is applied by the
+        # caller around the run rather than passed. See settle() in supervisor.
         return {"lookback_days": self.lookback_days, "hold_days": self.hold_budget_divisor,
                 "state_hold": dict(self.state_hold) if self.state_hold else None,
                 "idio_gate": self.idio_gate, "overlay": self.overlay,
@@ -85,13 +88,24 @@ TERCILES = {"terciles": [1.0 / 3.0, 2.0 / 3.0]}
 
 REGISTRY: tuple[Candidate, ...] = (
     Candidate(
+        name="L035_LEG_CONCENTRATION",
+        lineage="M03-LINEAGE-035-LEG-CONCENTRATION",
+        gross_fraction=0.50, warmup_days=BASE_WARMUP_DAYS, status="OPERATING",
+        legs_per_side=8,
+        note="Lineage-024 with legs_per_side 4->8 and the gross that change affords, 0.30->0.50. "
+             "Risk-honest 7.49% against L024's 6.13%, a 22% improvement, at LOWER bootstrap p95 "
+             "drawdown (8.64% against 8.89%) and higher Sharpe (1.367 against 1.222). Beats the "
+             "incumbent in 4 of 4 rolling origins on return, Sharpe AND return per unit of "
+             "realised drawdown, and walk-forward Sharpe improves in both halves. Same warmup as "
+             "L024, so it is a strict upgrade with no delay cost.",
+    ),
+    Candidate(
         name="L024_HORIZON_RIDGE",
         lineage="M03-LINEAGE-024-HORIZON-RIDGE-STABLE-SIGNAL-FAST-REBALANCE",
         contract_sha256="0ba606fd37cfa2c89ff8c1e921e14f313cbf25afecee0c714f2bf957ad838e09",
-        gross_fraction=0.30, warmup_days=BASE_WARMUP_DAYS, status="OPERATING",
-        note="the strongest candidate that is live-eligible today. Risk-honest gross 0.30 "
-             "gives 6.13% annualised on TRAIN with p95 bootstrap drawdown 9.17%. Operated "
-             "because the state-dependent candidates cannot emit a decision yet.",
+        gross_fraction=0.30, warmup_days=BASE_WARMUP_DAYS, status="SHADOW_WARMING",
+        note="the previous operating candidate, retained as the reference L035 must keep "
+             "beating on forward data. Risk-honest 6.13%.",
     ),
     Candidate(
         name="L026_DISPERSION_GATE",
@@ -134,7 +148,8 @@ def operating_candidate(history_days: int) -> Candidate:
                 if c.status in ("OPERATING", "SHADOW_WARMING") and history_days >= c.warmup_days]
     if not eligible:
         raise RuntimeError(f"no candidate has its warmup satisfied at {history_days} days")
-    order = {"L024_HORIZON_RIDGE": 0, "L026_DISPERSION_GATE": 1, "L028_STATE_HOLD": 2}
+    order = {"L024_HORIZON_RIDGE": 0, "L035_LEG_CONCENTRATION": 1,
+             "L026_DISPERSION_GATE": 2, "L028_STATE_HOLD": 3}
     return max(eligible, key=lambda c: order.get(c.name, -1))
 
 
@@ -162,7 +177,7 @@ def intent(panel: dict, candidate: Candidate, as_of: date, capital: float) -> di
 
     last = usable - 1
     lb = candidate.lookback_days
-    legs = rep.LEGS_PER_SIDE
+    legs = candidate.legs_per_side
     with np.errstate(invalid="ignore", divide="ignore"):
         momentum = close[last] / close[last - lb] - 1.0
 

@@ -28,6 +28,7 @@ o artefacto autoritativo → código estrictamente necesario.
 - [[Intraday Panel and Expectancy]] — el panel de 15m (6.27M barras), el modelo de expectativa y lo que refutó.
 - [[BTC Execution Universe]] — el pivote a BTCUSDT: sensores nuevos, arquitectura direccional y su veredicto.
 - [[Barrier Events and Regime Diagnosis]] — eventos de primer paso, motor con stop y target, y la retractación del colapso 2023-24.
+- [[Lineage 035 - Leg Concentration]] — el candidato live-eligible vigente: un entero, +22% a menos riesgo.
 - [[Lineages]] — mapa de hipótesis, resultados y cierres.
 - [[Mechanisms]] — mecanismos económicos identificados.
 - [[Datasets]] y [[Sources]] — procedencia y contratos de datos.
@@ -45,6 +46,10 @@ $100k; la fee real es 4.0 bp contra 5.5 cobrados, así que la economía está su
 1.03 pp/año. Decisión objetiva de micro-canario: **`NO_GO`, y el bloqueo es tamaño** —
 la cuenta Demo tiene $4,996 y a ese tamaño el venue rechaza la orden hija en 37 de 37
 símbolos.
+
+**`LINEAGE-035` es el candidato live-eligible vigente y bate materialmente al que estaba agendado.** L024 con **un entero cambiado** (`legs_per_side` 4→8, gross 0.30→0.50): **7.49% a riesgo honesto contra 6.13%, +22.1%**, con Sharpe 1.367 contra 1.222 y p95 DD **8.64% contra 8.89% — menos riesgo**. Bate al incumbente en **4/4 orígenes** sobre tres lecturas y el walk-forward mejora en **ambas** mitades. **Mi predicción era al revés**, lo que es la mejor evidencia de que no está dirigido, y corrige una afirmación durable: lo de «el edge vive en las colas» era sobre **ponderación**, no sobre **conteo**. Mismo warmup, así que opera el mismo día (~2026-08-21). Detalle en [[Lineage 035 - Leg Concentration]].
+
+**La contradicción de Demo era mi bug.** `/fapi/v2/account` y `accountConfig` devuelven **`canTrade: true`**; `/fapi/v3/account` —el que usaba el runtime— **omite el campo** y mi código hacía `.get(..., False)`. La cuenta **puede operar**. Y el **canary mínimo está listo**: un símbolo, una orden consolidada de ~$100, caps duros, para que **el usuario** lo ejecute.
 
 **La ruta de órdenes está completa y verificada contra el venue real**, y el gate es humano. A $100k son **128 de 128 órdenes hijas enviables**; al balance real de Demo de $4,996 son **0 de 128**. Tres bloqueos independientes, ninguno bajo mi control: el venue reporta `canTrade: false`, la cuenta necesita **~$80,000**, y no abro el gate de órdenes. Y lo que importa más: **el PnL de Demo no es evidencia de rentabilidad** — testnet tiene su propio libro con liquidez sintética, como ya dice MISSION-06 §7. Detalle en [[Prospective Runtime]].
 

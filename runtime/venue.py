@@ -25,7 +25,7 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 from . import ORDER_SUBMISSION_ENABLED
 
@@ -34,13 +34,15 @@ SECRETS = Path(r"C:\Users\israe\TradingSecrets\crypto-futures-quant-lab\binance-
 
 DEMO_FAPI_BASE = "https://demo-fapi.binance.com"
 ALLOWED_BASES = frozenset({DEMO_FAPI_BASE})
+ALLOWED_HOSTS = frozenset({urlsplit(DEMO_FAPI_BASE).hostname})
+MAINNET_HOSTS = frozenset({"fapi.binance.com", "api.binance.com", "dapi.binance.com"})
 RECV_WINDOW_MS = 5_000
 UA = {"User-Agent": "crypto-futures-autonomous-alpha/runtime"}
 
 # Every path the runtime may reach, all GET. Anything not listed is refused by the
 # client itself rather than by the caller remembering not to ask.
 PUBLIC_PATHS = frozenset({"/fapi/v1/time", "/fapi/v1/exchangeInfo", "/fapi/v1/premiumIndex"})
-SIGNED_PATHS = frozenset({"/fapi/v3/account", "/fapi/v3/positionRisk",
+SIGNED_PATHS = frozenset({"/fapi/v3/account", "/fapi/v2/account", "/fapi/v3/positionRisk",
                           "/fapi/v1/commissionRate", "/fapi/v1/accountConfig"})
 
 
@@ -126,7 +128,11 @@ class DemoReadOnlyClient:
             headers["X-MBX-APIKEY"] = key
         query = urlencode(items)
         url = f"{DEMO_FAPI_BASE}{path}" + (f"?{query}" if query else "")
-        if not url.startswith(tuple(ALLOWED_BASES)):
+        # Exact hostname comparison. A startswith test on the base URL would accept
+        # `demo-fapi.binance.com.evil.example`, and a substring test for mainnet would
+        # reject the legitimate host because `fapi.binance.com` is a substring of
+        # `demo-fapi.binance.com`. Only the parsed netloc is safe in both directions.
+        if urlsplit(url).hostname not in ALLOWED_HOSTS:
             raise VenueUnavailable("host is not allowlisted")
         try:
             req = urllib.request.Request(url, headers=headers, method="GET")
@@ -171,14 +177,32 @@ class DemoReadOnlyClient:
                 "taker_bps": float(r["takerCommissionRate"]) * 1e4}
 
     def account_summary(self) -> dict:
-        """Only aggregates. No addresses, no identifiers, no raw payload."""
+        """Only aggregates. No addresses, no identifiers, no raw payload.
+
+        `canTrade` comes from /fapi/v1/accountConfig, NOT from /fapi/v3/account. The v3
+        account response omits the field entirely, so reading it there with a False default
+        reported canTrade=false for a fully tradable account -- which is exactly the bug
+        that produced the reported contradiction with the Demo interface. Balances still
+        come from v3; only the permission flags moved.
+        """
         r = self._get("/fapi/v3/account", signed=True)
-        return {"total_wallet_balance": float(r.get("totalWalletBalance", 0.0)),
-                "available_balance": float(r.get("availableBalance", 0.0)),
-                "total_maintenance_margin": float(r.get("totalMaintMargin", 0.0)),
-                "can_trade": bool(r.get("canTrade", False)),
-                "note": "canTrade being true is a venue capability flag and is NOT an "
-                        "authorisation to send orders"}
+        summary = {"total_wallet_balance": float(r.get("totalWalletBalance", 0.0)),
+                   "available_balance": float(r.get("availableBalance", 0.0)),
+                   "total_maintenance_margin": float(r.get("totalMaintMargin", 0.0))}
+        try:
+            cfg = self._get("/fapi/v1/accountConfig", signed=True)
+        except VenueUnavailable:
+            cfg = {}
+        summary.update({
+            "can_trade": bool(cfg.get("canTrade", False)),
+            "fee_tier": cfg.get("feeTier"),
+            "multi_assets_margin": cfg.get("multiAssetsMargin"),
+            "dual_side_position": cfg.get("dualSidePosition"),
+            "permission_source": "/fapi/v1/accountConfig",
+            "note": "canTrade being true is a venue capability flag and is NOT an "
+                    "authorisation to send orders",
+        })
+        return summary
 
     def open_positions(self) -> dict[str, float]:
         rows = self._get("/fapi/v3/positionRisk", signed=True)

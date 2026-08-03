@@ -13,26 +13,31 @@
     },
     "chain": {
       "by_kind": {
-        "RECONCILIATION": 1
+        "HEALTH": 1,
+        "RECONCILIATION": 2
       },
-      "entries": 1,
-      "head": "16a7c66f3f93ad3c5d8ca19200c651b0683ff4bd748aae1b0e20370591bcc3ce",
+      "entries": 3,
+      "head": "2c15f273ff910458c4997b7dfa71fe25500925d441f17ce6984f90a8f8a7bf97",
       "verified": true
     },
     "complete_through": "2026-08-02",
-    "elapsed_seconds": 16.93,
+    "elapsed_seconds": 17.28,
     "history_days": 31,
     "operating_candidate": null,
     "order_submission_enabled": false,
     "panel_sha256": "d296faef11cc5de6752c3732d89e84d5795c619c35235250486bf3a67cbc10e9",
     "seal_floor": "2026-07-01",
-    "started_utc": "2026-08-03T19:33:34+00:00",
+    "started_utc": "2026-08-03T21:56:00+00:00",
     "trade_day": "2026-08-04",
     "venue": {
       "account": {
         "available_balance": 4996.30112853,
-        "can_trade": false,
+        "can_trade": true,
+        "dual_side_position": false,
+        "fee_tier": 0,
+        "multi_assets_margin": false,
         "note": "canTrade being true is a venue capability flag and is NOT an authorisation to send orders",
+        "permission_source": "/fapi/v1/accountConfig",
         "total_maintenance_margin": 0.0,
         "total_wallet_balance": 4996.30112853
       },
@@ -67,6 +72,7 @@
         "allowed_signed_paths": [
           "/fapi/v1/accountConfig",
           "/fapi/v1/commissionRate",
+          "/fapi/v2/account",
           "/fapi/v3/account",
           "/fapi/v3/positionRisk"
         ],
@@ -89,7 +95,7 @@
       "history_days": 31,
       "order_submission_enabled": false,
       "reason": "needs 49 days of post-seal history, has 31",
-      "role": "OPERATING",
+      "role": "SHADOW_WARMING",
       "warmup_days": 49
     },
     "L026_DISPERSION_GATE": {
@@ -115,6 +121,14 @@
       "reason": "needs 281 days of post-seal history, has 31",
       "role": "COMPETITOR_NO_PASS",
       "warmup_days": 281
+    },
+    "L035_LEG_CONCENTRATION": {
+      "available": false,
+      "history_days": 31,
+      "order_submission_enabled": false,
+      "reason": "needs 49 days of post-seal history, has 31",
+      "role": "OPERATING",
+      "warmup_days": 49
     }
   },
   "reconciliation": {
@@ -157,13 +171,21 @@
     "L029_S1_DISPERSION_CONDITIONAL": {
       "reason": "warmup 281d > history 31d",
       "settled": false
+    },
+    "L035_LEG_CONCENTRATION": {
+      "reason": "warmup 49d > history 31d",
+      "settled": false
     }
   },
   "venue_facts": {
     "account": {
       "available_balance": 4996.30112853,
-      "can_trade": false,
+      "can_trade": true,
+      "dual_side_position": false,
+      "fee_tier": 0,
+      "multi_assets_margin": false,
       "note": "canTrade being true is a venue capability flag and is NOT an authorisation to send orders",
+      "permission_source": "/fapi/v1/accountConfig",
       "total_maintenance_margin": 0.0,
       "total_wallet_balance": 4996.30112853
     },
@@ -428,6 +450,7 @@
       "allowed_signed_paths": [
         "/fapi/v1/accountConfig",
         "/fapi/v1/commissionRate",
+        "/fapi/v2/account",
         "/fapi/v3/account",
         "/fapi/v3/positionRisk"
       ],

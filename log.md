@@ -747,3 +747,32 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   ganan tarde y pierden temprano, así que elegí la ventana favorable. Una aceptación
   declarada no vale si la **ventana** se eligió conociendo la respuesta. Sustituida por
   orígenes rodantes; ambas quedan en el registro.
+
+## 2026-08-03 — MISSION-07 sexta ronda: un entero, +22%, y live-eligible
+
+- **`LINEAGE-035 PASS 20/20 — candidato live-eligible vigente`.** L024 con `legs_per_side`
+  4→8 y el gross que permite, 0.30→0.50. **7.49% a riesgo honesto contra 6.13%, +22.1%**,
+  Sharpe 1.367 contra 1.222, y p95 DD **8.64% contra 8.89% — menos riesgo, no más**. Bate al
+  incumbente en **4/4 orígenes rodantes** sobre tres lecturas, dos libres de escala, y el
+  Sharpe walk-forward mejora en **ambas** mitades. Página:
+  [[Lineage 035 - Leg Concentration]].
+- **Mi predicción era al revés.** Declaré que **menos** legs ganarían (por L022 y L030-V2) y
+  lo medido es lo contrario, monótono: 5.39 / 6.13 / 6.32 / 6.65 / **7.49**. Una búsqueda que
+  halló lo opuesto a lo predicho no fue dirigida.
+- **Corrige una afirmación durable:** «el edge vive en las colas» es cierto sobre el
+  **esquema de ponderación**, no sobre el **conteo**. L022 ponía masa en nombres medios sin
+  información; L035 equi-pondera los extremos y sigue excluyendo el medio. **Cuatro nunca fue
+  especial.** Y 10 legs falla porque exige el universo completo (18.17 vivos de media), que es
+  L022 reapareciendo en el límite mecánico.
+- **Error de método corregido a mitad:** la primera pasada comparó a gross fijo, lo que
+  **elimina el mecanismo bajo prueba** (más Sharpe permite más gross). Es el error de L029 con
+  otro disfraz. Ambas pasadas quedan en el registro.
+- **Lineage-034 `NO_PASS`:** gates binarios absolutos con lookback ≤28d. Ninguno robusto y
+  todos peores que sin gate. **Cuarta** confirmación de que el estado de dispersión necesita
+  su representación percentil, y por tanto 281 días.
+- **La contradicción de Demo era mi bug**, no el venue: `accountConfig` da `canTrade: true`;
+  `/fapi/v3/account` omite el campo. Corregido. Y encontré que mi guard de mainnet usaba
+  **substring** — `fapi.binance.com` es substring de `demo-fapi.binance.com` — ahora es
+  comparación exacta de hostname en ambos sitios.
+- **Canary mínimo listo para el usuario:** un símbolo, una orden de ~$100, cap duro de $200,
+  `reduceOnly` al cierre, todo al ledger. `python tools/claude_canary_execute.py --i-authorize-demo-orders`

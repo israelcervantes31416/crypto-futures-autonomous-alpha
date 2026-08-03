@@ -232,9 +232,20 @@ class VenueFilterTests(unittest.TestCase):
 class PolicyRegistryTests(unittest.TestCase):
     """Live eligibility is enforced by warmup, and a NO_PASS competitor never operates."""
 
-    def test_only_the_live_eligible_candidate_operates_early(self) -> None:
-        self.assertEqual(policy.operating_candidate(60).name, "L024_HORIZON_RIDGE")
-        self.assertEqual(policy.operating_candidate(280).name, "L024_HORIZON_RIDGE")
+    def test_the_promoted_candidate_operates_once_its_warmup_is_met(self) -> None:
+        # L035 beats L024 by 22% at equal risk with the SAME warmup, so it must win the
+        # selection at every history length where L024 would have been chosen.
+        self.assertEqual(policy.operating_candidate(60).name, "L035_LEG_CONCENTRATION")
+        self.assertEqual(policy.operating_candidate(280).name, "L035_LEG_CONCENTRATION")
+
+    def test_promoted_candidate_carries_its_own_leg_count_and_gross(self) -> None:
+        c = policy.BY_NAME["L035_LEG_CONCENTRATION"]
+        self.assertEqual(c.legs_per_side, 8)
+        self.assertEqual(c.gross_fraction, 0.50)
+        self.assertEqual(c.warmup_days, policy.BASE_WARMUP_DAYS)
+        # The superseded candidate is retained as a forward reference, not deleted.
+        self.assertEqual(policy.BY_NAME["L024_HORIZON_RIDGE"].status, "SHADOW_WARMING")
+        self.assertEqual(policy.BY_NAME["L024_HORIZON_RIDGE"].legs_per_side, 4)
 
     def test_state_candidate_takes_over_once_its_warmup_is_satisfied(self) -> None:
         self.assertEqual(policy.operating_candidate(281).name, "L028_STATE_HOLD")
@@ -256,11 +267,16 @@ class PolicyRegistryTests(unittest.TestCase):
         for days in (60, 281, 5000):
             self.assertNotEqual(policy.operating_candidate(days).status, "COMPETITOR_NO_PASS")
 
-    def test_registry_uses_honest_operating_gross_not_the_nominal_one(self) -> None:
-        # 0.50 is the inherited nominal gross that carries a 30.6% chance of breaching
-        # the 10% drawdown budget. No candidate may be registered at it.
+    def test_registry_uses_measured_risk_honest_gross(self) -> None:
+        # Every registered gross must be a MEASURED risk-honest operating point, not the
+        # inherited nominal. L035's 0.50 is risk-honest at eight legs (p95 drawdown 8.64%)
+        # even though 0.50 at four legs was not -- the number is only meaningful with its
+        # leg count, which is why they travel together on the Candidate.
+        honest = {"L035_LEG_CONCENTRATION": 0.50, "L024_HORIZON_RIDGE": 0.30,
+                  "L026_DISPERSION_GATE": 0.35, "L028_STATE_HOLD": 0.40,
+                  "L029_S1_DISPERSION_CONDITIONAL": 0.30}
         for c in policy.REGISTRY:
-            self.assertLessEqual(c.gross_fraction, 0.40)
+            self.assertEqual(c.gross_fraction, honest[c.name])
 
     def test_state_dependent_candidates_declare_the_measured_warmup(self) -> None:
         for name in ("L026_DISPERSION_GATE", "L028_STATE_HOLD"):
