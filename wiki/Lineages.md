@@ -25,6 +25,7 @@ sources:
 | [[Lineage 021 - Volatility Managed Momentum]] | momentum cross-sectional + risk-off causal | DEVELOPMENT `PASS` reproducida; gate humano | SELECTION 2026H1 no adquirida |
 | [[Lineage 022 - Maximum Breadth Momentum]] | mismo momentum con `legs_per_side` eliminado | cerrada `NO_PASS` | breadth mejoró riesgo y capacidad pero no la dependencia de 2023 |
 | [[Lineage 023 - Multi Mechanism Book]] | mezcla equirriesgo de cuatro mecanismos | cerrada `NO_PASS` | error de especificación: 1/vol dio 50.7% del riesgo al único leg perdedor |
+| [[Lineage 024 - Horizon Ridge]] | mismo sistema con lookback 14 y hold 5 | DEVELOPMENT `PASS` 20/20; **candidato vigente** | +34.5% PnL, DD 7.08%, primera vez que mediana 154d y ex-mejor-año cruzan 5% |
 
 Los mecanismos compartidos viven en [[Funding Carry]]. Los gates y splits viven
 en [[Splits and Gates]]. La secuencia 015–021 y sus hashes está sintetizada en

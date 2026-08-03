@@ -249,3 +249,36 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   única fuente restante de datos limpios es el tiempo hacia adelante. No se inició
   ningún proceso persistente ni se pidió capital. Checkpoint:
   [[artifacts/results/m03_search_termination_analysis|análisis de terminación de la búsqueda]].
+
+## 2026-08-02 — retirada de la terminación; Lineage-024 supera a L021
+
+- **Se retiran dos conclusiones propias.** La primera, que toda búsqueda adicional
+  tenía valor esperado negativo: trataba 23 lineages correlacionadas como intentos
+  independientes. El White reality check con bootstrap estacionario mide **34.4
+  intentos independientes efectivos sobre 144 celdas**, así que la correlación
+  absorbe tres cuartas partes de una búsqueda y el K=23 aplicado a L021 estaba
+  igualmente inflado. La segunda, que el panel estaba agotado.
+- `execution_open` y `execution_quote_volume` llevan 16 barras de 15 minutos por
+  símbolo y día que 23 lineages usaron sólo para ejecutar. La reversión transversal
+  a 15 minutos tiene **IC t = −30.3** y no es rebote, pero su spread bruto es
+  **1.92 bp contra 16 bp** de coste taker. Estadísticamente aplastante,
+  económicamente muerta, y no cosechable sin bid/ask que este panel no tiene.
+- Eso motivó **mapear la economía por horizonte**, algo que nadie había dibujado:
+  malla causal de 144 celdas con la señal terminando un día antes del fill. Las
+  celdas de lookback corto colapsaron como debe hacer el rebote; el ridge no. Está
+  en **lookback 14–28 con holds 1–10** y domina la esquina 7/14 donde se sentaron
+  las 23 lineages.
+- **[[Lineage 024 - Horizon Ridge]] pasó 20/20 floors** cambiando dos enteros:
+  lookback 7→14, hold 14→5. Baseline $45,711 (9.79%) contra $33,996 (7.28%),
+  Sharpe 1.189 contra 1.153, DD 7.08% contra 8.37%, inversión −$56,864. Es el
+  **primer candidato cuya mediana de ventana 154d (5.07%) y ex-mejor-año (5.73%)
+  cruzan ambos el 5%**. La predicción se cumplió: rotación nominal 2.8× pero real
+  sólo 1.6×, porque una señal estable deja que el neteo cancele el resto.
+- Costes honestos: a $1m adverse es peor (4.84% contra 5.13%, DD 10.21%); 2023
+  sigue en 54.0%; y **el poder del gate no mejora** (13.6% contra 13.7%). Una
+  estrategia 34% mejor no vuelve informativo el gate 2026H1 — eso es evidencia
+  sobre el instrumento.
+- Estado `LINEAGE_024_DEVELOPMENT_PASS_STANDING_CANDIDATE`. TRAIN-selected, igual
+  que el overlay de L021; reality check p=0.187. El freeze `cb5fe635…` nombra a
+  L021 y **no** se redirige. Checkpoint:
+  [[artifacts/results/m03_lineage_024_horizon_ridge_checkpoint|Lineage-024 checkpoint]].

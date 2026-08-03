@@ -116,6 +116,52 @@ class IndependentReplayContractTests(unittest.TestCase):
             self.assertTrue((np.diff(w) > 0).all(), f"n={n} weights not monotone in rank")
             self.assertEqual(int(np.argmax(w)), n - 1, "top-ranked symbol must be the largest long")
 
+    def test_lineage_024_changes_only_two_integers(self) -> None:
+        """The ridge candidate must differ from Lineage-021 in lookback and hold only."""
+        c = json.loads(
+            (REPO / "artifacts" / "freezes" / "m03_lineage_024_horizon_ridge_development_contract.json")
+            .read_text(encoding="utf-8")
+        )
+        self.assertEqual(c["candidate"]["lookback_days"], 14)
+        self.assertEqual(c["candidate"]["hold_days"], 5)
+        parent = self.contract["candidate"]
+        for shared in ("gross_fraction_risk_on", "legs_per_side", "liquidity_sizing_fraction", "signal"):
+            self.assertEqual(c["candidate"][shared], parent[shared], shared)
+        self.assertEqual(c["costs"], self.contract["costs"])
+        self.assertEqual(c["floors"], self.contract["floors"])
+        for k in ("window_days", "threshold_annualized_volatility",
+                  "risk_off_gross_multiplier", "risk_on_gross_multiplier"):
+            self.assertEqual(c["risk_overlay"][k], self.contract["risk_overlay"][k], k)
+        self.assertEqual(c["data"]["cache_sha256"], rep.CACHE_SHA256)
+
+    def test_lineage_024_discloses_its_selection_status(self) -> None:
+        """A TRAIN-selected candidate must say so, with its search accounting attached."""
+        c = json.loads(
+            (REPO / "artifacts" / "freezes" / "m03_lineage_024_horizon_ridge_development_contract.json")
+            .read_text(encoding="utf-8")
+        )
+        prov = c["provenance"]
+        self.assertIn("TRAIN-SELECTED", prov["honest_status"])
+        sel = prov["selection_accounting"]
+        self.assertEqual(sel["grid_cells_searched"], 144)
+        self.assertLess(sel["effective_independent_tries"], sel["grid_cells_searched"])
+        self.assertGreater(sel["p_white_reality_check"], sel["p_single_configuration"])
+        self.assertEqual(
+            c["sealed"]["lineage_021_selection_freeze_untouched"],
+            "cb5fe635a970ffcc237a6b64637e1f607d4c947c95f88baee2c34b6ff0081899",
+        )
+
+    def test_engine_defaults_preserve_lineage_021(self) -> None:
+        """Parameterising the engine must not move the reproduced Lineage-021 path."""
+        import inspect
+
+        sig = inspect.signature(rep.run)
+        self.assertEqual(sig.parameters["lookback_days"].default, rep.LOOKBACK_DAYS)
+        self.assertEqual(sig.parameters["hold_days"].default, rep.HOLD_DAYS)
+        self.assertIs(sig.parameters["overlay"].default, True)
+        self.assertEqual(sig.parameters["weighting"].default, rep.WEIGHTING_TOP_K)
+        self.assertIsNone(sig.parameters["mechanisms"].default)
+
     def test_reproduction_reads_only_the_train_execution_cache(self) -> None:
         """The engine must have exactly one data ingress, and it must be the TRAIN cache."""
         path = REPO / "tools" / "claude_l021_independent_replay.py"

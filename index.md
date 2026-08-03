@@ -48,15 +48,18 @@ evidencia sugería y ambas quedaron `NO_PASS`: breadth diluye una apuesta de col
 y el carry añade un cupón de funding en vez de alpha de precio. La beta oculta
 fue refutada — L021 es genuinamente neutral al mercado.
 
-**La búsqueda está terminada.** L021 sobrevivió a 23 lineages, así que su
-p ajustada por selección es **0.137**, y cruzar el 5% exigiría **6.1 años** de
-datos limpios contra los **0.42** que quedan sin consumir. Cada lineage adicional
-sube K y endurece la barra de su propio superviviente: la búsqueda se autoderrota.
-Véase el
-[[artifacts/results/m03_search_termination_analysis|análisis de terminación]].
+La tesis de que la búsqueda estaba terminada quedó **retirada**: trataba pruebas
+correlacionadas como independientes. El White reality check mide 34.4 intentos
+efectivos sobre 144 celdas, y una sola pasada produjo un candidato mejor.
 
-Estado: `SEARCH_TERMINATED_AWAITING_FORWARD_EVIDENCE_AUTHORIZATION`. La única
-fuente restante de datos limpios es el tiempo hacia adelante. La SELECTION 2026H1
-sigue no adquirida bajo freeze `cb5fe635…` y se **desaconseja** gastarla.
+[[Lineage 024 - Horizon Ridge]] es el **candidato vigente**: cambia dos enteros
+frente a L021 —lookback 7→14, hold 14→5— y pasa 20/20 floors con **9.79% anual,
+Sharpe 1.189 y DD 7.08%** contra 7.28%, 1.153 y 8.37%. Es el primero cuya mediana
+de ventana 154d (5.07%) y ex-mejor-año (5.73%) cruzan ambos el 5%. Salió de mapear
+la economía por horizonte, algo que ninguna de las 23 lineages previas hizo.
+
+Estado: `LINEAGE_024_DEVELOPMENT_PASS_STANDING_CANDIDATE`. Sigue siendo
+TRAIN-selected, con reality check p=0.187. La SELECTION 2026H1 sigue no adquirida
+bajo freeze `cb5fe635…`, que nombra a L021 y **no** se redirige a L024.
 [[Selection 2025]] está consumida/prohibida y TEST, CONFIRMATION y toda superficie
 productiva siguen sellados.
