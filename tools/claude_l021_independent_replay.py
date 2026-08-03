@@ -386,7 +386,9 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         overlay_mode: str = OVERLAY_UNCONDITIONAL,
         overlay_dispersion_boundary: float = OVERLAY_DISPERSION_BOUNDARY,
         trace: bool = False,
-        overlay_fail_closed: bool = False) -> dict:
+        overlay_fail_closed: bool = False,
+        weight_matrix: np.ndarray | None = None,
+        gross_schedule: np.ndarray | None = None) -> dict:
     close = panel["close"]
     member = panel["membership"]
     exec_open = panel["execution_open"]
@@ -521,7 +523,34 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
                 & np.isfinite(px_prev)
             )
             idx = np.nonzero(eligible)[0]
-            if mechanisms is not None:
+            if weight_matrix is not None:
+                # Lineage-030. The book is an explicit target weight vector from a fitted
+                # conditional-expectancy model rather than a rank of a single statistic,
+                # so magnitude and confidence survive into position size instead of being
+                # discarded by top-k. The weights are already causal and indexed by trade
+                # day; the delay scenario shifts them exactly as it shifts momentum. Cost,
+                # funding, liquidity bound, slicing and participation cap are untouched.
+                src = t - sc.signal_delay_days
+                raw = weight_matrix[src] if src >= 0 else np.zeros(n_sym)
+                blend = np.where(eligible & np.isfinite(raw), raw, 0.0)
+                if sc.invert_signal:
+                    blend = -blend
+                total = float(np.abs(blend).sum())
+                if total > 0:
+                    blend = blend / total
+                    wanted = vintage_gross_budget * np.abs(blend)
+                    bound = np.where(np.isfinite(liq[t]), liq[t], 0.0)
+                    capped = np.minimum(wanted, bound)
+                    live = np.abs(blend) > 0
+                    liquidity_capped_symbols += int(np.count_nonzero(live & (capped < wanted - 1e-12)))
+                    gross_shortfall += float((wanted - capped)[live].sum())
+                    px0 = exec_open[t, :, 0]
+                    usable = live & np.isfinite(px0) & (px0 > 0)
+                    new_intended[usable] = np.sign(blend[usable]) * capped[usable] / px0[usable]
+                    campaigns += 1
+                    if first_active_day is None:
+                        first_active_day = t
+            elif mechanisms is not None:
                 alphas = mechanism_alphas or {m: 1.0 / len(mechanisms) for m in mechanisms}
                 blend = np.zeros(n_sym)
                 for m in mechanisms:
@@ -632,6 +661,18 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
             # No measurable risk-adjusted edge here; stand the book down entirely.
             multiplier = 0.0
             idio_gated_days += 1
+
+        if gross_schedule is not None:
+            # Lineage-030. The model states its own confidence, so exposure comes from a
+            # causal per-day multiplier it produced rather than from a hand-set binary
+            # switch. Lineage-025 failed at exactly this by preserving mean gross against
+            # the NOMINAL rather than the EFFECTIVE budget and so smuggling in leverage;
+            # the schedule is therefore normalised by its producer against the effective
+            # multiplier of the candidate it is compared with, and that is asserted there.
+            m = gross_schedule[t]
+            multiplier = float(m) if np.isfinite(m) else 0.0
+            if multiplier < RISK_ON_MULTIPLIER:
+                risk_off_days += 1
 
         if overlay and overlay_fail_closed and not np.isfinite(vol[t]):
             # Found by running this engine forward. During the overlay's own 28-day

@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "version": "1.0",
+  "identity": {
+    "lineage_id": "M03-LINEAGE-030-CONDITIONAL-EXPECTANCY-BOOK",
+    "mechanism": "FITTED_FORWARD_RETURN_EXPECTANCY_FROM_INTRADAY_FEATURES_SIZED_BY_MAGNITUDE_AND_CONFIDENCE",
+    "predeclared_before_any_measurement": true,
+    "committed_before_running": true
+  },
+  "why_this_is_not_another_configuration": {
+    "the_daily_panel_is_exhausted": "an eighteen-family screen over ninety causal configurations on the daily panel returned reality-check p=0.3237, the correlation between in-sample and out-of-sample rank was -0.016, and 45 of 90 had positive out-of-sample Sharpe with mean -0.040. The project's own recorded conclusion was that no further configuration work on that panel changes anything.",
+    "this_is_new_data_not_a_new_parameter": "the 15-minute panel for the same TRAIN dates carries 96 bars a day instead of one, and two fields the daily panel does not contain at all: `taker_buy_quote_volume` and `count`. Signed taker flow and average trade size are direct order-flow measures that have never been used as a predictor here. Realised variance against bipower variation separates diffusive volatility from jumps, which a daily close cannot see.",
+    "this_is_a_new_architecture_not_a_new_threshold": "every candidate from Lineage-018 to Lineage-029 ranks symbols by ONE statistic, takes the top and bottom four at equal notional, and pushes the exposure decision into a separately hand-set binary overlay or tercile table. A rank discards magnitude, carries no confidence, and cannot express a conditional distribution. This fits the forward return and sizes on the fit."
+  },
+  "data": {
+    "intraday_panel": "data/derived/intraday/train_15m_panel.npz",
+    "window": "2020-01-01..2024-12-31, exactly the TRAIN split, already spent",
+    "interval": "15m",
+    "acquisition": "public, read-only, unauthenticated, checksum verified",
+    "execution_and_costing_panel": "data/derived/b24/train_execution_4h.npz, sha256 22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350, unchanged",
+    "forbidden_windows_refused_in_code": [
+      {"from": "2025-01-01", "to": "2025-12-31", "why": "consumed as the Lineage-007 SELECTION, prohibited for retuning"},
+      {"from": "2026-01-01", "to": "2026-06-30", "why": "2026H1 SELECTION scope, sealed; human release declined 2026-08-02"}
+    ]
+  },
+  "model": {
+    "features": 24,
+    "families": ["trend", "volatility", "jumps", "order_flow", "volume_and_liquidity", "intraday_shape"],
+    "feature_normalisation": "cross-sectional z-score inside each day's eligible universe, winsorised at 3 sigma. Only a symbol's position relative to its peers that day enters the model, never a raw level -- which is what makes it immune to the level drift that defeated the absolute dispersion threshold.",
+    "target": "cross-sectionally demeaned forward 5-day return, standardised by that day's cross-sectional dispersion so high-volatility days cannot dominate the fit",
+    "estimator": "ridge, closed form, no intercept",
+    "penalty_selection": "time-ordered inner validation strictly inside the training window; the outer walk-forward never sees it",
+    "refit": "every 21 days on an expanding window, minimum 378 training days",
+    "leakage_rule": "the target at day t spans t..t+h-1, so a model used from day T learns only from days t <= T - h. Every training target is fully realised before the first prediction it informs.",
+    "causality_of_features": "row t is built from daily aggregates of days strictly before t. Bars 0 and 1 of day t are causally available at the 00:30 execution and are DELIBERATELY unused, so an indexing mistake in a fresh-information path cannot contaminate the core result."
+  },
+  "variants_declared_ex_ante": {
+    "count": 4,
+    "V0_BENCHMARK_MOM14_TOPK": "the incumbent signal, scored identically and routed identically. Isolates signal quality from everything downstream.",
+    "V1_RIDGE_TOPK": "model expectancy, top four and bottom four by mu at equal notional. Same structure as Lineage-024; only the signal changes.",
+    "V2_RIDGE_MAGNITUDE_FULL": "weights proportional to mu/sigma across the whole eligible cross-section, L1-normalised. Tests whether magnitude-aware sizing adds value. NOTE: Lineage-022 showed that spreading weight across the full cross-section diluted a tail bet and cost 12.6% of return, so this is expected to be the weakest variant and is included to measure that, not to win.",
+    "V3_RIDGE_MAGNITUDE_TAIL": "weights proportional to mu/sigma but only on the top four and bottom four by mu/sigma. Preserves the tails AND the magnitude.",
+    "V4_RIDGE_TAIL_CONFIDENCE_GROSS": "V3 plus a causal gross schedule from the model's own predicted cross-sectional spread. Replaces the binary overlay and the tercile hold table with the model's stated confidence."
+  },
+  "leverage_discipline": {
+    "lineage_025_failure_mode_explicitly_avoided": "Lineage-025 preserved mean gross against the NOMINAL 0.5 rather than the EFFECTIVE 0.539 of the candidate it was compared with, so its first run carried almost double the exposure and its headline gain was leverage, not skill.",
+    "rule": "the V4 gross schedule is normalised CAUSALLY -- by the trailing mean of its own raw score over prior days only -- and then scaled so its realised mean multiplier matches the effective mean multiplier of the control. The realised mean multiplier of every variant is reported alongside its return, and any variant whose mean exposure exceeds the control's by more than 2% is disqualified regardless of return.",
+    "no_leverage_to_rescue_a_weak_signal": "if the model's IC is not positive in both walk-forward windows, no sizing scheme may be promoted on the strength of its return."
+  },
+  "decision_rule_declared_before_measurement": {
+    "control": "Lineage-028 at its risk-honest gross 0.40: 9.24% annualised, Sharpe 1.534, bootstrap p95 drawdown 9.01%, $1m adverse 5.24% at 10.94% drawdown, within-window Sharpe 1.414 early and 1.728 late.",
+    "primary": "annualised return at the RISK-HONEST GROSS -- the largest gross on the ladder [0.25, 0.30, 0.35, 0.40, 0.50, 0.60] whose stationary-block-bootstrap p95 five-year maximum drawdown is <= 10%, block 20 days, 20000 resamples, seed fixed before running. Must exceed 9.24%.",
+    "confirmatory_A_signal": "the model's information coefficient must be positive in BOTH walk-forward windows 2020-2022 and 2023-2024. This is the signal-quality form of the transfer test and it is the reason a return improvement could be believed at all.",
+    "confirmatory_B_within_window_economics": "at a common gross, annualised return must exceed the control's within BOTH windows. Improvement in one window and degradation in the other is predeclared as FAILURE.",
+    "confirmatory_C_floors": "20/20 frozen floors must pass at the variant's own operating gross, with no floor relaxed, reworded or removed.",
+    "confirmatory_D_scale": "$1m adverse annualised return >= 5.24% and $1m adverse drawdown <= 10.94%, the control's values at its operating point.",
+    "sharpe_is_reported_not_gating": "Lineage-029 exposed that a Sharpe-improvement confirmatory is the wrong instrument when an intervention changes the UPSIDE of the return distribution, because Sharpe penalises upside volatility and a drawdown budget does not. The confirmatory here is therefore within-window RETURN at equal risk, and Sharpe is reported for every variant regardless. This change is declared BEFORE any Lineage-030 number exists and for a stated reason; it is not a rule chosen after seeing which rule a candidate passes.",
+    "flagged_promotion": "a variant that satisfies primary plus A, B, C and D but whose within-window Sharpe falls more than 15% below the control in either window is recorded as PROMOTE_WITH_FLAG, not as a clean pass, and the flag travels with it into PROJECT_STATE.",
+    "selection_accounting": "four variants plus one benchmark, one architecture, one feature set fixed before fitting, and no threshold, window or horizon searched. Feature weighting is done by regularised regression rather than by choosing, which is one procedure rather than twenty-four decisions. A stationary-bootstrap reality check against the control is run on whatever survives and reported whether or not it is favourable."
+  },
+  "declared_risks_before_running": {
+    "most_likely_failure_mode": "the effective sample is far smaller than the row count suggests. Forty symbols on one day are one highly correlated observation, so five years is roughly 1200 effective cross-sections, and 24 features on that is enough to overfit even with ridge. The inner-validated penalty is the defence and it may not be enough.",
+    "second_failure_mode": "order flow may be pure microstructure noise at a daily horizon. Signed taker volume is informative at seconds to minutes in published work; whether it survives aggregation to a day and a five-day holding period is exactly what is unknown.",
+    "third_failure_mode": "the model may rediscover momentum and nothing else, in which case V1 approximately equals V0 and the intraday panel bought nothing. That is a clean, reportable negative.",
+    "fourth_failure_mode": "magnitude-aware sizing concentrates into high-predicted-return names which are plausibly the high-volatility names, attacking drawdown and the $1m adverse floor, which confirmatory D is written to catch.",
+    "epistemic_standing_if_it_passes": "the procedure is validated walk-forward and never peeks, but the period 2020-2024 is TRAIN and already spent. A pass is the strongest DEVELOPMENT evidence this project can construct and is still not a clean out-of-sample result. The prospective runtime is the only instrument that supplies one."
+  },
+  "sealed": {
+    "all_2025_binance": "CONSUMED_PROHIBITED",
+    "binance_2026_selection": "SEALED_UNACQUIRED_HUMAN_DECLINED_RELEASE_2026_08_02",
+    "tradfi_perpetual_2026h1": "NOT_AUTHORISED_HUMAN_DECLINED_2026_08_02",
+    "test": "SEALED_UNOPENED",
+    "confirmation": "SEALED_UNOPENED",
+    "nothing_sealed_is_read_by_this_lineage": true,
+    "mainnet": "NOT_USED",
+    "real_capital": "NONE",
+    "credentials": "NOT_USED_BY_THIS_LINEAGE"
+  }
+}
