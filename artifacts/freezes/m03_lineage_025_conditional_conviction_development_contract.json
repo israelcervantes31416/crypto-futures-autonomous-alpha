@@ -1,0 +1,135 @@
+{
+  "candidate": {
+    "gross_fraction_base": 0.5,
+    "hold_days": 5,
+    "inherits_from": "M03-LINEAGE-024-HORIZON-RIDGE",
+    "legs_per_side": 4,
+    "liquidity_sizing_fraction": 0.0025,
+    "lookback_days": 14,
+    "signal": "CROSS_SECTIONAL_MOMENTUM",
+    "changed_from_lineage_024": "the binary 28d/60%/0.25 volatility overlay is REPLACED by a continuous three-input conviction score; nothing else moves"
+  },
+  "conviction_score": {
+    "combination": "unweighted mean of the three causal percentile ranks",
+    "conditioners": [
+      {
+        "id": "IDIO_SHARE",
+        "definition": "one minus the average pairwise correlation of eligible symbol daily returns over the prior 28 days",
+        "direction": "higher is more favourable",
+        "measured_monotonicity": 0.97,
+        "measured_q5_minus_q1_bp": {"in_sample_2020_22": 226.7, "out_sample_2023_24": 503.1},
+        "rationale": "cross-sectional momentum needs names moving for different reasons; when crypto trades as one asset, ranking is noise"
+      },
+      {
+        "id": "LIQUIDITY_STATE",
+        "definition": "median eligible dollar volume over the prior 7 days divided by the same over the prior 60",
+        "direction": "higher is more favourable",
+        "measured_monotonicity": 0.78,
+        "measured_q5_minus_q1_bp": {"in_sample_2020_22": 158.8, "out_sample_2023_24": 328.9},
+        "rationale": "elevated participation means the sort is being priced rather than drifting"
+      },
+      {
+        "id": "MKT_VOL",
+        "definition": "28-day annualised stdev of the cross-sectional median log return, ending at the prior close",
+        "direction": "LOWER is more favourable; enters inverted",
+        "measured_monotonicity": -0.74,
+        "measured_q5_minus_q1_bp": {"in_sample_2020_22": -116.9, "out_sample_2023_24": -275.1},
+        "rationale": "the same input the Lineage-021 overlay used, now continuous rather than a binary switch"
+      }
+    ],
+    "excluded_after_measurement": {
+      "DISPERSION": "monotone in-sample but sign does not transfer out-of-sample",
+      "FUNDING_DISPERSION": "no monotonicity",
+      "HORIZON_AGREE": "transfers but weaker and correlated with SPREAD_WIDTH",
+      "SPREAD_WIDTH": "monotone in-sample but sign does not transfer out-of-sample",
+      "TREND_PERSISTENCE": "monotonicity 0.31, too weak",
+      "VOL_CHANGE": "monotonicity 0.51, too weak",
+      "XS_SKEW": "sign does not transfer"
+    },
+    "percentile_window_days": 252,
+    "percentile_window_rationale": "one calendar year, causal and trailing; a canonical span, not tuned"
+  },
+  "costs": {
+    "adverse": {"fee_bps": 6.0, "half_spread_bps": 2.0, "impact_coefficient": 2.0, "slippage_bps": 3.0},
+    "baseline": {"fee_bps": 5.5, "half_spread_bps": 1.0, "impact_coefficient": 1.0, "slippage_bps": 1.5}
+  },
+  "created_before_lineage_025_replay": true,
+  "data": {
+    "cache_path": "data/derived/b24/train_execution_4h.npz",
+    "cache_sha256": "22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350",
+    "split": "TRAIN_ONLY"
+  },
+  "execution": {
+    "causal_volume_sizing": true,
+    "unchanged_from_lineage_024": true
+  },
+  "floors": {
+    "adverse_annualized_return_minimum": 0.03,
+    "baseline_annualized_return_minimum": 0.05,
+    "baseline_daily_profit_factor_minimum": 1.2,
+    "baseline_daily_sharpe_minimum": 0.8,
+    "both_chronological_halves_positive": true,
+    "decision_campaigns_minimum": 1500,
+    "delayed_adverse_both_halves_positive": true,
+    "half_volume_positive_without_capacity_breach": true,
+    "leave_best_symbol_positive": true,
+    "leave_best_year_positive": true,
+    "maximum_drawdown_fraction": 0.1,
+    "maximum_positive_symbol_share": 0.4,
+    "minimum_adverse_margin_buffer": 10.0,
+    "one_million_adverse_annualized_return_minimum": 0.03,
+    "one_million_baseline_annualized_return_minimum": 0.05,
+    "one_million_zero_capacity_breaches": true,
+    "positive_quarters_minimum": 12,
+    "positive_years_minimum": 4,
+    "signal_inversion_gross_negative": true,
+    "zero_funding_retention_minimum": 0.7
+  },
+  "identity": {
+    "lineage_id": "M03-LINEAGE-025-CONDITIONAL-CONVICTION-SIZING",
+    "mechanism": "SAME_MOMENTUM_SIZED_BY_A_CONTINUOUS_CAUSAL_CONVICTION_SCORE"
+  },
+  "promotion_rule": {
+    "all_twenty_floors_must_pass": true,
+    "partial_improvement_is_failure": true,
+    "stage_one_must_beat_lineage_024_on": ["daily_sharpe", "annualized_return"],
+    "stage_two_risk_honest_return_must_exceed": 0.0613,
+    "walk_forward_sign_must_transfer": true,
+    "lineage_024_reference": {
+      "annualized_return": 0.0979,
+      "daily_sharpe": 1.189,
+      "max_drawdown_fraction": 0.0708,
+      "risk_honest_annualized_at_p95_drawdown": 0.0613,
+      "risk_honest_gross": 0.30
+    }
+  },
+  "provenance": {
+    "conditioners_declared_after_measurement": true,
+    "discovery": "a ten-conditioner quintile map of the realised 5-day tail spread, with walk-forward sign transfer required",
+    "honest_status": "the three conditioners were SELECTED on measured monotonicity and out-of-sample sign transfer, so this is TRAIN-informed exactly like the Lineage-021 overlay and the Lineage-024 horizon. It is not a clean out-of-sample result and is not presented as one.",
+    "measured_conditional_variation": {
+      "e_x2_over_e_x_bp": 6378.4,
+      "note": "the ceiling of perfect foresight sizing, unattainable; it only establishes that the variation is large enough to be worth sizing on",
+      "target_mean_bp": 101.0,
+      "target_stdev_bp": 796.3
+    },
+    "seal_untouched": "cb5fe635a970ffcc237a6b64637e1f607d4c947c95f88baee2c34b6ff0081899"
+  },
+  "schema_version": "1.0",
+  "sealed": {
+    "all_2025_binance": "CONSUMED_PROHIBITED",
+    "binance_2026_selection": "SEALED_UNACQUIRED_HUMAN_DECLINED_RELEASE_2026_08_02",
+    "confirmation": "SEALED_UNOPENED",
+    "test": "SEALED_UNOPENED",
+    "tradfi_perpetual_2026h1": "NOT_AUTHORISED_HUMAN_DECLINED_2026_08_02"
+  },
+  "sizing_rule": {
+    "average_gross_preserved_by_construction": true,
+    "conviction_multiplier": "2 * score, where score is the mean trailing percentile rank in [0,1]",
+    "range": [0.0, 2.0],
+    "stage_one_test": "average gross held equal to Lineage-024 so any gain is pure REDISTRIBUTION of risk, not additional leverage",
+    "stage_two_test": "only if stage one passes, raise average gross to the largest value whose bootstrapped p95 max drawdown stays inside the 10% budget",
+    "why_parameter_free": "a linear map with a factor of two makes the expected multiplier one by construction, so no scaling constant is fitted"
+  },
+  "version": "1.0"
+}
