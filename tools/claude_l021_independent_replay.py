@@ -172,6 +172,13 @@ def causal_slice_volume(panel: dict, window: int = SIZING_WINDOWS) -> np.ndarray
     return out
 
 
+# Lineage-029 overlay modes. UNCONDITIONAL is the frozen Lineage-021..028 rule and
+# stays the default so every prior result reproduces byte for byte.
+OVERLAY_UNCONDITIONAL = "UNCONDITIONAL"
+OVERLAY_SKIP_TOP_DISPERSION = "SKIP_TOP_DISPERSION"
+OVERLAY_ONLY_TOP_DISPERSION = "ONLY_TOP_DISPERSION"
+OVERLAY_DISPERSION_BOUNDARY = 2.0 / 3.0
+
 CONVICTION_PERCENTILE_WINDOW = 252
 # Bottom quintile of idiosyncratic share carries a measured mean/stdev of 0.002 --
 # no risk-adjusted edge at all. The gate stands the book down there rather than
@@ -179,11 +186,12 @@ CONVICTION_PERCENTILE_WINDOW = 252
 IDIO_GATE_PERCENTILE = 0.20
 
 
-def idio_share_rank(panel: dict, window: int = CONVICTION_PERCENTILE_WINDOW) -> np.ndarray:
-    """Trailing percentile rank of one minus the average pairwise return correlation.
+def idio_dispersion_raw(panel: dict) -> np.ndarray:
+    """One minus the average pairwise return correlation over the prior 28 days.
 
-    Causal by construction: the correlation window ends at the prior close and the
-    percentile is taken against the prior `window` days only.
+    The level, before any percentile transform. It needs 29 days of history and
+    nothing else, which is what makes an absolute-threshold state rule live-eligible
+    where a trailing-252-day percentile is not.
     """
     close = panel["close"]
     member = panel["membership"]
@@ -204,7 +212,17 @@ def idio_share_rank(panel: dict, window: int = CONVICTION_PERCENTILE_WINDOW) -> 
             continue
         cm = np.corrcoef(block[:, good].T)
         raw[t] = 1.0 - np.nanmean(cm[np.triu_indices_from(cm, k=1)])
+    return raw
 
+
+def idio_share_rank(panel: dict, window: int = CONVICTION_PERCENTILE_WINDOW) -> np.ndarray:
+    """Trailing percentile rank of one minus the average pairwise return correlation.
+
+    Causal by construction: the correlation window ends at the prior close and the
+    percentile is taken against the prior `window` days only.
+    """
+    raw = idio_dispersion_raw(panel)
+    n_days = raw.shape[0]
     rank = np.full(n_days, np.nan)
     for t in range(window, n_days):
         hist = raw[t - window:t]
@@ -364,7 +382,9 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         idio_gate: float | None = None,
         idio_rank_cache: np.ndarray | None = None,
         state_hold: dict | None = None,
-        hold_schedule: np.ndarray | None = None) -> dict:
+        hold_schedule: np.ndarray | None = None,
+        overlay_mode: str = OVERLAY_UNCONDITIONAL,
+        overlay_dispersion_boundary: float = OVERLAY_DISPERSION_BOUNDARY) -> dict:
     close = panel["close"]
     member = panel["membership"]
     exec_open = panel["execution_open"]
@@ -579,8 +599,27 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
                 conviction_days += 1
                 conviction_sum += multiplier
         elif overlay and np.isfinite(vol[t]) and vol[t] > RISK_THRESHOLD_ANNUAL_VOL:
-            multiplier = RISK_OFF_MULTIPLIER
-            risk_off_days += 1
+            # Lineage-029. High market volatility is only treated as a reason to
+            # stand down when cross-sectional dispersion is absent. The state-space
+            # map found exactly one consistently negative joint cell -- low
+            # dispersion with high volatility -- while the top dispersion tercile
+            # carries the largest per-day tail spread measured in the sample. The
+            # 2/3 boundary is the one Lineage-028 already uses; nothing is re-tuned.
+            apply_risk_off = True
+            if overlay_mode != OVERLAY_UNCONDITIONAL:
+                if idio_rank is None:
+                    raise ValueError("conditional overlay needs the dispersion state")
+                r_t = idio_rank[t]
+                top = bool(np.isfinite(r_t) and r_t >= overlay_dispersion_boundary)
+                if overlay_mode == OVERLAY_SKIP_TOP_DISPERSION:
+                    apply_risk_off = not top
+                elif overlay_mode == OVERLAY_ONLY_TOP_DISPERSION:
+                    apply_risk_off = top
+                else:
+                    raise ValueError(overlay_mode)
+            if apply_risk_off:
+                multiplier = RISK_OFF_MULTIPLIER
+                risk_off_days += 1
 
         if idio_gate is not None and np.isfinite(idio_rank[t]) and idio_rank[t] < idio_gate:
             # No measurable risk-adjusted edge here; stand the book down entirely.
