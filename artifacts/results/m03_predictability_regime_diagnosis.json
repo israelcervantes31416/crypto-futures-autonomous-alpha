@@ -1,0 +1,270 @@
+{
+  "T1_fixed_signals": {
+    "count_retained": 4,
+    "count_total": 6,
+    "cross_sectional_control_from_lineage_030": {
+      "fitted_model": {
+        "early": 0.04272847893374876,
+        "late": 0.015626820323617046
+      },
+      "fixed_momentum_14": {
+        "early": 0.009331112138257226,
+        "late": 0.02613657214153396
+      },
+      "reading": "the fixed signal IMPROVED late while the fitted model degraded, which is evidence against a market-wide loss of predictability and for something specific to the fitted models."
+    },
+    "per_signal": {
+      "BREADTH_MA21": {
+        "full": -0.01586429727855877,
+        "in_2020_22": -0.03436003562441939,
+        "out_2023_24": 0.006955468141908903
+      },
+      "CROWDING_FUNDING_21": {
+        "full": 0.015224232941531642,
+        "in_2020_22": 0.037305704597500364,
+        "out_2023_24": -0.05781830996566719
+      },
+      "MOM_14_equivalent_RET_21": {
+        "full": 0.044787173697424354,
+        "in_2020_22": 0.0712368459675165,
+        "out_2023_24": -0.042447393991519256
+      },
+      "REVERSAL_RET_1": {
+        "full": 0.023490963470772723,
+        "in_2020_22": 0.01792219113336986,
+        "out_2023_24": 0.03139982797910279
+      },
+      "TREND_DIST_MA_63": {
+        "full": 0.10213857583824903,
+        "in_2020_22": 0.13767465951561889,
+        "out_2023_24": -0.021493470168245415
+      },
+      "VOL_EXPAND": {
+        "full": 0.03310584923584772,
+        "in_2020_22": -0.050155716604896546,
+        "out_2023_24": 0.17933611503260308
+      }
+    },
+    "signals_retaining_at_least_half_their_early_ic": [
+      "MOM_14_equivalent_RET_21",
+      "REVERSAL_RET_1",
+      "CROWDING_FUNDING_21",
+      "VOL_EXPAND"
+    ]
+  },
+  "T2_concentration_and_uncertainty": {
+    "concentration": {
+      "early_ic_dropping_top_10pct_days": 0.009503012509482616,
+      "early_ic_dropping_top_1pct_days": 0.06666520019087044,
+      "early_ic_dropping_top_5pct_days": 0.03715336780011166
+    },
+    "confidence_intervals_overlap": true,
+    "early_ic_ci": {
+      "ci_hi": 0.22089412708976472,
+      "ci_lo": -0.01163705810109961,
+      "median": 0.11054156170781679
+    },
+    "late_ic_ci": {
+      "ci_hi": 0.1370846600441802,
+      "ci_lo": -0.13434150538328007,
+      "median": -0.0019498967336552158
+    },
+    "reading": "if the intervals overlap there is no degradation to explain, only a small-sample illusion. If dropping 1-5% of days destroys the early IC, the early window was a handful of events."
+  },
+  "T3_volatility_scaling": {
+    "in_2020_22": {
+      "btc_annualised_return": 0.5628708004951477,
+      "btc_annualised_vol": 0.7430842805942487,
+      "mean_abs_daily_move": 0.026246003806591034
+    },
+    "late_over_early_vol_ratio": 0.6575865569715628,
+    "out_2023_24": {
+      "btc_annualised_return": 0.9846933484077454,
+      "btc_annualised_vol": 0.48864223361566267,
+      "mean_abs_daily_move": 0.01780320703983307
+    },
+    "reading": "IC is scale free but money is not. A constant IC in a regime with this vol ratio would earn proportionally less, so part of any economic degradation is arithmetic rather than predictive."
+  },
+  "T4_data_integrity": {
+    "in_2020_22": {
+      "bar_coverage_fraction": 0.8432878554592458,
+      "btc_feature_availability": 1.0,
+      "mean_bars_per_symbol_day": 95.9681737061273,
+      "mean_live_symbols_per_day": 16.951642335766422
+    },
+    "out_2023_24": {
+      "bar_coverage_fraction": 0.9675547908116735,
+      "btc_feature_availability": 1.0,
+      "mean_bars_per_symbol_day": 95.99763183938923,
+      "mean_live_symbols_per_day": 20.0
+    },
+    "reading": "if coverage, bars per day, live symbols and churn are stable across the two windows, data deterioration is not the explanation.",
+    "universe_churn_per_day": {
+      "in_2020_22": 0.14977168949771688,
+      "out_2023_24": 0.09849521203830369
+    }
+  },
+  "T5_half_year_buckets": {
+    "buckets": {
+      "2020-01": {
+        "btc_vol": 0.931447025382473,
+        "fixed_trend_ic": null,
+        "model_ic": null,
+        "n": 182
+      },
+      "2020-07": {
+        "btc_vol": 0.5500349206061717,
+        "fixed_trend_ic": 0.22586417272441464,
+        "model_ic": null,
+        "n": 184
+      },
+      "2021-01": {
+        "btc_vol": 0.9468744738102625,
+        "fixed_trend_ic": 0.1543182290931756,
+        "model_ic": null,
+        "n": 181
+      },
+      "2021-07": {
+        "btc_vol": 0.6561034164742476,
+        "fixed_trend_ic": -0.014926277782750874,
+        "model_ic": 0.08894810490142531,
+        "n": 184
+      },
+      "2022-01": {
+        "btc_vol": 0.7101123724368086,
+        "fixed_trend_ic": -0.05447363160888576,
+        "model_ic": 0.21017746404311408,
+        "n": 181
+      },
+      "2022-07": {
+        "btc_vol": 0.5600969005378834,
+        "fixed_trend_ic": -0.4746487142050572,
+        "model_ic": 0.09140632772311384,
+        "n": 184
+      },
+      "2023-01": {
+        "btc_vol": 0.49561463009521634,
+        "fixed_trend_ic": -0.19424365246046738,
+        "model_ic": 0.07917279592508439,
+        "n": 181
+      },
+      "2023-07": {
+        "btc_vol": 0.3823697613769853,
+        "fixed_trend_ic": 0.12531412646796028,
+        "model_ic": 0.12852230324880637,
+        "n": 184
+      },
+      "2024-01": {
+        "btc_vol": 0.548591529698881,
+        "fixed_trend_ic": 0.017250180602908168,
+        "model_ic": -0.08757119342211903,
+        "n": 182
+      },
+      "2024-07": {
+        "btc_vol": 0.5161652316343218,
+        "fixed_trend_ic": -0.019867552837696596,
+        "model_ic": -0.11674295224540297,
+        "n": 184
+      }
+    },
+    "reading": "two windows cannot distinguish a step change from a trend from one bad bucket. Eight can."
+  },
+  "T6_coefficient_transplant": {
+    "coefficient_cosine_similarity": 0.862920722248459,
+    "coefficient_sign_agreement": 0.8305084745762712,
+    "early_coefficients_on_early_data": 0.43550397564420007,
+    "early_coefficients_on_late_data": 0.02669196358813644,
+    "late_coefficients_on_late_data": 0.16028367316701672,
+    "n_early_refits": 29,
+    "n_late_refits": 34,
+    "reading": "if EARLY coefficients applied to LATE data do about as badly as LATE coefficients applied to LATE data, the relationship itself changed and the explanation is REGIME. If early coefficients do well on late data, the refit drifted and the explanation is ESTIMATION, not the world. High cosine similarity with poor late performance points at regime; low similarity points at estimation instability."
+  },
+  "focus_horizon_days": 5,
+  "question": "is the 2021-2022 to 2023-2024 predictability collapse regime, data, specification or concentration",
+  "tests_declared_before_running": [
+    "T1 fixed signals",
+    "T2 concentration and CI",
+    "T3 volatility scaling",
+    "T4 data integrity",
+    "T5 half-year buckets",
+    "T6 coefficient transplant (discriminating)"
+  ],
+  "verdict": {
+    "RETRACTION_of_my_own_prior_claim": {
+      "consequence": "the threat I raised against Lineage-028 is WITHDRAWN. There is no evidence of a regime break in predictability. L028's own walk-forward Sharpe of 1.419 early and 1.720 late remains what it was, and it is not undermined by this.",
+      "durable_rule_added": "any future comparison of two sub-window ICs must bootstrap the DIFFERENCE. Reporting one significant half and one insignificant half is not evidence of change and this project has now made that mistake once.",
+      "the_methodological_error_I_made": "I compared whether each half was individually significant instead of testing whether their DIFFERENCE was significant. Those are different questions and only the second one supports a claim of degradation. A block bootstrap on the difference is the correct instrument and it says there is nothing there.",
+      "what_I_claimed_last_round": "that predictive power collapses between 2021-2022 and 2023-2024, that this was observed twice with independent architectures, and that therefore EVERY candidate validated on 2020-2024 should be treated as suspect including Lineage-028.",
+      "what_is_actually_true": "for the BTC model there was no measurable degradation: both windows are statistically indistinguishable from zero and from each other. For the cross-sectional model the early IC was marginal (t=2.27) and the late was not (t=0.80), which is exactly what one underlying modest IC looks like when split in half."
+    },
+    "answer": "CONCENTRATION plus SPECIFICATION. Not REGIME, and definitively not DATA.",
+    "concentration": {
+      "early_ic_after_dropping_top_10pct_of_days": 0.0095,
+      "early_ic_after_dropping_top_1pct_of_days": 0.0667,
+      "early_ic_after_dropping_top_5pct_of_days": 0.0372,
+      "reading": "removing ten percent of days destroys ninety-one percent of the early IC. The early window was a handful of days, not a regime."
+    },
+    "data_deterioration_refuted": {
+      "bar_coverage": "0.843 -> 0.968",
+      "live_symbols_per_day": "16.95 -> 20.00",
+      "reading": "the data got BETTER in the late window, not worse."
+    },
+    "no_step_change_in_the_half_year_path": {
+      "fixed_trend_ic_by_bucket": {
+        "2020-01": null,
+        "2020-07": 0.22586417272441464,
+        "2021-01": 0.1543182290931756,
+        "2021-07": -0.014926277782750874,
+        "2022-01": -0.05447363160888576,
+        "2022-07": -0.4746487142050572,
+        "2023-01": -0.19424365246046738,
+        "2023-07": 0.12531412646796028,
+        "2024-01": 0.017250180602908168,
+        "2024-07": -0.019867552837696596
+      },
+      "model_ic_by_bucket": {
+        "2020-01": null,
+        "2020-07": null,
+        "2021-01": null,
+        "2021-07": 0.08894810490142531,
+        "2022-01": 0.21017746404311408,
+        "2022-07": 0.09140632772311384,
+        "2023-01": 0.07917279592508439,
+        "2023-07": 0.12852230324880637,
+        "2024-01": -0.08757119342211903,
+        "2024-07": -0.11674295224540297
+      },
+      "reading": "2023 was FINE (+0.079 and +0.128); only 2024 is negative. And a single fixed trend signal swings from +0.226 to -0.475 across half-years, which is the clearest demonstration available that half-year ICs on one instrument are mostly noise."
+    },
+    "overfitting_signature_not_regime_break": {
+      "coefficient_cosine_similarity": 0.8629,
+      "early_coefficients_on_early_data_in_sample": 0.4355,
+      "early_coefficients_on_late_data_out_of_sample": 0.0267,
+      "late_coefficients_on_late_data_in_sample": 0.1603,
+      "reading": "in-sample IC is five to sixteen times the out-of-sample IC while the coefficient vectors stay 0.86 cosine-similar. The coefficients did not change; the fit was never real. That is overfitting, which is a specification fault, not the world changing."
+    },
+    "the_decisive_number": {
+      "early_ci_includes_zero": true,
+      "early_ic_95_ci": {
+        "ci_hi": 0.22089412708976472,
+        "ci_lo": -0.01163705810109961,
+        "median": 0.11054156170781679
+      },
+      "intervals_overlap": true,
+      "late_ic_95_ci": {
+        "ci_hi": 0.1370846600441802,
+        "ci_lo": -0.13434150538328007,
+        "median": -0.0019498967336552158
+      },
+      "reading": "the early window IC of +0.110 has a 95% block-bootstrap interval of [-0.012, +0.221]. It is not distinguishable from zero, and it is not distinguishable from the late window. There was never a measured degradation."
+    },
+    "volatility_is_a_real_but_secondary_effect": {
+      "btc_vol_early": 0.743,
+      "btc_vol_late": 0.489,
+      "ratio": 0.658,
+      "reading": "a constant IC would have earned about a third less late purely from lower volatility. Real, but it is not the explanation for an IC that was never significant in the first place."
+    },
+    "what_this_means_for_the_next_step": "the BTC feature set has essentially no out-of-sample linear predictive power for the conditional MEAN at horizon 5. That is a reason to test whether the economic value lives somewhere the conditional mean cannot see -- barrier events, tails, duration and abstention -- and not a reason to conclude BTC is unpredictable."
+  },
+  "walk_forward_split": "2023-01-01"
+}
