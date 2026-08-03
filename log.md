@@ -602,3 +602,39 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   la variación lenta que lleva la señal. **L028 no es live-eligible hasta ~2027-04.**
   Fragilidad nueva registrada: su Sharpe recorre 0.980–1.532 sobre seis valores
   razonables de un entero que nadie eligió deliberadamente.
+
+## 2026-08-03 — MISSION-07 segunda ronda: el panel intradía
+
+- **`6.27M barras adquiridas`.** 1827 días × 40 símbolos × 96 barras de 15 minutos para
+  las fechas exactas de TRAIN, públicas y verificadas por checksum. Traen **order flow
+  firmado** (`taker_buy_quote_volume`) y **separación de saltos** (varianza realizada
+  contra variación bipotencia), ninguno de los cuales un cierre diario puede expresar.
+  Ventanas prohibidas refusadas en código. Página:
+  [[Intraday Panel and Expectancy]].
+- **Lineage-030 `NO_PASS` en 5/5: el modelo gana como señal y pierde como libro.** IC
+  **+0.0291 (t=2.14)** contra +0.0178 del momentum, con acuerdo de signo **1.00** en los
+  69 refits — no es ruido. A través del motor: 1.79% a 6.80% contra 9.64% del control.
+  **El hallazgo que lo explica: maximizar el IC transversal es el objetivo equivocado
+  para un libro de colas.** El ridge minimiza error sobre 20 nombres; el libro opera 8.
+- **La regla de universo vale 2.41 pp/año y nadie la había preciado.** El panel congelado
+  es el **top 20 por liquidez, refrescado mensualmente**. La regla permisiva admite 35.3
+  nombres/día con mediana de volumen $40m contra $249m, y cuesta 2.41 pp de retorno y
+  0.61 de Sharpe. Y explica L030: su segundo coeficiente mayor era `TURNOVER_LOG` en
+  **−0.068**, es decir **cargaba una prima de iliquidez que no puede cosechar**.
+- **Lineage-031 `NO_PASS`, dos hallazgos durables.** La construcción reconcilia con la
+  caché congelada a **2×10⁻⁸**. **00:30 UTC es la mejor de cinco ventanas** (8.55% contra
+  7.31% a las 16:30) y el alpha decae **−0.0703 pp/hora, R² 0.894** — extrapolado a 24h
+  son 1.69 pp contra los 1.03 pp medidos del lag de 2 días del archivo: **mismo mecanismo,
+  dos mediciones independientes**. Trece lineages heredaron esa ventana sin examinarla y
+  heredaron la mejor.
+- **`FRECUENCIA REFUTADA`**, que era la petición central del mandato. Correlación del PnL
+  diario entre horarios **0.968–0.995, cero de diez pares bajo 0.6**: dos entradas son la
+  misma apuesta dos veces. Doblar el rebalanceo doblaría la rotación sin comprar
+  diversificación. Mayor frecuencia exige una señal genuinamente más rápida, y la única de
+  este panel sigue a factor 4 de su coste.
+- **Dos defectos del runtime y una retractación.** El settlement usaba la regla de universo
+  permisiva mientras el intent aplicaba el top-20, y el intent tenía el mismo fallo-abierto
+  del overlay que ya había corregido en el settlement. Corregidos ambos. **Los −$180.17 de
+  dos días quedan retractados**: se produjeron con el universo equivocado. El warmup real
+  de L024 sube de 29 a **49 días**, así que con 31 días post-sello ningún candidato es
+  elegible y el runtime lo dice en vez de operar. Primer día liquidable ~2026-08-21.

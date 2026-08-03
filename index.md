@@ -25,6 +25,7 @@ o artefacto autoritativo → código estrictamente necesario.
 ## Investigación
 
 - [[Prospective Runtime]] — el bot shadow persistente, sus invariantes y lo que ya midió.
+- [[Intraday Panel and Expectancy]] — el panel de 15m (6.27M barras), el modelo de expectativa y lo que refutó.
 - [[Lineages]] — mapa de hipótesis, resultados y cierres.
 - [[Mechanisms]] — mecanismos económicos identificados.
 - [[Datasets]] y [[Sources]] — procedencia y contratos de datos.
@@ -42,6 +43,8 @@ $100k; la fee real es 4.0 bp contra 5.5 cobrados, así que la economía está su
 1.03 pp/año. Decisión objetiva de micro-canario: **`NO_GO`, y el bloqueo es tamaño** —
 la cuenta Demo tiene $4,996 y a ese tamaño el venue rechaza la orden hija en 37 de 37
 símbolos.
+
+**El panel diario está agotado y ahora hay uno intradía.** [[Intraday Panel and Expectancy]] adquirió **6.27M barras de 15 minutos** con order flow y separación de saltos. Un modelo ajustado walk-forward **gana como señal** (IC +0.0291 contra +0.0178) y **pierde como libro** — maximizar IC transversal es el objetivo equivocado para un libro de colas. Y dos hallazgos durables: **00:30 UTC es la mejor de cinco ventanas** con decaimiento de −0.0703 pp/hora, y **la frecuencia queda refutada** (correlación de PnL entre ventanas 0.968–0.995). La regla de universo —top 20 por liquidez— vale **2.41 pp/año** y nadie la había preciado.
 
 [[Lineage 029 - Dispersion Conditional Overlay]] cerró `NO_PASS` pero resolvió la
 palanca que PROJECT_STATE arrastraba desde tres lineages: **el overlay es load-bearing**,

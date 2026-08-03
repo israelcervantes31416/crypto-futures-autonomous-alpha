@@ -233,18 +233,27 @@ class PolicyRegistryTests(unittest.TestCase):
     """Live eligibility is enforced by warmup, and a NO_PASS competitor never operates."""
 
     def test_only_the_live_eligible_candidate_operates_early(self) -> None:
-        self.assertEqual(policy.operating_candidate(31).name, "L024_HORIZON_RIDGE")
+        self.assertEqual(policy.operating_candidate(60).name, "L024_HORIZON_RIDGE")
         self.assertEqual(policy.operating_candidate(280).name, "L024_HORIZON_RIDGE")
 
     def test_state_candidate_takes_over_once_its_warmup_is_satisfied(self) -> None:
         self.assertEqual(policy.operating_candidate(281).name, "L028_STATE_HOLD")
 
     def test_no_candidate_before_the_base_warmup(self) -> None:
-        with self.assertRaises(RuntimeError):
-            policy.operating_candidate(10)
+        for days in (10, 31, policy.BASE_WARMUP_DAYS - 1):
+            with self.assertRaises(RuntimeError):
+                policy.operating_candidate(days)
+
+    def test_base_warmup_accounts_for_the_universe_rule_cascade(self) -> None:
+        # The overlay needs 28 consecutive market returns, and those are medians over a
+        # universe that cannot exist until 20 days of liquidity history do. Regressing
+        # this to 29 would let the runtime commit books with the risk control inert.
+        self.assertEqual(policy.BASE_WARMUP_DAYS, 49)
+        self.assertGreater(policy.BASE_WARMUP_DAYS,
+                           marketdata.POINT_IN_TIME_MIN_HISTORY + rep.RISK_WINDOW_DAYS)
 
     def test_a_no_pass_competitor_is_never_selected_to_operate(self) -> None:
-        for days in (31, 281, 5000):
+        for days in (60, 281, 5000):
             self.assertNotEqual(policy.operating_candidate(days).status, "COMPETITOR_NO_PASS")
 
     def test_registry_uses_honest_operating_gross_not_the_nominal_one(self) -> None:
@@ -367,3 +376,52 @@ class Lineage029ContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PointInTimeUniverseTests(unittest.TestCase):
+    """The runtime's universe must be the candidate's universe, not everything that printed.
+
+    Found by cross-validating the newly acquired intraday panel against the frozen
+    execution cache: the frozen panel admits exactly twenty names a day, and the
+    permissive rule this runtime previously used for settlement admits 35.3 whose median
+    dollar volume is six times lower. That single difference is worth 2.41 points of
+    annualised return and 0.61 of Sharpe, so it is not a cosmetic mismatch.
+    """
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.frozen = rep.load_panel()
+
+    def test_rule_reproduces_the_frozen_universe(self) -> None:
+        rebuilt = marketdata.point_in_time_membership(
+            self.frozen["quote_volume"], self.frozen["day_ms"])
+        member = self.frozen["membership"]
+        agreement = float((rebuilt == member).mean())
+        jaccard = float((rebuilt & member).sum() / max((rebuilt | member).sum(), 1))
+        self.assertGreater(agreement, 0.90)
+        self.assertGreater(jaccard, 0.85)
+
+    def test_universe_is_capped_at_twenty_names(self) -> None:
+        rebuilt = marketdata.point_in_time_membership(
+            self.frozen["quote_volume"], self.frozen["day_ms"])
+        self.assertLessEqual(int(rebuilt.sum(axis=1).max()), marketdata.POINT_IN_TIME_SIZE)
+
+    def test_selection_is_causal(self) -> None:
+        """A month's universe may not depend on that month's own volume."""
+        qv = self.frozen["quote_volume"].copy()
+        day_ms = self.frozen["day_ms"]
+        base = marketdata.point_in_time_membership(qv, day_ms)
+        months = day_ms.astype("datetime64[ms]").astype("datetime64[M]")
+        target = np.unique(months)[30]
+        rows = np.nonzero(months == target)[0]
+        # Detonate the volume inside the target month only. A causal rule cannot notice.
+        qv[rows] = qv[rows] * 1e6
+        after = marketdata.point_in_time_membership(qv, day_ms)
+        self.assertTrue((base[rows] == after[rows]).all())
+
+    def test_universe_narrows_the_permissive_rule(self) -> None:
+        qv = self.frozen["quote_volume"]
+        printed = np.isfinite(qv) & (qv > 0)
+        rebuilt = marketdata.point_in_time_membership(qv, self.frozen["day_ms"]) & printed
+        self.assertLess(rebuilt.sum(), printed.sum())
+        self.assertLess(float(rebuilt.sum(axis=1).mean()), float(printed.sum(axis=1).mean()))

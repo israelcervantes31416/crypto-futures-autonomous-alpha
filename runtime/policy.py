@@ -42,7 +42,14 @@ PANEL_UNIVERSE = [
 
 POINT_IN_TIME_UNIVERSE_SIZE = 20
 STATE_WARMUP_DAYS = 281   # 252-day percentile of a 28-day correlation, plus a day of lag
-BASE_WARMUP_DAYS = 29     # 28 market returns for the overlay need 29 closes
+
+# The overlay needs 28 consecutive cross-sectional market returns. Those are medians over
+# the point-in-time universe, and the universe itself cannot be formed until 20 days of
+# liquidity history exist -- so the 28-day window cannot begin until day 20. This was 29
+# until the universe rule was corrected, and the correction cascaded: restricting
+# membership also restricted the market-return series the overlay is built from. Measured,
+# not assumed; the runtime settled zero days until the number was fixed here.
+BASE_WARMUP_DAYS = 20 + 28 + 1
 
 
 @dataclass(frozen=True)
@@ -193,6 +200,16 @@ def intent(panel: dict, candidate: Candidate, as_of: date, capital: float) -> di
                         else candidate.state_hold["high"])
                 if hold == 0:
                     flat_reason = "bottom dispersion tercile: no measurable risk-adjusted edge"
+
+    if candidate.overlay and not np.isfinite(vol):
+        # Fail closed, exactly as the settlement replay now does. The engine's original
+        # risk-off branch was guarded by isfinite, so an undefined volatility silently
+        # meant full gross with the risk control inert. The intent path had the identical
+        # defect and would have committed a full-size book while claiming risk-on.
+        return {"available": False, "history_days": usable,
+                "warmup_days": candidate.warmup_days,
+                "reason": "market volatility undefined; the overlay fails closed rather than "
+                          "committing a full-gross book with the risk control inert"}
 
     risk_off = bool(candidate.overlay and np.isfinite(vol) and vol > rep.RISK_THRESHOLD_ANNUAL_VOL)
     if risk_off and candidate.overlay_mode == rep.OVERLAY_SKIP_TOP_DISPERSION:

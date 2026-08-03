@@ -180,14 +180,26 @@ def tick(as_of: date | None = None, verbose: bool = True) -> dict:
               f"filters={facts.get('symbols_with_filters', 0)} "
               f"orders_enabled={ORDER_SUBMISSION_ENABLED}")
 
-    operating = policy.operating_candidate(history_days)
+    # Before enough post-seal history exists no candidate is eligible. That is a normal
+    # state for a runtime started the month the seal ended, not an error: the tick must
+    # still acquire, record and reconcile so the waiting period is itself evidence.
+    try:
+        operating = policy.operating_candidate(history_days)
+        waiting = None
+    except RuntimeError as exc:
+        operating = None
+        waiting = str(exc)
+        if verbose:
+            print(f"no candidate eligible yet: {waiting}")
+
     already = ledger.committed_intents()
     intents, settlements = {}, {}
 
     # ---- intents first, so a prediction can never be written after its outcome -----
     for cand in policy.REGISTRY:
         book = policy.intent(panel, cand, trade_day, SHADOW_CAPITAL)
-        book["role"] = ("OPERATING" if cand.name == operating.name else cand.status)
+        book["role"] = ("OPERATING" if operating is not None and cand.name == operating.name
+                        else cand.status)
         book["order_submission_enabled"] = ORDER_SUBMISSION_ENABLED
         if book.get("available") and book.get("long"):
             last = panel["close"][int(np.searchsorted(
@@ -229,7 +241,7 @@ def tick(as_of: date | None = None, verbose: bool = True) -> dict:
                 f"settlement.{cand.name}.{complete_through.isoformat()}")
 
     # ---- reconciliation: three independent views must agree -----------------------
-    op = settlements.get(operating.name, {})
+    op = settlements.get(operating.name, {}) if operating is not None else {}
     modeled = op.get("final_positions", {}) if op.get("settled", True) else {}
     ref = {}
     if modeled:
@@ -240,7 +252,8 @@ def tick(as_of: date | None = None, verbose: bool = True) -> dict:
     exposure = guard.check_exposure(ref)
     on_venue = facts.get("open_positions", {})
     recon = {
-        "candidate": operating.name,
+        "candidate": operating.name if operating is not None else "NONE_ELIGIBLE_YET",
+        "waiting_reason": waiting,
         "modeled_position_symbols": sorted(modeled),
         "modeled_gross_notional": exposure["gross_notional"],
         "venue_position_symbols": sorted(on_venue),
@@ -248,7 +261,9 @@ def tick(as_of: date | None = None, verbose: bool = True) -> dict:
         "drift": sorted(set(on_venue) - set(modeled)),
         "reconciled": not on_venue,
         "exposure": exposure,
-        "previous_reconciliation": (ledger.last_state(operating.name) or {}).get("modeled_gross_notional"),
+        "previous_reconciliation": ((ledger.last_state(operating.name) or {})
+                                   .get("modeled_gross_notional")
+                                   if operating is not None else None),
     }
     ledger.append("RECONCILIATION", recon)
 
@@ -259,7 +274,8 @@ def tick(as_of: date | None = None, verbose: bool = True) -> dict:
         "trade_day": trade_day.isoformat(),
         "complete_through": complete_through.isoformat(),
         "history_days": history_days,
-        "operating_candidate": operating.name,
+        "operating_candidate": operating.name if operating is not None else None,
+        "waiting_reason": waiting,
         "acquisition": acquisition,
         "panel_sha256": panel["panel_sha256"],
         "chain": chain,
@@ -270,7 +286,8 @@ def tick(as_of: date | None = None, verbose: bool = True) -> dict:
     ledger.append("HEALTH", health)
 
     if verbose:
-        print(f"operating candidate {operating.name} at gross {operating.gross_fraction}")
+        if operating is not None:
+            print(f"operating candidate {operating.name} at gross {operating.gross_fraction}")
         for name, book in intents.items():
             if book.get("available"):
                 print(f"  INTENT {name:32s} hold={book['chosen_hold_days']:2d} "

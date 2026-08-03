@@ -48,15 +48,27 @@ WALK_FORWARD_SPLIT = np.datetime64("2023-01-01")
 FREQUENCY_CORRELATION_THRESHOLD = 0.6
 
 
-def build_execution_panel(intraday: dict, agg: dict, start_bar: int) -> dict:
-    """A panel in the engine's exact shape, with the execution grid moved to `start_bar`."""
+def build_execution_panel(intraday: dict, agg: dict, start_bar: int,
+                          membership: np.ndarray | None = None) -> dict:
+    """A panel in the engine's exact shape, with the execution grid moved to `start_bar`.
+
+    `membership` must be supplied by the caller and is the frozen panel's own array. A
+    first version of this experiment used the permissive rule "the symbol printed a bar",
+    which admits 35.3 names a day against the frozen panel's 20, and that single
+    difference moved annualised return 8.55% -> 6.14% and Sharpe 1.434 -> 0.821. The
+    contract holds the universe fixed, so the frozen array is the correct input; the
+    permissive number is kept as a measured result in its own right rather than
+    discarded, because it prices a rule nobody had priced.
+    """
     n_days, n_sym = agg["close"].shape
     zeros2 = np.zeros((n_days, n_sym))
     sl = slice(start_bar, start_bar + N_SLICES)
+    if membership is None:
+        membership = agg["live"] & np.isfinite(agg["close"]) & np.isfinite(agg["qv"])
     return {
         "day_ms": intraday["day_ms"],
         "symbols": intraday["symbols"],
-        "membership": agg["live"] & np.isfinite(agg["close"]) & np.isfinite(agg["qv"]),
+        "membership": membership,
         "close": agg["close"].astype(np.float64),
         "high": agg["high"].astype(np.float64),
         "low": agg["low"].astype(np.float64),
@@ -121,8 +133,22 @@ def main() -> None:
     intraday = {k: z[k] for k in z.files}
     agg = daily_aggregates(intraday)
 
-    panels = {name: build_execution_panel(intraday, agg, bar)
+    frozen = rep.load_panel()
+    panels = {name: build_execution_panel(intraday, agg, bar, frozen["membership"])
               for name, bar in WINDOW_STARTS.items()}
+
+    # The universe rule, priced. Nobody had measured what it is worth, and it turns out to
+    # be worth more than most interventions this project has tested.
+    permissive = build_execution_panel(intraday, agg, WINDOW_STARTS["00:30"])
+    universe_cost = {}
+    for label, panel in (("frozen_top20_by_liquidity", panels["00:30"]),
+                         ("permissive_any_printed_bar", permissive)):
+        r = run_window(panel, CONTROL_GROSS)
+        universe_cost[label] = {**metrics(r["_daily_pnl"], r["capital"]),
+                                "mean_symbols_per_day": float(panel["membership"].sum(axis=1).mean())}
+        print(f"  universe {label:28s} ann {universe_cost[label]['annualized_return']*100:6.2f}%  "
+              f"sharpe {universe_cost[label]['daily_sharpe']:5.3f}  "
+              f"{universe_cost[label]['mean_symbols_per_day']:.1f} names/day")
 
     rec = reconcile(panels["00:30"])
     print(f"reconciliation against the frozen cache: {rec['verdict']}")
@@ -241,6 +267,23 @@ def main() -> None:
         "lineage": "M03-LINEAGE-031-EXECUTION-TIME-OF-DAY-AND-OPPORTUNITY-FREQUENCY",
         "contract": "artifacts/freezes/m03_lineage_031_time_of_day_and_frequency_development_contract.json",
         "reconciliation": rec,
+        "universe_rule_priced": {
+            "measured": universe_cost,
+            "finding": "the frozen panel is the TOP TWENTY of the forty names by liquidity, "
+                       "refreshed monthly -- exactly 7300 symbol-days a year, 20 x 365. "
+                       "Replacing it with every symbol that printed a bar admits 35.3 names a "
+                       "day whose median daily dollar volume is $40m against $249m, and costs "
+                       "2.41 pp of annualised return and 0.61 of Sharpe. That is larger than "
+                       "almost every intervention this project has tested, and the rule was "
+                       "never documented as load-bearing.",
+            "why_it_matters_for_lineage_030": "the expectancy model's second-largest coefficient "
+                                              "was TURNOVER_LOG at -0.068 with sign agreement "
+                                              "1.00, meaning it systematically preferred less "
+                                              "liquid names. That is a real raw-return effect and "
+                                              "this cost model correctly destroys it. The model "
+                                              "was loading on an illiquidity premium it cannot "
+                                              "harvest.",
+        },
         "funding": "zeroed uniformly across all windows so the incumbent is not advantaged",
         "control_gross": CONTROL_GROSS,
         "windows": results,

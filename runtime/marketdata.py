@@ -169,6 +169,67 @@ def _read(symbol: str, interval: str) -> dict[int, tuple[float, ...]]:
     return out
 
 
+POINT_IN_TIME_SIZE = 20
+POINT_IN_TIME_WINDOW = 30
+# Earliest day a universe may be formed. The liquidity window shrinks to whatever
+# history exists, so a short forward panel still gets a universe instead of none.
+POINT_IN_TIME_MIN_HISTORY = 20
+
+
+def point_in_time_membership(qv: np.ndarray, day_ms: np.ndarray,
+                            size: int = POINT_IN_TIME_SIZE,
+                            window: int = POINT_IN_TIME_WINDOW) -> np.ndarray:
+    """The candidate's actual universe: top `size` by liquidity, refreshed monthly.
+
+    Found by cross-validating the intraday panel against the frozen execution cache. The
+    frozen panel admits exactly 20 symbol-days a day, not every symbol that printed a
+    bar, and the difference is not cosmetic: the permissive rule admits 35.3 names a day
+    whose median dollar volume is $40m against $249m, and it costs 2.41 points of
+    annualised return and 0.61 of Sharpe.
+
+    This runtime previously used the permissive rule for settlement while its intent path
+    already applied a top-twenty screen, so intent and settlement disagreed about the
+    universe and the forward evidence would not have been comparable to the backtest.
+
+    Reproduces the frozen array to 93.7% of cells and 0.874 Jaccard. The residual is a
+    detail of the frozen rule that is not recoverable from the archive, and it is
+    declared rather than papered over.
+    """
+    n_days, n_sym = qv.shape
+    out = np.zeros((n_days, n_sym), dtype=bool)
+    months = day_ms.astype("datetime64[ms]").astype("datetime64[M]")
+
+    # Refresh on each calendar month start AND on the first day that has `window` days of
+    # history behind it. Without the second point a panel shorter than two calendar months
+    # gets no universe at all and the book never trades -- which is exactly what happened
+    # on the 31-day forward panel the first time this ran.
+    points = {int(np.nonzero(months == m)[0][0]) for m in np.unique(months)}
+    points.add(min(POINT_IN_TIME_MIN_HISTORY, n_days - 1))
+    refresh = sorted(p for p in points if p > 0)
+    if not refresh:
+        return out
+
+    for k, first in enumerate(refresh):
+        stop = refresh[k + 1] if k + 1 < len(refresh) else n_days
+        rows = np.arange(first, stop)
+        if rows.size == 0:
+            continue
+        hist = qv[max(first - window, 0):first]
+        if hist.shape[0] < 2:
+            continue
+        with np.errstate(invalid="ignore"):
+            med = np.nanmedian(np.where(np.isfinite(hist), hist, np.nan), axis=0)
+        have = np.isfinite(med) & (med > 0)
+        if not have.any():
+            continue
+        take = np.argsort(np.where(have, med, -np.inf))[::-1][:size]
+        for j in take:
+            if have[j]:
+                out[rows, j] = True
+        out[rows] &= np.isfinite(qv[rows]) & (qv[rows] > 0)
+    return out
+
+
 def build_panel(symbols: list[str], start: date, end: date) -> dict:
     """A point-in-time panel in exactly the shape the replay engine consumes.
 
@@ -209,7 +270,8 @@ def build_panel(symbols: list[str], start: date, end: date) -> dict:
                 if sb is not None:
                     ex_open[i, j, s], ex_qv[i, j, s] = sb[0], sb[4]
 
-    membership = np.isfinite(close) & np.isfinite(qv) & (qv > 0)
+    printed = np.isfinite(close) & np.isfinite(qv) & (qv > 0)
+    membership = point_in_time_membership(qv, day_ms) & printed
     zeros = np.zeros((n_days, n_sym))
     panel = {
         "day_ms": day_ms,
@@ -223,6 +285,8 @@ def build_panel(symbols: list[str], start: date, end: date) -> dict:
         "funding_before": zeros, "funding_during": np.zeros((n_days, n_sym, N_SLICES)),
         "funding_after": zeros,
         "funding_is_modelled": False,
+        "symbols_printing_per_day": float(printed.sum(axis=1).mean()),
+        "symbols_in_universe_per_day": float(membership.sum(axis=1).mean()),
     }
     panel["panel_sha256"] = hashlib.sha256(
         b"".join(np.ascontiguousarray(panel[k]).tobytes()
