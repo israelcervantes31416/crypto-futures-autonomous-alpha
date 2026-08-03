@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "version": "1.0",
+  "identity": {
+    "lineage_id": "M03-LINEAGE-032-BTC-DIRECTIONAL-CONDITIONAL-DISTRIBUTION",
+    "mechanism": "TIME_SERIES_AND_MICROSTRUCTURE_DISTRIBUTION_FORECAST_FOR_ONE_INSTRUMENT_SIZED_BY_NET_CALIBRATED_EXPECTANCY",
+    "predeclared_before_any_measurement": true,
+    "committed_before_running": true,
+    "supersedes_nothing": "Lineage-028 remains an independent benchmark, not a constraint on this architecture."
+  },
+  "universe_split_as_instructed": {
+    "execution_universe": ["BTCUSDT", "ETHUSDT"],
+    "execution_note": "BTCUSDT is the primary and the only instrument this lineage sizes. ETHUSDT is held for generalisation testing and is NOT traded here.",
+    "information_universe": "the frozen 40-symbol liquid crypto panel, used only as causal sensors of BTC state: breadth, dispersion, mean pairwise correlation, rotation, lead-lag, BTC volume share, aggregate order flow, aggregate funding.",
+    "not_a_reduction_of_lineage_028": "a cross-sectional rank is undefined with one instrument. Nothing from L028's architecture is carried over: no top-k, no legs, no dollar-neutral construction, no tercile hold table."
+  },
+  "the_central_honesty_problem": {
+    "statement": "a directional BTC book is NOT market neutral. BTC rose from roughly $7k to $94k across 2020-2024, so ANY long-biased timing rule will look excellent in sample. Reporting annualised return against Lineage-028's 9.24% would be meaningless and self-serving.",
+    "consequence": "the primary benchmark is BUY AND HOLD THE PERPETUAL, including its funding drag and entry cost, not L028. A candidate must demonstrate alpha net of passive exposure.",
+    "beta_accounting": "strategy daily PnL is regressed on BTC's daily return times capital. Beta, alpha, alpha t-statistic and R-squared are reported for every variant. A variant with beta 0.5 and no alpha is half of buy-and-hold and is recorded as such."
+  },
+  "data": {
+    "information_panel": "data/derived/intraday/train_15m_panel.npz, 1827 x 40 x 96",
+    "execution_costing_panel": "data/derived/b24/train_execution_4h.npz, sha256 22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350",
+    "new_sensors": {
+      "metrics": "5-minute open interest and three positioning ratios including top-trader long/short by position size. Begins late 2020, so positioning features are undefined for the first year of TRAIN and the model must tolerate that rather than impute it.",
+      "premiumIndexKlines": "hourly premium index, i.e. the perpetual basis",
+      "fundingRate": "realised 8-hourly funding, exact rather than reconstructed"
+    },
+    "liquidations": "NOT PUBLICLY ARCHIVED. liquidationSnapshot returns 404 for every date probed. The mandate's fourth named sensor is unavailable; funding and top-trader positioning stand in as forced-flow proxies and the substitution is declared, not hidden.",
+    "window": "2020-01-01..2024-12-31, TRAIN, already spent",
+    "forbidden": "2025 consumed and 2026H1 sealed are refused in code, not remembered"
+  },
+  "model": {
+    "targets": "at horizons 1, 2, 3, 5, 10 and 21 days: forward return, realised volatility, and favourable/adverse excursion (max high and min low against entry). The mandate asked for a distribution rather than a direction, and excursion is what decides whether a move is capturable and whether a stop would be hit.",
+    "features": "59 causal features in three families -- BTC's own time series and microstructure, information-universe sensors, and positioning/basis.",
+    "standardisation": "each feature z-scored against its OWN expanding history, prior days only, clipped at 4 sigma. There is no cross-section to standardise across with one instrument, so this is the time-series analogue and it is what makes the model immune to level drift in open interest, basis and funding.",
+    "estimator": "ridge, closed form, penalty chosen by time-ordered inner validation strictly inside the training window",
+    "refit": "every 21 days on an expanding window, minimum 504 training days",
+    "leakage_rule": "the target at day t spans t..t+h-1, so a model used from day T learns only from days t <= T - h. Every training target is fully realised before the first prediction it informs.",
+    "multi_horizon_aggregation": "predicted per-day expected return is the mean over horizons of mu_h / h. Declared ex ante rather than selecting a horizon per day, because per-day horizon selection is a second search and this lineage does not spend one."
+  },
+  "sizing_declared_ex_ante": {
+    "rule": "exposure = clip(mu_daily / (lambda * sigma_daily^2), -1, +1), where sigma_daily is the trailing 21-day realised volatility, and lambda is set so the REALISED mean absolute exposure equals the declared target. Exposure is set to zero when |mu_daily| does not exceed the declared cost deadband.",
+    "cost_deadband": "expected per-day edge must exceed the modelled round-trip cost divided by the expected holding period. Below it the correct position is flat, which is the mandate's own instruction.",
+    "leverage_discipline": "mean absolute exposure is a DECLARED input, not an outcome, and it is reported for every variant. No variant may be promoted on the strength of a return produced by higher average exposure than its benchmark. This is the Lineage-025 trap and it is closed the same way.",
+    "no_leverage_above_one": "|exposure| is capped at 1.0, so gross never exceeds capital. Raising it is a separate decision requiring its own evidence."
+  },
+  "costs": {
+    "measured_on_the_venue": {"taker_bps": 4.0, "btc_half_spread_bps": 0.019},
+    "charged_baseline": {"fee_bps": 5.5, "half_spread_bps": 1.0, "slippage_bps": 1.5, "impact_coefficient": 1.0},
+    "charged_adverse": {"fee_bps": 6.0, "half_spread_bps": 2.0, "slippage_bps": 3.0, "impact_coefficient": 2.0},
+    "why_conservative_anyway": "BTC's measured half-spread is 0.019 bp, fifty times below the 1.0 bp charged. The charged numbers are kept so this lineage is comparable to every previous one, and the measured numbers are reported alongside. The assumption is not being lowered to help a candidate.",
+    "funding_is_a_real_cost_here": "a directional long perpetual PAYS funding when funding is positive, which it usually was across 2020-2024. Funding is applied to the held position from the realised 8-hourly series, and buy-and-hold carries the same drag. This is the single most important cost difference between a directional book and the dollar-neutral books this project has built."
+  },
+  "benchmarks": {
+    "primary": "BUY_AND_HOLD_PERP: exposure +1.0 throughout, with funding drag and entry cost.",
+    "naive_timing": "TREND_LONG_FLAT: exposure +1.0 when close is above its 100-day mean, else flat. The cheapest timing rule that exists; a model that cannot beat it has produced nothing.",
+    "independent_reference": "Lineage-028 at its risk-honest gross 0.40, 9.24% annualised with p95 bootstrap drawdown 9.01%. Reported for context only. It is a market-neutral book and is NOT the bar this lineage must clear."
+  },
+  "decision_rule_declared_before_measurement": {
+    "primary": "annualised return at the RISK-HONEST exposure -- the largest declared mean absolute exposure whose stationary-block-bootstrap p95 five-year drawdown is <= 10%, block 20 days, 20000 resamples, seed fixed before running -- must exceed BOTH benchmarks at the same p95 drawdown budget.",
+    "confirmatory_A_alpha": "alpha against BTC must be positive with t >= 2.0 over the full sample. A directional strategy with no alpha is leverage on a bull market and is predeclared as failure regardless of its return.",
+    "confirmatory_B_both_halves": "annualised return must exceed BUY_AND_HOLD at equal p95 drawdown in BOTH walk-forward halves 2020-2022 and 2023-2024. 2020-2022 contains a full bull and a full bear, so a rule that only works in one is caught here.",
+    "confirmatory_C_calibration": "predicted expected return must be monotone against realised return across prediction deciles, and the reported calibration slope must be positive. A model whose magnitude is uninformative may not be sized on magnitude.",
+    "confirmatory_D_short_side": "if the strategy takes short exposure, its short-side PnL must be reported separately and must not be the sole source of alpha, because BTC's sample period is dominated by an uptrend and a profitable short sleeve on this sample is more likely a fitting artefact than an edge.",
+    "explicit_failure_condition": "a variant that improves the primary but fails any confirmatory is NO_PASS and is not promoted. Partial improvement is predeclared as failure.",
+    "selection_accounting": "one architecture, one feature set fixed before fitting, six horizons aggregated by a declared rule rather than selected, and three exposure variants. Feature weighting is done by regularised regression rather than by choosing. A stationary-bootstrap reality check against buy-and-hold is run on whatever survives and reported whether or not it is favourable."
+  },
+  "declared_risks_before_running": {
+    "most_likely_failure_mode": "the model learns 'be long' because being long paid enormously across the sample, and its apparent alpha is beta. Confirmatory A is written to catch exactly this and it is the risk I expect to bind.",
+    "second_failure_mode": "1827 daily observations for one instrument against 59 features is a far worse ratio than the cross-sectional work, where each day supplied twenty rows. Ridge plus inner-validated penalty is the defence and it may not be enough. If the two walk-forward halves disagree, that is the diagnosis.",
+    "third_failure_mode": "positioning features are undefined for the first year, so the early walk-forward window is fitted on a strictly smaller feature set than the late one. That weakens the early window structurally and is not a reason to discount a late-window failure.",
+    "fourth_failure_mode": "a single instrument concentrates everything. There is no diversification across names, so drawdown at any given exposure will be far worse than the dollar-neutral books, and the risk-honest exposure will land low. That is a genuine property of the mandate, not a defect.",
+    "epistemic_standing_if_it_passes": "the procedure is validated walk-forward and never peeks, but 2020-2024 is TRAIN and already spent, and it contains exactly one crypto cycle. One cycle is not a sample of cycles. A pass would justify shadow operation, not confidence."
+  },
+  "sealed": {
+    "all_2025_binance": "CONSUMED_PROHIBITED",
+    "binance_2026_selection": "SEALED_UNACQUIRED_HUMAN_DECLINED_RELEASE_2026_08_02",
+    "test": "SEALED_UNOPENED",
+    "confirmation": "SEALED_UNOPENED",
+    "nothing_sealed_is_read_by_this_lineage": true,
+    "mainnet": "NOT_USED",
+    "real_capital": "NONE"
+  }
+}
