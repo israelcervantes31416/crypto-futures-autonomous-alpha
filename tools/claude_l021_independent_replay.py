@@ -384,7 +384,9 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         state_hold: dict | None = None,
         hold_schedule: np.ndarray | None = None,
         overlay_mode: str = OVERLAY_UNCONDITIONAL,
-        overlay_dispersion_boundary: float = OVERLAY_DISPERSION_BOUNDARY) -> dict:
+        overlay_dispersion_boundary: float = OVERLAY_DISPERSION_BOUNDARY,
+        trace: bool = False,
+        overlay_fail_closed: bool = False) -> dict:
     close = panel["close"]
     member = panel["membership"]
     exec_open = panel["execution_open"]
@@ -414,6 +416,11 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
     if state_hold is not None and idio_rank is None and hold_schedule is None:
         idio_rank = idio_rank_cache if idio_rank_cache is not None else idio_share_rank(panel)
     state_hold_counts: dict[int, int] = {}
+    # The prospective runtime replays this same function on forward data and needs the
+    # per-day intent and per-slice fills, not just the aggregates. Sharing one engine
+    # means a divergence between modelled and shadow execution is evidence about the
+    # venue and the data, never about two implementations drifting apart.
+    trace_rows: list[dict] = [] if trace else []
 
     vintage_gross_budget = sc.capital * GROSS_FRACTION_RISK_ON / hold_days
     target_leg_notional = vintage_gross_budget / (LEGS_PER_SIDE * 2)
@@ -626,6 +633,16 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
             multiplier = 0.0
             idio_gated_days += 1
 
+        if overlay and overlay_fail_closed and not np.isfinite(vol[t]):
+            # Found by running this engine forward. During the overlay's own 28-day
+            # warmup `vol[t]` is NaN, and the risk-off branch is guarded by
+            # np.isfinite, so the book traded at FULL gross with the risk control
+            # silently inert. Harmless in a five-year backtest whose warmup is at the
+            # start; a live system must fail closed instead. Default False so every
+            # frozen Lineage-021..028 result reproduces unchanged.
+            multiplier = 0.0
+            risk_off_days += 1
+
         desired = np.zeros(n_sym)
         if state_hold is None:
             for _, q in vintages:
@@ -647,6 +664,7 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
 
         carried = position.copy()
         delta = desired - position
+        fills_today: list[dict] = [] if trace else []
 
         # ---- 16 causal 15m slices ---------------------------------------------------
         remaining = delta.copy()
@@ -698,6 +716,18 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
                 daily_gross[t] += notional
                 position[j] += fill
                 remaining[j] = rem - fill
+                if trace:
+                    fills_today.append({
+                        "symbol": str(symbols[j]), "slice": s, "qty": float(fill),
+                        "price": float(px), "notional": float(notional),
+                        "requested_qty": float(request), "partial": bool(abs(request) > cap_qty),
+                        "participation": float(participation),
+                        "cost": float(cost),
+                        "fee": float(notional * fee_rate),
+                        "spread": float(notional * spread_rate),
+                        "slippage": float(notional * slip_rate),
+                        "impact": float(notional * impact_rate),
+                    })
                 if not sc.zero_funding:
                     fd = f_during[t, j, s]
                     if fd != 0.0:
@@ -721,6 +751,28 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         gross_notional = float(np.nansum(np.abs(position) * np.where(np.isfinite(px_now), px_now, 0.0)))
         if gross_notional > 0:
             margin_buffers.append(sc.capital / (gross_notional * 0.05))
+
+        if trace:
+            px_mark = np.where(np.isfinite(px_now), px_now, 0.0)
+            live_idx = np.nonzero(np.abs(position) > 0)[0]
+            trace_rows.append({
+                "day": str(panel["day_ms"][t].astype("datetime64[ms]").astype("datetime64[D]")),
+                "day_index": int(t),
+                "gross_multiplier": float(multiplier),
+                "state_value": float(idio_rank[t]) if idio_rank is not None else None,
+                "market_volatility": float(vol[t]) if np.isfinite(vol[t]) else None,
+                "chosen_hold": int(chosen) if state_hold is not None else int(hold_days),
+                "active_vintages": len(vintages),
+                "intent_notional": float(np.nansum(np.abs(desired) * px_mark)),
+                "position_notional": float(np.nansum(np.abs(position) * px_mark)),
+                "positions": {str(symbols[j]): float(position[j]) for j in live_idx},
+                "fills": fills_today,
+                "cancelled_remainder_symbols": int(np.count_nonzero(np.abs(remaining) > 1e-12)),
+                "gap_exit_symbols": [str(symbols[s]) for s in gap_symbols],
+                "price_pnl": float(pnl_price), "cost_pnl": float(pnl_cost),
+                "funding_pnl": float(pnl_funding),
+                "net_pnl": float(pnl_price - pnl_cost + pnl_funding),
+            })
 
         daily_price_pnl[t] = pnl_price
         daily_cost[t] = pnl_cost
@@ -814,6 +866,7 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         "_symbol_daily_pnl": symbol_daily_pnl[start:],
         "_days": days,
         "_symbols": symbols,
+        "_trace": trace_rows,
     }
 
 

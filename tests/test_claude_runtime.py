@@ -1,0 +1,330 @@
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+from unittest import mock
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(REPO / "tools"))
+
+import claude_l021_independent_replay as rep  # noqa: E402
+from runtime import ORDER_SUBMISSION_ENABLED, SEAL_END_EXCLUSIVE  # noqa: E402
+from runtime import ledger, marketdata, policy, venue  # noqa: E402
+
+L029_CONTRACT = REPO / "artifacts" / "freezes" / \
+    "m03_lineage_029_dispersion_conditional_overlay_development_contract.json"
+
+
+class SealGuardTests(unittest.TestCase):
+    """The seal is enforced by code that raises, not by a comment or a default."""
+
+    def test_pre_seal_date_is_refused(self) -> None:
+        for day in (date(2026, 6, 30), date(2026, 1, 1), date(2025, 7, 1), date(2024, 12, 31)):
+            with self.assertRaises(marketdata.SealViolation):
+                marketdata.guard(day)
+
+    def test_seal_floor_is_the_exclusive_end_of_the_sealed_scope(self) -> None:
+        self.assertEqual(SEAL_END_EXCLUSIVE, "2026-07-01")
+        self.assertEqual(marketdata.guard(date(2026, 7, 1)), date(2026, 7, 1))
+
+    def test_acquire_and_build_panel_both_guard_their_range(self) -> None:
+        with self.assertRaises(marketdata.SealViolation):
+            marketdata.acquire(["BTCUSDT"], date(2026, 6, 1), date(2026, 7, 5))
+        with self.assertRaises(marketdata.SealViolation):
+            marketdata.build_panel(["BTCUSDT"], date(2026, 6, 1), date(2026, 7, 5))
+
+
+class OrderGateTests(unittest.TestCase):
+    """Nothing may be sent. The gate is explicit so it can be tested rather than trusted."""
+
+    def test_gate_is_closed(self) -> None:
+        self.assertFalse(ORDER_SUBMISSION_ENABLED)
+        self.assertFalse(venue.gate_status()["order_submission_enabled"])
+
+    def test_submit_order_raises_unconditionally(self) -> None:
+        client = venue.DemoReadOnlyClient()
+        with self.assertRaises(venue.OrderSubmissionDisabled):
+            client.submit_order("BTCUSDT", "BUY", 0.001)
+
+    def test_only_get_paths_on_the_allowlist_are_reachable(self) -> None:
+        client = venue.DemoReadOnlyClient()
+        for path in ("/fapi/v1/order", "/fapi/v1/allOpenOrders", "/fapi/v1/leverage"):
+            with self.assertRaises(venue.VenueUnavailable):
+                client._get(path, signed=True)
+        self.assertEqual(venue.gate_status()["methods"], ["GET"])
+
+    def test_mainnet_hosts_are_not_allowlisted(self) -> None:
+        for host in ("https://fapi.binance.com", "https://api.binance.com"):
+            self.assertNotIn(host, venue.ALLOWED_BASES)
+
+    def test_redacted_status_never_returns_a_credential_value(self) -> None:
+        blob = json.dumps(venue.redacted_status())
+        self.assertNotIn("BINANCE_DEMO_API_KEY", blob)
+        self.assertEqual(json.loads(blob)["values_exposed"], "none")
+
+
+class LedgerChainTests(unittest.TestCase):
+    """The record is the deliverable, so tampering must be detectable from the file alone."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.path = Path(self._tmp.name) / "ledger.jsonl"
+        self._patch = mock.patch.object(ledger, "LEDGER", self.path)
+        self._patch.start()
+
+    def tearDown(self) -> None:
+        self._patch.stop()
+        self._tmp.cleanup()
+
+    def test_empty_chain_verifies(self) -> None:
+        self.assertEqual(ledger.verify(self.path)["entries"], 0)
+
+    def test_appended_entries_chain_and_verify(self) -> None:
+        a = ledger.append("INTENT", {"candidate": "X", "as_of_utc": "2026-08-04"})
+        b = ledger.append("HEALTH", {"ok": True})
+        self.assertEqual(b["prev_sha256"], a["entry_sha256"])
+        report = ledger.verify(self.path)
+        self.assertEqual(report["entries"], 2)
+        self.assertEqual(report["head"], b["entry_sha256"])
+
+    def test_editing_a_committed_entry_breaks_the_chain(self) -> None:
+        ledger.append("INTENT", {"candidate": "X", "as_of_utc": "2026-08-04"})
+        ledger.append("HEALTH", {"ok": True})
+        rows = [json.loads(x) for x in self.path.read_text(encoding="utf-8").splitlines() if x.strip()]
+        rows[0]["payload"]["candidate"] = "Y"
+        self.path.write_text("\n".join(json.dumps(r, sort_keys=True) for r in rows) + "\n",
+                             encoding="utf-8")
+        with self.assertRaises(ledger.ChainBroken):
+            ledger.verify(self.path)
+
+    def test_deleting_an_entry_breaks_the_chain(self) -> None:
+        ledger.append("INTENT", {"candidate": "X", "as_of_utc": "2026-08-04"})
+        ledger.append("HEALTH", {"ok": True})
+        ledger.append("HEALTH", {"ok": True, "n": 2})
+        rows = [x for x in self.path.read_text(encoding="utf-8").splitlines() if x.strip()]
+        self.path.write_text(rows[0] + "\n" + rows[2] + "\n", encoding="utf-8")
+        with self.assertRaises(ledger.ChainBroken):
+            ledger.verify(self.path)
+
+    def test_duplicate_intent_is_detectable(self) -> None:
+        ledger.append("INTENT", {"candidate": "L024", "as_of_utc": "2026-08-04"})
+        self.assertIn(("L024", "2026-08-04"), ledger.committed_intents())
+        self.assertNotIn(("L024", "2026-08-05"), ledger.committed_intents())
+
+    def test_settled_days_and_restart_state_come_from_the_ledger(self) -> None:
+        ledger.append("SETTLEMENT", {"candidate": "L024", "days": ["2026-07-25", "2026-07-26"]})
+        ledger.append("RECONCILIATION", {"candidate": "L024", "modeled_gross_notional": 1234.5})
+        self.assertEqual(ledger.settled_days("L024"), {"2026-07-25", "2026-07-26"})
+        self.assertEqual(ledger.last_state("L024")["modeled_gross_notional"], 1234.5)
+        self.assertIsNone(ledger.last_state("L028"))
+
+
+class GuardTests(unittest.TestCase):
+    """Exposure limits fail closed: a breach halts and arms the switch, it does not clamp."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.switch = Path(self._tmp.name) / "KILL_SWITCH"
+        self._patch = mock.patch.object(ledger, "KILL_SWITCH", self.switch)
+        self._patch.start()
+
+    def tearDown(self) -> None:
+        self._patch.stop()
+        self._tmp.cleanup()
+
+    def test_normal_book_passes(self) -> None:
+        g = ledger.Guard(100_000.0)
+        report = g.check_exposure({"BTCUSDT": 6_000.0, "ETHUSDT": -6_000.0})
+        self.assertTrue(report["ok"])
+        self.assertFalse(self.switch.exists())
+
+    def test_gross_breach_halts_and_arms_the_switch(self) -> None:
+        g = ledger.Guard(100_000.0)
+        with self.assertRaises(ledger.Halted):
+            g.check_exposure({f"S{i}USDT": 10_000.0 for i in range(8)})
+        self.assertTrue(self.switch.exists())
+
+    def test_single_symbol_breach_halts(self) -> None:
+        g = ledger.Guard(100_000.0)
+        with self.assertRaises(ledger.Halted):
+            g.check_exposure({"BTCUSDT": 20_000.0})
+
+    def test_present_kill_switch_stops_the_tick(self) -> None:
+        self.switch.write_text("manual stop", encoding="utf-8")
+        with self.assertRaises(ledger.Halted):
+            ledger.Guard(100_000.0).check_kill_switch()
+
+
+class VenueFilterTests(unittest.TestCase):
+    """Quantisation must model rejection, not silent shrinkage."""
+
+    def setUp(self) -> None:
+        self.f = venue.SymbolFilters("BTCUSDT", tick_size=0.1, step_size=0.001,
+                                     min_qty=0.001, min_notional=50.0)
+
+    def test_quantity_is_floored_to_the_step(self) -> None:
+        qty, reason = self.f.quantise(0.0019, 100_000.0)
+        self.assertIsNone(reason)
+        self.assertAlmostEqual(qty, 0.001, places=9)
+
+    def test_short_side_keeps_its_sign(self) -> None:
+        qty, reason = self.f.quantise(-0.0019, 100_000.0)
+        self.assertIsNone(reason)
+        self.assertLess(qty, 0)
+
+    def test_below_minimum_quantity_is_rejected_not_shrunk(self) -> None:
+        qty, reason = self.f.quantise(0.0004, 100_000.0)
+        self.assertEqual(qty, 0.0)
+        self.assertEqual(reason, "below_min_qty")
+
+    def test_below_minimum_notional_is_rejected(self) -> None:
+        qty, reason = self.f.quantise(0.002, 1_000.0)
+        self.assertEqual(qty, 0.0)
+        self.assertEqual(reason, "below_min_notional")
+
+
+class PolicyRegistryTests(unittest.TestCase):
+    """Live eligibility is enforced by warmup, and a NO_PASS competitor never operates."""
+
+    def test_only_the_live_eligible_candidate_operates_early(self) -> None:
+        self.assertEqual(policy.operating_candidate(31).name, "L024_HORIZON_RIDGE")
+        self.assertEqual(policy.operating_candidate(280).name, "L024_HORIZON_RIDGE")
+
+    def test_state_candidate_takes_over_once_its_warmup_is_satisfied(self) -> None:
+        self.assertEqual(policy.operating_candidate(281).name, "L028_STATE_HOLD")
+
+    def test_no_candidate_before_the_base_warmup(self) -> None:
+        with self.assertRaises(RuntimeError):
+            policy.operating_candidate(10)
+
+    def test_a_no_pass_competitor_is_never_selected_to_operate(self) -> None:
+        for days in (31, 281, 5000):
+            self.assertNotEqual(policy.operating_candidate(days).status, "COMPETITOR_NO_PASS")
+
+    def test_registry_uses_honest_operating_gross_not_the_nominal_one(self) -> None:
+        # 0.50 is the inherited nominal gross that carries a 30.6% chance of breaching
+        # the 10% drawdown budget. No candidate may be registered at it.
+        for c in policy.REGISTRY:
+            self.assertLessEqual(c.gross_fraction, 0.40)
+
+    def test_state_dependent_candidates_declare_the_measured_warmup(self) -> None:
+        for name in ("L026_DISPERSION_GATE", "L028_STATE_HOLD"):
+            self.assertEqual(policy.BY_NAME[name].warmup_days, policy.STATE_WARMUP_DAYS)
+        self.assertEqual(policy.BY_NAME["L024_HORIZON_RIDGE"].warmup_days, policy.BASE_WARMUP_DAYS)
+
+
+class EngineRegressionTests(unittest.TestCase):
+    """Every parameter added for MISSION-07 defaults to the frozen behaviour."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.panel = rep.load_panel()
+        cls.idio = rep.idio_share_rank(cls.panel)
+
+    def _l028(self, **over):
+        kwargs = dict(lookback_days=14, hold_days=5, causal_volume=True,
+                      state_hold={"terciles": [1 / 3, 2 / 3], "low": 0, "mid": 10, "high": 3},
+                      idio_rank_cache=self.idio)
+        kwargs.update(over)
+        return rep.run(self.panel, rep.Scenario("BASELINE_100K"), **kwargs)
+
+    def test_lineage_028_reproduces_its_contract(self) -> None:
+        r = self._l028()
+        self.assertAlmostEqual(r["annualized_return"], 0.1154, places=4)
+        self.assertAlmostEqual(r["daily_sharpe"], 1.532, places=3)
+        self.assertAlmostEqual(r["max_drawdown_fraction"], 0.0877, places=4)
+        self.assertEqual(r["state_hold_counts"], {"0": 734, "3": 594, "10": 498})
+
+    def test_trace_does_not_change_the_economics(self) -> None:
+        plain = self._l028()
+        traced = self._l028(trace=True)
+        self.assertEqual(plain["total_pnl"], traced["total_pnl"])
+        self.assertEqual(len(traced["_trace"]), self.panel["close"].shape[0] - 1)
+
+    def test_trace_fill_costs_reconcile_to_the_daily_cost_line(self) -> None:
+        r = self._l028(trace=True)
+        fill_costs = sum(f["cost"] for row in r["_trace"] for f in row["fills"])
+        # The residual is the gap-exit charge, which is not routed through a slice.
+        self.assertLessEqual(fill_costs, r["cost_pnl"] + 1e-6)
+        self.assertGreater(fill_costs, 0.95 * r["cost_pnl"])
+
+    def test_unconditional_overlay_is_the_default(self) -> None:
+        self.assertEqual(rep.OVERLAY_UNCONDITIONAL, "UNCONDITIONAL")
+        plain = self._l028()
+        explicit = self._l028(overlay_mode=rep.OVERLAY_UNCONDITIONAL)
+        self.assertEqual(plain["total_pnl"], explicit["total_pnl"])
+
+    def test_overlay_fail_closed_defaults_off_and_changes_nothing_when_off(self) -> None:
+        plain = self._l028()
+        explicit = self._l028(overlay_fail_closed=False)
+        self.assertEqual(plain["total_pnl"], explicit["total_pnl"])
+
+    def test_overlay_fail_closed_stands_down_during_the_overlay_warmup(self) -> None:
+        # Lineage-021's rule trades from day 20 while market volatility is undefined
+        # until day 28, so the risk control is inert on those days unless it fails closed.
+        base = rep.run(self.panel, rep.Scenario("BASELINE_100K"), lookback_days=7, hold_days=14)
+        closed = rep.run(self.panel, rep.Scenario("BASELINE_100K"), lookback_days=7, hold_days=14,
+                         overlay_fail_closed=True)
+        self.assertNotEqual(base["total_pnl"], closed["total_pnl"])
+        self.assertGreater(closed["risk_off_days"], base["risk_off_days"])
+
+    def test_conditional_overlay_requires_a_dispersion_state(self) -> None:
+        with self.assertRaises(ValueError):
+            rep.run(self.panel, rep.Scenario("BASELINE_100K"), lookback_days=14,
+                    overlay_mode=rep.OVERLAY_SKIP_TOP_DISPERSION)
+
+    def test_dispersion_raw_and_rank_agree_on_ordering(self) -> None:
+        raw = rep.idio_dispersion_raw(self.panel)
+        rank = rep.idio_share_rank(self.panel)
+        both = np.isfinite(raw) & np.isfinite(rank)
+        self.assertGreater(both.sum(), 1000)
+        # The rank is a monotone transform of the raw level within its own window, so a
+        # refactor that swapped one for the other would show up as a broken correlation.
+        self.assertGreater(float(np.corrcoef(raw[both], rank[both])[0, 1]), 0.8)
+
+
+class Lineage029ContractTests(unittest.TestCase):
+    """The predeclared contract and the recorded verdict must not drift apart."""
+
+    def setUp(self) -> None:
+        self.contract = json.loads(L029_CONTRACT.read_text(encoding="utf-8"))
+        self.result = json.loads(
+            (REPO / "artifacts" / "results"
+             / "m03_lineage_029_dispersion_conditional_overlay.json").read_text(encoding="utf-8"))
+
+    def test_contract_declares_zero_new_free_parameters(self) -> None:
+        self.assertEqual(
+            self.contract["specifications_declared_ex_ante"]["new_free_parameters_introduced"], 0)
+
+    def test_boundary_used_is_the_one_lineage_028_already_uses(self) -> None:
+        self.assertAlmostEqual(rep.OVERLAY_DISPERSION_BOUNDARY, 2.0 / 3.0, places=12)
+
+    def test_verdict_is_no_pass_and_names_the_condition_that_failed(self) -> None:
+        v = self.result["verdict"]
+        self.assertEqual(v["lineage_029"], "CLOSED_NO_PASS")
+        self.assertIn("walk-forward Sharpe", v["which_predeclared_condition_failed"])
+
+    def test_placebo_is_not_promotable_and_lost(self) -> None:
+        specs = self.result["specifications"]
+        self.assertFalse(specs["S3_PLACEBO_ONLY_TOP_DISPERSION"]["promotable"])
+        placebo = specs["S3_PLACEBO_ONLY_TOP_DISPERSION"]["operating_point"]["annualized_return"]
+        control = specs["S0_UNCONDITIONAL_L028"]["operating_point"]["annualized_return"]
+        self.assertLess(placebo, control)
+
+    def test_removing_the_overlay_has_no_operating_point(self) -> None:
+        self.assertIsNone(self.result["specifications"]["S2_OVERLAY_REMOVED"]["operating_point"])
+
+    def test_no_sealed_scope_was_read(self) -> None:
+        self.assertTrue(self.contract["sealed"]["nothing_sealed_is_read_by_this_lineage"])
+        self.assertEqual(self.contract["data"]["split"], "TRAIN_ONLY")
+
+
+if __name__ == "__main__":
+    unittest.main()

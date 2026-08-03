@@ -1,0 +1,635 @@
+{
+  "health": {
+    "acquisition": {
+      "access": "public, read-only, unauthenticated; no credentials, no account, no orders, no mainnet surface",
+      "end": "2026-08-02",
+      "missing": 18,
+      "objects": 222,
+      "rows": 118437,
+      "start": "2026-07-03",
+      "symbols": 40,
+      "unverified": 0,
+      "verified": 222
+    },
+    "chain": {
+      "by_kind": {
+        "INTENT": 1,
+        "RECONCILIATION": 1,
+        "SETTLEMENT": 1
+      },
+      "entries": 3,
+      "head": "ef3107e3440104bfce6fced115f5a1a92b1fed19bfe3a434fa7725cfdd9e3304",
+      "verified": true
+    },
+    "complete_through": "2026-08-02",
+    "elapsed_seconds": 14.61,
+    "history_days": 31,
+    "operating_candidate": "L024_HORIZON_RIDGE",
+    "order_submission_enabled": false,
+    "panel_sha256": "d296faef11cc5de6752c3732d89e84d5795c619c35235250486bf3a67cbc10e9",
+    "seal_floor": "2026-07-01",
+    "started_utc": "2026-08-03T16:31:57+00:00",
+    "trade_day": "2026-08-04",
+    "venue": {
+      "account": {
+        "available_balance": 4996.30112853,
+        "can_trade": false,
+        "note": "canTrade being true is a venue capability flag and is NOT an authorisation to send orders",
+        "total_maintenance_margin": 0.0,
+        "total_wallet_balance": 4996.30112853
+      },
+      "commission": {
+        "BTCUSDT": {
+          "maker_bps": 2.0,
+          "symbol": "BTCUSDT",
+          "taker_bps": 4.0
+        },
+        "TRBUSDT": {
+          "maker_bps": 2.0,
+          "symbol": "TRBUSDT",
+          "taker_bps": 4.0
+        }
+      },
+      "credentials": {
+        "credentials": "LOADED_IN_MEMORY_ONLY",
+        "environment": "BINANCE_DEMO_TESTNET_ONLY",
+        "mainnet_reached": false,
+        "orders_sent": 0,
+        "values_exposed": "none"
+      },
+      "gate": {
+        "allowed_bases": [
+          "https://demo-fapi.binance.com"
+        ],
+        "allowed_public_paths": [
+          "/fapi/v1/exchangeInfo",
+          "/fapi/v1/premiumIndex",
+          "/fapi/v1/time"
+        ],
+        "allowed_signed_paths": [
+          "/fapi/v1/accountConfig",
+          "/fapi/v1/commissionRate",
+          "/fapi/v3/account",
+          "/fapi/v3/positionRisk"
+        ],
+        "mainnet": "NOT_REACHABLE_BY_CONSTRUCTION",
+        "methods": [
+          "GET"
+        ],
+        "order_submission_enabled": false,
+        "real_capital": "NONE"
+      },
+      "open_positions": {},
+      "reachable": true,
+      "symbols_with_filters": 38
+    }
+  },
+  "intents": {
+    "L024_HORIZON_RIDGE": {
+      "as_of_utc": "2026-08-04",
+      "available": true,
+      "candidate": "L024_HORIZON_RIDGE",
+      "chosen_hold_days": 5,
+      "committed_entry_sha256": "64205c18589252b73164b592b24a48c2c27bfc6c7ad394a082c86889d6e2d91f",
+      "conditional_on": "the named symbols printing a 00:30 UTC bar; the engine drops any that do not and the gap policy exits any held name that goes stale",
+      "contract_sha256": "0ba606fd37cfa2c89ff8c1e921e14f313cbf25afecee0c714f2bf957ad838e09",
+      "dispersion_state_percentile": null,
+      "eligible_universe": 20,
+      "flat_reason": null,
+      "gross_fraction": 0.3,
+      "gross_multiplier": 1.0,
+      "history_days": 31,
+      "last_close_day": "2026-08-02",
+      "lineage": "M03-LINEAGE-024-HORIZON-RIDGE-STABLE-SIGNAL-FAST-REBALANCE",
+      "liquidity_bound_notional": {
+        "AAVEUSDT": 15489.08538525,
+        "ADAUSDT": 25425.811773625,
+        "BNBUSDT": 40313.844134675004,
+        "LTCUSDT": 10974.8523249975,
+        "NEARUSDT": 20644.00737225,
+        "UNIUSDT": 16778.129384750002,
+        "XLMUSDT": 10976.968425085,
+        "ZECUSDT": 95694.79851681752
+      },
+      "long": [
+        "AAVEUSDT",
+        "BNBUSDT",
+        "ADAUSDT",
+        "UNIUSDT"
+      ],
+      "market_volatility_annualized": 0.31785979471322456,
+      "matches_candidate_lag": false,
+      "order_submission_enabled": false,
+      "reference_price": {
+        "AAVEUSDT": 92.09,
+        "ADAUSDT": 0.1895,
+        "BNBUSDT": 588.86,
+        "LTCUSDT": 44.65,
+        "NEARUSDT": 1.716,
+        "UNIUSDT": 4.168,
+        "XLMUSDT": 0.17411,
+        "ZECUSDT": 489.63
+      },
+      "risk_off": false,
+      "role": "OPERATING",
+      "short": [
+        "ZECUSDT",
+        "NEARUSDT",
+        "XLMUSDT",
+        "LTCUSDT"
+      ],
+      "signal_lag_days": 2,
+      "state_window_days_available": 31,
+      "target_leg_notional": 750.0,
+      "venue_quantisation": {
+        "legs": {
+          "AAVEUSDT": {
+            "notional_error_fraction": -0.005428000000000035,
+            "raw_qty": 8.144206754262134,
+            "realised_notional": 745.929,
+            "reference_price": 92.09,
+            "rejected_reason": null,
+            "target_notional": 750.0,
+            "venue_qty": 8.1
+          },
+          "ADAUSDT": {
+            "notional_error_fraction": -0.00019800000000001698,
+            "raw_qty": 3957.7836411609496,
+            "realised_notional": 749.8515,
+            "reference_price": 0.1895,
+            "rejected_reason": null,
+            "target_notional": 750.0,
+            "venue_qty": 3957.0
+          },
+          "BNBUSDT": {
+            "notional_error_fraction": -0.0028637333333332814,
+            "raw_qty": 1.2736473864755629,
+            "realised_notional": 747.8522,
+            "reference_price": 588.86,
+            "rejected_reason": null,
+            "target_notional": 750.0,
+            "venue_qty": 1.27
+          },
+          "LTCUSDT": {
+            "notional_error_fraction": -1.8600000000030075e-05,
+            "raw_qty": 16.7973124300112,
+            "realised_notional": 749.98605,
+            "reference_price": 44.65,
+            "rejected_reason": null,
+            "target_notional": 750.0,
+            "venue_qty": 16.797
+          },
+          "NEARUSDT": {
+            "notional_error_fraction": -0.00014400000000008124,
+            "raw_qty": 437.06293706293707,
+            "realised_notional": 749.8919999999999,
+            "reference_price": 1.716,
+            "rejected_reason": null,
+            "target_notional": 750.0,
+            "venue_qty": 437.0
+          },
+          "UNIUSDT": {
+            "notional_error_fraction": -0.00523733333333333,
+            "raw_qty": 179.94241842610364,
+            "realised_notional": 746.072,
+            "reference_price": 4.168,
+            "rejected_reason": null,
+            "target_notional": 750.0,
+            "venue_qty": 179.0
+          },
+          "XLMUSDT": {
+            "notional_error_fraction": -0.00014430666666673158,
+            "raw_qty": 4307.62161851703,
+            "realised_notional": 749.89177,
+            "reference_price": 0.17411,
+            "rejected_reason": null,
+            "target_notional": 750.0,
+            "venue_qty": 4307.0
+          },
+          "ZECUSDT": {
+            "notional_error_fraction": -0.0005019599999999021,
+            "raw_qty": 1.5317688867103731,
+            "realised_notional": 749.6235300000001,
+            "reference_price": 489.63,
+            "rejected_reason": null,
+            "target_notional": 750.0,
+            "venue_qty": 1.5310000000000001
+          }
+        },
+        "legs_dropped_by_venue_filters": [],
+        "measured": true,
+        "target_leg_notional": 750.0,
+        "worst_absolute_notional_error_fraction": 0.005428000000000035
+      },
+      "weight_per_leg_fraction_of_capital": 0.0075
+    },
+    "L026_DISPERSION_GATE": {
+      "available": false,
+      "history_days": 31,
+      "order_submission_enabled": false,
+      "reason": "needs 281 days of post-seal history, has 31",
+      "role": "SHADOW_WARMING",
+      "warmup_days": 281
+    },
+    "L028_STATE_HOLD": {
+      "available": false,
+      "history_days": 31,
+      "order_submission_enabled": false,
+      "reason": "needs 281 days of post-seal history, has 31",
+      "role": "SHADOW_WARMING",
+      "warmup_days": 281
+    },
+    "L029_S1_DISPERSION_CONDITIONAL": {
+      "available": false,
+      "history_days": 31,
+      "order_submission_enabled": false,
+      "reason": "needs 281 days of post-seal history, has 31",
+      "role": "COMPETITOR_NO_PASS",
+      "warmup_days": 281
+    }
+  },
+  "reconciliation": {
+    "candidate": "L024_HORIZON_RIDGE",
+    "drift": [],
+    "expected_venue_positions": "none, because order submission is disabled",
+    "exposure": {
+      "breaches": [],
+      "gross_fraction_of_capital": 0.1907999301022276,
+      "gross_notional": 19079.99301022276,
+      "largest_symbol_fraction_of_capital": 0.02369390204673469,
+      "legs": 13,
+      "limits": {
+        "max_gross_fraction": 0.75,
+        "max_legs": 16,
+        "max_single_symbol_fraction": 0.15
+      },
+      "ok": true
+    },
+    "modeled_gross_notional": 19079.99301022276,
+    "modeled_position_symbols": [
+      "AAVEUSDT",
+      "ADAUSDT",
+      "ATOMUSDT",
+      "BNBUSDT",
+      "EGLDUSDT",
+      "ETHUSDT",
+      "LTCUSDT",
+      "NEARUSDT",
+      "RUNEUSDT",
+      "THETAUSDT",
+      "TRXUSDT",
+      "UNIUSDT",
+      "ZECUSDT"
+    ],
+    "previous_reconciliation": null,
+    "reconciled": true,
+    "venue_position_symbols": []
+  },
+  "settlements": {
+    "L024_HORIZON_RIDGE": {
+      "active_days": 2,
+      "attribution": {
+        "cost_pnl": 78.15067774210618,
+        "fee": 12.288515036941032,
+        "funding_pnl": 0.0,
+        "impact": 60.27647405201019,
+        "net_pnl": -180.16896266078825,
+        "price_pnl": -102.01828491868208,
+        "slippage": 3.351413191893008,
+        "spread": 2.2342754612620057
+      },
+      "cancelled_remainders": 0,
+      "candidate": "L024_HORIZON_RIDGE",
+      "capital": 100000.0,
+      "days": [
+        "2026-08-01",
+        "2026-08-02"
+      ],
+      "engine_sha256": "81d656170ac8b0c4254a4dc4e2f19985386320e994e3416cd70747b707a1db88",
+      "fills": 448,
+      "final_position_notional": 19079.99301022276,
+      "final_positions": {
+        "AAVEUSDT": 14.888877653818414,
+        "ADAUSDT": 5255.617440995499,
+        "ATOMUSDT": -1867.9493474022572,
+        "BNBUSDT": 1.7453912744629927,
+        "EGLDUSDT": -710.4239288347987,
+        "ETHUSDT": 0.3015329614668002,
+        "LTCUSDT": 19.522737577187282,
+        "NEARUSDT": -1084.5950657678409,
+        "RUNEUSDT": 4094.095388816257,
+        "THETAUSDT": -11704.668998822055,
+        "TRXUSDT": 1371.65606028739,
+        "UNIUSDT": 568.4717381654195,
+        "ZECUSDT": -4.113618597173989
+      },
+      "funding_is_modelled": false,
+      "gap_exits": 0,
+      "gross_fraction": 0.3,
+      "lineage": "M03-LINEAGE-024-HORIZON-RIDGE-STABLE-SIGNAL-FAST-REBALANCE",
+      "max_realised_participation": 0.02,
+      "new_days": [
+        "2026-08-01",
+        "2026-08-02"
+      ],
+      "overlay_fail_closed": true,
+      "partial_fills": 9,
+      "traded_notional": 22342.754612620058
+    },
+    "L026_DISPERSION_GATE": {
+      "reason": "warmup 281d > history 31d",
+      "settled": false
+    },
+    "L028_STATE_HOLD": {
+      "reason": "warmup 281d > history 31d",
+      "settled": false
+    },
+    "L029_S1_DISPERSION_CONDITIONAL": {
+      "reason": "warmup 281d > history 31d",
+      "settled": false
+    }
+  },
+  "venue_facts": {
+    "account": {
+      "available_balance": 4996.30112853,
+      "can_trade": false,
+      "note": "canTrade being true is a venue capability flag and is NOT an authorisation to send orders",
+      "total_maintenance_margin": 0.0,
+      "total_wallet_balance": 4996.30112853
+    },
+    "commission": {
+      "BTCUSDT": {
+        "maker_bps": 2.0,
+        "symbol": "BTCUSDT",
+        "taker_bps": 4.0
+      },
+      "TRBUSDT": {
+        "maker_bps": 2.0,
+        "symbol": "TRBUSDT",
+        "taker_bps": 4.0
+      }
+    },
+    "credentials": {
+      "credentials": "LOADED_IN_MEMORY_ONLY",
+      "environment": "BINANCE_DEMO_TESTNET_ONLY",
+      "mainnet_reached": false,
+      "orders_sent": 0,
+      "values_exposed": "none"
+    },
+    "filters": {
+      "AAVEUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.1,
+        "step_size": 0.1,
+        "tick_size": 0.01
+      },
+      "ADAUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 1.0,
+        "step_size": 1.0,
+        "tick_size": 0.0001
+      },
+      "ALGOUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.1,
+        "step_size": 0.1,
+        "tick_size": 1e-05
+      },
+      "ATOMUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.01,
+        "step_size": 0.01,
+        "tick_size": 0.001
+      },
+      "AVAXUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 1.0,
+        "step_size": 1.0,
+        "tick_size": 0.001
+      },
+      "BCHUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.001,
+        "step_size": 0.001,
+        "tick_size": 0.01
+      },
+      "BNBUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.01,
+        "step_size": 0.01,
+        "tick_size": 0.01
+      },
+      "BTCUSDT": {
+        "min_notional": 50.0,
+        "min_qty": 0.0001,
+        "step_size": 0.0001,
+        "tick_size": 0.1
+      },
+      "COMPUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.001,
+        "step_size": 0.001,
+        "tick_size": 0.01
+      },
+      "CRVUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.1,
+        "step_size": 0.1,
+        "tick_size": 0.0001
+      },
+      "DOGEUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 1.0,
+        "step_size": 1.0,
+        "tick_size": 1e-05
+      },
+      "DOTUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.1,
+        "step_size": 0.1,
+        "tick_size": 0.0001
+      },
+      "EGLDUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.1,
+        "step_size": 0.1,
+        "tick_size": 0.001
+      },
+      "EOSUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.1,
+        "step_size": 0.1,
+        "tick_size": 0.001
+      },
+      "ETCUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.01,
+        "step_size": 0.01,
+        "tick_size": 0.001
+      },
+      "ETHUSDT": {
+        "min_notional": 20.0,
+        "min_qty": 0.001,
+        "step_size": 0.001,
+        "tick_size": 0.01
+      },
+      "FILUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.1,
+        "step_size": 0.1,
+        "tick_size": 0.0001
+      },
+      "FTMUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 1.0,
+        "step_size": 1.0,
+        "tick_size": 0.0001
+      },
+      "IOTAUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.1,
+        "step_size": 0.1,
+        "tick_size": 1e-05
+      },
+      "KAVAUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.1,
+        "step_size": 0.1,
+        "tick_size": 1e-05
+      },
+      "LINKUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.01,
+        "step_size": 0.01,
+        "tick_size": 0.001
+      },
+      "LTCUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.001,
+        "step_size": 0.001,
+        "tick_size": 0.01
+      },
+      "MKRUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.001,
+        "step_size": 0.001,
+        "tick_size": 0.1
+      },
+      "NEARUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 1.0,
+        "step_size": 1.0,
+        "tick_size": 0.001
+      },
+      "RUNEUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 1.0,
+        "step_size": 1.0,
+        "tick_size": 0.0001
+      },
+      "SNXUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.1,
+        "step_size": 0.1,
+        "tick_size": 0.0001
+      },
+      "SOLUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.01,
+        "step_size": 0.01,
+        "tick_size": 0.01
+      },
+      "SUSHIUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 1.0,
+        "step_size": 1.0,
+        "tick_size": 0.0001
+      },
+      "THETAUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.1,
+        "step_size": 0.1,
+        "tick_size": 0.0001
+      },
+      "TRBUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.1,
+        "step_size": 0.1,
+        "tick_size": 0.001
+      },
+      "TRXUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 1.0,
+        "step_size": 1.0,
+        "tick_size": 1e-05
+      },
+      "UNIUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 1.0,
+        "step_size": 1.0,
+        "tick_size": 0.001
+      },
+      "WAVESUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.1,
+        "step_size": 0.1,
+        "tick_size": 0.0001
+      },
+      "XEMUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 1.0,
+        "step_size": 1.0,
+        "tick_size": 0.0001
+      },
+      "XLMUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 1.0,
+        "step_size": 1.0,
+        "tick_size": 1e-05
+      },
+      "XRPUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.1,
+        "step_size": 0.1,
+        "tick_size": 0.0001
+      },
+      "YFIUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.001,
+        "step_size": 0.001,
+        "tick_size": 1.0
+      },
+      "ZECUSDT": {
+        "min_notional": 5.0,
+        "min_qty": 0.001,
+        "step_size": 0.001,
+        "tick_size": 0.01
+      }
+    },
+    "gate": {
+      "allowed_bases": [
+        "https://demo-fapi.binance.com"
+      ],
+      "allowed_public_paths": [
+        "/fapi/v1/exchangeInfo",
+        "/fapi/v1/premiumIndex",
+        "/fapi/v1/time"
+      ],
+      "allowed_signed_paths": [
+        "/fapi/v1/accountConfig",
+        "/fapi/v1/commissionRate",
+        "/fapi/v3/account",
+        "/fapi/v3/positionRisk"
+      ],
+      "mainnet": "NOT_REACHABLE_BY_CONSTRUCTION",
+      "methods": [
+        "GET"
+      ],
+      "order_submission_enabled": false,
+      "real_capital": "NONE"
+    },
+    "open_positions": {},
+    "reachable": true,
+    "symbols_with_filters": 38
+  }
+}

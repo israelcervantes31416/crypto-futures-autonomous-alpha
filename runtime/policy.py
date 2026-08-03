@@ -1,0 +1,240 @@
+"""Candidate registry and causal target-book construction.
+
+Every candidate is declared with its honest operating gross rather than its nominal
+one. The distinction matters: PROJECT_STATE records that at the inherited nominal
+gross of 0.50, Lineage-024 carries a 30.6% probability of breaching its own 10%
+drawdown budget over five years. The runtime operates the gross whose bootstrapped
+p95 drawdown fits the budget, which is the number a real operator would use.
+
+Live eligibility is enforced, not assumed. The dispersion state needs a 252-day
+trailing percentile of a 28-day correlation, and the only history this project may
+use is post-seal. That was measured, not guessed: absolute TRAIN cut points agree
+with the percentile rule on 65.7% of days and collapse the early walk-forward window,
+and no shorter percentile window survives a 5% tolerance. So the state-dependent
+candidates warm up in shadow and the runtime operates the one that is eligible today.
+"""
+
+from __future__ import annotations
+
+import sys
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "tools"))
+import claude_l021_independent_replay as rep  # noqa: E402
+
+# The frozen forty-symbol panel the candidates were developed on. Ranking the live
+# archive by liquidity no longer selects crypto -- Binance USD-M now lists commodity,
+# equity and index perpetuals under a contractType this panel never contained -- so
+# the universe stays frozen to keep the runtime evidence about the same asset class.
+PANEL_UNIVERSE = [
+    "AAVEUSDT", "ADAUSDT", "ALGOUSDT", "ATOMUSDT", "AVAXUSDT", "BCHUSDT", "BNBUSDT",
+    "BTCUSDT", "COMPUSDT", "CRVUSDT", "DOGEUSDT", "DOTUSDT", "EGLDUSDT", "EOSUSDT",
+    "ETCUSDT", "ETHUSDT", "FILUSDT", "FTMUSDT", "IOTAUSDT", "KAVAUSDT", "LINKUSDT",
+    "LTCUSDT", "LUNAUSDT", "MKRUSDT", "NEARUSDT", "RUNEUSDT", "SNXUSDT", "SOLUSDT",
+    "SRMUSDT", "SUSHIUSDT", "THETAUSDT", "TRBUSDT", "TRXUSDT", "UNIUSDT", "WAVESUSDT",
+    "XEMUSDT", "XLMUSDT", "XRPUSDT", "YFIUSDT", "ZECUSDT",
+]
+
+POINT_IN_TIME_UNIVERSE_SIZE = 20
+STATE_WARMUP_DAYS = 281   # 252-day percentile of a 28-day correlation, plus a day of lag
+BASE_WARMUP_DAYS = 29     # 28 market returns for the overlay need 29 closes
+
+
+@dataclass(frozen=True)
+class Candidate:
+    name: str
+    lineage: str
+    gross_fraction: float
+    warmup_days: int
+    status: str
+    note: str
+    lookback_days: int = 14
+    hold_budget_divisor: int = 5
+    overlay: bool = True
+    overlay_mode: str = rep.OVERLAY_UNCONDITIONAL
+    state_hold: dict | None = None
+    idio_gate: float | None = None
+    contract_sha256: str | None = None
+    extra: dict = field(default_factory=dict)
+
+    @property
+    def needs_state(self) -> bool:
+        return self.state_hold is not None or self.idio_gate is not None \
+            or self.overlay_mode != rep.OVERLAY_UNCONDITIONAL
+
+    def run_kwargs(self) -> dict:
+        return {"lookback_days": self.lookback_days, "hold_days": self.hold_budget_divisor,
+                "state_hold": dict(self.state_hold) if self.state_hold else None,
+                "idio_gate": self.idio_gate, "overlay": self.overlay,
+                "overlay_mode": self.overlay_mode, "causal_volume": True}
+
+
+TERCILES = {"terciles": [1.0 / 3.0, 2.0 / 3.0]}
+
+REGISTRY: tuple[Candidate, ...] = (
+    Candidate(
+        name="L024_HORIZON_RIDGE",
+        lineage="M03-LINEAGE-024-HORIZON-RIDGE-STABLE-SIGNAL-FAST-REBALANCE",
+        contract_sha256="0ba606fd37cfa2c89ff8c1e921e14f313cbf25afecee0c714f2bf957ad838e09",
+        gross_fraction=0.30, warmup_days=BASE_WARMUP_DAYS, status="OPERATING",
+        note="the strongest candidate that is live-eligible today. Risk-honest gross 0.30 "
+             "gives 6.13% annualised on TRAIN with p95 bootstrap drawdown 9.17%. Operated "
+             "because the state-dependent candidates cannot emit a decision yet.",
+    ),
+    Candidate(
+        name="L026_DISPERSION_GATE",
+        lineage="M03-LINEAGE-026-IDIOSYNCRATIC-DISPERSION-GATE",
+        gross_fraction=0.35, warmup_days=STATE_WARMUP_DAYS, status="SHADOW_WARMING",
+        idio_gate=0.20,
+        note="stands the book down in the bottom quintile of dispersion, where measured "
+             "risk-adjusted edge is 0.002. Risk-honest 7.08% on TRAIN.",
+    ),
+    Candidate(
+        name="L028_STATE_HOLD",
+        lineage="M03-LINEAGE-028-STATE-DEPENDENT-HOLD-TURNOVER-BALANCED",
+        contract_sha256=None,
+        gross_fraction=0.40, warmup_days=STATE_WARMUP_DAYS, status="SHADOW_WARMING",
+        state_hold={**TERCILES, "low": 0, "mid": 10, "high": 3},
+        note="the standing research benchmark. Risk-honest gross 0.40 gives 9.24% on TRAIN "
+             "with p95 bootstrap drawdown 9.01%. Becomes the operating candidate once "
+             "281 days of post-seal history exist.",
+    ),
+    Candidate(
+        name="L029_S1_DISPERSION_CONDITIONAL",
+        lineage="M03-LINEAGE-029-DISPERSION-CONDITIONAL-VOLATILITY-OVERLAY",
+        gross_fraction=0.30, warmup_days=STATE_WARMUP_DAYS, status="COMPETITOR_NO_PASS",
+        state_hold={**TERCILES, "low": 0, "mid": 10, "high": 3},
+        overlay_mode=rep.OVERLAY_SKIP_TOP_DISPERSION,
+        note="CLOSED NO_PASS under its own predeclared contract: it improved risk-honest "
+             "return to 10.25% and cut $1m adverse drawdown from 10.94% to 8.35%, but its "
+             "early-window Sharpe fell 1.414 -> 1.103 and partial improvement was "
+             "predeclared as failure. It is logged forward as a declared competitor so "
+             "unconditioned forward data settles it instead of a choice of metric.",
+    ),
+)
+
+BY_NAME = {c.name: c for c in REGISTRY}
+
+
+def operating_candidate(history_days: int) -> Candidate:
+    """The best candidate whose warmup is satisfied. Never a NO_PASS competitor."""
+    eligible = [c for c in REGISTRY
+                if c.status in ("OPERATING", "SHADOW_WARMING") and history_days >= c.warmup_days]
+    if not eligible:
+        raise RuntimeError(f"no candidate has its warmup satisfied at {history_days} days")
+    order = {"L024_HORIZON_RIDGE": 0, "L026_DISPERSION_GATE": 1, "L028_STATE_HOLD": 2}
+    return max(eligible, key=lambda c: order.get(c.name, -1))
+
+
+def intent(panel: dict, candidate: Candidate, as_of: date, capital: float) -> dict:
+    """The target book for `as_of`, from closes strictly before it.
+
+    Quantities are deliberately NOT produced. The engine converts notional to quantity
+    at the actual slice open, so the commitment is the set of symbols, sides and
+    fractions of capital -- the part that is a prediction. Eligibility here also cannot
+    include "today printed a bar", which the engine checks at execution time, so the
+    intent is explicitly conditional on the named symbols printing.
+    """
+    close = panel["close"]
+    days = panel["day_ms"].astype("datetime64[ms]").astype("datetime64[D]")
+    cutoff = np.datetime64(as_of.isoformat())
+    usable = int(np.searchsorted(days, cutoff))  # strictly before as_of
+    if usable < candidate.warmup_days:
+        return {"available": False, "history_days": usable,
+                "warmup_days": candidate.warmup_days,
+                "reason": f"needs {candidate.warmup_days} days of post-seal history, has {usable}"}
+
+    sub = {k: (v[:usable] if isinstance(v, np.ndarray) and v.shape and v.shape[0] == close.shape[0]
+               else v) for k, v in panel.items()}
+    sub["day_ms"] = panel["day_ms"][:usable]
+
+    last = usable - 1
+    lb = candidate.lookback_days
+    legs = rep.LEGS_PER_SIDE
+    with np.errstate(invalid="ignore", divide="ignore"):
+        momentum = close[last] / close[last - lb] - 1.0
+
+    liq = rep.liquidity_bound(sub)[last]
+    liquidity_20d = np.nanmedian(panel["quote_volume"][usable - 20:usable], axis=0)
+    eligible = (panel["membership"][last] & np.isfinite(momentum) & np.isfinite(liq)
+                & np.isfinite(liquidity_20d) & (liquidity_20d > 0))
+    idx = np.nonzero(eligible)[0]
+    if idx.size < 2 * legs:
+        return {"available": False, "history_days": usable,
+                "reason": f"only {idx.size} eligible symbols, need {2 * legs}"}
+
+    # Point-in-time universe: the most liquid still-listed names of the frozen panel.
+    take = idx[np.argsort(liquidity_20d[idx])[::-1][:POINT_IN_TIME_UNIVERSE_SIZE]]
+    order = take[np.argsort(momentum[take], kind="stable")]
+    winners, losers = order[-legs:], order[:legs]
+
+    vol = rep.market_volatility_series(sub)[last]
+    state = None
+    hold = candidate.hold_budget_divisor
+    multiplier = rep.RISK_ON_MULTIPLIER
+    flat_reason = None
+
+    if candidate.needs_state:
+        series = rep.idio_share_rank(sub)
+        state = float(series[last]) if np.isfinite(series[last]) else None
+        if candidate.state_hold is not None:
+            lo, hi = candidate.state_hold["terciles"]
+            if state is None:
+                hold = 0
+                flat_reason = "dispersion state undefined; fail closed to flat"
+            else:
+                hold = (candidate.state_hold["low"] if state < lo
+                        else candidate.state_hold["mid"] if state < hi
+                        else candidate.state_hold["high"])
+                if hold == 0:
+                    flat_reason = "bottom dispersion tercile: no measurable risk-adjusted edge"
+
+    risk_off = bool(candidate.overlay and np.isfinite(vol) and vol > rep.RISK_THRESHOLD_ANNUAL_VOL)
+    if risk_off and candidate.overlay_mode == rep.OVERLAY_SKIP_TOP_DISPERSION:
+        risk_off = not (state is not None and state >= rep.OVERLAY_DISPERSION_BOUNDARY)
+    if risk_off:
+        multiplier = rep.RISK_OFF_MULTIPLIER
+    if candidate.idio_gate is not None and state is not None and state < candidate.idio_gate:
+        multiplier = 0.0
+        flat_reason = "below the idiosyncratic dispersion gate"
+
+    symbols = panel["symbols"]
+    per_leg_fraction = (candidate.gross_fraction * multiplier
+                        / (candidate.hold_budget_divisor * legs * 2)) if hold else 0.0
+    lag = int((cutoff - days[last]).astype(int))
+    return {
+        "available": True,
+        "candidate": candidate.name,
+        "lineage": candidate.lineage,
+        "contract_sha256": candidate.contract_sha256,
+        "as_of_utc": as_of.isoformat(),
+        "last_close_day": str(days[last]),
+        # The candidate trades at 00:30 on the day after the close it reads, so steady
+        # state is 1. Anything larger means the archive had not published yet and the
+        # entry is a staler rule than the frozen candidate. Declared, not hidden.
+        "signal_lag_days": lag,
+        "matches_candidate_lag": lag == 1,
+        "history_days": usable,
+        "gross_fraction": candidate.gross_fraction,
+        "gross_multiplier": float(multiplier),
+        "market_volatility_annualized": float(vol) if np.isfinite(vol) else None,
+        "risk_off": bool(risk_off),
+        "dispersion_state_percentile": state,
+        "state_window_days_available": usable,
+        "chosen_hold_days": int(hold),
+        "flat_reason": flat_reason,
+        "long": [str(symbols[i]) for i in winners] if hold else [],
+        "short": [str(symbols[i]) for i in losers] if hold else [],
+        "weight_per_leg_fraction_of_capital": float(per_leg_fraction),
+        "target_leg_notional": float(per_leg_fraction * capital),
+        "liquidity_bound_notional": {str(symbols[i]): float(liq[i])
+                                     for i in (list(winners) + list(losers))} if hold else {},
+        "eligible_universe": int(take.size),
+        "conditional_on": "the named symbols printing a 00:30 UTC bar; the engine drops any "
+                          "that do not and the gap policy exits any held name that goes stale",
+    }
