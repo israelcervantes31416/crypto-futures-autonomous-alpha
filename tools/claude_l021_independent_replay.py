@@ -363,7 +363,8 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         conviction_cache: np.ndarray | None = None,
         idio_gate: float | None = None,
         idio_rank_cache: np.ndarray | None = None,
-        state_hold: dict | None = None) -> dict:
+        state_hold: dict | None = None,
+        hold_schedule: np.ndarray | None = None) -> dict:
     close = panel["close"]
     member = panel["membership"]
     exec_open = panel["execution_open"]
@@ -386,7 +387,11 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
     if idio_gate is not None:
         idio_rank = idio_rank_cache if idio_rank_cache is not None else idio_share_rank(panel)
     idio_gated_days = 0
-    if state_hold is not None and idio_rank is None:
+    if hold_schedule is not None:
+        # An online-fitted policy supplies the hold per day directly; the engine
+        # must not re-derive it, or the fitting discipline would be bypassed.
+        state_hold = state_hold or {"terciles": [0.0, 1.0], "low": 0, "mid": 0, "high": 0}
+    if state_hold is not None and idio_rank is None and hold_schedule is None:
         idio_rank = idio_rank_cache if idio_rank_cache is not None else idio_share_rank(panel)
     state_hold_counts: dict[int, int] = {}
 
@@ -551,12 +556,15 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
         else:
             # Each vintage carries the hold chosen by the state on its own entry day.
             vintages = [(e, q, h) for (e, q, h) in vintages if t - e < h]
-            r_t = idio_rank[t]
-            chosen = 0
-            if np.isfinite(r_t):
-                lo, hi = state_hold["terciles"]
-                chosen = (state_hold["low"] if r_t < lo
-                          else state_hold["mid"] if r_t < hi else state_hold["high"])
+            if hold_schedule is not None:
+                chosen = int(hold_schedule[t])
+            else:
+                r_t = idio_rank[t]
+                chosen = 0
+                if np.isfinite(r_t):
+                    lo, hi = state_hold["terciles"]
+                    chosen = (state_hold["low"] if r_t < lo
+                              else state_hold["mid"] if r_t < hi else state_hold["high"])
             state_hold_counts[chosen] = state_hold_counts.get(chosen, 0) + 1
             if chosen > 0:
                 vintages.append((t, new_intended, chosen))

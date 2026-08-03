@@ -401,6 +401,35 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   el edge de 1.92 bp tendría que sobrevivir 4 bp de fee maker. Línea cerrada.
   Checkpoint: [[artifacts/results/m03_cost_and_liquidity_model_validated_against_real_books|costes y liquidez validados]].
 
+## 2026-08-02 — política online, y la prueba ciega que valida L028
+
+- La crítica al proceso artesanal era justa y L028 tenía una debilidad real más allá
+  de lo que declaraba: su tabla `3/10/flat` se **leyó del sample completo y se aplicó
+  a ese mismo sample**. Se construyó el aparato honesto: `claude_adaptive_policy.py`
+  reajusta la política estado-acción usando **sólo días anteriores a t**, así que el
+  out-of-sample lo es para el **procedimiento**. El criterio es edge por día **neto
+  de rotación**, que habría rechazado el hold 1 de L027 sin necesitar el fallo.
+- **Cero de cinco políticas online superan la tabla manual** (mejor: 8.13% y Sharpe
+  1.216 contra 11.54% y 1.532; a riesgo igualado 6.53% contra 9.24%). Dos lecturas
+  opuestas eran posibles y elegir por conveniencia habría sido deshonesto.
+- **La prueba discriminante valida L028.** Ajustando la tabla **sólo con 2020-2022**,
+  ciega a la ventana de test, recomienda **exactamente lo mismo** que el sample
+  completo: `{bajo 0, medio 5, alto 3}`. El mapeo es estable, no algo que la versión
+  completa supiera. Es la validación más fuerte que ha recibido cualquier candidato:
+  todos los overlays y horizontes previos fueron TRAIN-selected sin poder demostrar
+  que la selección se habría hecho a ciegas; este sí puede.
+- **El componente frágil queda con precio.** El brazo alto es 3 en las tres ventanas;
+  el medio es 5 / 5 / **flat**. Verifiqué la sospecha de que el 10 salió del cuadro
+  bruto: en el motor es falsa, mid=10 gana en Sharpe, $1m adverse y riesgo igualado.
+  Pero **mid=0 —sólo el tercio de alta dispersión— da el DD más bajo (5.68%) y el
+  mejor walk-forward tardío (1.891)** sin depender del brazo inestable, a cambio de
+  7.72%. El trade queda cuantificado: **9.24% con dependencia de régimen o 7.72%
+  sin ninguna.**
+- Negativo honesto: el aprendizaje de política online no supera una tabla estable a
+  este tamaño de muestra — nueve estados sobre cinco años son ~56 observaciones cada
+  uno. Mismo muro que el screen de noventa configuraciones. Checkpoint:
+  [[artifacts/results/m03_adaptive_policy_and_table_stability_checkpoint|política online y estabilidad de la tabla]].
+
 ## 2026-08-02 — el horizonte debe depender del estado: L027 falla, L028 es el candidato
 
 - Se preguntó al estado idiosincrático lo que L026 no usó. **Signo:** sólo una celda

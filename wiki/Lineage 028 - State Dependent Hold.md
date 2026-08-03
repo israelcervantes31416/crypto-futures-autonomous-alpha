@@ -53,6 +53,28 @@ Two unsought side effects: scale improves, and **temporal concentration improves
 the concentration neither [[Lineage 022 - Maximum Breadth Momentum]] nor
 [[Lineage 023 - Multi Mechanism Book]] could move.
 
+## Blind-fit validation
+
+Fitting the tercile-to-hold table on **2020-2022 alone**, blind to the test window,
+recommends exactly the same mapping as the full sample: low 0, mid 5, high 3. The
+mapping is a stable feature of the data rather than something the full-sample
+version knew, so this candidate is **not materially contaminated on its mapping**.
+Every prior overlay, horizon and gate in this project was TRAIN-selected with no way
+to show the selection would have been made blind; this one can.
+
+Five online-fitted policies, re-estimated on trailing data only, were replayed
+through the full engine and **none beat the hand table** -- best 8.13% at Sharpe
+1.216. Nine states over five years is about 56 observations each, so policy learning
+here is estimation-noise limited, which is the same wall the ninety-configuration
+signal screen hit.
+
+The fragile component is located. The high arm is 3 in all three windows; the mid
+arm is 5 early, 5 full and **flat in 2023-2024**. A more robust variant exists at
+mid 0 -- trading only the high-dispersion third -- with the lowest drawdown at 5.68%
+and the best late-window walk-forward at 1.891, for 7.72% instead of 9.24%. The
+trade is **9.24% with a regime-dependent component or 7.72% without one**. See
+[[artifacts/results/m03_adaptive_policy_and_table_stability_checkpoint|policy and stability checkpoint]].
+
 ## Costs and standing
 
 TRAIN-informed in **three** rounds: conditioner from a ten-variable map, mapping
