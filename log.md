@@ -224,3 +224,28 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   evidencia a favor de dejar `cb5fe635…` intacto y contra la re-especificación que
   yo mismo propuse y rechacé. Checkpoint:
   [[artifacts/results/m03_lineage_023_multi_mechanism_checkpoint|Lineage-023 checkpoint]].
+
+## 2026-08-02 — beta refutada, sesgo de selección confirmado, búsqueda detenida
+
+- Se probó que el libro dólar-neutral pudiera esconder beta larga: **refutado**.
+  Beta $128 contra una cartera equiponderada negociable (0.1% del capital, t=0.69,
+  R² 0.03%) y $345 contra BTC (t=1.39). El spread de beta *ex ante* es negativo.
+  En 2021 el mercado rindió +353.9% y la estrategia ganó $3,617; en 2022 cayó
+  81.3% y ganó +$2,016. La hipótesis era propia y estaba equivocada.
+- Corrección metodológica: la serie de mercado del overlay es la mediana de
+  retornos **logarítmicos**, válida para dispersión pero dominada por arrastre de
+  volatilidad en nivel. La primera versión del diagnóstico regresaba contra ella y
+  se descartó antes de concluir.
+- **Sesgo de selección cuantificado por primera vez.** L021 sobrevivió a 23
+  lineages. Sharpe 1.153 sobre 4.67 años da t=2.49; ajustado por mejor-de-K el p
+  es 0.062 con K=10, **0.137 con K=23** y 0.272 con K=50. Para cruzar el 5% con
+  K=23 harían falta **6.1 años de datos limpios**; el holdout público sin consumir
+  son **0.42 años**.
+- **Propiedad estructural nunca registrada:** cada lineage adicional sube K y por
+  tanto la barra que su propio superviviente debe cruzar. La búsqueda se
+  autoderrota; su valor esperado desde aquí es negativo. Las lineages 022 y 023
+  son ejemplos trabajados: honestas, ejecutadas, cerradas, y ambas subieron K.
+- Estado cambia a `SEARCH_TERMINATED_AWAITING_FORWARD_EVIDENCE_AUTHORIZATION`. La
+  única fuente restante de datos limpios es el tiempo hacia adelante. No se inició
+  ningún proceso persistente ni se pidió capital. Checkpoint:
+  [[artifacts/results/m03_search_termination_analysis|análisis de terminación de la búsqueda]].

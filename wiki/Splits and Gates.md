@@ -44,6 +44,20 @@ La causa real es el candidato: mediana de ventana 154d 3.47% anualizado, 30.1%
 negativas y 2023 aportando 53.1% del PnL. Véase
 [[Lineage 021 - Volatility Managed Momentum]].
 
+## Por qué ningún holdout disponible puede cerrar esto
+
+L021 es el superviviente de 23 lineages predeclaradas, así que su Sharpe 1.153
+sobre 4.67 años (t = 2.49, p ingenuo 0.0063) debe juzgarse como el mejor de K
+intentos: **p ajustada 0.137 con K=23** y 0.272 con K=50. Cruzar el 5% exigiría
+**6.1 años de datos limpios**; el holdout público sin consumir son **0.42 años**.
+
+De ahí la propiedad que gobierna todos los gates futuros: **cada lineage adicional
+sube K y por tanto la barra que su propio superviviente debe cruzar.** Gastar
+2026H1 aporta 0.42 años contra un requisito de 6.1 y se desaconseja. La única
+fuente restante de datos limpios es el tiempo hacia adelante, que requiere
+autorización humana para procesos persistentes. Véase el
+[[artifacts/results/m03_search_termination_analysis|análisis de terminación]].
+
 ## Corrección de procedencia
 
 MISSION-05 registró inicialmente un cierre administrativo a partir de un prompt

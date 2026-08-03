@@ -42,12 +42,21 @@ de las ventanas de cinco meses son negativas y sin 2023 rinde 4.34% con Sharpe
 0.868 — bajo su propio floor de 5%. Por eso el freeze `cb5fe635…` tiene **poder
 13.7%** medido: devolvería `NO_PASS` el 86% de las veces aunque nada esté mal.
 
-[[Lineage 022 - Maximum Breadth Momentum]] probó la reparación predicha por la
-ley fundamental y quedó `NO_PASS`: mejoró Sharpe, DD, costes y capacidad, pero la
-cuota de 2023 apenas se movió de 53.1% a 54.3%. La debilidad de la familia
-018–022 es dependencia **temporal** de régimen, y breadth no puede repararla.
+[[Lineage 022 - Maximum Breadth Momentum]] y
+[[Lineage 023 - Multi Mechanism Book]] probaron las dos reparaciones que la
+evidencia sugería y ambas quedaron `NO_PASS`: breadth diluye una apuesta de cola
+y el carry añade un cupón de funding en vez de alpha de precio. La beta oculta
+fue refutada — L021 es genuinamente neutral al mercado.
 
-Estado: `AWAITING_LINEAGE_021_SELECTION_2026H1_AUTHORIZATION`. La SELECTION
-pública 2026H1 permanece no adquirida bajo freeze `cb5fe635…`; no abrir sin
-autorización. [[Selection 2025]] está consumida/prohibida y TEST, CONFIRMATION y
-toda superficie productiva siguen sellados.
+**La búsqueda está terminada.** L021 sobrevivió a 23 lineages, así que su
+p ajustada por selección es **0.137**, y cruzar el 5% exigiría **6.1 años** de
+datos limpios contra los **0.42** que quedan sin consumir. Cada lineage adicional
+sube K y endurece la barra de su propio superviviente: la búsqueda se autoderrota.
+Véase el
+[[artifacts/results/m03_search_termination_analysis|análisis de terminación]].
+
+Estado: `SEARCH_TERMINATED_AWAITING_FORWARD_EVIDENCE_AUTHORIZATION`. La única
+fuente restante de datos limpios es el tiempo hacia adelante. La SELECTION 2026H1
+sigue no adquirida bajo freeze `cb5fe635…` y se **desaconseja** gastarla.
+[[Selection 2025]] está consumida/prohibida y TEST, CONFIRMATION y toda superficie
+productiva siguen sellados.
