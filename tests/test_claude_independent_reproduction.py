@@ -191,6 +191,56 @@ class IndependentReplayContractTests(unittest.TestCase):
         out2 = rep.causal_slice_volume({"execution_quote_volume": eqv2}, window=5)
         np.testing.assert_allclose(out[25], out2[25])
 
+    def test_forward_prediction_log_chain_detects_tampering(self) -> None:
+        """The forward log is only evidence if a rewritten entry breaks the chain."""
+        import importlib
+        import json
+        import tempfile
+
+        fpl = importlib.import_module("claude_forward_prediction_log")
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "chain.jsonl"
+            original, fpl.LOG = fpl.LOG, log
+            try:
+                prev = fpl.GENESIS
+                for day in ("2024-12-20", "2024-12-23"):
+                    body = {"prev_sha256": prev, "committed_at_utc": "2026-08-02T00:00:00+00:00",
+                            "candidate": fpl.CANDIDATE, "book": {"as_of_utc": day, "long": ["BTCUSDT"]}}
+                    rec = {**body, "entry_sha256": fpl.entry_hash(body)}
+                    with log.open("a", encoding="utf-8") as fh:
+                        fh.write(json.dumps(rec, sort_keys=True) + "\n")
+                    prev = rec["entry_sha256"]
+
+                sys.argv = ["x", "--verify-only"]
+                fpl.main()  # intact chain must not raise
+
+                lines = log.read_text(encoding="utf-8").splitlines()
+                rec = json.loads(lines[0])
+                rec["book"]["long"] = ["DOGEUSDT"]
+                lines[0] = json.dumps(rec, sort_keys=True)
+                log.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+                with self.assertRaises(SystemExit) as caught:
+                    fpl.main()
+                self.assertIn("CHAIN BROKEN", str(caught.exception))
+            finally:
+                fpl.LOG = original
+
+    def test_forward_prediction_log_targets_the_standing_candidate(self) -> None:
+        import importlib
+
+        fpl = importlib.import_module("claude_forward_prediction_log")
+        c = fpl.CANDIDATE
+        contract = json.loads(
+            (REPO / "artifacts" / "freezes" / "m03_lineage_024_horizon_ridge_development_contract.json")
+            .read_text(encoding="utf-8")
+        )
+        self.assertEqual(c["contract_sha256"],
+                         "0ba606fd37cfa2c89ff8c1e921e14f313cbf25afecee0c714f2bf957ad838e09")
+        self.assertEqual(c["lookback_days"], contract["candidate"]["lookback_days"])
+        self.assertEqual(c["hold_days"], contract["candidate"]["hold_days"])
+        self.assertEqual(c["legs_per_side"], contract["candidate"]["legs_per_side"])
+
     def test_reproduction_reads_only_the_train_execution_cache(self) -> None:
         """The engine must have exactly one data ingress, and it must be the TRAIN cache."""
         path = REPO / "tools" / "claude_l021_independent_replay.py"
