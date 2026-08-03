@@ -28,6 +28,7 @@ import hashlib
 import io
 import json
 import urllib.error
+import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -80,29 +81,36 @@ def months(start: str, end: str) -> list[str]:
 
 
 def one(symbol: str, month: str) -> tuple[str, str, list, str]:
-    key = f"data/futures/um/monthly/klines/{symbol}/1d/{symbol}-1d-{month}.zip"
+    # Three listings carry Chinese characters in the ticker, so path components
+    # must be percent-encoded. And no single job may kill a run of fifty thousand:
+    # every failure degrades to "absent" for that symbol-month and nothing else.
     try:
-        blob = fetch(f"{BASE}/{key}")
-    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError):
-        return symbol, month, [], "absent"
-    digest = hashlib.sha256(blob).hexdigest()
-    status = "unchecked"
-    try:
-        official = fetch(f"{BASE}/{key}.CHECKSUM", 45).decode().split()[0].strip()
-        status = "MATCH" if official == digest else "MISMATCH"
-        if status == "MISMATCH":
-            return symbol, month, [], status
-    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError):
-        pass
-    rows = []
-    with zipfile.ZipFile(io.BytesIO(blob)) as z:
-        for line in z.read(z.namelist()[0]).decode().splitlines():
-            f = line.split(",")
-            if not f or not f[0].strip().lstrip("-").isdigit():
-                continue  # some months carry a header row
-            rows.append((int(f[0]), float(f[1]), float(f[2]), float(f[3]),
-                         float(f[4]), float(f[7])))
-    return symbol, month, rows, status
+        enc = urllib.parse.quote(symbol, safe="")
+        key = f"data/futures/um/monthly/klines/{enc}/1d/{enc}-1d-{month}.zip"
+        try:
+            blob = fetch(f"{BASE}/{key}")
+        except Exception:  # noqa: BLE001 - absent, refused, timed out; all mean skip
+            return symbol, month, [], "absent"
+        digest = hashlib.sha256(blob).hexdigest()
+        status = "unchecked"
+        try:
+            official = fetch(f"{BASE}/{key}.CHECKSUM", 45).decode().split()[0].strip()
+            status = "MATCH" if official == digest else "MISMATCH"
+            if status == "MISMATCH":
+                return symbol, month, [], status
+        except Exception:  # noqa: BLE001 - no published checksum for this file
+            pass
+        rows = []
+        with zipfile.ZipFile(io.BytesIO(blob)) as z:
+            for line in z.read(z.namelist()[0]).decode().splitlines():
+                f = line.split(",")
+                if not f or not f[0].strip().lstrip("-").isdigit():
+                    continue  # some months carry a header row
+                rows.append((int(f[0]), float(f[1]), float(f[2]), float(f[3]),
+                             float(f[4]), float(f[7])))
+        return symbol, month, rows, status
+    except Exception:  # noqa: BLE001 - a malformed archive must not end the run
+        return symbol, month, [], "error"
 
 
 def main() -> None:
@@ -113,11 +121,44 @@ def main() -> None:
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
+    # Windows consoles default to cp1252 and cannot print the Chinese tickers.
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+    except (AttributeError, ValueError):
+        pass
+
     symbols = list_symbols()
     mo = months(args.start, args.end)
     print(f"{len(symbols)} USDT perpetuals x {len(mo)} months = {len(symbols)*len(mo):,} probes")
 
-    jobs = [(s, m) for s in symbols for m in mo]
+    # Listing each symbol's directory once turns ~50,000 blind probes -- most of
+    # them 404s for symbols not yet listed -- into 832 listings plus only the
+    # files that actually exist.
+    wanted = set(mo)
+
+    def available(symbol: str) -> list[str]:
+        enc = urllib.parse.quote(symbol, safe="")
+        try:
+            root = ET.fromstring(fetch(f"{S3}?delimiter=/&prefix=data/futures/um/monthly/"
+                                       f"klines/{enc}/1d/&max-keys=1000", 60))
+        except Exception:  # noqa: BLE001
+            return []
+        out = []
+        for c in root.findall(f"{NS}Contents"):
+            name = c.find(f"{NS}Key").text.rsplit("/", 1)[-1]
+            if name.endswith(".zip"):
+                month = name[:-4].rsplit("-", 2)
+                if len(month) == 3:
+                    ym = f"{month[1]}-{month[2]}"
+                    if ym in wanted:
+                        out.append(ym)
+        return out
+
+    jobs = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
+        for sym, got in zip(symbols, ex.map(available, symbols)):
+            jobs.extend((sym, m) for m in got)
+    print(f"{len(jobs):,} files actually exist in the window; fetching those only")
     data: dict[str, dict[int, tuple]] = {}
     stats = {"MATCH": 0, "unchecked": 0, "absent": 0, "MISMATCH": 0}
     done = 0

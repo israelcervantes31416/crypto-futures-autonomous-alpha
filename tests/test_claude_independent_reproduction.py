@@ -241,6 +241,61 @@ class IndependentReplayContractTests(unittest.TestCase):
         self.assertEqual(c["hold_days"], contract["candidate"]["hold_days"])
         self.assertEqual(c["legs_per_side"], contract["candidate"]["legs_per_side"])
 
+    def test_universe_acquisition_survives_a_single_bad_symbol(self) -> None:
+        """One unfetchable ticker must not end a fifty-thousand-file acquisition.
+
+        The archive carries three tickers written in Chinese characters. The first
+        run died on them after twenty minutes because the path was not
+        percent-encoded and the exception escaped the worker.
+        """
+        import importlib
+
+        acq = importlib.import_module("claude_universe_acquire")
+        original = acq.fetch
+        try:
+            acq.fetch = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("network"))
+            sym, month, rows, status = acq.one("龙虾USDT", "2023-06")
+            self.assertEqual(status, "absent")
+            self.assertEqual(rows, [])
+            self.assertEqual(sym, "龙虾USDT")
+
+            # A published checksum that disagrees must reject the file outright.
+            acq.fetch = lambda *a, **k: b"not a zip archive at all"
+            _, _, rows, status = acq.one("BTCUSDT", "2023-06")
+            self.assertEqual(status, "MISMATCH")
+            self.assertEqual(rows, [])
+
+            # No published checksum plus a corrupt archive must degrade, not raise.
+            def corrupt(url, *a, **k):
+                if url.endswith(".CHECKSUM"):
+                    raise RuntimeError("no checksum published")
+                return b"not a zip archive at all"
+            acq.fetch = corrupt
+            _, _, rows, status = acq.one("BTCUSDT", "2023-06")
+            self.assertEqual(status, "error")
+            self.assertEqual(rows, [])
+        finally:
+            acq.fetch = original
+
+    def test_universe_acquisition_percent_encodes_symbol_paths(self) -> None:
+        import importlib
+        import urllib.parse
+
+        acq = importlib.import_module("claude_universe_acquire")
+        seen = []
+        original = acq.fetch
+        try:
+            def capture(url, *a, **k):
+                seen.append(url)
+                raise RuntimeError("stop after capturing the url")
+            acq.fetch = capture
+            acq.one("龙虾USDT", "2023-06")
+        finally:
+            acq.fetch = original
+        self.assertTrue(seen, "no request was attempted")
+        self.assertTrue(seen[0].isascii(), f"unencoded path would fail: {seen[0]!r}")
+        self.assertIn(urllib.parse.quote("龙虾USDT", safe=""), seen[0])
+
     def test_reproduction_reads_only_the_train_execution_cache(self) -> None:
         """The engine must have exactly one data ingress, and it must be the TRAIN cache."""
         path = REPO / "tools" / "claude_l021_independent_replay.py"
