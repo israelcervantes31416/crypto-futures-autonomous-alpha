@@ -145,3 +145,26 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   11.8x a 3.6x. No se relajó ningún floor y el freeze quedó intacto.
 - Ningún dato 2026 fue adquirido, abierto ni inferido. Checkpoint:
   [[artifacts/results/m03_lineage_021_claude_independent_reproduction_checkpoint|reproducción independiente Lineage-021]].
+
+## 2026-08-02 — Lineage-022 cerrada y límite de la familia 018–022
+
+- Se predeclaró y commiteó el contrato `b9945918…` **antes** de calcular ningún
+  número: [[Lineage 022 - Maximum Breadth Momentum]] elimina `legs_per_side` en
+  vez de retunearlo, usando pesos de rango demeaned sobre todo el universo
+  elegible. Sin grid, sin umbral, sin regla de respaldo.
+- Breadth entregó lo que predijo la ley fundamental: Sharpe 1.153→1.232, PF
+  1.240→1.261, DD 8.37%→7.43%, margen 37.8x→42.7x, costes −17%, rotación −16% y
+  replays $1m 6.03%→6.22% y 5.13%→5.32%. La caída de capacidad de $100k a $1m
+  bajó de 1.25 pp a 0.14 pp.
+- Aun así quedó `NO_PASS`: falla 4 de 5 criterios predeclarados, tres de ellos
+  peores que el candidato al que debía sustituir — mediana 154d 2.93% contra
+  3.47%, ventanas negativas 31.4% contra 30.1%, ex-mejor-año 3.70% contra 4.34%.
+  El retorno absoluto cayó 12.6% mientras el Sharpe subió 6.9%. Mejora parcial
+  estaba predeclarada como fallo; no se editó ningún criterio ni se relajó nada.
+- **Hallazgo decisivo:** la cuota de 2023 pasó de 53.1% a 54.3%. Ir de ocho
+  posiciones a todo el universo la movió un punto. La debilidad de la familia es
+  dependencia **temporal** de régimen, no fallo de diversificación
+  cross-sectional, y breadth no puede repararla. Más maquinaria cross-sectional
+  sobre esta señal queda evidenciada como vía muerta.
+- Lineage-021 sigue siendo el candidato vigente y el freeze `cb5fe635…` intacto.
+  Checkpoint: [[artifacts/results/m03_lineage_022_maximum_breadth_checkpoint|Lineage-022 checkpoint]].

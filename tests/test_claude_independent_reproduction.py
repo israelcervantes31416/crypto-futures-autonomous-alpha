@@ -79,6 +79,43 @@ class IndependentReplayContractTests(unittest.TestCase):
         self.assertEqual(self.freeze["split_state"]["confirmation"], "SEALED_UNOPENED")
         self.assertTrue(self.freeze["data_contract"]["acquire_only_after_explicit_human_authorization"])
 
+    def test_lineage_022_contract_deletes_legs_per_side(self) -> None:
+        contract = json.loads(
+            (REPO / "artifacts" / "freezes" / "m03_lineage_022_maximum_breadth_development_contract.json")
+            .read_text(encoding="utf-8")
+        )
+        self.assertIsNone(contract["candidate"]["legs_per_side"])
+        self.assertEqual(
+            contract["candidate"]["weighting"],
+            "LINEAR_RANK_DEMEANED_NORMALIZED_TO_UNIT_ABSOLUTE_SUM",
+        )
+        self.assertFalse(contract["liquidity_sizing"]["shortfall_redistribution"])
+        self.assertFalse(contract["provenance"]["parameters_selected_on_train"])
+        self.assertTrue(contract["provenance"]["no_grid_or_fallback_rule"])
+        self.assertTrue(contract["promotion_rule"]["partial_improvement_is_failure"])
+        # Everything the parent lineage froze must carry over untouched.
+        self.assertEqual(contract["risk_overlay"]["window_days"], 28)
+        self.assertEqual(contract["risk_overlay"]["threshold_annualized_volatility"], 0.6)
+        self.assertEqual(contract["risk_overlay"]["risk_off_gross_multiplier"], 0.25)
+        self.assertEqual(contract["costs"], self.contract["costs"])
+        self.assertEqual(contract["data"]["cache_sha256"], rep.CACHE_SHA256)
+        self.assertEqual(
+            contract["sealed"]["lineage_021_selection_freeze_untouched"],
+            "cb5fe635a970ffcc237a6b64637e1f607d4c947c95f88baee2c34b6ff0081899",
+        )
+
+    def test_linear_rank_weights_are_cash_neutral_and_unit_gross(self) -> None:
+        """The Lineage-022 weighting must add no net directional exposure."""
+        import numpy as np
+
+        for n in (8, 9, 17, 18, 40):
+            w = np.arange(n, dtype=float) - (n - 1) / 2.0
+            w /= np.abs(w).sum()
+            self.assertAlmostEqual(float(w.sum()), 0.0, places=12, msg=f"n={n} not cash neutral")
+            self.assertAlmostEqual(float(np.abs(w).sum()), 1.0, places=12, msg=f"n={n} gross != 1")
+            self.assertTrue((np.diff(w) > 0).all(), f"n={n} weights not monotone in rank")
+            self.assertEqual(int(np.argmax(w)), n - 1, "top-ranked symbol must be the largest long")
+
     def test_reproduction_reads_only_the_train_execution_cache(self) -> None:
         """The engine must have exactly one data ingress, and it must be the TRAIN cache."""
         path = REPO / "tools" / "claude_l021_independent_replay.py"

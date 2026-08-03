@@ -68,6 +68,13 @@ RISK_ON_MULTIPLIER = 1.0
 ANNUALIZATION_DAYS = 365.25
 GAP_EXIT_ADVERSE_FRACTION = 0.10
 
+# Lineage-021 holds LEGS_PER_SIDE winners and losers at one common notional.
+# Lineage-022 deletes that parameter: every eligible symbol gets a demeaned
+# linear-rank weight, bounded per symbol. Everything else runs the same code.
+WEIGHTING_TOP_K = "TOP_K"
+WEIGHTING_LINEAR_RANK = "LINEAR_RANK_DEMEANED"
+MINIMUM_ELIGIBLE_SYMBOLS = 2 * LEGS_PER_SIDE
+
 
 @dataclass
 class Scenario:
@@ -148,7 +155,7 @@ def liquidity_bound(panel: dict) -> np.ndarray:
     return bound
 
 
-def run(panel: dict, sc: Scenario) -> dict:
+def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K) -> dict:
     close = panel["close"]
     member = panel["membership"]
     exec_open = panel["execution_open"]
@@ -162,7 +169,10 @@ def run(panel: dict, sc: Scenario) -> dict:
     vol = market_volatility_series(panel)
     liq = liquidity_bound(panel)
 
-    target_leg_notional = sc.capital * GROSS_FRACTION_RISK_ON / (HOLD_DAYS * LEGS_PER_SIDE * 2)
+    vintage_gross_budget = sc.capital * GROSS_FRACTION_RISK_ON / HOLD_DAYS
+    target_leg_notional = vintage_gross_budget / (LEGS_PER_SIDE * 2)
+    liquidity_capped_symbols = 0
+    gross_shortfall = 0.0
 
     position = np.zeros(n_sym)
     vintages: list[tuple[int, np.ndarray]] = []  # (entry_day, intended signed quantity)
@@ -250,20 +260,38 @@ def run(panel: dict, sc: Scenario) -> dict:
                 & np.isfinite(px_prev)
             )
             idx = np.nonzero(eligible)[0]
-            if idx.size >= 2 * LEGS_PER_SIDE:
+            if idx.size >= MINIMUM_ELIGIBLE_SYMBOLS:
                 order = idx[np.argsort(momentum[idx], kind="stable")]
-                losers = order[:LEGS_PER_SIDE]
-                winners = order[-LEGS_PER_SIDE:]
-                if sc.invert_signal:
-                    winners, losers = losers, winners
-                legs = np.concatenate([winners, losers])
-                notional = min(target_leg_notional, float(np.min(liq[t][legs])))
-                if notional > 0:
-                    new_intended[winners] = notional / exec_open[t, winners, 0]
-                    new_intended[losers] = -notional / exec_open[t, losers, 0]
-                    campaigns += 1
-                    if first_active_day is None:
-                        first_active_day = t
+                if weighting == WEIGHTING_TOP_K:
+                    losers = order[:LEGS_PER_SIDE]
+                    winners = order[-LEGS_PER_SIDE:]
+                    if sc.invert_signal:
+                        winners, losers = losers, winners
+                    legs = np.concatenate([winners, losers])
+                    notional = min(target_leg_notional, float(np.min(liq[t][legs])))
+                    if notional > 0:
+                        new_intended[winners] = notional / exec_open[t, winners, 0]
+                        new_intended[losers] = -notional / exec_open[t, losers, 0]
+                        campaigns += 1
+                        if first_active_day is None:
+                            first_active_day = t
+                else:
+                    n = order.size
+                    w = np.arange(n, dtype=float) - (n - 1) / 2.0
+                    denom = float(np.abs(w).sum())
+                    if denom > 0:
+                        w /= denom
+                        if sc.invert_signal:
+                            w = -w
+                        wanted = vintage_gross_budget * np.abs(w)
+                        bound = liq[t][order]
+                        capped = np.minimum(wanted, bound)
+                        liquidity_capped_symbols += int(np.count_nonzero(capped < wanted - 1e-12))
+                        gross_shortfall += float((wanted - capped).sum())
+                        new_intended[order] = np.sign(w) * capped / exec_open[t, order, 0]
+                        campaigns += 1
+                        if first_active_day is None:
+                            first_active_day = t
 
         # ---- expiry and account-level netting --------------------------------------
         vintages = [(e, q) for (e, q) in vintages if t - e < HOLD_DAYS]
@@ -392,7 +420,10 @@ def run(panel: dict, sc: Scenario) -> dict:
 
     return {
         "scenario": sc.name,
+        "weighting": weighting,
         "capital": sc.capital,
+        "liquidity_capped_symbol_days": liquidity_capped_symbols,
+        "gross_shortfall_notional": gross_shortfall,
         "total_pnl": total,
         "annualized_return": total / sc.capital / years if years > 0 else 0.0,
         "daily_sharpe": sharpe,
@@ -450,15 +481,18 @@ def main() -> None:
     ap.add_argument("--out", default=None)
     ap.add_argument("--only", default=None, help="comma separated scenario names")
     ap.add_argument("--dump-dir", default=None, help="directory for per-scenario daily npz dumps")
+    ap.add_argument("--lineage", default="021", choices=["021", "022"],
+                    help="021 keeps four legs per side; 022 deletes the parameter for rank weights")
     args = ap.parse_args()
 
+    weighting = WEIGHTING_TOP_K if args.lineage == "021" else WEIGHTING_LINEAR_RANK
     panel = load_panel()
     wanted = set(args.only.split(",")) if args.only else None
     results = {}
     for sc in SCENARIOS:
         if wanted and sc.name not in wanted:
             continue
-        r = run(panel, sc)
+        r = run(panel, sc, weighting=weighting)
         daily = r.pop("_daily_pnl")
         sym_daily = r.pop("_symbol_daily_pnl")
         days = r.pop("_days")

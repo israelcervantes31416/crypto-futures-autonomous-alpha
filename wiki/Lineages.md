@@ -2,7 +2,7 @@
 id: wiki-lineages
 type: hub
 status: active
-updated: 2026-08-01
+updated: 2026-08-02
 sources:
   - PROJECT_STATE.md
   - artifacts/results
@@ -22,8 +22,15 @@ sources:
 | [[Lineage 009 - OI Liquidation Reversal]] | reversión tras caída de OI | cerrada `NO_PASS` | reversión y continuación negativas |
 | 015–017 | carry parcial, relative trend, basis factor | cerradas `NO_PASS` | calidad/costes/capacidad |
 | 018–020 | broad momentum y ejecución | cerradas por floors | capacidad y luego PF/DD |
-| [[Lineage 021 - Volatility Managed Momentum]] | momentum cross-sectional + risk-off causal | DEVELOPMENT `PASS`; gate humano | SELECTION 2026H1 no adquirida |
+| [[Lineage 021 - Volatility Managed Momentum]] | momentum cross-sectional + risk-off causal | DEVELOPMENT `PASS` reproducida; gate humano | SELECTION 2026H1 no adquirida |
+| [[Lineage 022 - Maximum Breadth Momentum]] | mismo momentum con `legs_per_side` eliminado | cerrada `NO_PASS` | breadth mejoró riesgo y capacidad pero no la dependencia de 2023 |
 
 Los mecanismos compartidos viven en [[Funding Carry]]. Los gates y splits viven
 en [[Splits and Gates]]. La secuencia 015–021 y sus hashes está sintetizada en
 [[artifacts/results/m03_lineages_015_021_checkpoint|checkpoint 015–021]].
+
+La familia 018–022 arregló individualmente replicación de venue, economía en el
+venue objetivo, capacidad, ejecución neteada, drawdown y breadth. La dependencia
+de un solo año sobrevivió a todas: es dependencia **temporal** de régimen, no
+fallo de diversificación cross-sectional. Sin 2023 la familia rinde ~4% con
+Sharpe bajo 0.9.
