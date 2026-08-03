@@ -113,6 +113,45 @@ class LedgerChainTests(unittest.TestCase):
         with self.assertRaises(ledger.ChainBroken):
             ledger.verify(self.path)
 
+    def test_bulky_trace_lives_outside_the_ledger_but_is_bound_in_by_digest(self) -> None:
+        fat = [{"symbol": f"S{i}USDT", "slice": s, "qty": 1.0 * i, "price": 100.0 + s}
+               for i in range(40) for s in range(16)]
+        with mock.patch.object(ledger, "BLOBS", Path(self._tmp.name) / "traces"):
+            rec = ledger.append_with_blob("SETTLEMENT", {"candidate": "L024", "days": ["2026-08-01"]},
+                                          fat, "s1")
+        self.assertIn("trace_sha256", rec["payload"])
+        # 640 fills would be tens of kilobytes inline; the entry stays small.
+        self.assertLess(len(json.dumps(rec)), 1000)
+        self.assertGreater(len(json.dumps(fat)), 20_000)
+        self.assertEqual(ledger.verify(self.path)["entries"], 1)
+
+    def test_tampering_with_an_external_trace_is_detected(self) -> None:
+        blobs = Path(self._tmp.name) / "traces"
+        with mock.patch.object(ledger, "BLOBS", blobs), \
+             mock.patch.object(ledger, "REPO", Path(self._tmp.name)):
+            rec = ledger.append_with_blob("SETTLEMENT", {"candidate": "L024", "days": ["2026-08-01"]},
+                                          [{"symbol": "BTCUSDT", "qty": 1.0}], "s1")
+            self.assertTrue(ledger.verify_blobs(self.path)["ok"])
+            target = Path(self._tmp.name) / rec["payload"]["trace_path"]
+            target.write_text('[{"symbol":"BTCUSDT","qty":999.0}]', encoding="utf-8")
+            report = ledger.verify_blobs(self.path)
+            self.assertFalse(report["ok"])
+            self.assertEqual(len(report["mismatched"]), 1)
+            # The chain itself stays verifiable: the ledger does not depend on the blob.
+            self.assertEqual(ledger.verify(self.path)["entries"], 1)
+
+    def test_a_missing_trace_does_not_break_the_chain(self) -> None:
+        blobs = Path(self._tmp.name) / "traces"
+        with mock.patch.object(ledger, "BLOBS", blobs), \
+             mock.patch.object(ledger, "REPO", Path(self._tmp.name)):
+            rec = ledger.append_with_blob("SETTLEMENT", {"candidate": "L024", "days": ["2026-08-01"]},
+                                          [{"a": 1}], "s1")
+            (Path(self._tmp.name) / rec["payload"]["trace_path"]).unlink()
+            report = ledger.verify_blobs(self.path)
+            self.assertTrue(report["ok"])
+            self.assertEqual(len(report["missing"]), 1)
+            self.assertEqual(ledger.verify(self.path)["entries"], 1)
+
     def test_duplicate_intent_is_detectable(self) -> None:
         ledger.append("INTENT", {"candidate": "L024", "as_of_utc": "2026-08-04"})
         self.assertIn(("L024", "2026-08-04"), ledger.committed_intents())

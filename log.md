@@ -555,3 +555,50 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   quedan exigen **datos nuevos** —bid/ask para la reversión intradía de t=−30.3—,
   **recolección prospectiva** o **más venues y símbolos**. Checkpoint:
   [[artifacts/results/m03_horizon_walk_forward_the_family_is_the_alpha|la familia es la alpha]].
+
+## 2026-08-03 — MISSION-07: el frente operativo se abrió
+
+- **`RUNTIME SHADOW PERSISTENTE CORRIENDO`.** `runtime/` opera el candidato
+  live-eligible contra datos públicos post-sello reales: señal causal, libro
+  objetivo, ciclo de vida de órdenes, fills parciales, cancelaciones, salidas por
+  gap, prevención de duplicados, recuperación desde el ledger, reconciliación de
+  tres vistas de posición, kill switch, límites fail-closed y logging encadenado.
+  Tarea programada diaria; ya corrió bajo el planificador con resultado 0. La
+  decisión de diseño que más importa: **comparte el motor del backtest** en vez de
+  reimplementarlo, así una divergencia es evidencia sobre el venue y no sobre dos
+  bases de código. Página: [[Prospective Runtime]].
+- **`FALLO ABIERTO` en el motor, encontrado por correrlo hacia adelante.** Durante
+  el warmup de 28 días del overlay la volatilidad es NaN y la rama risk-off está
+  guardada por `isfinite`, así que el libro operaba a gross completo con el control
+  inerte. Corregido detrás de `overlay_fail_closed`, por defecto apagado. El primer
+  tick daba +$255.69 y era artefacto de esto; corregido, **−$180.17** en dos días,
+  que no significan nada estadísticamente. Se reporta el número desfavorable.
+- **Tres cosas que nadie había medido, y las tres favorecen al candidato.** El
+  modelo de 16 slices **sí** sobrevive los filtros reales del venue a $100k (error
+  de notional mediano 0.007%); la fee real es **4.0 bp** contra 5.5 cobrados, así
+  que la economía está **subestimada 0.235 pp/año**; y el lag estructural de 2 días
+  del archivo público es exactamente el floor `DELAYED_SIGNAL` que el candidato ya
+  pasa (8.55% → 7.52%). El supuesto de fee no se baja, se precia.
+- **`NO_GO` para micro-canario, y el bloqueo es tamaño.** Demo tiene $4,996.30 y
+  `canTrade: false`; a ese balance la orden hija es $3.12 y el venue la rechaza en
+  37 de 37 símbolos. Routing completo de 16 slices exige $80,000 con BTCUSDT,
+  $8,000 sin él. Lo que no cambiaría la decisión: más backtesting.
+- **[[Lineage 029 - Dispersion Conditional Overlay]] cerrada `NO_PASS`**, con cuatro
+  especificaciones y **cero parámetros libres nuevos**. **S2 cierra la palanca que
+  este proyecto arrastraba desde tres lineages: el overlay es load-bearing** —
+  borrarlo deja ningún gross dentro del presupuesto de drawdown. **El placebo S3
+  pierde decisivamente**, así que el mecanismo de MISSION-07 §7 es real: la
+  volatilidad sólo es tóxica sin dispersión. **S1 pasó la métrica primaria y no se
+  promueve** (10.25% a riesgo igualado, 2023 de 44.8% a 27.5%, $1m adverse de
+  5.24%/10.94% a 7.13%/8.35%) porque su Sharpe walk-forward temprano cayó y la
+  mejora parcial estaba predeclarada como fallo. Mi instrumento confirmatorio era
+  Sharpe mientras la tesis de S1 es que el Sharpe malprecia la volatilidad al alza;
+  **no lo reescribí después de ver el resultado**. Va al registro forward como
+  competidor declarado.
+- **El warmup de 281 días del estado es irreducible, medido.** Cortes absolutos de
+  TRAIN acuerdan en 65.7% de los días y hunden la ventana temprana; ninguna ventana
+  de percentil más corta sobrevive (63d da Sharpe 0.980 contra 1.532). Mecanismo: la
+  autocorrelación del estado es 0.98 a un día, así que una ventana corta diferencia
+  la variación lenta que lleva la señal. **L028 no es live-eligible hasta ~2027-04.**
+  Fragilidad nueva registrada: su Sharpe recorre 0.980–1.532 sobre seis valores
+  razonables de un entero que nadie eligió deliberadamente.

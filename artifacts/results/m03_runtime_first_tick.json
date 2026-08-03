@@ -18,17 +18,17 @@
         "SETTLEMENT": 1
       },
       "entries": 3,
-      "head": "ef3107e3440104bfce6fced115f5a1a92b1fed19bfe3a434fa7725cfdd9e3304",
+      "head": "2942e10207cfab4b47c3e553cf3292d1edf38b60c7851573eba6bc1d7e9e44af",
       "verified": true
     },
     "complete_through": "2026-08-02",
-    "elapsed_seconds": 14.61,
+    "elapsed_seconds": 13.48,
     "history_days": 31,
     "operating_candidate": "L024_HORIZON_RIDGE",
     "order_submission_enabled": false,
     "panel_sha256": "d296faef11cc5de6752c3732d89e84d5795c619c35235250486bf3a67cbc10e9",
     "seal_floor": "2026-07-01",
-    "started_utc": "2026-08-03T16:31:57+00:00",
+    "started_utc": "2026-08-03T16:44:23+00:00",
     "trade_day": "2026-08-04",
     "venue": {
       "account": {
@@ -90,7 +90,7 @@
       "available": true,
       "candidate": "L024_HORIZON_RIDGE",
       "chosen_hold_days": 5,
-      "committed_entry_sha256": "64205c18589252b73164b592b24a48c2c27bfc6c7ad394a082c86889d6e2d91f",
+      "committed_entry_sha256": "3f804e87d16f63a2d0cb90263b0a638b5fdfaed087a153843bc68d7ea337e51e",
       "conditional_on": "the named symbols printing a 00:30 UTC bar; the engine drops any that do not and the gap policy exits any held name that goes stale",
       "contract_sha256": "0ba606fd37cfa2c89ff8c1e921e14f313cbf25afecee0c714f2bf957ad838e09",
       "dispersion_state_percentile": null,

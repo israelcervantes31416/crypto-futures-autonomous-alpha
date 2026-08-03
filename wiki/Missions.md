@@ -11,6 +11,7 @@ sources:
 
 ## Activas y complementarias
 
+- [[docs/missions/MISSION_07_ACCELERATED_PROFITABLE_DEMO|MISSION-07]] — delta vigente: tres pistas en paralelo (runtime shadow/Demo persistente, descubrimiento de alpha y política, evidencia prospectiva), volatilidad tratada como oportunidad condicional y no como razón automática para desapalancar, y criterios explícitos de retorno de misión. Estado operativo en [[Prospective Runtime]].
 - [[docs/missions/MISSION_06_MAXIMUM_AMBITION_AUTONOMOUS_ALPHA_AND_DEMO_LEARNING|MISSION-06]] — delta de mandato: ambición máxima en DEVELOPMENT, el sesgo de selección se **mide y administra** en vez de prohibir, y autorización para Binance Demo/Testnet y procesos persistentes read-only, replay prospectivo o shadow sin capital real.
 - [[docs/missions/MISSION_03_AUTONOMOUS_ALPHA_TO_PROFITABLE_BINANCE_FUTURES_OPERATION|MISSION-03]] — objetivo económico continuo.
 - [[docs/missions/MISSION_04_AUTONOMOUS_RESEARCH_OS_AND_CANONICAL_VAULT_RECONCILIATION|MISSION-04]] — Research OS y autoridad de bóveda; reconciliación integrada.

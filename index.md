@@ -24,6 +24,7 @@ o artefacto autoritativo → código estrictamente necesario.
 
 ## Investigación
 
+- [[Prospective Runtime]] — el bot shadow persistente, sus invariantes y lo que ya midió.
 - [[Lineages]] — mapa de hipótesis, resultados y cierres.
 - [[Mechanisms]] — mecanismos económicos identificados.
 - [[Datasets]] y [[Sources]] — procedencia y contratos de datos.
@@ -31,6 +32,21 @@ o artefacto autoritativo → código estrictamente necesario.
 - [[Open Questions]] — incertidumbres que justifican trabajo futuro.
 
 ## Foco actual
+
+**MISSION-07 abrió el frente operativo.** [[Prospective Runtime]] es un bot shadow
+persistente que corre a diario, comparte el motor del backtest en vez de reimplementarlo,
+y ya produjo cuatro mediciones nuevas: el motor **fallaba abierto** en su propio overlay
+durante el warmup; el modelo de 16 slices **sí** sobrevive los filtros reales del venue a
+$100k; la fee real es 4.0 bp contra 5.5 cobrados, así que la economía está subestimada
+0.235 pp/año; y el archivo público impone un lag estructural de 2 días que cuesta
+1.03 pp/año. Decisión objetiva de micro-canario: **`NO_GO`, y el bloqueo es tamaño** —
+la cuenta Demo tiene $4,996 y a ese tamaño el venue rechaza la orden hija en 37 de 37
+símbolos.
+
+[[Lineage 029 - Dispersion Conditional Overlay]] cerró `NO_PASS` pero resolvió la
+palanca que PROJECT_STATE arrastraba desde tres lineages: **el overlay es load-bearing**,
+no redundante con el gate de dispersión. Y el warmup de 281 días del estado es
+**irreducible**, medido.
 
 [[Lineage 021 - Volatility Managed Momentum]] pasó 20/20 floors DEVELOPMENT y fue
 **reproducida de forma independiente** por un segundo motor escrito desde el

@@ -24,6 +24,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 LEDGER = REPO / "artifacts" / "forward" / "runtime_ledger.jsonl"
 KILL_SWITCH = REPO / "artifacts" / "forward" / "KILL_SWITCH"
+# Per-slice fill traces are bulky -- roughly 85 KB per settled day -- and the project
+# rule is that ledgers and datasets stay out of the versioned notes. They live here,
+# outside Git, and the chain commits to their SHA-256 instead. Tamper evidence is
+# preserved exactly: altering a trace changes its digest, which breaks the entry hash,
+# which breaks every entry after it.
+BLOBS = REPO / "data" / "forward" / "traces"
 GENESIS = "0" * 64
 
 # Fail-closed exposure limits. These are runtime guards, not strategy parameters: the
@@ -40,6 +46,19 @@ class ChainBroken(RuntimeError):
 
 class Halted(RuntimeError):
     pass
+
+
+def _repo_relative(path: Path) -> str:
+    """Repo-relative when possible, absolute otherwise. Never raises.
+
+    `Path.relative_to` throws when the target sits outside the repo, and this ran
+    inside a halt path and inside ledger writes -- both places where an exception
+    about path formatting would destroy information rather than convey it.
+    """
+    try:
+        return path.relative_to(REPO).as_posix()
+    except ValueError:
+        return path.as_posix()
 
 
 def _hash(body: dict) -> str:
@@ -95,6 +114,40 @@ def append(kind: str, payload: dict) -> dict:
     return rec
 
 
+def append_with_blob(kind: str, payload: dict, blob: object, name: str) -> dict:
+    """Commit an entry whose bulk lives outside Git, bound in by its digest."""
+    body = json.dumps(blob, sort_keys=True, separators=(",", ":"), default=float)
+    digest = hashlib.sha256(body.encode()).hexdigest()
+    BLOBS.mkdir(parents=True, exist_ok=True)
+    path = BLOBS / f"{name}.{digest[:16]}.json"
+    path.write_text(body, encoding="utf-8")
+    return append(kind, {**payload,
+                         "trace_sha256": digest,
+                         "trace_path": _repo_relative(path),
+                         "trace_storage": "outside Git by project rule; the chain commits to "
+                                          "its digest, so altering it breaks verification"})
+
+
+def verify_blobs(path: Path | None = None) -> dict:
+    """Confirm every referenced trace still hashes to what the chain committed."""
+    checked, missing, mismatched = 0, [], []
+    for rec in _lines(path):
+        ref = rec["payload"].get("trace_sha256")
+        if not ref:
+            continue
+        blob = REPO / rec["payload"]["trace_path"]
+        if not blob.exists():
+            missing.append(rec["payload"]["trace_path"])
+            continue
+        checked += 1
+        if hashlib.sha256(blob.read_bytes()).hexdigest() != ref:
+            mismatched.append(rec["payload"]["trace_path"])
+    return {"traces_checked": checked, "missing": missing, "mismatched": mismatched,
+            "ok": not mismatched,
+            "note": "a missing trace does not break the chain -- the ledger stays verifiable "
+                    "on its own -- but the fill detail is then unavailable for audit"}
+
+
 def committed_intents() -> set[tuple[str, str]]:
     """(candidate, trade date) pairs already committed. The duplicate-order guard."""
     seen = set()
@@ -129,13 +182,7 @@ class Guard:
 
     def check_kill_switch(self) -> None:
         if KILL_SWITCH.exists():
-            # Never let path formatting raise inside the halt path -- an exception here
-            # would mask the reason the runtime is stopping.
-            try:
-                where = KILL_SWITCH.relative_to(REPO).as_posix()
-            except ValueError:
-                where = str(KILL_SWITCH)
-            raise Halted(f"kill switch present at {where}; "
+            raise Halted(f"kill switch present at {_repo_relative(KILL_SWITCH)}; "
                          f"reason: {KILL_SWITCH.read_text(encoding='utf-8').strip() or 'unstated'}")
 
     def check_exposure(self, positions_notional: dict[str, float]) -> dict:

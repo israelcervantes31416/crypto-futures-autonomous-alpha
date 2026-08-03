@@ -221,9 +221,12 @@ def tick(as_of: date | None = None, verbose: bool = True) -> dict:
         s["overlay_fail_closed"] = True
         settlements[cand.name] = s
         if s["new_days"]:
-            ledger.append("SETTLEMENT", {**{k: v for k, v in s.items() if k != "trace"},
-                                         "panel_sha256": panel["panel_sha256"],
-                                         "trace": s["trace"]})
+            ledger.append_with_blob(
+                "SETTLEMENT",
+                {**{k: v for k, v in s.items() if k != "trace"},
+                 "panel_sha256": panel["panel_sha256"]},
+                s["trace"],
+                f"settlement.{cand.name}.{complete_through.isoformat()}")
 
     # ---- reconciliation: three independent views must agree -----------------------
     op = settlements.get(operating.name, {})
@@ -291,7 +294,8 @@ def tick(as_of: date | None = None, verbose: bool = True) -> dict:
 
 
 def status() -> dict:
-    return {"chain": ledger.verify(), "store": marketdata.store_manifest(),
+    return {"chain": ledger.verify(), "traces": ledger.verify_blobs(),
+            "store": marketdata.store_manifest(),
             "gate": venue.gate_status(),
             "kill_switch": ledger.KILL_SWITCH.exists(),
             "candidates": [{"name": c.name, "status": c.status, "gross": c.gross_fraction,

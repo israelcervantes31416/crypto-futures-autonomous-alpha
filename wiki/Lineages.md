@@ -30,6 +30,7 @@ sources:
 | [[Lineage 026 - Idiosyncratic Gate]] | L024 en flat donde el edge ajustado por riesgo es 0.002 | DEVELOPMENT `PASS` 20/20 | Sharpe 1.222, 7.08% a riesgo igualado |
 | [[Lineage 027 - State Hold Fast Arm]] | hold dependiente del estado, brazo alto = 1 | cerrada `NO_PASS` | Sharpe 1.430 a $100k pero **perdio dinero a $1m adverse**; la rotacion diaria a escala, como advirtio su contrato |
 | [[Lineage 028 - State Dependent Hold]] | hold por estado 3/10/flat | DEVELOPMENT `PASS` 20/20; **candidato vigente** | **Sharpe 1.532**, **9.24% a riesgo igualado** (+30.5% sobre L026, +80% sobre L021); mejora escala y concentracion temporal |
+| [[Lineage 029 - Dispersion Conditional Overlay]] | el overlay de volatilidad condicionado a dispersion | cerrada `NO_PASS` | **S1 mejoro la metrica primaria** (10.25% contra 9.24% a riesgo igualado, 2023 de 44.8% a 27.5%, $1m adverse de 5.24%/10.94% a 7.13%/8.35%) pero su Sharpe walk-forward temprano cayo 1.414->1.103 y la mejora parcial estaba predeclarada como fallo. **S2 cierra una pregunta abierta: el overlay es load-bearing** — borrarlo deja ningun gross dentro del presupuesto de DD. El placebo S3 pierde, asi que el mecanismo es real |
 
 Los mecanismos compartidos viven en [[Funding Carry]]. Los gates y splits viven
 en [[Splits and Gates]]. La secuencia 015–021 y sus hashes está sintetizada en
