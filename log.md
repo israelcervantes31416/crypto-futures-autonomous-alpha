@@ -191,3 +191,36 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   El edge es **estable entre años**, no grande ni probado. No cambia el poder
   13.7% del gate ni promueve nada. Checkpoint:
   [[artifacts/results/m03_momentum_signal_ic_diagnostic_checkpoint|diagnóstico IC del momentum]].
+
+## 2026-08-02 — Lineage-023 cerrada; el carry sí diversifica, el gate lo castiga
+
+- Una atribución de exposición mostró que el overlay binario mueve el gross
+  desplegado 3.15x entre años, pero 2023 fue además el año más eficiente (43.4%
+  sobre exposición). Con exposición constante su cuota bajaría sólo de 53.1% a
+  ~37.8%. El overlay además suprimió 2021, que rindió 27.4% sobre exposición
+  estando al mínimo el 98.1% de los días.
+- Se **rechazó** el sizing por volatilidad inversa antes de probarlo: movería
+  capital hacia periodos de alta volatilidad, donde el tail spread es +144 bp
+  contra +305 bp. Se rechazó también retunear el umbral 60%.
+- Contrato `286cd119…` predeclarado y commiteado antes de calcular nada. Cuatro
+  mecanismos declarados antes de medir ninguno; ninguno podía descartarse después.
+- Standalone: `XS_MOM` +$33,965 (Sharpe 1.150), `XS_REV` **−$23,028** (Sharpe
+  −1.909), `XS_CARRY` +$21,865 (0.685), `TS_MOM` +$37,484 (0.574). La reversión a
+  un día no sobrevive costes en perpetuos.
+- La mezcla quedó `NO_PASS`: 1.50% anual, Sharpe 0.459. **Error de especificación
+  propio**: la parimetría 1/vol asigna por volatilidad y no por convicción, y
+  `XS_REV` era el menos volátil, así que recibió 50.7% del presupuesto de riesgo.
+  La regla de no-descarte funcionó como se diseñó e impidió cherry-picking.
+- **Hallazgo durable:** `XS_CARRY` es ortogonal al momentum de precio (+0.104 con
+  `XS_MOM`, +0.004 con `TS_MOM`). El √k estaba disponible; falló la asignación,
+  no la premisa.
+- Diagnóstico **post-hoc y no promovible**: un libro `XS_MOM`+`XS_CARRY` a
+  notional igual baja el DD de 8.37% a 5.04%, elimina casi toda la decadencia de
+  capacidad ($1m 7.24%) y baja la cuota de 2023 a 40.1%. Pero bajo el gate
+  congelado es **peor**: poder 6.0% contra 13.7%, porque la retención zero-funding
+  cae a 45.3% de las ventanas y la concentración empeora. Parte sustancial de ese
+  alpha aparente es ingreso de funding, no alpha de precio.
+- **El gate congelado detectó lo que mis cinco criterios simples no vieron.** Es
+  evidencia a favor de dejar `cb5fe635…` intacto y contra la re-especificación que
+  yo mismo propuse y rechacé. Checkpoint:
+  [[artifacts/results/m03_lineage_023_multi_mechanism_checkpoint|Lineage-023 checkpoint]].

@@ -75,6 +75,17 @@ WEIGHTING_TOP_K = "TOP_K"
 WEIGHTING_LINEAR_RANK = "LINEAR_RANK_DEMEANED"
 MINIMUM_ELIGIBLE_SYMBOLS = 2 * LEGS_PER_SIDE
 
+# Lineage-023 mechanisms. Every horizon is inherited from an existing freeze or
+# is the canonical minimum; none was selected by comparison.
+MECHANISMS = ("XS_MOM", "XS_REV", "XS_CARRY", "TS_MOM")
+MECHANISM_LOOKBACK = {"XS_MOM": 7, "XS_REV": 1, "XS_CARRY": 7, "TS_MOM": RISK_WINDOW_DAYS}
+CARRY_SIGN_INTERPRETATION = (
+    "funding_cash_per_unit is already signed as cash received per long unit, so the "
+    "carry trade is long where the perp pays you and short where you pay it. No further "
+    "negation is applied; the contract string was ambiguous and this is resolved by "
+    "economics, declared before the replay, not by result."
+)
+
 
 @dataclass
 class Scenario:
@@ -155,7 +166,69 @@ def liquidity_bound(panel: dict) -> np.ndarray:
     return bound
 
 
-def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K) -> dict:
+def _top_bottom_weights(signal: np.ndarray, idx: np.ndarray, legs: int, invert: bool) -> np.ndarray:
+    """Equal-weight long the top `legs` and short the bottom `legs`; unit absolute sum."""
+    order = idx[np.argsort(signal[idx], kind="stable")]
+    losers, winners = order[:legs], order[-legs:]
+    if invert:
+        winners, losers = losers, winners
+    w = np.zeros(signal.shape[0])
+    w[winners] = 0.5 / legs
+    w[losers] = -0.5 / legs
+    return w
+
+
+def mechanism_weights(mech: str, sig_day: int, panel: dict, base_eligible: np.ndarray,
+                      invert: bool) -> np.ndarray:
+    """One mechanism's target book as a weight vector with unit absolute sum."""
+    close = panel["close"]
+    n_sym = close.shape[1]
+    zero = np.zeros(n_sym)
+    look = MECHANISM_LOOKBACK[mech]
+    if sig_day - look < 0:
+        return zero
+
+    with np.errstate(invalid="ignore", divide="ignore"):
+        if mech == "XS_MOM":
+            signal = close[sig_day] / close[sig_day - look] - 1.0
+        elif mech == "XS_REV":
+            signal = -(close[sig_day] / close[sig_day - look] - 1.0)
+        elif mech == "TS_MOM":
+            signal = close[sig_day] / close[sig_day - look] - 1.0
+        elif mech == "XS_CARRY":
+            window = slice(sig_day - look + 1, sig_day + 1)
+            cash = (
+                panel["funding_before"][window].sum(axis=0)
+                + panel["funding_during"][window].sum(axis=(0, 2))
+                + panel["funding_after"][window].sum(axis=0)
+            )
+            signal = cash / close[sig_day]
+        else:
+            raise ValueError(mech)
+
+    ok = base_eligible & np.isfinite(signal)
+    idx = np.nonzero(ok)[0]
+
+    if mech == "TS_MOM":
+        # Directional rather than cross-sectional: each symbol against itself.
+        if idx.size == 0:
+            return zero
+        w = np.zeros(n_sym)
+        side = np.sign(signal[idx])
+        side[side == 0] = 1.0
+        if invert:
+            side = -side
+        w[idx] = side / idx.size
+        return w
+
+    if idx.size < MINIMUM_ELIGIBLE_SYMBOLS:
+        return zero
+    return _top_bottom_weights(signal, idx, LEGS_PER_SIDE, invert)
+
+
+def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K,
+        mechanisms: tuple[str, ...] | None = None,
+        mechanism_alphas: dict[str, float] | None = None) -> dict:
     close = panel["close"]
     member = panel["membership"]
     exec_open = panel["execution_open"]
@@ -260,7 +333,29 @@ def run(panel: dict, sc: Scenario, weighting: str = WEIGHTING_TOP_K) -> dict:
                 & np.isfinite(px_prev)
             )
             idx = np.nonzero(eligible)[0]
-            if idx.size >= MINIMUM_ELIGIBLE_SYMBOLS:
+            if mechanisms is not None:
+                alphas = mechanism_alphas or {m: 1.0 / len(mechanisms) for m in mechanisms}
+                blend = np.zeros(n_sym)
+                for m in mechanisms:
+                    blend += alphas[m] * mechanism_weights(m, sig_day, panel, eligible, sc.invert_signal)
+                total = float(np.abs(blend).sum())
+                if total > 0:
+                    # Rescale to the Lineage-021 risk budget so the comparison is fair;
+                    # netting between mechanisms would otherwise leave the book smaller.
+                    blend /= total
+                    wanted = vintage_gross_budget * np.abs(blend)
+                    bound = np.where(np.isfinite(liq[t]), liq[t], 0.0)
+                    capped = np.minimum(wanted, bound)
+                    live = np.abs(blend) > 0
+                    liquidity_capped_symbols += int(np.count_nonzero(live & (capped < wanted - 1e-12)))
+                    gross_shortfall += float((wanted - capped)[live].sum())
+                    px0 = exec_open[t, :, 0]
+                    usable = live & np.isfinite(px0) & (px0 > 0)
+                    new_intended[usable] = np.sign(blend[usable]) * capped[usable] / px0[usable]
+                    campaigns += 1
+                    if first_active_day is None:
+                        first_active_day = t
+            elif idx.size >= MINIMUM_ELIGIBLE_SYMBOLS:
                 order = idx[np.argsort(momentum[idx], kind="stable")]
                 if weighting == WEIGHTING_TOP_K:
                     losers = order[:LEGS_PER_SIDE]
@@ -481,18 +576,32 @@ def main() -> None:
     ap.add_argument("--out", default=None)
     ap.add_argument("--only", default=None, help="comma separated scenario names")
     ap.add_argument("--dump-dir", default=None, help="directory for per-scenario daily npz dumps")
-    ap.add_argument("--lineage", default="021", choices=["021", "022"],
-                    help="021 keeps four legs per side; 022 deletes the parameter for rank weights")
+    ap.add_argument("--lineage", default="021", choices=["021", "022", "023"],
+                    help="021 four legs per side; 022 rank weights; 023 multi-mechanism blend")
+    ap.add_argument("--mechanism", default=None,
+                    help="replay a single Lineage-023 mechanism standalone")
+    ap.add_argument("--alphas", default=None,
+                    help="JSON map of mechanism to blend weight; equal if omitted")
     args = ap.parse_args()
 
-    weighting = WEIGHTING_TOP_K if args.lineage == "021" else WEIGHTING_LINEAR_RANK
+    weighting = WEIGHTING_LINEAR_RANK if args.lineage == "022" else WEIGHTING_TOP_K
+    mechanisms = None
+    if args.mechanism:
+        mechanisms = (args.mechanism,)
+    elif args.lineage == "023":
+        mechanisms = MECHANISMS
+    alphas = json.loads(args.alphas) if args.alphas else None
+    if alphas is not None and mechanisms is not None:
+        # An explicit alpha map defines the blend, including any subset of it.
+        mechanisms = tuple(alphas)
+
     panel = load_panel()
     wanted = set(args.only.split(",")) if args.only else None
     results = {}
     for sc in SCENARIOS:
         if wanted and sc.name not in wanted:
             continue
-        r = run(panel, sc, weighting=weighting)
+        r = run(panel, sc, weighting=weighting, mechanisms=mechanisms, mechanism_alphas=alphas)
         daily = r.pop("_daily_pnl")
         sym_daily = r.pop("_symbol_daily_pnl")
         days = r.pop("_days")

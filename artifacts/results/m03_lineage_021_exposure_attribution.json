@@ -1,0 +1,55 @@
+{
+  "by_year": [
+    {
+      "days": 245,
+      "mean_deployed_gross": 34693.87755102041,
+      "mean_market_vol": 0.6690508507770913,
+      "pnl": 4398.330011352637,
+      "pnl_share": 0.12937818479627552,
+      "return_on_exposure_annualized": 0.18899882784077066,
+      "risk_off_share": 0.40816326530612246,
+      "year": 2020
+    },
+    {
+      "days": 365,
+      "mean_deployed_gross": 13219.17808219178,
+      "mean_market_vol": 1.0060003369784758,
+      "pnl": 3616.724158318687,
+      "pnl_share": 0.10638701627761811,
+      "return_on_exposure_annualized": 0.2737841448343835,
+      "risk_off_share": 0.9808219178082191,
+      "year": 2021
+    },
+    {
+      "days": 365,
+      "mean_deployed_gross": 17842.465753424658,
+      "mean_market_vol": 0.8402146453875117,
+      "pnl": 2015.7766465403215,
+      "pnl_share": 0.05929466929742868,
+      "return_on_exposure_annualized": 0.11305373054109058,
+      "risk_off_share": 0.8575342465753425,
+      "year": 2022
+    },
+    {
+      "days": 365,
+      "mean_deployed_gross": 41678.08219178082,
+      "mean_market_vol": 0.49653117339192715,
+      "pnl": 18060.4128381981,
+      "pnl_share": 0.5312524125398288,
+      "return_on_exposure_annualized": 0.4336279894265805,
+      "risk_off_share": 0.2219178082191781,
+      "year": 2023
+    },
+    {
+      "days": 366,
+      "mean_deployed_gross": 29713.114754098362,
+      "mean_market_vol": 0.6443999146843891,
+      "pnl": 5904.673186427349,
+      "pnl_share": 0.17368771708884898,
+      "return_on_exposure_annualized": 0.19831557529587027,
+      "risk_off_share": 0.5409836065573771,
+      "year": 2024
+    }
+  ],
+  "note": "measurement only; nothing fitted or promoted"
+}

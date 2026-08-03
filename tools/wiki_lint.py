@@ -150,7 +150,11 @@ def lint(root: Path) -> dict[str, object]:
                         "field": field,
                     }
                 )
-        if path.stat().st_size > 12_000:
+        # The size warning exists to catch bloated semantic pages that should be
+        # split or trimmed. log.md is append-only by Schema and grows monotonically,
+        # and rewriting its history is forbidden, so it cannot act on the warning.
+        # It is already special-cased for ORPHAN_WIKI_PAGE below for the same reason.
+        if path.name != "log.md" and path.stat().st_size > 12_000:
             warnings.append(
                 {
                     "code": "LARGE_WIKI_PAGE",
