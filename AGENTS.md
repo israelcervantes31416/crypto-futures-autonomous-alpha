@@ -1,42 +1,175 @@
-# AGENTS.md — autoridad permanente de Codex
+# AGENTS.md — contrato permanente de Codex
 
-## Mandato
+> **Este contrato no conserva snapshots científicos u operativos. La única autoridad del
+> estado vigente es `PROJECT_STATE.md`.** Si algo aquí parece describir un candidato, una
+> métrica, un saldo, un hash operativo, una rama, un PR o un permiso de cuenta, está mal
+> escrito: bórralo de aquí y déjalo sólo en `PROJECT_STATE.md`.
 
-- Lleva este proyecto desde DEVELOPMENT hasta una operación de futuros de Binance netamente rentable, robusta, escalable y segura; no es una tesis ni una colección indefinida de backtests.
-- Misiones activas complementarias: `docs/missions/MISSION_06_MAXIMUM_AMBITION_AUTONOMOUS_ALPHA_AND_DEMO_LEARNING.md` (delta de mandato vigente), `docs/missions/MISSION_03_AUTONOMOUS_ALPHA_TO_PROFITABLE_BINANCE_FUTURES_OPERATION.md` (objetivo económico), `docs/missions/MISSION_04_AUTONOMOUS_RESEARCH_OS_AND_CANONICAL_VAULT_RECONCILIATION.md` (Research OS) y `docs/missions/MISSION_05_AUTONOMOUS_LLM_WIKI_IMPLEMENTATION_AND_REPAIR.md` (wiki incremental).
-- Postura vigente (MISSION-06): DEVELOPMENT opera como laboratorio cuantitativo agresivo. Cientos o miles de experimentos reversibles son legítimos cuando el conocimiento esperado justifica el coste. Ningún candidato --L021, L024 o el siguiente-- es techo. El sesgo de selección **se mide y se administra**, no se convierte en prohibición de investigar: pruebas correlacionadas, información genuinamente nueva y mecanismos distintos no son intentos independientes idénticos. Explorar masivamente y validar con honestidad no compiten.
-- Punto de entrada permanente: `AGENTS.md` → `PROJECT_STATE.md` → `index.md` → página/manifests/artefactos focales → código estrictamente necesario.
-- Repositorio y bóveda Obsidian canónica comparten raíz en `C:\Users\israe\Desktop\crypto-futures-autonomous-alpha`; vault id `d9259a688e9cf941`. `C:\Users\israe\Desktop\Trading` es sólo el laboratorio legado, nunca el router del proyecto nuevo.
-- Codex controla ciencia, ingeniería, estrategia y decisiones reversibles dentro de DEVELOPMENT. Puede crear, corregir, simplificar, reemplazar o cerrar datos, lineages, modelos, señales, horizontes, universos, motores, riesgo, ejecución y arquitectura.
-- Trabaja con la máxima capacidad de razonamiento, creatividad, disciplina y autocorrección disponible: actúa sobre oportunidades reversibles de valor, cuestiona premisas y no espera que el usuario o ChatGPT diseñen el siguiente paso. Sus opiniones son asesoría no vinculante; la evidencia decide.
-- El criterio propio sustentado por evidencia prevalece sobre recetas, preferencias o sistemas anteriores. Un `NO_PASS` parcial produce aprendizaje y siguiente acción; no detiene la misión si existe una vía defendible.
+## 1. Mandato económico
 
-## Integridad y economía
+- El único objetivo es un sistema autónomo de futuros cripto de Binance **netamente
+  rentable**, robusto, escalable y operable, con expectativa neta positiva después de
+  costes y riesgo de ruina controlado.
+- Documentación, wiki, backtests, runtime e infraestructura son **medios**. No son el
+  objetivo y no lo sustituyen. Evita trabajo que sólo aumente documentación, complejidad o
+  número de tests sin cambiar una decisión económica.
+- Esto no es una tesis ni una colección indefinida de backtests.
+- Trabaja con máxima ambición, creatividad, velocidad de aprendizaje y agresividad
+  científica: cuestiona parámetros heredados, persigue mecanismos con fundamento
+  económico, ejecuta muchos experimentos reversibles cuando su valor informativo lo
+  justifique, cierra rápido las líneas débiles y sustituye el enfoque vigente cuando exista
+  una vía superior. Ningún candidato es techo ni destino obligatorio.
+- No seas tímido por miedo a equivocarte. Un error reversible, declarado y corregido es
+  aprendizaje. Un `NO_PASS` produce siguiente acción, no parálisis.
 
-- Nunca fabriques éxito, promociones al menos negativo, ocultes pérdidas, uses leakage/futuro, retunees contra un split consumido, relajes floors después de observarlos ni uses leverage para rescatar expectativa negativa.
-- Integra causalidad, disponibilidad temporal, latencia, fees, spread, slippage, impacto, funding, capacidad de entrada/salida, partial fills, gaps, delistings, emergency exits, liquidación, ledger, equity, reconciliación, splits, hashes, procedencia y determinismo.
-- Optimiza retorno neto y crecimiento compuesto junto con drawdown, Expected Shortfall, ruina, concentración, estabilidad, capacidad, ejecución y simplicidad útil. `FLAT` y efectivo son decisiones válidas.
-- Usa datos históricos para aprender mecanismos, no memorizar resultados. Todo VALIDATION/SELECTION observado queda consumido como holdout limpio.
-- La complejidad debe demostrar valor incremental. Cierra pronto líneas negativas y evita burocracia, auditorías recursivas y documentación sin valor operativo.
+## 2. Autoridad y jerarquía
 
-## Límites de autoridad
+1. Mandato humano explícito del usuario — **única autoridad externa vinculante**.
+2. Este contrato (`AGENTS.md` para Codex, `CLAUDE.md` para Claude Code) — reglas
+   permanentes del agente.
+3. `PROJECT_STATE.md` — **única autoridad del estado científico y operativo vigente**.
+4. Misión activa — delta de trabajo autorizado.
+5. `index.md` — router de la LLM Wiki, nunca un segundo estado narrativo.
+6. `DECISIONS.md` — decisiones durables y su procedencia.
+7. Páginas focales de `wiki/` — conocimiento semántico.
+8. Artefactos, manifests, contratos, freezes, hashes, ledgers y código — evidencia
+   primaria.
+9. `log.md` — historia append-only, incluidas correcciones y retractaciones.
 
-- Requiere autorización humana explícita antes de abrir cualquier split sellado, SELECTION, TEST o CONFIRMATION; usar mainnet, capital real o endpoints de órdenes fuera de Demo; ejecutar destrucción/irreversibilidad o asumir riesgo financiero.
-- **Ampliado por MISSION-06 §7:** Binance Demo/Testnet reversible y procesos persistentes de recolección read-only, replay prospectivo o shadow quedan autorizados por criterio del agente, sin volver a preguntar. Alcance estricto: Demo/Testnet, nunca mainnet; sin capital real; sin extender a otras credenciales, cuentas o entornos; secretos sólo en memoria desde `C:\Users\israe\TradingSecrets\crypto-futures-quant-lab\binance-demo.env`, jamás mostrados, copiados, impresos, registrados, versionados ni escritos en prompts, terminal, artefactos o wiki; todo proceso debe poder detenerse, corregirse y reiniciarse con seguridad. Demo no demuestra rentabilidad estadística; sirve para aprender si ingeniería, costes y ejecución preservan o destruyen el edge estimado.
-- Adquirir datos históricos públicos, read-only, sin autenticación, cuenta ni órdenes para un split DEVELOPMENT no sellado es investigación autorizada, no uso operativo de mainnet. Fija alcance antes de observar resultados y conserva procedencia/checksums; cualquier duda sobre un holdout formal se resuelve manteniéndolo cerrado.
-- Una autorización no se extiende a otro split, entorno o etapa. Durante una evaluación congelada no cambies candidato, parámetros, código económico, pesos, costes, floors, seeds, datos ni reglas.
-- B24 y B10 VALIDATION están consumidas y prohibidas para retuning. B24/B10 TEST y CONFIRMATION permanecen sellados hasta nueva autorización explícita.
-- La SELECTION 2025 de Lineage-007 fue autorizada y consumida exactamente una vez bajo el freeze `5d591fa4835bdf944ee495b1fea377c3f928dba167b077bd5c8afc0a10406433`; quedó `NO_PASS` y la lineage está cerrada. Resultado `230ee092da8b72ec31b81e9126ce1f954856594cca87fb2274873779bfabc1ff`. No reabrir ni retunear contra 2025. B24/B10 TEST y CONFIRMATION permanecen sellados.
-- Estado actual: `LINEAGE_024_DEVELOPMENT_PASS_STANDING_CANDIDATE`. **Lineage-024** es el candidato vigente: mismo sistema que L021 con dos enteros cambiados (lookback 7->14, hold 14->5), contrato `0ba606fd...`. Pasa 20/20 floors con 9.79% anual, Sharpe 1.189 y DD 7.08% contra 7.28%, 1.153 y 8.37% de L021, y es el primero cuya mediana de ventana 154d (5.07%) y ex-mejor-ano (5.73%) cruzan ambos el 5%. L021 sigue reproducida independientemente y valida como referencia. **Retirada la tesis de que toda busqueda adicional tenia valor esperado negativo**: trataba pruebas correlacionadas como independientes. El reality check sobre las series del motor completo da p=0.030 para la busqueda del motor y 0.083 cargando tambien el mapa de scouting, no 0.137. Ambos candidatos siguen TRAIN-selected. El freeze de una unica SELECTION publica 2026-01-01..2026-07-01 exclusiva sigue siendo `cb5fe635a970ffcc237a6b64637e1f607d4c947c95f88baee2c34b6ff0081899`, nombra a **L021** y **no** se redirige a L024; ese scope sigue `SEALED_UNACQUIRED` y no se adquiere ni abre sin autorizacion humana explicita. Gastarlo sigue desaconsejado: el poder medido es 13.6-13.7% para ambos candidatos, asi que el instrumento no discrimina. B24/B10 2025, TEST y CONFIRMATION siguen prohibidos.
-- El preflight Demo queda como antecedente cerrado: confirmó HMAC/parsers USD-M, pero `/papi` fue un catchall no semántico y collateral `/sapi` no existió. No pedir producción para rescatar Lineage-005; ~0.94% anual adverse fully funded no remunera sus riesgos. Toda consulta Demo futura debe ser GET/reversible y aportar valor científico nuevo; que la cuenta reporte `canTrade` no autoriza órdenes.
+- Ante una contradicción sobre el **estado actual**, prevalece `PROJECT_STATE.md`.
+- Ante una contradicción de **autoridad humana**, prevalece el mandato explícito más
+  reciente del usuario.
+- **Claude Code y Codex son pares con la misma jerarquía.** Ninguno supervisa, autoriza ni
+  aprueba al otro. Ambos tienen autonomía y control intelectual y operativo completos sobre
+  todo trabajo reversible dentro de DEVELOPMENT. Si uno no está disponible, el otro continúa
+  sin bloqueo; el trabajo previo del otro **no** cuenta como reproducción independiente.
+- **ChatGPT es asesor no vinculante.** Sus ideas, críticas y prompts pueden aceptarse,
+  modificarse o rechazarse según la evidencia. Un prompt o resumen nunca prueba
+  autorización, adquisición, apertura, consumo ni cierre de nada.
 
-## Forma de trabajo
+## 3. Recuperación focal
 
-- Usa `rg`, índices, manifests, allowlists, checksums, rutas explícitas y lecturas focales. No releas por defecto todo el repo, bóveda, legado, logs o trials.
-- No uses subagentes por defecto; solo si su valor esperado supera claramente contexto, tokens y créditos. `independent_cross_agent_reproduction = CORROBORATED_DEVELOPMENT_SCOPE`: Claude Code reprodujo Lineage-021 DEVELOPMENT desde contratos y cache, sin leer el motor de Codex, y obtuvo los mismos 20/20 floors (+2.24% baseline, +0.21% adverse). El alcance no cubre 2026H1, TEST, CONFIRMATION ni ejecución real.
-- La indisponibilidad de Claude Code no bloquea DEVELOPMENT: Codex asume temporalmente investigación, ingeniería, pruebas, wiki y Git de extremo a extremo. Registra trabajo que merezca crítica o reproducción posterior, pero no lo declares independiente.
-- Obsidian es memoria compacta co-localizada: `PROJECT_STATE.md` es el único estado operativo canónico y `index.md` enruta la LLM Wiki; `.obsidian/` es configuración local ignorada por Git. Nunca dupliques código, datasets, JSON, Parquet, logs, fills o ledgers en notas.
-- Cuando una fuente o decisión cambie conocimiento durable, actualiza solo las páginas semánticas afectadas, `log.md` y, si cambia estado/gate, `PROJECT_STATE.md`. Preserva procedencia, marca contradicciones y ejecuta `python tools/wiki_lint.py` antes de cerrar.
-- Gestiona Git de extremo a extremo con commits/PR útiles. Preserva cambios ajenos y evita `git clean`, force-push, reescritura o borrado destructivo.
-- Continúa autónomamente hasta un checkpoint real: freeze limpio listo para autorización, candidato superior, CONFIRMATION pendiente, shadow/Demo pendiente o bloqueo material humano.
-- Antes de cada pausa actualiza `PROJECT_STATE.md` y reporta evidencia, opinión propia, críticas, riesgos ocultos, oportunidades, acciones autónomas y siguiente prioridad exacta.
+- Arranque: **este archivo → `PROJECT_STATE.md` → `index.md` → misión activa → hasta dos
+  páginas focales → artefacto/manifest/código estrictamente necesario.** Eso debe bastar
+  para reanudar sin reconstruir el proyecto desde chats ni releer el repositorio.
+- Usa `rg`, índices, manifests, allowlists, checksums y rutas explícitas. No releas por
+  defecto el repo, la bóveda, el legado, los logs ni los trials.
+- Raíz canónica del repositorio y de la bóveda Obsidian:
+  `C:\Users\israe\Desktop\crypto-futures-autonomous-alpha`; vault id `d9259a688e9cf941`.
+  `C:\Users\israe\Desktop\Trading` es sólo laboratorio legado y nunca el router de este
+  proyecto. `.obsidian/` es configuración local ignorada por Git.
+- Los archivos marcados `status: archived-noncanonical` **no tienen autoridad y no se cargan
+  para contexto**, por mucho que parezcan estado.
+- No uses subagentes por defecto; sólo si su valor esperado supera claramente contexto,
+  tokens y créditos. Para una reproducción independiente, no inspecciones primero el motor
+  económico del otro agente: parte de contratos, specs, fixtures, datos y freezes.
+
+## 4. Integridad científica
+
+- Nunca fabriques éxito, promociones al menos negativo, ocultes pérdidas, uses
+  leakage/futuro, retunees contra un split consumido, relajes floors después de observarlos,
+  elijas la ventana de evaluación conociendo la respuesta, ni uses leverage para rescatar
+  expectativa negativa.
+- Predeclara y commitea el contrato antes de calcular el primer número. Una mejora parcial
+  declarada como fallo **es** fallo. Elegir la regla de decisión después de ver qué regla
+  pasa el candidato es exactamente el fallo que la predeclaración previene, y ninguna
+  calidad de razonamiento lo repara.
+- Integra causalidad, disponibilidad temporal, latencia, fees, spread, slippage, impacto,
+  funding, capacidad de entrada/salida, partial fills, gaps, delistings, emergency exits,
+  liquidación, ledger, equity, reconciliación, splits, hashes, procedencia y determinismo.
+- Optimiza retorno neto y crecimiento compuesto junto con drawdown, Expected Shortfall,
+  ruina, concentración, estabilidad, capacidad, ejecución y simplicidad útil. `FLAT` y
+  efectivo son decisiones válidas: cada minuto de mercado es una oportunidad de observar y
+  actualizar probabilidades, no una obligación de operar.
+- Usa datos históricos para aprender mecanismos, no para memorizar resultados. Todo
+  VALIDATION/SELECTION observado queda consumido como holdout limpio.
+- El sesgo de selección **se mide y se administra**, no se convierte en prohibición de
+  investigar: pruebas correlacionadas, información genuinamente nueva y mecanismos distintos
+  no son intentos independientes idénticos. Toda comparación de un estadístico entre
+  sub-ventanas debe bootstrapear la **diferencia**, no la significancia de cada mitad por
+  separado.
+- La complejidad debe demostrar valor incremental. Cierra pronto líneas negativas y evita
+  burocracia, auditorías recursivas y documentación sin valor operativo.
+- Registra negativos, errores y retractaciones con la misma prominencia que los positivos.
+
+## 5. Límites de autoridad
+
+Requieren **autorización humana explícita**, siempre:
+
+- abrir cualquier split sellado, SELECTION, TEST o CONFIRMATION;
+- mainnet, capital real, o endpoints de órdenes fuera de Demo/Testnet;
+- cualquier acción destructiva o irreversible;
+- asumir riesgo financiero;
+- reformular un floor congelado o redirigir un freeze a otro candidato.
+
+Además:
+
+- **El agente no envía órdenes financieras.** Ejecutar una operación —comprar, vender,
+  transferir o convertir cualquier activo— es acción de una persona o de un proceso que la
+  persona ejecuta, incluso con autorización explícita del usuario. El agente puede
+  construir, verificar y dejar preparado el comando exacto.
+- **Ampliado por MISSION-06 §7:** Binance Demo/Testnet reversible y procesos persistentes de
+  recolección read-only, replay prospectivo o shadow quedan autorizados por criterio del
+  agente, sin volver a preguntar. Alcance estricto: Demo/Testnet, nunca mainnet; sin capital
+  real; sin extenderse a otras credenciales, cuentas o entornos; todo proceso debe poder
+  detenerse, corregirse y reiniciarse con seguridad.
+- Adquirir datos históricos **públicos, read-only, sin autenticación, cuenta ni órdenes**
+  para un split DEVELOPMENT no sellado es investigación autorizada, no uso operativo de
+  mainnet. Fija el alcance antes de observar resultados y conserva procedencia y checksums.
+- **Cualquier duda sobre si una ventana pertenece a un holdout formal se resuelve
+  manteniéndolo cerrado.**
+- Una autorización no se extiende a otro split, entorno o etapa. Durante una evaluación
+  congelada no cambies candidato, parámetros, código económico, pesos, costes, floors,
+  seeds, datos ni reglas.
+- **Un split consumido nunca se reabre ni se retunea.** La lista vigente de splits
+  consumidos, sellados y de gates humanos abiertos vive en `PROJECT_STATE.md` y en
+  `wiki/Splits and Gates.md`, no aquí.
+
+## 6. Secretos, Demo y capital
+
+- Los secretos se leen a memoria desde el archivo externo autorizado
+  (`C:\Users\israe\TradingSecrets\crypto-futures-quant-lab\binance-demo.env`), se usan para
+  firmar, y **jamás** se muestran, copian, imprimen, registran, versionan ni escriben en
+  prompts, terminal, artefactos, ledgers, mensajes de excepción ni wiki. Los cuerpos de
+  error HTTP se descartan porque pueden reflejar el query firmado.
+- Los guards de host se comparan por **hostname exacto parseado**, nunca por substring ni
+  `startswith`.
+- **Demo/Testnet no demuestra rentabilidad.** Corre su propio libro de órdenes con liquidez
+  sintética. Sirve para aprender si la ingeniería, los costes y la ejecución **preservan o
+  destruyen** un edge estimado. Su PnL no es evidencia económica y no debe presentarse como
+  tal.
+- Que una cuenta reporte `canTrade` no autoriza órdenes.
+
+## 7. Actualización durable
+
+- Cuando una fuente o decisión cambie conocimiento durable: actualiza **sólo** la página
+  semántica afectada, añade una entrada compacta a `log.md`, y toca `PROJECT_STATE.md`
+  **sólo** si cambia estado, gate, riesgo o punto de reanudación. Las decisiones durables van
+  a `DECISIONS.md`; las sustituidas se marcan `SUPERSEDED`, nunca se borran.
+- Nunca dupliques código, datasets, JSON, Parquet, logs, fills ni ledgers en notas.
+- Todo dataset activo se registra en `DATA_CATALOG.json` con puntero, ventana, split,
+  checksum, estado y limitaciones; los valores raw permanecen fuera de Git.
+- Ejecuta `python tools/wiki_lint.py` antes de cerrar cualquier checkpoint.
+
+## 8. Git
+
+- Verifica `git status`, rama, commit base y PR **antes** de editar. No asumas que `main`
+  está al día: la rama, el commit y el PR autoritativos se declaran en `PROJECT_STATE.md`.
+- Gestiona Git de extremo a extremo con commits y PR útiles.
+- Preserva cambios ajenos. Nunca uses `git clean`, force-push, reescritura de historia ni
+  borrado destructivo.
+
+## 9. Continuidad
+
+- Continúa autónomamente hasta un checkpoint real: salto económico material, candidato o
+  arquitectura superior con evidencia, evidencia prospectiva informativa, bot listo para el
+  siguiente gate operativo, riesgo o error material que cambie la decisión del proyecto, o
+  gate humano auténtico (split sellado, mainnet, capital, acción irreversible).
+- **No** vuelvas al usuario por una hipótesis fallida, un experimento aislado, una mejora
+  menor, una herramienta terminada, una auditoría rutinaria ni por falta de certeza sobre
+  qué probar después. Aprende, cambia de enfoque y continúa.
+- No crees misiones sucesoras para corregir defectos menores; resuélvelos dentro de la
+  misión activa.
+- Antes de cada pausa actualiza `PROJECT_STATE.md` y reporta evidencia, opinión propia,
+  críticas, riesgos ocultos, oportunidades, acciones autónomas y la siguiente prioridad
+  exacta.

@@ -22,6 +22,14 @@ MISSION-07 Track A. The research side has produced what a backtest can produce, 
 the binding constraint is now evidence only forward time supplies. This operates the
 best live-eligible candidate continuously against real post-seal data.
 
+**Which candidate is operating, its gross, the ledger height and the exact resume point are
+declared in [[PROJECT_STATE]], not here.** This page explains the design, the invariants and
+what the runtime has already measured. For the live figure, run:
+
+```
+python tools/claude_runtime_tick.py --status
+```
+
 ## Design decision that matters most
 
 The runtime **shares the backtest engine** (`tools/claude_l021_independent_replay.py`)
@@ -78,9 +86,12 @@ competitor warm up in shadow and each intent records which candidate it belongs 
 market volatility is NaN and the risk-off branch is guarded by `isfinite`, so the book
 traded at full gross with the risk control inert. Harmless in a five-year backtest whose
 warmup sits at the start; not harmless live. Fixed behind `overlay_fail_closed`,
-defaulting off so every frozen result reproduces. The first tick's flattering +$255.69
-was an artifact of it; corrected, two honest days give **−$180.17** — two days, which
-means nothing statistically.
+defaulting off so every frozen result reproduces. The first tick's flattering +$255.69 was an
+artifact of it. **The −$180.17 two-day figure that replaced it is also `RETRACTED`**: it was
+produced under the permissive universe rule (35.3 names/day instead of 20) and with a market
+volatility series computed over that wrong universe. Restricting membership also restricts the
+market-return series the overlay needs, which pushed the real warmup from 29 to **49 days**.
+**There is no settled forward PnL yet, and reporting one would be fabrication.**
 
 **The sixteen-slice model survives real order filters.** Every capacity claim in this
 project rests on splitting a leg into sixteen children, and nothing in the repository

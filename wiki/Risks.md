@@ -2,7 +2,7 @@
 id: wiki-risks
 type: hub
 status: active
-updated: 2026-08-02
+updated: 2026-08-03
 sources:
   - PROJECT_STATE.md
   - docs/research/M03_LINEAGE_006_BINANCE_OPERABILITY_SPEC.md
@@ -25,10 +25,13 @@ sources:
   no semántico y collateral `/sapi` no estuvo disponible. Esos datos faltantes no
   justifican acceso productivo para el carry actual, que queda cerrado por baja
   rentabilidad fully funded; sólo serían gate para un diseño futuro más fuerte.
-- Riesgo de régimen/selección — [[Lineage 021 - Volatility Managed Momentum]]
-  reduce gross cuando la volatilidad causal supera 60%, pero 2023 aporta una
-  fracción grande del PnL y el threshold se eligió tras cinco diagnósticos TRAIN.
-  Sólo una SELECTION 2026H1 puede decidir si es control económico o sobreajuste.
+- Riesgo de régimen/selección — el overlay de volatilidad se eligió tras cinco
+  diagnósticos TRAIN y **todos** los candidatos del proyecto son TRAIN-informed.
+  Ningún holdout disponible puede decidirlo: el gate 2026H1 tiene poder medido
+  13.6–13.7%. Lo que sí es evidencia leve a favor es que el mapa de horizontes
+  generaliza (correlación in/out +0.454, 19/20 configuraciones con OOS positivo) y
+  que el overlay sobrevivió al **borrado** y a la **sustitución por una alternativa
+  ajustada**. Véase [[Splits and Gates]].
 - Riesgo operativo residual — baseline tuvo 43 partial slices, cuatro rebalances
   incompletos y 12 emergency exits; los números incluyen su coste, pero bars 15m
   no prueban cola, ADL, outages ni reconciliación real.
@@ -54,31 +57,44 @@ prueban lo que declaran**. Véase
 Los riesgos operativos no demostrados impiden convertir un backtest en operación,
 aunque el mecanismo sea positivo.
 
-## Composicion del universo no reproducible por regla (2026-08-03)
+## `RIESGO DURABLE` — la ventaja del universo congelado sigue sin regla causal que la explique
 
-**Riesgo material nuevo.** El panel congelado de 40 simbolos **no puede reproducirse con una
-regla causal** de edad de listado mas liquidez: la mejor regla llega al **78% del Sharpe del
-control** (0.998 contra 1.279) y ninguna lo bate en mas de 2 de 4 origenes. Ademas 24-38% de
-las tenencias de cualquier universo por regla caen **fuera** del panel congelado, asi que no
-son versiones ruidosas de el. Detalle en [[Universe Composition]].
+Registrado como riesgo durable y **sesgo abierto** por mandato explícito del usuario
+(2026-08-03). No es una sospecha resuelta y no debe presentarse como tal. Véase D-032 en
+[[Decisions]] y el detalle en [[Universe Composition]].
 
-**Contra-evidencia casi decisiva contra la lectura de survivorship:** el panel no solo *contiene*
-activos que fracasaron, los **operaba hasta el fracaso**. `LUNAUSDT` fue miembro point-in-time
-**273 dias, el ultimo 2022-05-31**, atravesando el colapso de Terra; `SRMUSDT` 31 dias hasta
-2021-10-31; y `XEMUSDT`, aunque esta en la lista de 40, **nunca** entro en el top-20 por
-liquidez. Un universo elegido por rendimiento realizado jamas sostendria un token que fue a cero
-mientras se operaba.
+**Lo medido.** El panel congelado de 40 símbolos **no se reproduce con ninguna regla causal**
+de edad de listado más liquidez: la mejor llega al **78% del Sharpe del control** (0.998
+contra 1.279), ninguna lo bate en más de 2 de 4 orígenes, y **24–38% de las tenencias** de
+cualquier universo por regla caen **fuera** del panel congelado, así que no son versiones
+ruidosas de él. Un universo rankeado por volumen mide mucho peor: volumen no es calidad.
 
-**Lo que queda:** la ventaja de composicion esta **sin explicar** por ninguna regla que pueda
-escribir hoy. La razon mas probable es que el panel codifica **capitalizacion** —son majors,
-mientras el ranking por volumen mete mid caps de alta rotacion— y este proyecto no tiene datos
-de capitalizacion. La edad de listado captura parte y ayuda de forma medible, pero no la
-capitalizacion.
+**Lo que reduce la sospecha, y hasta dónde.** El panel no sólo *contiene* activos que
+fracasaron: los **operaba hasta el fracaso**. `LUNAUSDT` fue miembro point-in-time **273 días,
+el último 2022-05-31**, atravesando el colapso de Terra; `SRMUSDT` 31 días hasta 2021-10-31; y
+`XEMUSDT`, aunque figura en la lista de 40, **nunca** entró en el top-20 por liquidez. Eso
+**reduce** la hipótesis de cherry-picking directo por rendimiento realizado —un universo
+elegido por rendimiento no sostiene un token que fue a cero mientras se operaba—, pero
+**no la elimina y no elimina otras tres cosas distintas**:
 
-**Severidad revisada:** de «posible inflacion por hindsight» a «ventaja de composicion sin
-explicar». Sigue siendo material, porque un universo irreproducible es uno cuyo comportamiento
-forward no puede garantizarse, pero ya no es una sospecha de mala practica.
+1. **Sesgo de composición.** La lista privilegia majors. Ser major no es una regla causal
+   escribible con los datos de este proyecto, y su ventaja medida es exactamente la que
+   ninguna regla reproduce.
+2. **Sesgo de selección.** La lista de 40 fue fijada por una persona con conocimiento del
+   período, incluso sin optimizar contra retornos. Eso condiciona la muestra aunque nadie
+   haya mirado un PnL.
+3. **Survivorship parcial.** Que dos nombres fallidos sobrevivieran en la lista demuestra que
+   el filtro no fue total; no demuestra que no hubiera filtro.
 
-**El instrumento que lo resuelve ya existe:** [[Prospective Runtime]] usa el panel congelado. Si
-la ventaja es real, persiste hacia adelante; si fue artefacto, el rendimiento forward
-decepcionara. No requiere trabajo nuevo, solo tiempo.
+**Consecuencia operativa.** La explicación más probable es que el panel codifica
+**capitalización**, dato que el proyecto no tiene. La edad de listado captura una parte y
+ayuda de forma medible (Sharpe 0.706 → 0.998 exigiendo 200 días de historia previa), pero no
+la capitalización. Un universo irreproducible es uno cuyo comportamiento forward no puede
+garantizarse, así que **todo número reportado sobre el panel congelado lleva este caveat
+adjunto**. Y sería igualmente deshonesto en la dirección opuesta cambiar a un universo por
+regla porque suena más principiado cuando mide peor.
+
+**El instrumento que lo resuelve ya corre.** [[Prospective Runtime]] opera el panel congelado.
+Si la ventaja es real, persiste hacia adelante; si fue artefacto de composición o selección,
+el rendimiento forward decepcionará. No requiere trabajo nuevo, sólo tiempo — y hasta entonces
+el riesgo permanece **abierto**.

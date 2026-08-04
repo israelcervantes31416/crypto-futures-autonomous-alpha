@@ -35,7 +35,7 @@ $1m adverse** (−1.72%, drawdown 33.23%). Its contract had recorded turnover at
 as the most likely failure mode before the run. Lineage-028 buys that turnover back
 at hold 3 for almost no loss of edge. See [[Capacity and Execution]].
 
-## Result: 20/20 floors, standing candidate
+## Result: 20/20 floors, promoted when it closed
 
 Baseline 11.54% at **Sharpe 1.532** against Lineage-026's 1.222, PF 1.358, drawdown
 8.77%, 5/5 years, zero-funding retention 92.5%, and **$1m 9.02% with $1m adverse

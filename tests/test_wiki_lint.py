@@ -7,6 +7,10 @@ from pathlib import Path
 from tools.wiki_lint import lint
 
 
+def _codes(root: Path) -> set[str]:
+    return {row["code"] for row in lint(root)["errors"]}
+
+
 class WikiLintTests(unittest.TestCase):
     def test_canonical_wiki_passes(self) -> None:
         root = Path(__file__).resolve().parents[1]
@@ -18,9 +22,7 @@ class WikiLintTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "note.md").write_text("[[Missing]]\n", encoding="utf-8")
-            report = lint(root)
-            codes = {row["code"] for row in report["errors"]}
-            self.assertIn("BROKEN_WIKILINK", codes)
+            self.assertIn("BROKEN_WIKILINK", _codes(root))
 
     def test_stale_selection_closure_is_detected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -30,9 +32,7 @@ class WikiLintTests(unittest.TestCase):
                 "CLOSED_BY_USER_RESULT_UNINGESTED\n",
                 encoding="utf-8",
             )
-            report = lint(root)
-            codes = {row["code"] for row in report["errors"]}
-            self.assertIn("STALE_SELECTION_CLOSURE_STATE", codes)
+            self.assertIn("STALE_SELECTION_CLOSURE_STATE", _codes(root))
 
     def test_stale_selection_sealed_state_is_detected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -42,9 +42,177 @@ class WikiLintTests(unittest.TestCase):
                 "SELECTION 2025:** `SEALED_UNACQUIRED_AWAITING_AUTHORIZATION\n",
                 encoding="utf-8",
             )
+            self.assertIn("STALE_SELECTION_SEALED_STATE", _codes(root))
+
+
+class DriftInvariantTests(unittest.TestCase):
+    """MISSION-08 section 4.11.
+
+    A lint that never fires is decoration. Each test below reproduces one drift the
+    reconciliation actually had to repair, so the check is proven to bite.
+    """
+
+    def test_candidate_role_outside_state_is_detected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.md").write_text(
+                "Lineage-042 es el candidato vigente.\n", encoding="utf-8"
+            )
+            self.assertIn("CANDIDATE_ROLE_OUTSIDE_STATE", _codes(root))
+
+    def test_role_inside_state_is_allowed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "PROJECT_STATE.md").write_text(
+                "Lineage-042 es el candidato vigente.\n", encoding="utf-8"
+            )
+            self.assertNotIn("CANDIDATE_ROLE_OUTSIDE_STATE", _codes(root))
+
+    def test_missing_and_duplicated_state_fields_are_detected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "PROJECT_STATE.md").write_text(
+                "---\noperational_candidate: A\noperational_candidate: B\n---\n\nbody\n",
+                encoding="utf-8",
+            )
+            codes = _codes(root)
+            self.assertIn("MULTIPLE_OPERATIONAL_CANDIDATES", codes)
+            self.assertIn("STATE_FIELD_NOT_DECLARED", codes)
+
+    def test_cantrade_contradiction_is_detected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.md").write_text(
+                "La cuenta reporta `canTrade: true`.\nPero antes canTrade=false.\n",
+                encoding="utf-8",
+            )
+            self.assertIn("CANTRADE_CONTRADICTION", _codes(root))
+
+    def test_cantrade_false_inside_a_retraction_is_allowed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.md").write_text(
+                "La cuenta reporta `canTrade: true`.\n"
+                "El `canTrade: false` anterior era un bug propio y queda retirado.\n",
+                encoding="utf-8",
+            )
+            self.assertNotIn("CANTRADE_CONTRADICTION", _codes(root))
+
+    def test_eighty_k_without_its_qualifier_is_detected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.md").write_text(
+                "Cualquier validacion en Demo exige $80,000.\n", encoding="utf-8"
+            )
+            self.assertIn("EIGHTY_K_AS_GENERAL_FLOOR", _codes(root))
+
+    def test_eighty_k_with_its_qualifier_is_allowed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.md").write_text(
+                "El routing completo de 16 slices exige $80,000.\n", encoding="utf-8"
+            )
+            self.assertNotIn("EIGHTY_K_AS_GENERAL_FLOOR", _codes(root))
+
+    def test_archive_linked_from_active_wiki_is_detected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.md").write_text(
+                "[[docs/archive/PROJECT_STATE.20260803.superseded]]\n", encoding="utf-8"
+            )
+            self.assertIn("ARCHIVE_LINKED_FROM_ACTIVE_WIKI", _codes(root))
+
+    def test_noncanonical_file_is_excluded_from_the_graph(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / "docs" / "archive"
+            archive.mkdir(parents=True)
+            (archive / "old.md").write_text(
+                "---\nstatus: archived-noncanonical\nauthority: none\n"
+                "exclude_from_context: true\n---\n\n[[Nonexistent Target]]\n",
+                encoding="utf-8",
+            )
             report = lint(root)
             codes = {row["code"] for row in report["errors"]}
-            self.assertIn("STALE_SELECTION_SEALED_STATE", codes)
+            self.assertNotIn("BROKEN_WIKILINK", codes)
+            self.assertIn("docs/archive/old.md", report["noncanonical_excluded"])
+
+    def test_unmarked_archive_file_is_detected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / "docs" / "archive"
+            archive.mkdir(parents=True)
+            (archive / "old.md").write_text("no frontmatter\n", encoding="utf-8")
+            self.assertIn("ARCHIVE_FILE_NOT_MARKED", _codes(root))
+
+    def test_contract_carrying_state_is_detected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "CLAUDE.md").write_text(
+                "PROJECT_STATE.md manda. Lineage-035 rinde 7.49% con canTrade: true.\n",
+                encoding="utf-8",
+            )
+            codes = _codes(root)
+            self.assertIn("CONTRACT_CARRIES_LINEAGE", codes)
+            self.assertIn("CONTRACT_CARRIES_METRIC", codes)
+            self.assertIn("CONTRACT_CARRIES_ACCOUNT_PERMISSION", codes)
+
+    def test_asymmetric_contracts_are_detected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "CLAUDE.md").write_text(
+                "Claude Code obedece PROJECT_STATE.md y nada mas.\n", encoding="utf-8"
+            )
+            (root / "AGENTS.md").write_text(
+                "Codex obedece PROJECT_STATE.md, y ademas otra regla.\n", encoding="utf-8"
+            )
+            self.assertIn("CONTRACTS_NOT_SYMMETRIC", _codes(root))
+
+    def test_symmetric_contracts_are_allowed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "CLAUDE.md").write_text(
+                "CLAUDE.md: Claude Code obedece PROJECT_STATE.md.\n", encoding="utf-8"
+            )
+            (root / "AGENTS.md").write_text(
+                "AGENTS.md: Codex obedece PROJECT_STATE.md.\n", encoding="utf-8"
+            )
+            self.assertNotIn("CONTRACTS_NOT_SYMMETRIC", _codes(root))
+
+    def test_readme_duplicating_state_is_detected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text(
+                "Estado: Lineage-035 con Sharpe alto y 7.49% anual; 2026H1 SEALED_UNOPENED.\n",
+                encoding="utf-8",
+            )
+            codes = _codes(root)
+            self.assertIn("README_CARRIES_LINEAGE", codes)
+            self.assertIn("README_CARRIES_METRIC", codes)
+            self.assertIn("README_CARRIES_SPLIT_STATE", codes)
+
+    def test_uncatalogued_dataset_is_detected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "DATA_CATALOG.json").write_text('{"datasets": []}\n', encoding="utf-8")
+            (root / "index.md").write_text(
+                "El panel vive en data/derived/ghost/panel.npz\n", encoding="utf-8"
+            )
+            report = lint(root)
+            rows = [row for row in report["errors"] if row["code"] == "UNCATALOGUED_DATASET"]
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["dataset"], "data/derived/ghost/panel.npz")
+
+    def test_catalogued_dataset_is_allowed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "DATA_CATALOG.json").write_text(
+                '{"datasets": [{"path": "data/derived/ghost/panel.npz"}]}\n', encoding="utf-8"
+            )
+            (root / "index.md").write_text(
+                "El panel vive en data/derived/ghost/panel.npz\n", encoding="utf-8"
+            )
+            self.assertNotIn("UNCATALOGUED_DATASET", _codes(root))
 
 
 if __name__ == "__main__":

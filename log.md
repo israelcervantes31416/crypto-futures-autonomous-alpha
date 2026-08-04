@@ -2,7 +2,7 @@
 id: wiki-log
 type: append-only-log
 status: active
-updated: 2026-08-02
+updated: 2026-08-03
 sources:
   - PROJECT_STATE.md
   - artifacts/results
@@ -800,3 +800,74 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
 - **Documentacion corregida:** el indice y la pagina del runtime aun decian `canTrade: false` y
   que hacian falta $80,000 para cualquier validacion, y aun contradecian la retractacion del
   colapso 2023-24. Corregido en su sitio.
+
+## 2026-08-03 — MISSION-08 Fase A: reconciliacion canonica de la memoria (Claude Code)
+
+Mandato directo del usuario. La deriva era real y medible: `PROJECT_STATE.md` habia crecido a
+**293 lineas / 122.8 KB** mezclando estado con historia completa, `index.md` a 11.4 KB de
+narrativa con estados sustituidos, y los dos contratos cargaban candidato, metricas, hashes de
+freeze, `canTrade` y rama. Un agente nuevo pagaba ~143 KB de contexto inicial para averiguar
+que hacer.
+
+- **Contratos permanentes y simetricos.** `CLAUDE.md` y `AGENTS.md` quedan **identicos salvo el
+  nombre del agente**, sin un solo snapshot cientifico u operativo, y declaran expresamente que
+  la unica autoridad del estado vigente es `PROJECT_STATE.md`. La simetria es ahora un
+  **invariante del lint**, no una intencion.
+- **`PROJECT_STATE.md` recortado a estado accionable** con las trece secciones exigidas. La
+  version previa se conserva **verbatim** en
+  `docs/archive/PROJECT_STATE.20260803.superseded.md`, marcada `archived-noncanonical`: nada se
+  perdio, todo dejo de competir por autoridad. Nuevo en el frontmatter:
+  `operational_candidate`, `scientific_benchmark`, `active_branch` y `active_pr`, para que el
+  rol sea legible por maquina y unico.
+- **`index.md` vuelve a ser router**: una linea por enlace, secciones de estado, operacion,
+  candidatos, investigacion y datos, y una declaracion explicita de que no es estado.
+- **Contradicciones resueltas en su sitio.** (a) `canTrade` era **true** y el `false` historico
+  era un bug propio de endpoint; queda retirado en D-029. (b) Los **$80,000** son el requisito
+  del routing de 16 slices, **no** un piso de cualquier validacion: un canary consolidado de
+  ~$100 pasa los filtros al saldo actual (D-030). (c) **L035 es el candidato operativo y L028 el
+  benchmark cientifico** (D-028); `wiki/Lineages.md` seguia nombrando a L028 «candidato vigente»
+  y tres paginas de lineage titulaban «standing candidate», lo cual quedo reformulado a
+  «promovido cuando cerro» — un veredicto es permanente, un rol no. (d) **Rama y PR** ahora
+  constan en el estado, porque `main` esta **86 commits por detras** y otro agente que arrancase
+  desde ahi trabajaria sobre un proyecto de hace ocho meses de trabajo.
+- **`RETRACTACION` que la wiki aun no habia absorbido:** `wiki/Prospective Runtime.md` seguia
+  reportando **−$180.17** de dos dias shadow. Esa cifra ya estaba retractada en el estado —se
+  produjo con la regla de universo permisiva y una serie de volatilidad sobre el universo
+  equivocado— y la pagina lo daba por bueno. Corregido: **no hay PnL forward liquidado**, y
+  reportar uno seria fabricacion.
+- **`SUPERSEDED` que tampoco se habia propagado:** `wiki/Splits and Gates.md` sostenia la tesis
+  best-of-K con K=23 → p 0.137 y la conclusion de que «la busqueda se autoderrota». El reality
+  check sobre las series del motor promovible da **p 0.0295 con 12 intentos independientes
+  efectivos de 20** (0.083 cargando el scouting). La tesis vieja queda marcada como historial
+  del error, no borrada.
+- **`DATA_CATALOG.json` convertido en catalogo maestro** con **14 datasets**: panel congelado de
+  40, intradia 40 y 80, universo de 396, forward 2026H2, microestructura, sensores BTC, funding
+  publico, store forward del runtime, log de prediccion, ledger, screen TradFi y B10 consumido.
+  Checksums recomputados contra los archivos reales. **Se conserva el nombre del archivo y el
+  registro B33 verbatim** porque `EXPERIMENT_PROTOCOL.md` y misiones historicas inmutables lo
+  referencian asi; renombrarlo habria roto procedencia para ganar cosmetica.
+- **`.previous` fuera de la superficie canonica.** Los dos respaldos de contrato vivian en la
+  raiz, excluidos localmente via `.git/info/exclude` y por tanto **nunca versionados**. Movidos a
+  `docs/archive/` con `status: archived-noncanonical`, `authority: none`,
+  `exclude_from_context: true`, y ahora si versionados: la procedencia del contrato pre-migracion
+  pasa a ser durable en vez de un archivo suelto en el escritorio.
+- **Lint ampliado con invariantes de deriva** en vez de un sistema semantico: rol de candidato
+  fuera del estado, mas de un candidato operativo, `canTrade` contradictorio, $80k sin su
+  cualificador, contratos con estado o asimetricos, README duplicando estado, `.previous`
+  enlazado, dataset no catalogado, rama/PR ausentes con trabajo sin fusionar, y marcas de
+  archivo. Los umbrales de narrativa son **advertencia**, no fallo, porque la deriva es gradual.
+- **Riesgo durable integrado por instruccion explicita del usuario:** la ventaja del universo
+  congelado de 40 simbolos **sigue sin regla causal que la explique**. Que el panel operase
+  `LUNAUSDT` atravesando el colapso de Terra **reduce** la hipotesis de cherry-picking directo
+  por rendimiento realizado, pero **no elimina** sesgo de composicion, de seleccion ni
+  survivorship parcial: la lista fue fijada conociendo el periodo, y la explicacion mas probable
+  —capitalizacion— exige un dato que no tenemos. Registrado como **sesgo abierto** en D-032,
+  [[Risks]] y [[Open Questions]], no como sospecha resuelta.
+- **Prueba de reanudacion limpia ejecutada** sobre las doce preguntas exigidas, leyendo solo
+  contrato + estado + router + mision + dos paginas focales. Resultado en
+  [[artifacts/results/m08_cold_start_resumption_test|cold start MISSION-08]].
+
+**Lo que esta reconciliacion no hace, dicho para que nadie lo confunda:** no cambia ninguna
+cifra economica, no promueve ni degrada ningun candidato, no abre ni cierra ningun split y no
+toca el freeze `cb5fe635...`. Es trabajo de memoria, y su unica justificacion es que el
+siguiente agente llegue antes al resultado economico gastando menos contexto.

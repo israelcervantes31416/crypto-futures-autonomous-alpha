@@ -2,13 +2,19 @@
 id: wiki-sources
 type: hub
 status: active
-updated: 2026-08-01
+updated: 2026-08-03
 sources:
   - docs
   - artifacts/results
 ---
 
 # Sources
+
+Catálogo de procedencia: especificaciones predeclaradas, contratos congelados y checkpoints de
+resultados. **La síntesis vigente está en [[Lineages]] y el estado en [[PROJECT_STATE]]**, no
+aquí. Los contratos predeclarados de cada lineage viven en `artifacts/freezes/`, y todo
+resultado con hash en `artifacts/results/`; esta página sólo enlaza los que un lector humano
+buscaría primero.
 
 ## Especificaciones focales
 
@@ -43,4 +49,24 @@ sources:
 - [[artifacts/results/m05_selection_2025_provenance_correction|SELECTION 2025 provenance correction]]
 - [[artifacts/results/m03_lineages_015_021_checkpoint|Lineages 015–021 checkpoint]]
 
-La síntesis vigente está en [[Lineages]], no en este catálogo.
+## MISSION-06 y MISSION-07 — búsqueda, ejecución y frente operativo
+
+- [[artifacts/results/m03_search_termination_analysis|Análisis de terminación de búsqueda]] — `SUPERSEDED`: la tesis best-of-K con K=23 quedó retirada por sobrepenalizar pruebas correlacionadas.
+- [[artifacts/results/m03_signal_factory_screening_does_not_work|El screening industrial no funciona]] — 90 configuraciones, p=0.32.
+- [[artifacts/results/m03_horizon_walk_forward_the_family_is_the_alpha|La familia es la alpha]] — el mapa de horizontes generaliza; su ranking interno no.
+- [[artifacts/results/m03_breadth_from_new_symbols_is_refuted|Breadth desde símbolos nuevos, refutada]].
+- [[artifacts/results/m03_tradfi_cross_asset_found_and_blocked|Cross-asset encontrado y bloqueado]] — 151 instrumentos `TRADIFI_PERPETUAL`, aplazados.
+- [[artifacts/results/m03_drawdown_budget_is_satisfied_by_luck|El presupuesto de drawdown se satisface por suerte]].
+- [[artifacts/results/m03_adaptive_policy_and_table_stability_checkpoint|Política online contra tabla estable]] — cero de cinco políticas superan la tabla manual.
+- [[artifacts/results/m03_lineage_028_state_dependent_hold_checkpoint|Lineage-028 checkpoint]].
+- [[artifacts/results/m03_lineage_026_idiosyncratic_gate_checkpoint|Lineage-026 checkpoint]].
+- [[artifacts/results/m03_lineage_024_horizon_ridge_checkpoint|Lineage-024 checkpoint]].
+- [[artifacts/results/m03_lineage_022_maximum_breadth_checkpoint|Lineage-022 checkpoint]].
+- [[artifacts/results/m03_lineage_023_multi_mechanism_checkpoint|Lineage-023 checkpoint]].
+- [[artifacts/results/m08_cold_start_resumption_test|Prueba de reanudación limpia MISSION-08]].
+
+## Contratos y freezes
+
+`artifacts/freezes/` conserva un contrato predeclarado por lineage, commiteado **antes** de
+calcular el primer número, más los freezes de SELECTION. Los dos que gobiernan hoy son
+`5d591fa4…` (2025, consumido) y `cb5fe635…` (2026H1, sellado). Véase [[Splits and Gates]].

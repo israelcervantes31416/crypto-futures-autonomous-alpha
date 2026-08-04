@@ -39,7 +39,7 @@ gross spread of 1.92 bp against 16 bp of taker cost — statistically overwhelmi
 economically dead, and not honestly harvestable without bid/ask data this panel
 does not contain.
 
-## Result: 20/20 floors, new standing candidate
+## Result: 20/20 floors, promoted when it closed
 
 Baseline $45,711 (9.79%) against $33,996 (7.28%); Sharpe 1.189 against 1.153;
 drawdown 7.08% against 8.37%; adverse 8.75%; inversion −$56,864; zero-funding

@@ -1,8 +1,18 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
+  "catalog_role": "MASTER",
   "authority": "pointer_and_checksum_only",
+  "note": "Master catalog of every active dataset. Its role changed, its filename did not: EXPERIMENT_PROTOCOL.md and immutable historical missions reference DATA_CATALOG.json for the B33 ten-symbol inventory, which is preserved verbatim as the first entry. Raw values, credentials, fills, large logs and ledgers stay outside the wiki and, except for the two forward artifacts flagged in_git, outside Git. Current project state lives in PROJECT_STATE.md, never here.",
+  "updated": "2026-08-03",
   "datasets_in_git": false,
   "confirmation_opened": false,
+  "sealed_windows_never_to_acquire": [
+    {
+      "window": "2026-01-01..2026-07-01",
+      "freeze": "cb5fe635a970ffcc237a6b64637e1f607d4c947c95f88baee2c34b6ff0081899",
+      "state": "SEALED_UNACQUIRED_AWAITING_HUMAN_AUTHORIZATION"
+    }
+  ],
   "datasets": [
     {
       "dataset_id": "b33_public_futures_panel_2021-12_2026-06",
@@ -70,6 +80,306 @@
         "no continuous BBO or L2 depth",
         "universe has declared survivorship conditioning",
         "panel values remain external and must never be committed"
+      ]
+    },
+    {
+      "dataset_id": "b24_frozen_daily_and_execution_panel_40",
+      "purpose": "frozen 40-symbol point-in-time panel and 4h execution cache; the DEVELOPMENT substrate of lineages 018-038",
+      "path": "data/derived/b24",
+      "in_git": false,
+      "timezone": "UTC",
+      "resolution": "1d signal, 4h execution slices",
+      "window": {
+        "first": "2020-01-01",
+        "last_exclusive": "2025-01-01"
+      },
+      "splits": {
+        "TRAIN_DEVELOPMENT": {
+          "first": "2020-01-01",
+          "last_exclusive": "2025-01-01",
+          "access": "ALLOWED"
+        },
+        "VALIDATION": {
+          "access": "CONSUMED_NO_PASS_NEVER_FOR_RETUNING"
+        },
+        "TEST": {
+          "access": "SEALED_UNOPENED"
+        },
+        "CONFIRMATION": {
+          "access": "SEALED_UNOPENED"
+        }
+      },
+      "universe_rule": "top 20 of the 40 frozen names by liquidity, refreshed monthly; 18.17 live symbols/day on average",
+      "file_sha256": {
+        "train_daily.npz": "f4df986f0cbe971fe957f884f96631af7330c5b266361fb995d1f6357e127e22",
+        "train_execution_4h.npz": "22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350",
+        "validation_daily.npz": "7516d8857c3eae77a16cbd2facb69eec37c725ccc3a8268c2b3024c177ae38a3"
+      },
+      "known_limitations": [
+        "the 40-symbol composition is NOT reproducible by any causal rule tested; the best age plus liquidity rule reaches 78 percent of control Sharpe",
+        "composition, selection and partial-survivorship bias remain OPEN; LUNAUSDT traded through the Terra collapse, which reduces but does not eliminate the hindsight hypothesis",
+        "market-capitalisation data, the most likely explanation of the composition edge, is not available to this project",
+        "no bid/ask, no L2 depth, no trades; taker-only cost model"
+      ]
+    },
+    {
+      "dataset_id": "intraday_15m_panel_40",
+      "purpose": "15-minute panel for order flow, realised variance, jump separation and first-passage labels",
+      "path": "data/derived/intraday/train_15m_panel.npz",
+      "in_git": false,
+      "timezone": "UTC",
+      "resolution_minutes": 15,
+      "shape": "1827 days x 40 symbols x 96 bars = 6.27M symbol-bars",
+      "window": {
+        "first": "2020-01-01",
+        "last_exclusive": "2025-01-01"
+      },
+      "manifest": "data/derived/intraday/train_15m_panel.manifest.json",
+      "manifest_sha256": "990390f5c9ee0a6c7dfa3eda550a6355ea8e3f5793f73143e79b90876c86226e",
+      "panel_sha256": "9c8479483f6b200c24c3c861bd8e2873c5c94376863eabcad3053882f7229c9c",
+      "coverage": {
+        "bar_coverage_fraction": 0.8930082329866813,
+        "mean_bars_per_live_symbol_day": 95.98094187578515
+      },
+      "new_information_vs_daily_panel": [
+        "taker_buy_quote_volume gives signed order flow",
+        "count gives mean trade size",
+        "96 intraday returns give realised and bipower variation"
+      ],
+      "access": "public, read-only, unauthenticated, checksum verified",
+      "known_limitations": [
+        "window is exactly TRAIN, already spent",
+        "forbidden windows (2025 consumed, 2026H1 sealed) are refused in code, not by convention",
+        "quoted volume is not a fill model; no bid/ask"
+      ]
+    },
+    {
+      "dataset_id": "intraday_15m_panel_80_extended",
+      "purpose": "Lineage-037 universe-scaling test: the frozen 40 plus the 40 most liquid USDT perps with at least 900 live TRAIN days",
+      "path": "data/derived/intraday/train_15m_panel_extended.npz",
+      "in_git": false,
+      "timezone": "UTC",
+      "resolution_minutes": 15,
+      "shape": "1827 days x 80 symbols x 96 bars",
+      "window": {
+        "first": "2020-01-01",
+        "last_exclusive": "2025-01-01"
+      },
+      "manifest": "data/derived/intraday/train_15m_panel_extended.manifest.json",
+      "manifest_sha256": "4fd69004117c88f279974826b9fe0bd2491e87d1c74d86dce3b1e8332f83f71a",
+      "panel_sha256": "806292d4d58f114a8d98ab26c52832c42b7ade9d540ebde2935a5700d8a4eb9c",
+      "coverage": {
+        "bar_coverage_fraction": 0.8150255570379493,
+        "mean_symbols_with_bars_per_day": 65.21674876847291
+      },
+      "status": "MEASURED_AND_REFUTED: every extended cell scored far below the frozen control. Volume is not quality.",
+      "known_limitations": [
+        "TRADIFI_PERPETUAL instruments are excluded automatically: onboarded from 2025-12, so zero TRAIN history",
+        "listing-date bias: the volume ranking admitted later-listed, cycle-specific mid caps"
+      ]
+    },
+    {
+      "dataset_id": "usdm_daily_full_universe_396",
+      "purpose": "widest point-in-time daily universe, to test whether breadth from new symbols raises Sharpe",
+      "path": "data/derived/universe/usdm_daily_full_universe.npz",
+      "in_git": false,
+      "timezone": "UTC",
+      "interval": "1d",
+      "shape": "1827 days x 396 symbols, 289092 symbol-days, mean 158.2 live/day",
+      "window": {
+        "first": "2020-01",
+        "last": "2024-12"
+      },
+      "manifest": "data/derived/universe/manifest.json",
+      "manifest_sha256": "dc4a35d1d7c81c77af7619be3517e19a27e14ffc55d47596c267fd93882e3e53",
+      "panel_sha256": "5e460b42b66abf2d53b8f0d673b7d4683450b89c4d697dfe673600ab7204cf30",
+      "acquisition": {
+        "objects": 9706,
+        "checksum_match": 9706,
+        "mismatch": 0,
+        "source": "data.binance.vision monthly klines 1d"
+      },
+      "access": "public, read-only, unauthenticated; no credentials, account, orders or mainnet",
+      "status": "MEASURED_AND_REFUTED: Sharpe peaks near N=60 then collapses; N=250 delivers 14 percent of the sqrt(N/20) prediction and is negative out-of-sample",
+      "known_limitations": [
+        "breadth counted in tickers is not breadth counted in independent bets"
+      ]
+    },
+    {
+      "dataset_id": "usdm_daily_forward_2026H2",
+      "purpose": "post-seal forward universe used to build the point-in-time panel the runtime trades",
+      "path": "data/derived/universe/usdm_daily_forward_2026H2.npz",
+      "in_git": false,
+      "timezone": "UTC",
+      "interval": "1d",
+      "shape": "801 symbols x 31 days",
+      "window": {
+        "first": "2026-07",
+        "last": "2026-08"
+      },
+      "manifest": "data/derived/universe/usdm_daily_forward_2026H2.manifest.json",
+      "manifest_sha256": "e18620ae6da8efa0becd930f48cad41c397e38bf32d54dbc4a09c2535eb5f259",
+      "panel_sha256": "6179a7471836c49a508b10bb0b4ba9498837132e875f62f0c0dfe934c4494ecd",
+      "acquisition": {
+        "objects": 801,
+        "checksum_match": 801,
+        "mismatch": 0
+      },
+      "seal_compliance": "the 2026H1 seal ends 2026-07-01 EXCLUSIVE; only 2026-07-03 onward was acquired. 2026-01..06 was NOT touched and must not be.",
+      "access": "public, read-only, unauthenticated; no credentials, account, orders or mainnet",
+      "known_limitations": [
+        "ranking all 801 perps by liquidity no longer selects crypto: commodity and index perps top the list, so the runtime restricts to the frozen 40-name panel"
+      ]
+    },
+    {
+      "dataset_id": "microstructure_bookdepth_bookticker_2023_06",
+      "purpose": "validate the assumed half-spread cost model and the liquidity bound against real quoted books",
+      "path": "data/microstructure",
+      "in_git": false,
+      "timezone": "UTC",
+      "window": {
+        "month": "2023-06"
+      },
+      "manifest": "artifacts/results/m03_microstructure_acquisition_manifest.json",
+      "manifest_sha256": "620eecd8c977cf3897e18b1375c368f8e2fc7338425dcf84b828d3f844fd198d",
+      "acquisition": {
+        "files": 186,
+        "checksum_verified": 185,
+        "total_bytes": 587725217,
+        "source": "data.binance.vision daily bookDepth and bookTicker"
+      },
+      "access": "public, read-only, unauthenticated; no credentials, account, orders or mainnet",
+      "status": "VALIDATED: the sizing rule is conservative and the flat spread charge overcharges liquid names while undercharging exactly two thin ones",
+      "known_limitations": [
+        "one month, 12 symbols for depth and 6 for spread",
+        "quoted spread is not realised slippage; depth is a snapshot with no consumption or replenishment",
+        "the model undercharges FTMUSDT and TRBUSDT, both of which have been top PnL contributors"
+      ]
+    },
+    {
+      "dataset_id": "btc_sensors_oi_positioning_basis_funding",
+      "purpose": "single-instrument sensors: open interest, top-trader positioning ratios, perpetual basis and realised funding",
+      "path": "data/derived/btc_sensors",
+      "in_git": false,
+      "timezone": "UTC",
+      "manifest": "data/derived/btc_sensors/acquisition.manifest.json",
+      "manifest_sha256": "3a2fd0fb047d6aba4ab2c1231f59a3b1ca92eae92d022536021b0431e71fff35",
+      "features_sha256": "92333cc42c8a190c7988d1e6178d6b05aad272c20d9fab33c83fd37004f1f091",
+      "acquisition": {
+        "metrics_objects": 2772,
+        "premium_index_klines_objects": 122,
+        "funding_rate_objects": 122
+      },
+      "access": "public, read-only, unauthenticated, checksum verified; no credentials, no account, no orders",
+      "known_limitations": [
+        "liquidations are NOT publicly archived: liquidationSnapshot returns 404 for every date probed, so forced flow is proxied by funding plus top-trader positioning",
+        "metrics begins in late 2020, not 2020-01"
+      ]
+    },
+    {
+      "dataset_id": "binance_public_funding_2021_2024",
+      "purpose": "public realised funding for DEVELOPMENT carry and cost accounting",
+      "path": "external, see manifest",
+      "in_git": false,
+      "manifest_sha256": "d598009aa0a060865be7d0b9a31b01a9e1888ab87051dc9ae0cdf25a75b83a6b",
+      "acquisition": {
+        "requests": 18,
+        "method": "GET read-only, no credentials",
+        "events_per_symbol": 4383,
+        "cross_checked_events": 8001,
+        "mismatches": 0,
+        "imputation": "none"
+      },
+      "access": "public, read-only, unauthenticated",
+      "known_limitations": [
+        "the separate 2025 scope was consumed once as SELECTION and never belongs to DEVELOPMENT"
+      ]
+    },
+    {
+      "dataset_id": "forward_runtime_market_store",
+      "purpose": "post-seal market data the shadow runtime acquires and caches on every tick",
+      "path": "data/forward",
+      "in_git": false,
+      "cached_objects": {
+        "1d": 111,
+        "15m": 111
+      },
+      "seal_floor": "2026-07-01",
+      "seal_compliance": "marketdata.guard raises SealViolation for any date before the floor; enforced in code, not by convention",
+      "access": "public, read-only, unauthenticated, checksum verified",
+      "status": "LIVE, appended daily by the scheduled task"
+    },
+    {
+      "dataset_id": "forward_prediction_log",
+      "purpose": "the irreproducible artifact: the candidate target book sealed BEFORE the day resolves, hash-chained",
+      "path": "artifacts/forward/prediction_log.jsonl",
+      "in_git": true,
+      "entries": 1,
+      "sha256": "7ead9d68f482822bf7476efd353de356200a8ff1229382696dda6bc6629480ad",
+      "status": "INTACT as prior evidence; superseded going forward by the runtime ledger",
+      "known_limitations": [
+        "the first entry declares signal_lag_days 3 and matches_candidate_lag false; the honesty field exists so an auditor can price it rather than have it hidden"
+      ]
+    },
+    {
+      "dataset_id": "forward_runtime_ledger",
+      "purpose": "hash-chained append-only record of every runtime tick: intents, settlements, reconciliations, health",
+      "path": "artifacts/forward/runtime_ledger.jsonl",
+      "in_git": true,
+      "entries": 4,
+      "by_kind": {
+        "RECONCILIATION": 2,
+        "HEALTH": 2
+      },
+      "chain_head": "c206ba13e99a8754058005481bfbac997965f226c61032841bc4f55be2e4233f",
+      "file_sha256": "9b7ef2a01a474af30abf629fcb9a3065b26562b4dbb672d4d4af9307c381d74d",
+      "chain_verified": true,
+      "status": "LIVE. No settled forward PnL yet: no candidate has reached warmup."
+    },
+    {
+      "dataset_id": "tradfi_perpetual_screen_2026_07",
+      "purpose": "liquidity and diversification screen of the 151 TRADIFI_PERPETUAL instruments on the same venue",
+      "path": "artifacts/results/m03_tradfi_perpetual_screen.json",
+      "in_git": true,
+      "sha256": "89f3dacc24eafa444fe8229441c5270bb08c57732d30197778815f4f717d04aa",
+      "window": {
+        "first": "2026-07",
+        "last": "2026-07"
+      },
+      "composition": {
+        "commodity": 8,
+        "us_equity": 131,
+        "hk_equity": 7,
+        "kr_equity": 3,
+        "premarket": 2
+      },
+      "status": "DEFERRED by human decision: instruments onboarded 2025-12-11 to 2026-06-22, so usable out-of-seal history is one month. Blocked until roughly 2027.",
+      "known_limitations": [
+        "31 days of a single month: liquidity is reliable at that length, correlation is indicative only"
+      ]
+    },
+    {
+      "dataset_id": "b10_consumed_validation_panel",
+      "purpose": "Lineage-002 substrate and the consumed B10 VALIDATION holdout",
+      "path": "data/derived/b10",
+      "in_git": false,
+      "splits": {
+        "VALIDATION": {
+          "access": "CONSUMED_NO_PASS_NEVER_FOR_RETUNING"
+        },
+        "TEST": {
+          "access": "SEALED_UNOPENED"
+        },
+        "CONFIRMATION": {
+          "access": "SEALED_UNOPENED"
+        }
+      },
+      "file_sha256": {
+        "train_daily.npz": "cfe658ee93eb0eeee2f627fc379bef0f019a1b7d20121b05976613cb6129a6d9",
+        "validation_daily.npz": "5444789cc4d0d4756a70de5632936e2115cad0fe36afd0b8885ab3ab555f89a6"
+      },
+      "known_limitations": [
+        "consumed as a clean holdout; may never be reused for tuning"
       ]
     }
   ]

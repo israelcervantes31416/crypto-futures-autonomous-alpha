@@ -35,7 +35,20 @@ class ResearchOSContractTests(unittest.TestCase):
         for content in (state, mission_03, mission_04):
             self.assertIn(VAULT_ID, content)
         self.assertIn("canonical_vault_root", state)
-        self.assertIn("B24/B10 TEST y CONFIRMATION `SEALED_UNOPENED`", state)
+        # The invariant is that the state records these two splits as sealed. It used to
+        # be asserted as one exact sentence, which coupled a governance fact to a
+        # paragraph's wording; the MISSION-08 reconciliation moved the fact into a table
+        # and the assertion failed while nothing about the fact had changed. Assert the
+        # fact, and require it on a single line so an unrelated pair of mentions cannot
+        # satisfy it by accident.
+        sealed = [
+            line
+            for line in state.splitlines()
+            if "B24/B10 TEST y CONFIRMATION" in line and "SEALED_UNOPENED" in line
+        ]
+        self.assertTrue(
+            sealed, "PROJECT_STATE.md must record B24/B10 TEST and CONFIRMATION as SEALED_UNOPENED"
+        )
 
     def test_obsidian_configuration_is_local_and_ignored(self) -> None:
         tracked = subprocess.check_output(

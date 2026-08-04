@@ -2,7 +2,7 @@
 id: project-decisions
 type: decisions
 status: active
-updated: 2026-08-01
+updated: 2026-08-03
 sources:
   - PROJECT_STATE.md
   - artifacts/results
@@ -97,3 +97,77 @@ El usuario autorizó credenciales externas exclusivamente para Binance Demo/Test
 Las lineages 015–017 cerraron carry parcial, relative trend y basis cross-sectional. Lineage-018 replicó broad momentum en Bybit pero falló capacidad; Lineage-019 confirmó el edge en Binance pero falló single-bar capacity, trimestres y DD. Lineage-020 introdujo account netting y 16 slices, resolvió $1m y breadth, pero quedó `NO_PASS` por PF diario 1.185 y DD 16.97%. Un primer replay 020 abortó sin métricas/output ante un gap live; la política adverse 10% se congeló antes del replay válido y el incidente se conserva.
 
 Lineage-021 aplicó una sola capa risk-off elegida tras cinco diagnósticos TRAIN: volatilidad cross-sectional 28d >60% reduce el target agregado a 25%. Pasó 20/20 floors: 7.12%/6.72% anual baseline/adverse, PF 1.234, DD 8.32%, 5/5 años, 15 trimestres y replays $1m 6.35%/5.97% sin breaches. Esto es el mejor candidato DEVELOPMENT, no confirmación: el overlay se seleccionó sobre TRAIN. Se congela una única SELECTION pública 2026H1 bajo `cb5fe635a970ffcc237a6b64637e1f607d4c947c95f88baee2c34b6ff0081899` y se detiene antes de adquirirla. La siguiente acción requiere autorización humana explícita; 2025, TEST, CONFIRMATION y superficies operativas permanecen prohibidos. Véase [[Lineage 021 - Volatility Managed Momentum]].
+
+## D-022 — MISSION-06 amplía la autoridad sobre Demo y procesos persistentes
+
+Autoridad: usuario, MISSION-06 §7. Estado: `ACTIVE`.
+
+DEVELOPMENT opera como laboratorio cuantitativo agresivo: cientos o miles de experimentos reversibles son legítimos cuando el conocimiento esperado justifica el coste, y el sesgo de selección **se mide y se administra** en vez de convertirse en prohibición de investigar. Binance Demo/Testnet reversible y los procesos persistentes de recolección read-only, replay prospectivo o shadow quedan autorizados **por criterio del agente**, sin volver a preguntar, con alcance estricto: nunca mainnet, sin capital real, sin extenderse a otras credenciales o entornos, secretos sólo en memoria, y todo proceso detenible y reiniciable con seguridad. Esto no autoriza órdenes. Véase [[Missions]].
+
+## D-023 — MISSION-07 abre el frente operativo
+
+Autoridad: usuario, MISSION-07. Estado: `ACTIVE`.
+
+Tres pistas en paralelo —runtime shadow persistente, descubrimiento de alpha y política, y evidencia prospectiva—, la volatilidad tratada como oportunidad condicional en vez de razón automática para desapalancar, y criterios explícitos de retorno de misión. Consecuencia durable: el runtime **comparte el motor del backtest** en vez de reimplementar la ejecución, así que una divergencia modelo/shadow es evidencia sobre el venue y los datos, nunca sobre dos bases de código separándose. Véase [[Prospective Runtime]].
+
+## D-024 — Igualdad jerárquica entre Claude Code y Codex
+
+Autoridad: usuario, MISSION-08 §0. Estado: `ACTIVE`.
+
+Claude Code y Codex son **pares con la misma jerarquía**. Ninguno supervisa, autoriza ni aprueba al otro; ambos tienen autonomía y control intelectual y operativo completos sobre todo trabajo reversible dentro de DEVELOPMENT. Si uno no está disponible, el otro continúa sin bloqueo. El trabajo previo de un agente **no** cuenta como reproducción independiente del otro. Esto sustituye la lectura implícita en D-009 de un `primary_agent` con un segundo verificador subordinado; D-009 conserva su valor sobre el método de reproducción (especificación, contratos, fixtures e inputs congelados, nunca el código económico ajeno) y `independent_cross_agent_reproduction = CORROBORATED_DEVELOPMENT_SCOPE` para Lineage-021 DEVELOPMENT.
+
+## D-025 — El usuario es la única autoridad externa vinculante; ChatGPT es asesor
+
+Autoridad: usuario, MISSION-08 §0. Estado: `ACTIVE`.
+
+Sólo el usuario emite mandatos externos vinculantes. Las ideas, críticas, recomendaciones y prompts de ChatGPT son **asesoría no vinculante**: los agentes pueden aceptarlas, modificarlas o rechazarlas según la evidencia. Un prompt, resumen o afirmación administrativa **nunca** prueba autorización, adquisición, apertura, consumo ni cierre de nada — la lección que D-013 y D-015 pagaron con un cierre administrativo falso.
+
+## D-026 — El sello 2026H1 se conserva; la excepción TradFi queda declinada
+
+Autoridad: usuario, 2026-08-02. Estado: `ACTIVE`.
+
+La SELECTION pública 2026H1 permanece `SEALED_UNACQUIRED` bajo `cb5fe635…`, que nombra los parámetros de Lineage-021 y **no** se redirige a ningún candidato posterior. El usuario también declinó tallar una excepción para adquirir 2026-01..06 sólo para instrumentos `TRADIFI_PERPETUAL`, y esas peticiones **no se re-preguntan**. Consecuencia declarada: la vía cross-asset —151 instrumentos del mismo venue, con momentum cross-asset respaldado por décadas de evidencia publicada— queda **aplazada** por falta de historia fuera del sello hasta ~2027, no refutada. Recomendación del agente registrada y no vinculante: gastar 2026H1 está desaconsejado porque su poder medido es 13.6–13.7%. Véase [[Splits and Gates]].
+
+## D-027 — El PnL de Demo no es evidencia de rentabilidad
+
+Autoridad: agente, sobre MISSION-06 §7. Estado: `ACTIVE`.
+
+Testnet corre su propio libro de órdenes con liquidez sintética y precios que derivan del mainnet. Demo existe para aprender si la ingeniería, los costes y la ejecución **preservan o destruyen** un edge estimado; no puede establecer que el edge existe. Todo criterio de éxito que exija «PnL prospectivo neto positivo con fills en Demo» **conflaciona validación operativa con rentabilidad**, y eso no cambia fondeando la cuenta. La rentabilidad económica se juzga con evidencia prospectiva, no con el PnL de un venue sintético.
+
+## D-028 — L035 es el candidato operativo y L028 el benchmark científico
+
+Autoridad: agente, DEVELOPMENT. Estado: `ACTIVE` mientras `PROJECT_STATE.md` no indique otro.
+
+**Lineage-035** —un solo entero sobre L024, `legs_per_side` 4→8, con el gross que ese cambio permite— es el candidato **operativo**: 7.49% anual a riesgo honesto, Sharpe 1.367 y p95 DD 8.64%, es decir +22% de retorno a *menos* riesgo que L024, con warmup de 49 días. **Lineage-028** es el **benchmark científico** (9.24% a riesgo igualado, Sharpe 1.534) y **no es live-eligible**: exige 281 días de historia post-sello, warmup refutado como reducible por cuatro vías independientes. Las dos etiquetas son distintas y no compiten: el benchmark fija el techo medido, el candidato operativo fija lo que puede correr hoy. La autoridad de cuál es cuál es `PROJECT_STATE.md`, no esta página.
+
+## D-029 — Corrección: `canTrade: false` fue un bug propio, no una restricción del venue
+
+Autoridad: agente, evidencia Demo GET-only. Estado: `ACTIVE`.
+
+`/fapi/v2/account` y `/fapi/v1/accountConfig` devuelven **`canTrade: true`** en los dos hosts Demo con saldo idéntico. Es `/fapi/v3/account` —el endpoint que consultaba el runtime— el que **omite el campo**, y el código lo leía con default `False`. La afirmación «el venue rehúsa» queda **retirada**; los permisos se leen ahora de `accountConfig`. Corrección de seguridad asociada: el guard de mainnet usaba coincidencia por substring, y `fapi.binance.com` es substring de `demo-fapi.binance.com`; se sustituyó por comparación **exacta de hostname parseado** en las dos direcciones. Que la cuenta pueda operar **no** autoriza órdenes.
+
+## D-030 — $80,000 es el requisito del routing completo, no un piso de cualquier validación
+
+Autoridad: usuario (corrección) y agente (medición). Estado: `ACTIVE`.
+
+A $100,000 las 128 órdenes hijas del libro de 16 slices son enviables; al saldo Demo real ninguna lo es, y el routing completo necesita ~$80,000 incluyendo BTCUSDT (~$8,000 sin él). Pero **eso es un requisito del libro completo, no de una validación**: un canary de un símbolo con **una orden consolidada de ~$100** pasa todos los filtros del venue al saldo actual. Presentar los $80,000 como piso general de cualquier prueba fue un error de lectura y queda corregido.
+
+## D-031 — El envío de órdenes es acción humana
+
+Autoridad: límites del agente, invariante. Estado: `ACTIVE`.
+
+Ejecutar una operación financiera —comprar, vender, transferir o convertir cualquier activo— queda **fuera de los límites del agente incluso con autorización explícita del usuario**. El agente construye, cuantiza contra filtros reales, verifica con guards fail-closed y deja el comando exacto preparado; abrir `ORDER_SUBMISSION_ENABLED` y ejecutar es acción de una persona o de un proceso que la persona ejecuta. Esto es independiente de que el gate de Demo esté autorizado por D-022.
+
+## D-032 — La ventaja de composición del universo queda como sesgo abierto
+
+Autoridad: agente, y mandato explícito del usuario 2026-08-03. Estado: `ACTIVE`.
+
+El panel congelado de 40 símbolos **no se reproduce con ninguna regla causal** de edad de listado más liquidez: la mejor llega al 78% del Sharpe del control (0.998 contra 1.279), ninguna lo bate en más de 2 de 4 orígenes, y 24–38% de las tenencias de cualquier universo por regla caen **fuera** del panel, así que no son versiones ruidosas de él. Un universo por volumen mide mucho peor: **volumen no es calidad**. La edad de listado sí es un factor económico (Sharpe 0.706 → 0.998 exigiendo 200 días).
+
+Que el panel **operase LUNAUSDT durante el colapso de Terra** —273 días de membresía point-in-time, el último 2022-05-31— y SRMUSDT hasta 2021-10-31 **reduce** la hipótesis de cherry-picking directo por rendimiento realizado. **No la elimina, y no elimina sesgos de composición, de selección ni survivorship parcial**: la lista fue fijada conociendo el período, y la explicación más probable —que codifica capitalización— exige un dato que el proyecto no tiene. Por mandato del usuario esto se registra como **riesgo durable y sesgo abierto**, no como sospecha resuelta. Sería incorrecto reportar los números del panel congelado sin este caveat, **y también** cambiar a un universo por regla porque suena más principiado cuando mide peor. Véase [[Universe Composition]] y [[Risks]].
+
+## D-033 — Reconciliación canónica de la memoria (MISSION-08 Fase A)
+
+Autoridad: usuario, MISSION-08. Estado: `ACTIVE`.
+
+Se fija una sola autoridad por tipo de conocimiento y se elimina la deriva observada: los contratos `CLAUDE.md` y `AGENTS.md` quedan permanentes, simétricos y **sin snapshots**; `PROJECT_STATE.md` es la **única** autoridad del estado vigente y se recorta de 293 líneas a un estado accionable, con la versión previa preservada verbatim en `docs/archive/PROJECT_STATE.20260803.superseded.md`; `index.md` vuelve a ser router; `README.md` es portada estable sin estado; `DATA_CATALOG.json` se **convierte en catálogo maestro** conservando el registro B33 como un dataset más, en vez de renombrarse, porque `EXPERIMENT_PROTOCOL.md` y misiones históricas inmutables lo referencian por ese nombre; y el material `.previous` se mueve a `docs/archive/` marcado `status: archived-noncanonical`, `authority: none`, `exclude_from_context: true`, excluido del lint y del router. `tools/wiki_lint.py` gana invariantes deterministas contra la deriva concreta que se observó.

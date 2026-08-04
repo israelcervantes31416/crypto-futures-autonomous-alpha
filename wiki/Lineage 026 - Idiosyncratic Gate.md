@@ -35,7 +35,7 @@ runs **0.002 → 0.031 → 0.164 → 0.180 → 0.211** across quintiles. The bot
 carries no risk-adjusted edge at all, so the value is in **not trading there**, not
 in levering up where variance is also highest. See [[Mechanisms]].
 
-## Result: 20/20 floors, standing candidate
+## Result: 20/20 floors, promoted when it closed
 
 Baseline 9.80% at Sharpe **1.222** against Lineage-024's 1.189, PF 1.262 against
 1.233, drawdown 7.18%, 5/5 years and **16/19 quarters against 15**. 305 days stood
