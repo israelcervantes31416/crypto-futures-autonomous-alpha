@@ -8,8 +8,8 @@ canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
 canonical_vault_id: d9259a688e9cf941
 operational_candidate: LINEAGE_035_LEG_CONCENTRATION
 scientific_benchmark: LINEAGE_028_STATE_DEPENDENT_HOLD
-active_branch: codex/mission-03-profitable-operation
-active_pr: 4
+active_branch: mission-09/crypto-opportunity-engine
+active_pr: none-yet-branch-is-level-with-main
 history_archive: docs/archive/PROJECT_STATE.20260803.superseded.md
 tags: [crypto-futures, mission-08, development, operation, llm-wiki]
 sources:
@@ -54,17 +54,21 @@ laboratorio y §7 de autoridad Demo/shadow), MISSION-03 (objetivo económico), M
 
 | Campo | Valor |
 | --- | --- |
-| Rama activa | `codex/mission-03-profitable-operation` |
-| PR activo | [#4](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/4) → base `mission/m02-autonomous-multi-horizon-alpha` (OPEN) |
-| PR intermedio | [#3](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/3) `mission/m02-autonomous-multi-horizon-alpha` → `main` (OPEN) |
-| `main` | **~86 commits por detrás** de la rama activa, 0 por delante |
+| Rama activa | `mission-09/crypto-opportunity-engine` |
+| PR activo | ninguno todavía — la rama está **a nivel de `main`**, 0 commits de diferencia |
+| `main` | **contiene íntegramente** MISSION-01…MISSION-08. Es la base correcta desde ahora |
+| PR [#4](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/4) | `MERGED` 2026-08-04 (`codex/mission-03-profitable-operation` → `mission/m02-…`) |
+| PR [#3](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/3) | `MERGED` 2026-08-04 (`mission/m02-…` → `main`) |
 
-Rama y PR son estables y se declaran aquí; el commit **no se fija en este archivo** a
-propósito, porque un hash escrito a mano es exactamente la clase de dato que se queda obsoleto
-al siguiente commit. Se obtiene con `git rev-parse --short HEAD`.
+**Cierre canónico hecho: `main` ya es la autoridad.** Los dos PR apilados se fusionaron en orden
+—#4 y después #3— con commits de merge para preservar la procedencia granular; `main` contiene la
+rama previa por completo (0 commits ausentes) y las ramas antiguas se conservan como punteros de
+procedencia, sin borrar. **Empieza desde `main`.** Las ramas nombradas por agente o por
+MISSION-03 quedan retiradas de uso.
 
-**No empieces desde `main`.** Todo el trabajo de MISSION-03 en adelante vive en la rama activa
-detrás de dos PR encadenados sin fusionar.
+Rama y PR se declaran aquí; el commit **no se fija en este archivo** a propósito, porque un hash
+escrito a mano es exactamente la clase de dato que se queda obsoleto al siguiente commit. Se
+obtiene con `git rev-parse --short HEAD`.
 
 ## 5. Candidato operativo actual
 
@@ -202,13 +206,29 @@ de las veces aunque nada esté mal. Ver [[Splits and Gates]].
    re-preguntan. Los 151 instrumentos `TRADIFI_PERPETUAL` del mismo venue quedan como
    oportunidad documentada, bloqueada por falta de historia fuera del sello hasta ~2027.
 3. **Reformular cualquier floor congelado** o redirigir un freeze.
-4. **Fusionar y proteger `main`.** Fusionar exige decidir sobre PR #3 y #4. Proteger la rama
-   es una acción de configuración del repositorio y la deja el agente como gate exacto en vez
-   de aplicarla:
+4. **Proteger `main` — bloqueado por el PLAN del repositorio, no por permisos.** Fusionar ya está
+   hecho (PR #4 y #3 `MERGED`). La protección **no** es un gate de permisos: el token tiene
+   `admin: true`. Es un límite de facturación — el repo es **privado** y tanto
+   `branches/main/protection` como la API de `rulesets` devuelven **HTTP 403: «Upgrade to GitHub
+   Pro or make this repository public»**. Probadas ambas vías, las dos rechazadas.
 
-   ```bash
-   gh api -X PUT repos/israelcervantes31416/crypto-futures-autonomous-alpha/branches/main/protection -f required_pull_request_reviews.required_approving_review_count=0 -F enforce_admins=false -F required_status_checks=null -F restrictions=null
-   ```
+   Requiere decisión humana entre dos opciones, y el agente **no toma ninguna**: hacer público el
+   repositorio publicaría todo el registro de investigación, que es una acción externa e
+   irreversible en la práctica y no le corresponde al agente.
+
+   - **Opción A — plan de pago.** Subir el repo a GitHub Pro y luego ejecutar:
+     ```bash
+     gh api -X PUT repos/israelcervantes31416/crypto-futures-autonomous-alpha/branches/main/protection --input .github/main-protection.json
+     ```
+   - **Opción B — hacer público el repositorio.** Decisión del usuario, no del agente.
+
+   Nota sobre «exigir checks»: **no hay CI configurada** (`gh pr checks` reportó *no checks* en
+   ambas ramas y no existe `.github/workflows/`). Exigir un check inexistente dejaría `main`
+   permanentemente no fusionable, así que la carga de verificación la llevan hoy los chequeos
+   focales locales. Añadir un workflow es trabajo propuesto, no aplicado: consumiría minutos de
+   Actions en un repo privado, y además la suite completa necesita `data/`, que está fuera de Git,
+   de modo que sólo el subconjunto sin datos (`wiki_lint`, `test_wiki_lint`,
+   `test_research_os_contract`) es ejecutable en CI.
 
 Mainnet, capital real y cualquier acción irreversible siguen requiriendo autorización humana
 explícita.

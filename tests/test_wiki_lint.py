@@ -203,6 +203,21 @@ class DriftInvariantTests(unittest.TestCase):
             self.assertEqual(len(rows), 1)
             self.assertEqual(rows[0]["dataset"], "data/derived/ghost/panel.npz")
 
+    def test_pr_is_not_demanded_when_a_branch_is_level_with_main(self) -> None:
+        """Corrected after the MISSION-08 merge exposed the flaw.
+
+        The PR clause used to fire on any non-main branch. A branch freshly cut from main has
+        no unmerged work, so demanding a PR reference would force a stale or invented one into
+        the state -- the exact drift these invariants exist to prevent. Temp dirs have no git
+        repo, so the branch lookup returns None and neither clause may fire.
+        """
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "PROJECT_STATE.md").write_text("no branch, no PR\n", encoding="utf-8")
+            codes = _codes(root)
+            self.assertNotIn("ACTIVE_PR_MISSING_FROM_STATE", codes)
+            self.assertNotIn("ACTIVE_BRANCH_MISSING_FROM_STATE", codes)
+
     def test_catalogued_dataset_is_allowed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
