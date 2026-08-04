@@ -41,6 +41,12 @@ PANEL_UNIVERSE = [
 ]
 
 POINT_IN_TIME_UNIVERSE_SIZE = 20
+# Headroom below which a book is treated as riding its eligibility floor. Two names, because
+# TRAIN itself averaged 18.17 eligible against a 16-name demand and that thin margin is what
+# makes attrition damage look catastrophic in sample. This is a health flag, not a gate: it is
+# recorded so a shrinking universe is visible before it stops the book, and it never suppresses
+# an intent on its own.
+ELIGIBILITY_HEADROOM_WARNING = 2
 STATE_WARMUP_DAYS = 281   # 252-day percentile of a 28-day correlation, plus a day of lag
 
 # The overlay needs 28 consecutive cross-sectional market returns. Those are medians over
@@ -267,6 +273,16 @@ def intent(panel: dict, candidate: Candidate, as_of: date, capital: float) -> di
         "liquidity_bound_notional": {str(symbols[i]): float(liq[i])
                                      for i in (list(winners) + list(losers))} if hold else {},
         "eligible_universe": int(take.size),
+        # Eligible-names-per-day is the first-order driver of this book's economics, measured
+        # after the fact rather than assumed: across 40 random attrition draws, retention
+        # correlates +0.919 with it, and draws that fall below the 2 * legs floor retain 0.323
+        # against 0.898 for draws that stay above it. So the headroom to that floor is a real
+        # risk number and it is recorded on every intent instead of being inferred later.
+        # See artifacts/results/m08_universe_composition_explained_and_a_retraction.md.
+        "eligible_before_universe_cap": int(idx.size),
+        "eligible_floor_required": int(2 * legs),
+        "eligible_headroom_names": int(idx.size - 2 * legs),
+        "riding_the_eligibility_floor": bool(idx.size - 2 * legs <= ELIGIBILITY_HEADROOM_WARNING),
         "conditional_on": "the named symbols printing a 00:30 UTC bar; the engine drops any "
                           "that do not and the gap policy exits any held name that goes stale",
     }

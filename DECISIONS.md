@@ -158,7 +158,7 @@ Autoridad: límites del agente, invariante. Estado: `ACTIVE`.
 
 Ejecutar una operación financiera —comprar, vender, transferir o convertir cualquier activo— queda **fuera de los límites del agente incluso con autorización explícita del usuario**. El agente construye, cuantiza contra filtros reales, verifica con guards fail-closed y deja el comando exacto preparado; abrir `ORDER_SUBMISSION_ENABLED` y ejecutar es acción de una persona o de un proceso que la persona ejecuta. Esto es independiente de que el gate de Demo esté autorizado por D-022.
 
-## D-032 — La ventaja de composición del universo queda como sesgo abierto
+## D-032 — La ventaja de composición del universo queda como sesgo abierto (`REVISADA` por D-034)
 
 Autoridad: agente, y mandato explícito del usuario 2026-08-03. Estado: `ACTIVE`.
 
@@ -171,3 +171,25 @@ Que el panel **operase LUNAUSDT durante el colapso de Terra** —273 días de me
 Autoridad: usuario, MISSION-08. Estado: `ACTIVE`.
 
 Se fija una sola autoridad por tipo de conocimiento y se elimina la deriva observada: los contratos `CLAUDE.md` y `AGENTS.md` quedan permanentes, simétricos y **sin snapshots**; `PROJECT_STATE.md` es la **única** autoridad del estado vigente y se recorta de 293 líneas a un estado accionable, con la versión previa preservada verbatim en `docs/archive/PROJECT_STATE.20260803.superseded.md`; `index.md` vuelve a ser router; `README.md` es portada estable sin estado; `DATA_CATALOG.json` se **convierte en catálogo maestro** conservando el registro B33 como un dataset más, en vez de renombrarse, porque `EXPERIMENT_PROTOCOL.md` y misiones históricas inmutables lo referencian por ese nombre; y el material `.previous` se mueve a `docs/archive/` marcado `status: archived-noncanonical`, `authority: none`, `exclude_from_context: true`, excluido del lint y del router. `tools/wiki_lint.py` gana invariantes deterministas contra la deriva concreta que se observó.
+
+## D-034 — La ventaja de composición es en gran parte un efecto de TAMAÑO; el sesgo se acota, no se cierra
+
+Autoridad: agente, Lineage-039 bajo contrato predeclarado. Estado: `ACTIVE`. Revisa D-032 sin borrarla.
+
+Una regla **causal** —rank promedio del *ticket medio* (volumen entre número de operaciones) y del *inverso de Amihud* (volumen por unidad de movimiento de precio), exigiendo 200 días de historia previa— **reproduce y supera ligeramente** al panel congelado a igual número de legs: Sharpe **1.054×** del control a N=20 con **78.4%** de tenencias dentro de los cuarenta, y **1.097×** a N=30. Eso es lo contrario de hindsight: tamaño es una propiedad medible en el momento, y la explicación que faltaba no era capitalización sino su proxy microestructural. La edad de listado, ya medida por L038, aporta la otra parte.
+
+**Corrección de un número durable.** D-032 registraba que «la mejor regla llega al 78% del Sharpe del control». Ese 78% dividía una regla de **cuatro** legs por un control de **ocho**; como-por-como es **89.2%**. La regla de L038 se reproduce aquí en Sharpe 0.998 **exactamente**, así que la discrepancia es de comparación, no de medición. La conclusión «ninguna regla causal lo reproduce» descansaba en esa comparación cruzada y queda **superada**.
+
+**Lo que sigue abierto, y es lo que impide cerrar el riesgo.** A **ocho** legs —la configuración que opera— toda regla pierde contra el panel congelado (mejor 0.832×), y la dirección se invierte: en el panel congelado más legs ayudan, en toda regla por tamaño más legs dañan. Lineage-036 probó el efecto de legs sobre tres **libros** pero siempre sobre el mismo **universo**; no sobrevive un cambio de universo. Por tanto **la ganancia de +22% de Lineage-035 parece propiedad de la composición congelada y no del mecanismo**, lo que concentra la dependencia en dos lugares en vez de uno: el nivel y la ganancia por legs.
+
+**Qué cambia y qué no.** El sesgo de composición, selección y survivorship parcial queda **reducido y acotado**, no eliminado — la lista sigue habiendo sido fijada con conocimiento del período, y a la configuración operativa la ventaja sigue sin explicarse. **No se cambia de universo:** el criterio C2 de mejora promocionable falló (mejor 2 de 4 orígenes) y una regla mide peor a ocho legs. El mandato del usuario de mantener este sesgo en los libros se cumple: sigue registrado, con severidad revisada y alcance preciso.
+
+## D-035 — Los nombres elegibles por día son el driver de primer orden, y ahora se vigilan
+
+Autoridad: agente, medición. Estado: `ACTIVE`.
+
+La retención de retorno del libro correlaciona **r = +0.919** con los nombres elegibles por día, con un piso mecánico en **2 × legs_per_side**: los estados por encima del piso retienen 0.898, los de debajo 0.323, y pasado el piso el libro deja de operar (30 campañas de 1,558 con 14 nombres eliminados). TRAIN promediaba 18.17 elegibles contra una demanda de 16 — dos nombres de margen. Es la variable dominante de esta arquitectura y no estaba medida ni instrumentada.
+
+Consecuencia aplicada: `runtime/policy.py` registra en cada intent el conteo previo al cap, el piso requerido, la holgura y una bandera de «pegado al piso»; `runtime/supervisor.py` lo publica en cada entrada `HEALTH`, con tests que fijan el comportamiento y uno que confirma que bajo el piso el runtime **rehúsa** en vez de comprometer un libro. Es observabilidad, no un gate nuevo: la bandera nunca suprime un intent por sí sola.
+
+**Dos retractaciones propias quedan asociadas a este hallazgo** y se conservan en [[log]] y en [[Risks]]: que los siete nombres deslistados fueran «picks desproporcionadamente buenos» (refutado: percentil 38 de la atrición aleatoria) y que la economía forward estuviera «más cerca de 5–6% que de 7.49%» (retirado: salió de una configuración más fina que TRAIN y que forward). Lo que sobrevive es concreto y sin cifra agregada: `FTMUSDT` aportaba 24.6% del PnL total y ya no es operable.

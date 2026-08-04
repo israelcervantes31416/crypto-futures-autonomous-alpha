@@ -99,32 +99,37 @@ Si la ventaja es real, persiste hacia adelante; si fue artefacto de composición
 el rendimiento forward decepcionará. No requiere trabajo nuevo, sólo tiempo — y hasta entonces
 el riesgo permanece **abierto**.
 
-## `RIESGO DURABLE` — exposición a delistings: 38% de la economía a riesgo honesto
+## `RIESGO DURABLE` — nombres elegibles por día: el driver de primer orden que nadie había medido
 
-Medido, no supuesto. **Siete de los cuarenta nombres congelados ya no cotizan** post-sello
-(EOSUSDT, FTMUSDT, LUNAUSDT, MKRUSDT, SRMUSDT, WAVESUSDT, XEMUSDT). Re-rankeando el candidato
-operativo sólo sobre los 33 supervivientes: **retención cruda 77.3%, retención a riesgo honesto
-62.1%** — 4.65% contra 7.49%, porque el libro restringido concentra más por nombre, así que el
-retorno baja **y** el drawdown sube por encima del presupuesto.
+**Siete de los cuarenta nombres congelados ya no cotizan** post-sello (EOSUSDT, FTMUSDT,
+LUNAUSDT, MKRUSDT, SRMUSDT, WAVESUSDT, XEMUSDT). Investigarlo produjo un riesgo estructural
+distinto y más importante del que se estaba buscando, y **dos retractaciones propias**.
 
-**El mecanismo no es el obvio.** No es amplitud: las campañas caen sólo **1.9%** y los días con
-nombres elegibles suficientes también 1.9%. Lo que cae es **PnL por campaña, −22.6%**. El libro
-opera igual de a menudo y **elige peor**: los siete eran picks desproporcionadamente buenos y los
-supervivientes no los reemplazan.
+**El hallazgo estructural.** La retención de retorno correlaciona **r = +0.919** con los nombres
+elegibles/día, con un piso mecánico en **2 × legs_per_side**. Los sorteos de atrición que quedan
+por encima del piso retienen **0.898**; los que caen por debajo, **0.323**. Pasado el piso el
+libro simplemente deja de operar: con 14 nombres eliminados corre 30 campañas de 1,558. TRAIN
+promediaba **18.17** elegibles contra una demanda de 16 —apenas dos nombres de margen— y ésa es la
+razón real por la que la atrición parece catastrófica en muestra.
 
-**El número más incómodo:** `FTMUSDT` aportaba **+$7,986, el 24.6% del PnL total del candidato**,
-y es uno de los **dos** nombres donde el modelo de costes fue medido contra libros reales y
-**subcobra**. El mayor ganador del backtest estaba a la vez optimistamente preciado y hoy no es
-operable.
+**Contrapeso, medido:** forward el margen **mejora**. Los 33 supervivientes están vivos
+**simultáneamente** y dan **20 efectivos/día**, así que 8 legs demandan 16 de 20 (ratio **0.800**
+contra 0.881). Hacen falta 13 delistings más antes de que el cap empiece a morder. La continuidad
+también es fuerte: el top-20 forward acumula 1,258 de 1,827 días de membresía TRAIN. Y **los dos
+nombres donde el modelo de costes subcobra (FTMUSDT, TRBUSDT) quedan fuera del libro forward**.
 
-**Contrapeso operativo, también medido:** el margen de diseño **mejora** forward. TRAIN promediaba
-18.17 nombres vivos/día porque la mayoría no había listado aún; forward los 33 supervivientes
-están vivos **simultáneamente**, así que el top-20 se satura y 8 legs demandan 16 de 20 —
-ratio **0.800** contra **0.881** en TRAIN. El acantilado de legs que L035 localizó en 10 está más
-lejos hacia adelante, lo cual **respalda** el 8 actual y no autoriza subirlo.
+**`RETRACTADO` (a):** dije que los siete eran «picks desproporcionadamente buenos». La curva de
+atrición aleatoria lo refuta — la pérdida observada (77.3%) cae en el **percentil 38** y es *mejor*
+que la media aleatoria (67.8%).
+**`RETRACTADO` (b):** dije que la economía forward estaría «más cerca de 5–6% que de 7.49%». Salió
+de una configuración con 16.32 elegibles/día, **más fina que TRAIN y que forward**; con r = +0.919
+no es un estimador válido. **Lo que sobrevive:** `FTMUSDT` aportaba +$7,986, **24.6% del PnL
+total**, y ya no es operable — pérdida concreta, sin cifra agregada detrás.
 
-**Sesgo declarado en ambas direcciones:** eliminar nombres que *después* deslistaron es selección
-por supervivencia aplicada hacia atrás — sesgada al alza porque sólo retiene supervivientes, y a
-la baja porque descarta diversificación que estaba genuinamente disponible y genuinamente pagó.
-No es un backtest mejor y no se reclama como tal. Detalle en
-[[artifacts/results/m08_forward_universe_survival_and_delisting_exposure|supervivencia y exposición a delistings]].
+**Consecuencia operativa aplicada:** el runtime registra ahora la holgura al piso en cada intent y
+en cada entrada `HEALTH`, con tests que lo fijan. Un libro pegado al piso está a un delisting del
+régimen de retención 0.323. Detalle en [[Forward Universe Operability]] y, como evidencia
+primaria, en
+[[artifacts/results/m08_forward_universe_survival_and_delisting_exposure|supervivencia y exposición a delistings]]
+y
+[[artifacts/results/m08_universe_composition_explained_and_a_retraction|composición explicada y retractación]].

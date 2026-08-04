@@ -871,3 +871,67 @@ que hacer.
 cifra economica, no promueve ni degrada ningun candidato, no abre ni cierra ningun split y no
 toca el freeze `cb5fe635...`. Es trabajo de memoria, y su unica justificacion es que el
 siguiente agente llegue antes al resultado economico gastando menos contexto.
+
+## 2026-08-03 — MISSION-08 Fase B, primera ronda: el universo, explicado y dos retractaciones (Claude Code)
+
+Linea elegida autonomamente: el riesgo numero uno del proyecto. Nadie habia comprobado si la
+lista de cuarenta nombres que el runtime opera **sigue existiendo**, y el bot empieza a liquidar
+en semanas.
+
+- **`SUPERVIVENCIA FORWARD MEDIDA`: 7 de los 40 ya no cotizan** post-sello (EOS, FTM, LUNA, MKR,
+  SRM, WAVES, XEM). **El margen de diseno MEJORA**: TRAIN promediaba 18.17 elegibles/dia porque
+  la mayoria no habia listado aun; forward los 33 supervivientes estan vivos **simultaneamente** y
+  dan 20 efectivos/dia, asi que 8 legs demandan 16 de 20 — ratio **0.800** contra 0.881. Hacen
+  falta 13 delistings mas antes de que el cap de top-20 muerda. Continuidad fuerte: el top-20
+  forward acumula **1,258 de 1,827** dias de membresia TRAIN contra 358 de los 13 restantes.
+- **Los dos nombres donde el modelo de costes subcobra quedan fuera del libro forward:** FTMUSDT
+  no cotiza y TRBUSDT queda en el puesto 26, bajo el corte. Ese optimismo concreto no esta vivo.
+- **`LINEAGE-039`: la ventaja de composicion es en gran parte un efecto de TAMANO.** Contrato
+  predeclarado y commiteado antes de calcular nada. L038 rankeaba por **turnover** y L037 ya habia
+  medido que *volumen no es calidad*, asi que el discriminador que nunca se probo era **tamano
+  medido independientemente de la actividad**: `TICKET` (volumen/numero de operaciones) y `DEPTH`
+  (inverso de Amihud). Edad 200d **heredada** de L038, no re-buscada. Resultado: `SIZE_N20_legs4`
+  alcanza **1.054x** el Sharpe del control a igual numero de legs con **78.4%** de tenencias dentro
+  de los cuarenta, y `SIZE_N30_legs4` **1.097x**. **C1 (explicacion) PASA; C2 (mejora promocionable)
+  FALLA** con 2 de 4 origenes, y la mejora parcial estaba predeclarada como fallo.
+- **`SUPERSEDIDO` — el «78% del Sharpe del control» de L038.** `LIQ_N20_legs4` reproduce
+  `age200_N20_legs4` en Sharpe **0.998 exactamente**, asi que el harness esta validado contra su
+  predecesor. Pero L038 dividio ese Sharpe de **cuatro** legs por el control de **ocho**;
+  como-por-como es **89.2%**. La conclusion «ninguna regla causal lo reproduce» descansaba en una
+  comparacion cruzada de leg counts.
+- **Mi prediccion era equivocada en la direccion que importa.** Declare antes de correr que los
+  proxies de tamano baterian a la liquidez pero **no** cruzarian el umbral del 95%. Lo cruzaron.
+- **El limite honesto, y es incomodo para L035:** a **ocho** legs toda regla pierde (mejor 0.832x)
+  y la direccion se **invierte** — en el panel congelado mas legs ayudan (1.119 a 1.279), en toda
+  regla por tamano mas legs danan (1.179 a 0.851). L036 probo el efecto de legs sobre tres
+  **libros** pero siempre sobre el mismo **universo**. **La ganancia de +22% parece propiedad de la
+  composicion congelada, no del mecanismo.**
+- **`RETRACTACION (a)`:** dije que los siete nombres deslistados eran «picks desproporcionadamente
+  buenos», a partir de una caida de 22.6% en PnL por campana. Construi una curva de atricion
+  aleatoria **para atacar mi propia conclusion**, con la regla de decision declarada antes de
+  correr. La refuta: la atricion aleatoria de siete nombres retiene 67.8% de media (p25 45.3%,
+  p75 86.5%) y la perdida observada de 77.3% cae en el **percentil 38** — *mejor* que la media.
+  Perder esos siete fue, si algo, mas barato que la atricion tipica.
+- **`RETRACTACION (b)`:** dije que la economia forward estaria «mas cerca de 5–6% que de 7.49%».
+  El mecanismo real no es alpha: la retencion correlaciona **r = +0.919** con nombres
+  elegibles/dia, con piso mecanico en 2 x legs. Por encima del piso los sorteos retienen 0.898;
+  por debajo **0.323**, y con 14 nombres fuera el libro corre **30 campanas de 1,558**. La corrida
+  restringida tenia 16.32 elegibles/dia; forward hay **20.00**, mas que el panel TRAIN completo.
+  No es un estimador valido de forward y no debi citar una cifra. **Lo que sobrevive:** FTMUSDT
+  aportaba +$7,986, **24.6% del PnL total**, y ya no es operable — perdida concreta, sin agregado.
+- **`RIESGO DE PRIMER ORDEN NUEVO, YA INSTRUMENTADO`.** Los nombres elegibles/dia son la variable
+  dominante de esta arquitectura y no estaban medidos ni vigilados. `runtime/policy.py` registra
+  ahora conteo previo al cap, piso requerido, holgura y bandera de «pegado al piso» en cada intent;
+  `runtime/supervisor.py` lo publica en cada `HEALTH`. Cuatro tests nuevos lo fijan, incluido uno
+  que confirma que bajo el piso el runtime **rehusa** en vez de comprometer un libro. Es
+  observabilidad, no un gate: la bandera nunca suprime un intent por si sola.
+- **Verificacion:** 256 tests PASS, wiki lint sin errores ni warnings, tick del runtime limpio
+  (cadena de 5 entradas, 32 dias post-sello, ningun candidato en warmup todavia; primer dia
+  liquidable ~2026-08-21).
+
+**Lectura de conjunto, sin adornos:** el riesgo de composicion **baja de severidad y gana
+precision** —hay una regla causal que lo explica a cuatro legs— y **no se cierra**, porque a la
+configuracion operativa de ocho legs sigue sin explicarse y porque la ganancia por legs resulta
+atada a la composicion. No se cambia de universo: C2 fallo y una regla mide peor donde el bot
+opera. El mandato del usuario de mantener el sesgo en los libros se cumple con severidad revisada
+y alcance declarado.

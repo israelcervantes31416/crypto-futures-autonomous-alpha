@@ -443,6 +443,69 @@ class PointInTimeUniverseTests(unittest.TestCase):
         self.assertLess(float(rebuilt.sum(axis=1).mean()), float(printed.sum(axis=1).mean()))
 
 
+class EligibilityHeadroomTests(unittest.TestCase):
+    """Eligible-names-per-day is the first-order driver of this book's economics.
+
+    Measured, not assumed: across 40 random attrition draws on the frozen panel, retention
+    correlates +0.919 with mean eligible names per day, and draws falling below the
+    2 * legs_per_side floor retain 0.323 against 0.898 for draws that stay above it. TRAIN
+    itself averaged 18.17 eligible against a 16-name demand -- barely two names of margin.
+
+    So the headroom to that floor is a risk number and must be on every intent. These tests
+    exist because the failure it guards is silent: a shrinking universe degrades the book
+    long before it stops it, and nothing in the ledger used to show that.
+    """
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.panel = rep.load_panel()
+        cls.candidate = policy.operating_candidate(cls.panel["day_ms"].size)
+        last = cls.panel["day_ms"][-1].astype("datetime64[ms]").astype("datetime64[D]")
+        cls.book = policy.intent(
+            cls.panel, cls.candidate, date.fromisoformat(str(last)), 100_000.0
+        )
+
+    def setUp(self) -> None:
+        if not self.book.get("available"):
+            self.skipTest(f"intent unavailable: {self.book.get('reason')}")
+
+    def test_intent_records_headroom_against_the_floor(self) -> None:
+        self.assertEqual(
+            self.book["eligible_floor_required"], 2 * self.candidate.legs_per_side
+        )
+        self.assertEqual(
+            self.book["eligible_headroom_names"],
+            self.book["eligible_before_universe_cap"] - self.book["eligible_floor_required"],
+        )
+        # An available intent cannot be below its own floor; the builder refuses first.
+        self.assertGreaterEqual(self.book["eligible_headroom_names"], 0)
+
+    def test_pre_cap_count_is_at_least_the_capped_universe(self) -> None:
+        self.assertGreaterEqual(
+            self.book["eligible_before_universe_cap"], self.book["eligible_universe"]
+        )
+
+    def test_riding_the_floor_flag_matches_the_threshold(self) -> None:
+        self.assertEqual(
+            self.book["riding_the_eligibility_floor"],
+            self.book["eligible_headroom_names"] <= policy.ELIGIBILITY_HEADROOM_WARNING,
+        )
+
+    def test_a_thin_universe_refuses_instead_of_committing_a_book(self) -> None:
+        """The floor is a refusal, not a warning. Below it, no intent is produced."""
+        thin = dict(self.panel)
+        member = self.panel["membership"].copy()
+        keep = np.zeros(member.shape[1], dtype=bool)
+        keep[: 2 * self.candidate.legs_per_side - 1] = True
+        thin["membership"] = member & keep[None, :]
+        last = self.panel["day_ms"][-1].astype("datetime64[ms]").astype("datetime64[D]")
+        book = policy.intent(
+            thin, self.candidate, date.fromisoformat(str(last)), 100_000.0
+        )
+        self.assertFalse(book.get("available"))
+        self.assertIn("eligible", book.get("reason", ""))
+
+
 class OrderLifecycleTests(unittest.TestCase):
     """The order path must be complete and safe without a venue, because the venue is closed.
 

@@ -144,13 +144,13 @@
   "baseline_ref": "6a1d5f5",
   "budget_bytes": {
     "CLAUDE.md": 11067,
-    "PROJECT_STATE.md": 12886,
+    "PROJECT_STATE.md": 16734,
     "docs/missions/MISSION_08_CANONICAL_WIKI_RECONCILIATION_AND_PROFIT_ACCELERATION.md": 19237,
-    "index.md": 3660,
+    "index.md": 3802,
     "wiki/Lineage 035 - Leg Concentration.md": 5977,
     "wiki/Prospective Runtime.md": 10712
   },
-  "budget_bytes_total": 63539,
+  "budget_bytes_total": 67529,
   "budget_files": [
     "CLAUDE.md",
     "PROJECT_STATE.md",
@@ -162,17 +162,17 @@
   "budget_files_missing": [],
   "core_context_bytes_after": {
     "CLAUDE.md": 11067,
-    "PROJECT_STATE.md": 12886,
-    "index.md": 3660
+    "PROJECT_STATE.md": 16734,
+    "index.md": 3802
   },
-  "core_context_bytes_after_total": 27613,
+  "core_context_bytes_after_total": 31603,
   "core_context_bytes_before": {
     "CLAUDE.md": 10037,
     "PROJECT_STATE.md": 125458,
     "index.md": 11529
   },
   "core_context_bytes_before_total": 147024,
-  "core_context_reduction_fraction": 0.8122,
+  "core_context_reduction_fraction": 0.785,
   "passed": true,
   "questions_answered": 18,
   "questions_total": 18,

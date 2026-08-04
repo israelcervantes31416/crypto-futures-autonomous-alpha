@@ -1,0 +1,828 @@
+{
+  "candidate": {
+    "gross": 0.5,
+    "legs_per_side": 8
+  },
+  "decision_rule_declared_before_running": {
+    "above_p75": "THE_DELISTED_NAMES_WERE_BELOW_AVERAGE_PICKS",
+    "below_p25": "PICK_QUALITY_READING_HOLDS",
+    "between_p25_and_p75": "PICK_QUALITY_READING_IS_WRONG_GENERIC_FRAGILITY"
+  },
+  "draws_per_size": 8,
+  "full_universe": {
+    "annualized_return": 0.07485529530061812,
+    "boot_p95_drawdown": 0.08679196004934424,
+    "campaigns": 1558,
+    "daily_sharpe": 1.367264227626066,
+    "mean_eligible_per_day": 18.171319102353586,
+    "total_pnl": 32442.41819599685
+  },
+  "gross_held_fixed_reason": "a gross ladder per draw would multiply cost by eight and confound attrition damage with the ladder's 0.05 granularity",
+  "limitation": "8 draws per size is a coarse distribution. It is enough to separate a left-tail point from a central one and not enough to quote a precise percentile, and the percentile is reported with that caveat.",
+  "mean_retention_slope_per_name_lost": -0.07759102862276998,
+  "observed_delisting": {
+    "annualized_return": 0.05784161960771336,
+    "boot_p95_drawdown": 0.1014756118927107,
+    "campaigns": 1528,
+    "daily_sharpe": 1.0833578213278476,
+    "mean_eligible_per_day": 16.321291735084838,
+    "names": [
+      "EOSUSDT",
+      "FTMUSDT",
+      "LUNAUSDT",
+      "MKRUSDT",
+      "SRMUSDT",
+      "WAVESUSDT",
+      "XEMUSDT"
+    ],
+    "retention": 0.7727124630985958,
+    "total_pnl": 24593.5757017875
+  },
+  "observed_percentile_within_matched_random_draws": 37.5,
+  "question": "was losing those seven unusually costly, or is the candidate fragile to losing any seven names?",
+  "random_attrition_curve": {
+    "10": {
+      "draws": [
+        {
+          "annualized_return": 0.02688687448911476,
+          "boot_p95_drawdown": 0.09164969185064635,
+          "campaigns": 1051,
+          "daily_sharpe": 0.7161063774676296,
+          "dropped": [
+            "ADAUSDT",
+            "ATOMUSDT",
+            "COMPUSDT",
+            "EOSUSDT",
+            "NEARUSDT",
+            "THETAUSDT",
+            "TRBUSDT",
+            "TRXUSDT",
+            "YFIUSDT",
+            "ZECUSDT"
+          ],
+          "mean_eligible_per_day": 14.201970443349754,
+          "retention": 0.3591846693161431,
+          "total_pnl": 10526.551819146916
+        },
+        {
+          "annualized_return": 0.012623078509977213,
+          "boot_p95_drawdown": 0.024632380642455678,
+          "campaigns": 150,
+          "daily_sharpe": 0.7860165002153296,
+          "dropped": [
+            "ADAUSDT",
+            "BCHUSDT",
+            "DOGEUSDT",
+            "EGLDUSDT",
+            "ETCUSDT",
+            "FILUSDT",
+            "LTCUSDT",
+            "LUNAUSDT",
+            "SRMUSDT",
+            "XEMUSDT"
+          ],
+          "mean_eligible_per_day": 13.133552271483307,
+          "retention": 0.1686330734423404,
+          "total_pnl": 5156.367730838056
+        },
+        {
+          "annualized_return": 0.03885156841313834,
+          "boot_p95_drawdown": 0.0849870710330779,
+          "campaigns": 761,
+          "daily_sharpe": 0.9432536754284053,
+          "dropped": [
+            "ADAUSDT",
+            "ALGOUSDT",
+            "AVAXUSDT",
+            "BNBUSDT",
+            "FTMUSDT",
+            "LUNAUSDT",
+            "MKRUSDT",
+            "UNIUSDT",
+            "YFIUSDT",
+            "ZECUSDT"
+          ],
+          "mean_eligible_per_day": 14.05528188286809,
+          "retention": 0.5190223117430882,
+          "total_pnl": 16189.483127938824
+        },
+        {
+          "annualized_return": 0.03058078443853651,
+          "boot_p95_drawdown": 0.05044763747824832,
+          "campaigns": 456,
+          "daily_sharpe": 1.0190576140180891,
+          "dropped": [
+            "BNBUSDT",
+            "DOGEUSDT",
+            "FILUSDT",
+            "NEARUSDT",
+            "SOLUSDT",
+            "SRMUSDT",
+            "THETAUSDT",
+            "WAVESUSDT",
+            "XEMUSDT",
+            "YFIUSDT"
+          ],
+          "mean_eligible_per_day": 14.15216201423098,
+          "retention": 0.4085320125413224,
+          "total_pnl": 13002.589523079314
+        },
+        {
+          "annualized_return": -0.0012964357305631509,
+          "boot_p95_drawdown": 0.021380955197208517,
+          "campaigns": 38,
+          "daily_sharpe": -0.2552842023468166,
+          "dropped": [
+            "ADAUSDT",
+            "BCHUSDT",
+            "DOTUSDT",
+            "EOSUSDT",
+            "ETCUSDT",
+            "ETHUSDT",
+            "FILUSDT",
+            "SNXUSDT",
+            "SRMUSDT",
+            "THETAUSDT"
+          ],
+          "mean_eligible_per_day": 12.26655719759168,
+          "retention": -0.01731922538487996,
+          "total_pnl": -349.2656424022287
+        },
+        {
+          "annualized_return": 0.007145047607674744,
+          "boot_p95_drawdown": 0.03478078088939912,
+          "campaigns": 184,
+          "daily_sharpe": 0.4804401838236965,
+          "dropped": [
+            "ALGOUSDT",
+            "AVAXUSDT",
+            "DOTUSDT",
+            "EOSUSDT",
+            "LINKUSDT",
+            "SOLUSDT",
+            "TRBUSDT",
+            "XEMUSDT",
+            "XLMUSDT",
+            "ZECUSDT"
+          ],
+          "mean_eligible_per_day": 13.386425834701697,
+          "retention": 0.09545146510985367,
+          "total_pnl": 2858.0190430698976
+        },
+        {
+          "annualized_return": 0.04284857151780492,
+          "boot_p95_drawdown": 0.0533764768836715,
+          "campaigns": 642,
+          "daily_sharpe": 1.0601601175492386,
+          "dropped": [
+            "AAVEUSDT",
+            "BNBUSDT",
+            "COMPUSDT",
+            "ETHUSDT",
+            "FTMUSDT",
+            "KAVAUSDT",
+            "LINKUSDT",
+            "MKRUSDT",
+            "TRXUSDT",
+            "YFIUSDT"
+          ],
+          "mean_eligible_per_day": 13.672687465790913,
+          "retention": 0.5724187092673335,
+          "total_pnl": 14288.722822364516
+        },
+        {
+          "annualized_return": 0.05983247962132644,
+          "boot_p95_drawdown": 0.07095560929711624,
+          "campaigns": 983,
+          "daily_sharpe": 1.2616011820199788,
+          "dropped": [
+            "ADAUSDT",
+            "BCHUSDT",
+            "DOTUSDT",
+            "EOSUSDT",
+            "KAVAUSDT",
+            "MKRUSDT",
+            "SNXUSDT",
+            "XEMUSDT",
+            "XLMUSDT",
+            "YFIUSDT"
+          ],
+          "mean_eligible_per_day": 14.205254515599343,
+          "retention": 0.7993085777170447,
+          "total_pnl": 20460.16893827152
+        }
+      ],
+      "retention_max": 0.7993085777170447,
+      "retention_mean": 0.36315394921903077,
+      "retention_min": -0.01731922538487996,
+      "retention_p25": 0.15033767135921872,
+      "retention_p75": 0.5323714111241495
+    },
+    "14": {
+      "draws": [
+        {
+          "annualized_return": 0.0,
+          "boot_p95_drawdown": 0.0,
+          "campaigns": 0,
+          "daily_sharpe": 0.0,
+          "dropped": [
+            "BCHUSDT",
+            "BTCUSDT",
+            "DOGEUSDT",
+            "EGLDUSDT",
+            "EOSUSDT",
+            "ETCUSDT",
+            "ETHUSDT",
+            "KAVAUSDT",
+            "LINKUSDT",
+            "RUNEUSDT",
+            "SRMUSDT",
+            "THETAUSDT",
+            "TRXUSDT",
+            "XEMUSDT"
+          ],
+          "mean_eligible_per_day": 11.231527093596059,
+          "retention": 0.0,
+          "total_pnl": 0.0
+        },
+        {
+          "annualized_return": 0.00041297993187455544,
+          "boot_p95_drawdown": 0.024836578794223622,
+          "campaigns": 115,
+          "daily_sharpe": 0.05090922714644124,
+          "dropped": [
+            "ALGOUSDT",
+            "AVAXUSDT",
+            "BNBUSDT",
+            "DOTUSDT",
+            "EGLDUSDT",
+            "ETCUSDT",
+            "IOTAUSDT",
+            "MKRUSDT",
+            "SRMUSDT",
+            "TRBUSDT",
+            "TRXUSDT",
+            "UNIUSDT",
+            "WAVESUSDT",
+            "XLMUSDT"
+          ],
+          "mean_eligible_per_day": 12.96551724137931,
+          "retention": 0.005517043653572298,
+          "total_pnl": 141.2216112009089
+        },
+        {
+          "annualized_return": 0.0,
+          "boot_p95_drawdown": 0.0,
+          "campaigns": 0,
+          "daily_sharpe": 0.0,
+          "dropped": [
+            "ADAUSDT",
+            "ATOMUSDT",
+            "AVAXUSDT",
+            "BNBUSDT",
+            "CRVUSDT",
+            "EOSUSDT",
+            "ETCUSDT",
+            "FTMUSDT",
+            "LINKUSDT",
+            "LUNAUSDT",
+            "RUNEUSDT",
+            "SOLUSDT",
+            "WAVESUSDT",
+            "ZECUSDT"
+          ],
+          "mean_eligible_per_day": 9.90311986863711,
+          "retention": 0.0,
+          "total_pnl": 0.0
+        },
+        {
+          "annualized_return": 0.0,
+          "boot_p95_drawdown": 0.0,
+          "campaigns": 0,
+          "daily_sharpe": 0.0,
+          "dropped": [
+            "ADAUSDT",
+            "ALGOUSDT",
+            "BNBUSDT",
+            "BTCUSDT",
+            "DOGEUSDT",
+            "DOTUSDT",
+            "KAVAUSDT",
+            "LTCUSDT",
+            "RUNEUSDT",
+            "SNXUSDT",
+            "SUSHIUSDT",
+            "TRBUSDT",
+            "UNIUSDT",
+            "YFIUSDT"
+          ],
+          "mean_eligible_per_day": 11.57088122605364,
+          "retention": 0.0,
+          "total_pnl": 0.0
+        },
+        {
+          "annualized_return": 0.012215090280166582,
+          "boot_p95_drawdown": 0.03238540981493762,
+          "campaigns": 122,
+          "daily_sharpe": 0.7005993605578624,
+          "dropped": [
+            "AVAXUSDT",
+            "BNBUSDT",
+            "COMPUSDT",
+            "CRVUSDT",
+            "DOTUSDT",
+            "EGLDUSDT",
+            "EOSUSDT",
+            "FTMUSDT",
+            "KAVAUSDT",
+            "SUSHIUSDT",
+            "TRXUSDT",
+            "WAVESUSDT",
+            "XEMUSDT",
+            "YFIUSDT"
+          ],
+          "mean_eligible_per_day": 12.822660098522167,
+          "retention": 0.16318271447745816,
+          "total_pnl": 4280.7161009208
+        },
+        {
+          "annualized_return": 0.0,
+          "boot_p95_drawdown": 0.0,
+          "campaigns": 0,
+          "daily_sharpe": 0.0,
+          "dropped": [
+            "BCHUSDT",
+            "BTCUSDT",
+            "COMPUSDT",
+            "CRVUSDT",
+            "ETCUSDT",
+            "LUNAUSDT",
+            "MKRUSDT",
+            "SOLUSDT",
+            "THETAUSDT",
+            "UNIUSDT",
+            "XEMUSDT",
+            "XLMUSDT",
+            "XRPUSDT",
+            "ZECUSDT"
+          ],
+          "mean_eligible_per_day": 12.134099616858238,
+          "retention": 0.0,
+          "total_pnl": 0.0
+        },
+        {
+          "annualized_return": 0.0,
+          "boot_p95_drawdown": 0.0,
+          "campaigns": 0,
+          "daily_sharpe": 0.0,
+          "dropped": [
+            "AAVEUSDT",
+            "ADAUSDT",
+            "BCHUSDT",
+            "BTCUSDT",
+            "DOTUSDT",
+            "FTMUSDT",
+            "IOTAUSDT",
+            "RUNEUSDT",
+            "SNXUSDT",
+            "SOLUSDT",
+            "SRMUSDT",
+            "THETAUSDT",
+            "TRBUSDT",
+            "TRXUSDT"
+          ],
+          "mean_eligible_per_day": 11.850027367268746,
+          "retention": 0.0,
+          "total_pnl": 0.0
+        },
+        {
+          "annualized_return": 0.0,
+          "boot_p95_drawdown": 0.0,
+          "campaigns": 0,
+          "daily_sharpe": 0.0,
+          "dropped": [
+            "ATOMUSDT",
+            "BCHUSDT",
+            "BTCUSDT",
+            "COMPUSDT",
+            "EOSUSDT",
+            "ETCUSDT",
+            "ETHUSDT",
+            "FTMUSDT",
+            "LTCUSDT",
+            "MKRUSDT",
+            "RUNEUSDT",
+            "TRBUSDT",
+            "XLMUSDT",
+            "YFIUSDT"
+          ],
+          "mean_eligible_per_day": 10.650246305418719,
+          "retention": 0.0,
+          "total_pnl": 0.0
+        }
+      ],
+      "retention_max": 0.16318271447745816,
+      "retention_mean": 0.02108746976637881,
+      "retention_min": 0.0,
+      "retention_p25": 0.0,
+      "retention_p75": 0.0013792609133930745
+    },
+    "2": {
+      "draws": [
+        {
+          "annualized_return": 0.06124619988920684,
+          "boot_p95_drawdown": 0.09400105119781309,
+          "campaigns": 1528,
+          "daily_sharpe": 1.1393015572015432,
+          "dropped": [
+            "THETAUSDT",
+            "TRBUSDT"
+          ],
+          "mean_eligible_per_day": 17.786535303776684,
+          "retention": 0.8181946199429542,
+          "total_pnl": 26041.163156177474
+        },
+        {
+          "annualized_return": 0.05864381934415109,
+          "boot_p95_drawdown": 0.10117061666515183,
+          "campaigns": 1528,
+          "daily_sharpe": 1.0988120821174112,
+          "dropped": [
+            "ALGOUSDT",
+            "ETHUSDT"
+          ],
+          "mean_eligible_per_day": 17.119868637110017,
+          "retention": 0.783429136290734,
+          "total_pnl": 24934.66158561715
+        },
+        {
+          "annualized_return": 0.07388426404344244,
+          "boot_p95_drawdown": 0.0870197093146299,
+          "campaigns": 1558,
+          "daily_sharpe": 1.3358134640924617,
+          "dropped": [
+            "ALGOUSDT",
+            "FILUSDT"
+          ],
+          "mean_eligible_per_day": 17.40394088669951,
+          "retention": 0.9870278882305383,
+          "total_pnl": 32021.571521086764
+        },
+        {
+          "annualized_return": 0.07649097401267406,
+          "boot_p95_drawdown": 0.08575822296350423,
+          "campaigns": 1528,
+          "daily_sharpe": 1.3742133577447255,
+          "dropped": [
+            "FILUSDT",
+            "ZECUSDT"
+          ],
+          "mean_eligible_per_day": 17.388067870826493,
+          "retention": 1.0218512091293885,
+          "total_pnl": 32523.06164043335
+        },
+        {
+          "annualized_return": 0.06960508608343832,
+          "boot_p95_drawdown": 0.08722470292105768,
+          "campaigns": 1528,
+          "daily_sharpe": 1.2872217948510696,
+          "dropped": [
+            "SRMUSDT",
+            "TRXUSDT"
+          ],
+          "mean_eligible_per_day": 17.736726874657908,
+          "retention": 0.9298618862420487,
+          "total_pnl": 29595.263158817168
+        },
+        {
+          "annualized_return": 0.06500226565643905,
+          "boot_p95_drawdown": 0.09243418520465185,
+          "campaigns": 1528,
+          "daily_sharpe": 1.2324234010385406,
+          "dropped": [
+            "IOTAUSDT",
+            "SOLUSDT"
+          ],
+          "mean_eligible_per_day": 17.337712096332787,
+          "retention": 0.8683723094724374,
+          "total_pnl": 27638.19810114985
+        },
+        {
+          "annualized_return": 0.07554611805349926,
+          "boot_p95_drawdown": 0.08922954648751802,
+          "campaigns": 1558,
+          "daily_sharpe": 1.380405303271917,
+          "dropped": [
+            "CRVUSDT",
+            "XEMUSDT"
+          ],
+          "mean_eligible_per_day": 17.68910782703886,
+          "retention": 1.009228776001842,
+          "total_pnl": 32741.82200648579
+        },
+        {
+          "annualized_return": 0.07679745592916111,
+          "boot_p95_drawdown": 0.08215681920464694,
+          "campaigns": 1528,
+          "daily_sharpe": 1.397288478282575,
+          "dropped": [
+            "EGLDUSDT",
+            "ETCUSDT"
+          ],
+          "mean_eligible_per_day": 17.302134646962234,
+          "retention": 1.0259455342570394,
+          "total_pnl": 32653.37414318609
+        }
+      ],
+      "retention_max": 1.0259455342570394,
+      "retention_mean": 0.9304889199458728,
+      "retention_min": 0.783429136290734,
+      "retention_p25": 0.8558278870900666,
+      "retention_p75": 1.0123843842837286
+    },
+    "4": {
+      "draws": [
+        {
+          "annualized_return": 0.06044064393604586,
+          "boot_p95_drawdown": 0.0959488629102173,
+          "campaigns": 1528,
+          "daily_sharpe": 1.1698594330033998,
+          "dropped": [
+            "AVAXUSDT",
+            "NEARUSDT",
+            "SUSHIUSDT",
+            "THETAUSDT"
+          ],
+          "mean_eligible_per_day": 16.55665024630542,
+          "retention": 0.807433110687986,
+          "total_pnl": 25698.650248509024
+        },
+        {
+          "annualized_return": 0.0779654520529675,
+          "boot_p95_drawdown": 0.07878248511779912,
+          "campaigns": 1497,
+          "daily_sharpe": 1.4587816876168864,
+          "dropped": [
+            "BCHUSDT",
+            "FILUSDT",
+            "IOTAUSDT",
+            "THETAUSDT"
+          ],
+          "mean_eligible_per_day": 16.502463054187192,
+          "retention": 1.041548921019669,
+          "total_pnl": 32488.273244248194
+        },
+        {
+          "annualized_return": 0.05124280811395673,
+          "boot_p95_drawdown": 0.10279360338937406,
+          "campaigns": 1528,
+          "daily_sharpe": 0.9854381227478638,
+          "dropped": [
+            "BNBUSDT",
+            "COMPUSDT",
+            "RUNEUSDT",
+            "SUSHIUSDT"
+          ],
+          "mean_eligible_per_day": 16.638204707170225,
+          "retention": 0.6845582254156652,
+          "total_pnl": 21787.83874085552
+        },
+        {
+          "annualized_return": 0.07311463206114999,
+          "boot_p95_drawdown": 0.08660444384399561,
+          "campaigns": 1497,
+          "daily_sharpe": 1.338252676897019,
+          "dropped": [
+            "EOSUSDT",
+            "SNXUSDT",
+            "THETAUSDT",
+            "XLMUSDT"
+          ],
+          "mean_eligible_per_day": 16.853311439518336,
+          "retention": 0.9767462911945288,
+          "total_pnl": 30466.9322373909
+        },
+        {
+          "annualized_return": 0.07547517672210861,
+          "boot_p95_drawdown": 0.08327808047953755,
+          "campaigns": 1528,
+          "daily_sharpe": 1.3697937009602188,
+          "dropped": [
+            "EGLDUSDT",
+            "ETCUSDT",
+            "LUNAUSDT",
+            "SNXUSDT"
+          ],
+          "mean_eligible_per_day": 17.102353585112205,
+          "retention": 1.0082810630697676,
+          "total_pnl": 32091.156591220988
+        },
+        {
+          "annualized_return": 0.05320343344698437,
+          "boot_p95_drawdown": 0.10022277733190307,
+          "campaigns": 1510,
+          "daily_sharpe": 1.0370751444686475,
+          "dropped": [
+            "ATOMUSDT",
+            "DOGEUSDT",
+            "ETHUSDT",
+            "SOLUSDT"
+          ],
+          "mean_eligible_per_day": 15.120415982484948,
+          "retention": 0.7107504316604445,
+          "total_pnl": 22621.473550490544
+        },
+        {
+          "annualized_return": 0.06715831045117968,
+          "boot_p95_drawdown": 0.09056195501869294,
+          "campaigns": 1497,
+          "daily_sharpe": 1.2331750708945104,
+          "dropped": [
+            "ALGOUSDT",
+            "EOSUSDT",
+            "IOTAUSDT",
+            "SNXUSDT"
+          ],
+          "mean_eligible_per_day": 17.136836343732895,
+          "retention": 0.8971751454786542,
+          "total_pnl": 27984.92772257234
+        },
+        {
+          "annualized_return": 0.04579709401869841,
+          "boot_p95_drawdown": 0.1027822140751883,
+          "campaigns": 1528,
+          "daily_sharpe": 0.9177217246202832,
+          "dropped": [
+            "ETHUSDT",
+            "KAVAUSDT",
+            "SOLUSDT",
+            "TRBUSDT"
+          ],
+          "mean_eligible_per_day": 16.221674876847292,
+          "retention": 0.611808340809795,
+          "total_pnl": 19472.38521862796
+        }
+      ],
+      "retention_max": 1.041548921019669,
+      "retention_mean": 0.8422876911670638,
+      "retention_min": 0.611808340809795,
+      "retention_p25": 0.7042023800992496,
+      "retention_p75": 0.9846299841633386
+    },
+    "7": {
+      "draws": [
+        {
+          "annualized_return": 0.02764859056942427,
+          "boot_p95_drawdown": 0.09839851023300915,
+          "campaigns": 610,
+          "daily_sharpe": 0.7301851699611248,
+          "dropped": [
+            "AAVEUSDT",
+            "CRVUSDT",
+            "FTMUSDT",
+            "LINKUSDT",
+            "LTCUSDT",
+            "LUNAUSDT",
+            "XRPUSDT"
+          ],
+          "mean_eligible_per_day": 13.92391899288451,
+          "retention": 0.36936051695992655,
+          "total_pnl": 11521.192292036614
+        },
+        {
+          "annualized_return": 0.06950494219607836,
+          "boot_p95_drawdown": 0.07271670491649963,
+          "campaigns": 1436,
+          "daily_sharpe": 1.3631789236202476,
+          "dropped": [
+            "AAVEUSDT",
+            "EGLDUSDT",
+            "LTCUSDT",
+            "RUNEUSDT",
+            "TRXUSDT",
+            "WAVESUSDT",
+            "YFIUSDT"
+          ],
+          "mean_eligible_per_day": 15.953475643130815,
+          "retention": 0.9285240532008753,
+          "total_pnl": 29552.683156881503
+        },
+        {
+          "annualized_return": 0.062323385886359425,
+          "boot_p95_drawdown": 0.08739437987576741,
+          "campaigns": 1558,
+          "daily_sharpe": 1.2168990879437898,
+          "dropped": [
+            "KAVAUSDT",
+            "MKRUSDT",
+            "NEARUSDT",
+            "RUNEUSDT",
+            "SUSHIUSDT",
+            "UNIUSDT",
+            "WAVESUSDT"
+          ],
+          "mean_eligible_per_day": 16.407224958949097,
+          "retention": 0.8325848643849354,
+          "total_pnl": 27011.0663540334
+        },
+        {
+          "annualized_return": 0.06320455630134285,
+          "boot_p95_drawdown": 0.09462836831624039,
+          "campaigns": 1479,
+          "daily_sharpe": 1.2018371071158225,
+          "dropped": [
+            "AAVEUSDT",
+            "ATOMUSDT",
+            "COMPUSDT",
+            "FTMUSDT",
+            "IOTAUSDT",
+            "LINKUSDT",
+            "MKRUSDT"
+          ],
+          "mean_eligible_per_day": 15.355774493705528,
+          "retention": 0.8443565154277194,
+          "total_pnl": 26337.39485027893
+        },
+        {
+          "annualized_return": 0.058036248759561766,
+          "boot_p95_drawdown": 0.07962162697931228,
+          "campaigns": 1252,
+          "daily_sharpe": 1.2014359671108972,
+          "dropped": [
+            "ADAUSDT",
+            "CRVUSDT",
+            "ETCUSDT",
+            "IOTAUSDT",
+            "NEARUSDT",
+            "TRXUSDT",
+            "ZECUSDT"
+          ],
+          "mean_eligible_per_day": 14.752599890530925,
+          "retention": 0.7753125350249274,
+          "total_pnl": 23214.499503824707
+        },
+        {
+          "annualized_return": 0.017575437826892682,
+          "boot_p95_drawdown": 0.10163210749031061,
+          "campaigns": 1072,
+          "daily_sharpe": 0.5033936151916031,
+          "dropped": [
+            "BCHUSDT",
+            "DOGEUSDT",
+            "ETHUSDT",
+            "KAVAUSDT",
+            "LTCUSDT",
+            "SRMUSDT",
+            "TRBUSDT"
+          ],
+          "mean_eligible_per_day": 14.51943076081007,
+          "retention": 0.2347921781125824,
+          "total_pnl": 7179.343802251575
+        },
+        {
+          "annualized_return": 0.07179850362164725,
+          "boot_p95_drawdown": 0.08242283434833503,
+          "campaigns": 1466,
+          "daily_sharpe": 1.3535893779763855,
+          "dropped": [
+            "EGLDUSDT",
+            "EOSUSDT",
+            "LUNAUSDT",
+            "SUSHIUSDT",
+            "TRXUSDT",
+            "WAVESUSDT",
+            "XLMUSDT"
+          ],
+          "mean_eligible_per_day": 16.103448275862068,
+          "retention": 0.9591639887773493,
+          "total_pnl": 29918.500345557044
+        },
+        {
+          "annualized_return": 0.036014871555253396,
+          "boot_p95_drawdown": 0.0879649921492454,
+          "campaigns": 949,
+          "daily_sharpe": 0.8064268193034869,
+          "dropped": [
+            "ADAUSDT",
+            "CRVUSDT",
+            "ETCUSDT",
+            "ETHUSDT",
+            "MKRUSDT",
+            "THETAUSDT",
+            "UNIUSDT"
+          ],
+          "mean_eligible_per_day": 14.336617405582922,
+          "retention": 0.4811265710811511,
+          "total_pnl": 15007.429023161032
+        }
+      ],
+      "retention_max": 0.9591639887773493,
+      "retention_mean": 0.6781526528711834,
+      "retention_min": 0.2347921781125824,
+      "retention_p25": 0.4531850575508449,
+      "retention_p75": 0.8653983998710084
+    }
+  },
+  "test": "m08_universe_attrition_curve",
+  "verdict": "PICK_QUALITY_READING_IS_WRONG_GENERIC_FRAGILITY"
+}

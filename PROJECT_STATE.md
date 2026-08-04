@@ -82,24 +82,34 @@ Estado epistémico, sin adornos: **TRAIN-informed**, como todo candidato de este
 regla honesta de riesgo es «mayor gross cuyo p95 bootstrap de DD ≤ 10%»; los titulares sin
 esa corrección sobreestiman 30–37%.
 
-**Haircut de expectativa forward, medido (MISSION-08 Fase B):** **7 de los 40 nombres
-congelados ya no cotizan** post-sello. Re-rankeando el libro sólo sobre los 33 supervivientes,
-la retención cruda es 77.3% y la **retención a riesgo honesto 62.1% — 4.65% contra 7.49%**. El
-mecanismo **no** es amplitud (las campañas caen 1.9%) sino **calidad de selección: −22.6% de PnL
-por campaña**. `FTMUSDT` solo aportaba **24.6% del PnL total** y es uno de los dos nombres donde
-el modelo de costes **subcobra**. Si los nombres de reemplazo se comportan como los
-supervivientes, la economía forward está más cerca de **5–6%** que de 7.49%. La medida está
-sesgada en ambas direcciones y así se declara; ver
-[[artifacts/results/m08_forward_universe_survival_and_delisting_exposure|supervivencia y exposición a delistings]].
-**Lo que no cambia:** nada mejor es live-eligible, y restringir el universo o subir legs sería
-ajustar a una propiedad de la ventana viva. El margen de diseño de hecho **mejora** forward: 33
-nombres vivos simultáneos dan 20 efectivos/día, así que 8 legs demandan 16 de 20 (ratio 0.800
-contra 0.881 en TRAIN). **Dos hallazgos compensan en parte:** la continuidad es fuerte —el top-20
-forward acumula 1,258 de 1,827 días de membresía TRAIN (69%) contra 358 de los 13 restantes, y
-sólo ZECUSDT tiene historia fina— y **los dos nombres donde el modelo de costes subcobra
-(FTMUSDT, TRBUSDT) quedan fuera del libro forward**, así que esa optimismo concreto no está vivo
-hacia adelante. El haircut de delisting y el optimismo de costes caen sobre **los mismos
-nombres**.
+**Universo forward y delistings (MISSION-08 Fase B).** **7 de los 40 nombres congelados ya no
+cotizan** post-sello (EOS, FTM, LUNA, MKR, SRM, WAVES, XEM). Tres cosas medidas, en orden de
+importancia:
+
+1. **El margen de diseño MEJORA forward.** TRAIN promediaba 18.17 nombres elegibles/día porque
+   la mayoría no había listado aún; forward los 33 supervivientes están vivos **simultáneamente**
+   y dan **20 efectivos/día**, así que 8 legs demandan 16 de 20 — ratio **0.800** contra 0.881 en
+   TRAIN. Hacen falta 13 delistings más antes de que el cap de top-20 empiece a morder.
+2. **La continuidad con el backtest es fuerte.** El top-20 forward acumula 1,258 de 1,827 días de
+   membresía TRAIN (69%) contra 358 de los 13 restantes; sólo ZECUSDT tiene historia fina.
+3. **El optimismo de costes se va con los delistings.** Los dos nombres donde el modelo subcobra
+   contra libros reales son FTMUSDT y TRBUSDT; el primero no cotiza y el segundo queda en el
+   puesto 26, bajo el corte de top-20. **Ninguno entra en el libro forward.**
+
+**`RETRACTADO` — dos afirmaciones propias de esta misma ronda.** (a) Dije que los siete nombres
+eran «picks desproporcionadamente buenos»: la curva de atrición aleatoria lo **refuta**, la
+pérdida observada cae en el **percentil 38** y es *mejor* que la media aleatoria. (b) Dije que la
+economía forward estaría «más cerca de 5–6% que de 7.49%»: ese número salió de una configuración
+**más fina que TRAIN y que forward**, y la retención correlaciona **+0.919** con nombres
+elegibles/día, así que la medida no es un estimador válido de forward. **Lo que sí sobrevive:**
+`FTMUSDT` aportaba +$7,986, **24.6% del PnL total**, y ya no es operable — una pérdida concreta,
+sin cifra agregada detrás. Ver
+[[artifacts/results/m08_universe_composition_explained_and_a_retraction|composición explicada y retractación]].
+
+**Riesgo estructural nuevo, de primer orden:** los nombres elegibles/día gobiernan la economía de
+este libro (**r = +0.919**) con un piso mecánico en 2 × legs. Bajo el piso la retención cae a
+0.323 contra 0.898 por encima. El runtime ahora registra la holgura en cada intent y en cada
+`HEALTH`.
 
 ## 6. Benchmark científico actual
 
@@ -188,16 +198,20 @@ explícita.
 
 ## 11. Riesgos y limitaciones vigentes
 
-- **Ventaja de composición del universo, sin regla causal que la explique** (riesgo durable,
-  material). Ninguna regla de edad + liquidez reproduce el panel congelado de 40 símbolos: la
-  mejor llega al 78% del Sharpe del control y 24–38% de las tenencias de cualquier universo
-  por regla caen fuera del panel. Que el panel **operase LUNAUSDT durante el colapso de
-  Terra** (273 días, último 2022-05-31) y SRMUSDT hasta 2021-10-31 reduce la hipótesis de
-  cherry-picking directo por rendimiento realizado, pero **no elimina** sesgos de
-  composición, de selección ni survivorship parcial: la lista sigue habiendo sido fijada con
-  conocimiento del período y el proyecto no tiene los datos de capitalización que
-  probablemente la expliquen. Trátese como sesgo abierto, no como sospecha resuelta. Ver
-  [[Universe Composition]] y [[Risks]].
+- **Ventaja de composición del universo: explicada en gran parte como efecto de TAMAÑO, y aún
+  abierta en la configuración operativa** (riesgo durable). Lineage-039 encontró que una regla
+  causal —rank promedio de *ticket medio* (volumen/número de operaciones) e *inverso de Amihud*
+  (volumen por unidad de movimiento de precio), con 200 días de historia exigidos— **reproduce y
+  supera ligeramente** al panel congelado a igual número de legs: Sharpe **1.05×** a N=20 con
+  **78.4%** de tenencias dentro de los 40, y 1.10× a N=30. Eso es lo contrario de hindsight: es
+  una propiedad medible en el momento. **`SUPERSEDIDO`:** el «78% del Sharpe del control» de L038
+  comparaba una regla de **4 legs** contra un control de **8 legs**; como-por-como es **89.2%**.
+  **Lo que queda abierto:** a **8 legs** —la configuración que opera— toda regla pierde (mejor
+  0.83×), y la dirección se invierte: en el panel congelado más legs ayudan, en toda regla más
+  legs dañan. **La ganancia de +22% por legs parece propiedad de la composición congelada, no del
+  mecanismo**, lo que concentra la dependencia en dos sitios en vez de uno. El sesgo de
+  composición, selección y survivorship parcial queda **reducido y acotado, no eliminado**: la
+  lista sigue habiendo sido fijada con conocimiento del período. Ver [[Universe Composition]].
 - **Dos de los veinte floors no prueban lo que dicen**: `one_million_zero_capacity_breaches`
   es tautológico bajo el modelo de ejecución físicamente correcto, y
   `maximum_drawdown_fraction` prueba una trayectoria realizada, no una distribución. No se
@@ -224,8 +238,14 @@ explícita.
    solo por tarea programada; no requiere intervención ni decisión humana.
 2. Después, **medir la divergencia acumulada modelo-contra-shadow** conforme crezca el
    ledger. A 60–90 días responde si el PnL shadow pertenece a la distribución del backtest.
-3. Trabajo reversible en curso bajo MISSION-08 Fase B; la línea elegida y su estado se
-   registran en [[log]] al cierre de cada ronda.
+3. **Vigilar la holgura de elegibilidad** en cada `HEALTH` del ledger. Es la variable dominante
+   (r = +0.919) y ahora está instrumentada; forward hay ~4 nombres de margen y 13 delistings de
+   colchón antes de que el cap de top-20 muerda.
+4. Trabajo reversible en curso bajo MISSION-08 Fase B; la línea elegida y su estado se
+   registran en [[log]] al cierre de cada ronda. **Vía abierta con prior real, sin gate:** la
+   ganancia de +22% por legs resultó atada a la composición congelada y no al mecanismo, así que
+   la pregunta con mayor valor esperado es **por qué el panel congelado tolera ocho legs y ningún
+   universo por regla lo hace**. Requiere contrato predeclarado propio; no iniciada.
 
 Reanudación en tres comandos:
 
@@ -236,7 +256,8 @@ python tools/claude_runtime_tick.py --status
 ## 13. Páginas focales y evidencia primaria
 
 - Router: [[index]] · [[log]] · [[Decisions]] · [[Missions]] · [[Schema]]
-- Operación: [[Prospective Runtime]] · [[Capacity and Execution]] · [[Splits and Gates]]
+- Operación: [[Prospective Runtime]] · [[Forward Universe Operability]] ·
+  [[Capacity and Execution]] · [[Splits and Gates]]
 - Candidatos: [[Lineage 035 - Leg Concentration]] · [[Lineage 028 - State Dependent Hold]] ·
   [[Lineage 024 - Horizon Ridge]] · [[Lineages]]
 - Mecanismo y riesgo: [[Mechanisms]] · [[Universe Composition]] · [[Risks]] ·

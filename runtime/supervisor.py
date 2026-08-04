@@ -289,6 +289,20 @@ def tick(as_of: date | None = None, verbose: bool = True) -> dict:
         "venue": {k: v for k, v in facts.items() if k != "filters"},
         "seal_floor": SEAL_END_EXCLUSIVE,
         "order_submission_enabled": ORDER_SUBMISSION_ENABLED,
+        # Universe attrition is certain going forward and eligible-names-per-day is the
+        # first-order driver of this book's economics (r = +0.919 across random attrition
+        # draws). Surfacing it per candidate makes a shrinking universe visible in the chain
+        # long before it stops the book.
+        "eligibility": {
+            name: {
+                "eligible_before_universe_cap": book.get("eligible_before_universe_cap"),
+                "eligible_floor_required": book.get("eligible_floor_required"),
+                "headroom_names": book.get("eligible_headroom_names"),
+                "riding_the_floor": book.get("riding_the_eligibility_floor"),
+            }
+            for name, book in intents.items()
+            if book.get("eligible_before_universe_cap") is not None
+        },
     }
     ledger.append("HEALTH", health)
 
