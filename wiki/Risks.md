@@ -98,3 +98,33 @@ regla porque suena más principiado cuando mide peor.
 Si la ventaja es real, persiste hacia adelante; si fue artefacto de composición o selección,
 el rendimiento forward decepcionará. No requiere trabajo nuevo, sólo tiempo — y hasta entonces
 el riesgo permanece **abierto**.
+
+## `RIESGO DURABLE` — exposición a delistings: 38% de la economía a riesgo honesto
+
+Medido, no supuesto. **Siete de los cuarenta nombres congelados ya no cotizan** post-sello
+(EOSUSDT, FTMUSDT, LUNAUSDT, MKRUSDT, SRMUSDT, WAVESUSDT, XEMUSDT). Re-rankeando el candidato
+operativo sólo sobre los 33 supervivientes: **retención cruda 77.3%, retención a riesgo honesto
+62.1%** — 4.65% contra 7.49%, porque el libro restringido concentra más por nombre, así que el
+retorno baja **y** el drawdown sube por encima del presupuesto.
+
+**El mecanismo no es el obvio.** No es amplitud: las campañas caen sólo **1.9%** y los días con
+nombres elegibles suficientes también 1.9%. Lo que cae es **PnL por campaña, −22.6%**. El libro
+opera igual de a menudo y **elige peor**: los siete eran picks desproporcionadamente buenos y los
+supervivientes no los reemplazan.
+
+**El número más incómodo:** `FTMUSDT` aportaba **+$7,986, el 24.6% del PnL total del candidato**,
+y es uno de los **dos** nombres donde el modelo de costes fue medido contra libros reales y
+**subcobra**. El mayor ganador del backtest estaba a la vez optimistamente preciado y hoy no es
+operable.
+
+**Contrapeso operativo, también medido:** el margen de diseño **mejora** forward. TRAIN promediaba
+18.17 nombres vivos/día porque la mayoría no había listado aún; forward los 33 supervivientes
+están vivos **simultáneamente**, así que el top-20 se satura y 8 legs demandan 16 de 20 —
+ratio **0.800** contra **0.881** en TRAIN. El acantilado de legs que L035 localizó en 10 está más
+lejos hacia adelante, lo cual **respalda** el 8 actual y no autoriza subirlo.
+
+**Sesgo declarado en ambas direcciones:** eliminar nombres que *después* deslistaron es selección
+por supervivencia aplicada hacia atrás — sesgada al alza porque sólo retiene supervivientes, y a
+la baja porque descarta diversificación que estaba genuinamente disponible y genuinamente pagó.
+No es un backtest mejor y no se reclama como tal. Detalle en
+[[artifacts/results/m08_forward_universe_survival_and_delisting_exposure|supervivencia y exposición a delistings]].

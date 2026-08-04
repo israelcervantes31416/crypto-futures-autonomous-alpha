@@ -101,14 +101,65 @@ reason: the frozen forty are large-capitalisation majors, while volume rank pull
 high-turnover mid caps where momentum is weaker. Listing age captures part of that and
 measurably helps; it does not capture capitalisation, and this project has no market-cap data.
 
-**Severity, revised:** from *possible hindsight inflation* down to *unexplained composition
-advantage*. Still material — an unreproducible universe is one whose forward behaviour cannot
-be vouched for — but no longer a suspicion of bad practice. See [[Risks]].
-
-**The instrument that settles it already exists.** [[Prospective Runtime]] uses the frozen
-forty. If the advantage is real it persists forward; if it was an artifact, forward performance
-will disappoint. That needs no new work, only time.
+**Severity.** The simple survivorship charge is close to refuted, but the risk is **not**
+closed. LUNAUSDT rules out cherry-picking on realised performance; it does not rule out
+**composition** bias, **selection** bias, or **partial** survivorship. The list was still fixed
+by someone with knowledge of the period, and the likeliest explanation — capitalisation —
+requires data this project does not have. It stays an **open bias**, on the books. See
+D-032 in [[Decisions]] and [[Risks]].
 
 What would be wrong: quietly reporting frozen-panel numbers without this caveat, or switching
 to a rule-based universe because it is more principled when it measurably performs worse. Both
 are dishonest, in opposite directions.
+
+## The forward universe, measured — and the risk gets specific
+
+MISSION-08 Phase B asked the operational version of the question, because the runtime starts
+settling in weeks and nobody had checked whether the list it trades still exists. Detail in
+[[artifacts/results/m08_forward_universe_survival_and_delisting_exposure|survival and delisting exposure]].
+
+**Seven of the forty are gone** on post-seal data: EOSUSDT, FTMUSDT, LUNAUSDT, MKRUSDT,
+SRMUSDT, WAVESUSDT and XEMUSDT. Three are not listed at all; four are listed and print no
+volume.
+
+**The design margin improved, and that was not obvious.** TRAIN averaged 18.17 live names per
+day because most of the forty had not listed yet in 2020–21. Forward, all **33 survivors are
+live simultaneously**, so the top-20 rule is saturated every day: eight legs per side demands
+16 of 20 names, a ratio of **0.800** against TRAIN's **0.881**. The leg cliff L035 located at
+ten legs is *further away* forward than it was in sample. That is evidence for the current
+choice and **not** a licence to raise it — nine legs would demand 18 of 20 and ten the whole
+universe, which is the L022 failure region.
+
+**But the economics they carried is large.** Re-running the operating candidate with those
+seven struck from membership, so the book genuinely re-ranks over the survivors:
+
+| | Full forty | 33 survivors |
+|---|---|---|
+| Annualised at gross 0.50 | **7.49%** | 5.78% |
+| Sharpe | **1.367** | 1.083 |
+| p95 bootstrap DD | 8.68% | **10.08%, over budget** |
+| Risk-honest point | 0.50 → **7.49%** | 0.40 → **4.65%** |
+
+Raw retention 77.3%; **risk-honest retention 62.1%**, worse because the restricted book is more
+concentrated per name, so return falls *and* drawdown rises.
+
+**The mechanism refutes the obvious explanation.** It is not universe thinness: campaigns fall
+only **1.9%** and days with enough eligible names fall 1.9%. What falls is **PnL per campaign,
+−22.6%**, and price PnL, −22.1%. The book trades just as often and picks worse. **The seven were
+disproportionately good picks and the survivors do not replace them.**
+
+**The sharpest number.** `FTMUSDT` alone contributed **+$7,986, 24.6% of the candidate's entire
+PnL** — and it is one of exactly **two names** where the cost model was measured against real
+quoted books to **undercharge**. The single largest winner in the backtest was both
+optimistically priced and is now untradeable. That is the composition risk made concrete.
+
+**Honest bounds on this measurement**, declared in the artifact: striking names that *later*
+delisted is survivorship selection applied backwards — biased upward because it holds only
+survivors, downward because it discards diversification that was genuinely available and
+genuinely paid. It is not a better backtest and no such claim is made. It is an estimate of
+forward-available economics, and the reasonable reading is that if replacement names behave like
+the survivors rather than like the departed, forward economics sit nearer **5–6%** than 7.49%.
+
+**The instrument that settles it already exists.** [[Prospective Runtime]] uses the frozen
+forty. If the advantage is real it persists forward; if it was an artifact of composition or
+selection, forward performance will disappoint. That needs no new work, only time.

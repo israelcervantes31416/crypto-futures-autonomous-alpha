@@ -1,0 +1,218 @@
+{
+  "candidate": {
+    "gross": 0.5,
+    "hold": 5,
+    "legs_per_side": 8,
+    "lookback": 14
+  },
+  "control": {
+    "annualized_return": 0.07485529530061812,
+    "boot_p50": 0.050708855685270775,
+    "boot_p95": 0.08679196004934424,
+    "boot_p99": 0.10991396593327227,
+    "daily_profit_factor": 1.275699469401754,
+    "daily_sharpe": 1.367264227626066,
+    "max_drawdown_fraction": 0.04580443162072086,
+    "prob_breach_budget": 0.0207,
+    "scored_days": 1583,
+    "total_pnl": 32442.41819599685
+  },
+  "declared_bias_both_directions": "the restricted run is survivorship-biased UPWARD because it only holds names that survived, and biased DOWNWARD because it loses diversification that was genuinely available and genuinely paid. It is not a better backtest; it is an estimate of forward-available economics and no other claim is made for it.",
+  "delisted_names": [
+    "EOSUSDT",
+    "FTMUSDT",
+    "LUNAUSDT",
+    "MKRUSDT",
+    "SRMUSDT",
+    "WAVESUSDT",
+    "XEMUSDT"
+  ],
+  "live_names_per_day": {
+    "full": 18.171319102353586,
+    "restricted": 16.321291735084838
+  },
+  "naive_attribution": {
+    "caveat": "direct attribution only. Removing a symbol re-ranks the cross-section, so this is a bound on the contribution, not the counterfactual.",
+    "delisted_positive_pnl": 9949.03419458057,
+    "delisted_symbol_pnl": 3977.841185443951,
+    "per_symbol": {
+      "EOSUSDT": -3239.2051670221404,
+      "FTMUSDT": 7986.494769670336,
+      "LUNAUSDT": 1152.171086059852,
+      "MKRUSDT": 329.0146204655558,
+      "SRMUSDT": 481.3537183848263,
+      "WAVESUSDT": -2731.9878421144786,
+      "XEMUSDT": 0.0
+    },
+    "share_of_all_positive_symbol_pnl": 0.17632210702409462,
+    "share_of_total_pnl": 0.12261235156431054
+  },
+  "question": "how much of the operating candidate's TRAIN economics came from instruments that no longer trade, and does it survive on the 33 names that still exist?",
+  "restricted_gross_ladder": [
+    {
+      "annualized_return": 0.011799676612430384,
+      "boot_p50": 0.011345554290510696,
+      "boot_p95": 0.020017561169319822,
+      "boot_p99": 0.02548904197033416,
+      "daily_profit_factor": 1.2179054620446295,
+      "daily_sharpe": 1.0979223430499723,
+      "gross": 0.1,
+      "max_drawdown_fraction": 0.011162848898636132,
+      "prob_breach_budget": 0.0,
+      "scored_days": 1553,
+      "within_budget_at_p95": true
+    },
+    {
+      "annualized_return": 0.017654403671321237,
+      "boot_p50": 0.01695949968547996,
+      "boot_p95": 0.03020736059322412,
+      "boot_p99": 0.03900806509084593,
+      "daily_profit_factor": 1.2172882504223186,
+      "daily_sharpe": 1.0951219981193312,
+      "gross": 0.15,
+      "max_drawdown_fraction": 0.016764396058501947,
+      "prob_breach_budget": 0.0,
+      "scored_days": 1553,
+      "within_budget_at_p95": true
+    },
+    {
+      "annualized_return": 0.023479056565329195,
+      "boot_p50": 0.022773868508319483,
+      "boot_p95": 0.040307102784571086,
+      "boot_p99": 0.0506836460905712,
+      "daily_profit_factor": 1.2166713898583192,
+      "daily_sharpe": 1.0923210841298934,
+      "gross": 0.2,
+      "max_drawdown_fraction": 0.022379358358732962,
+      "prob_breach_budget": 0.0,
+      "scored_days": 1553,
+      "within_budget_at_p95": true
+    },
+    {
+      "annualized_return": 0.029273635294454262,
+      "boot_p50": 0.02852818481203756,
+      "boot_p95": 0.050106814182071364,
+      "boot_p99": 0.06559936993163981,
+      "daily_profit_factor": 1.2160548800532027,
+      "daily_sharpe": 1.0895196055476366,
+      "gross": 0.25,
+      "max_drawdown_fraction": 0.02800773579932914,
+      "prob_breach_budget": 0.00025,
+      "scored_days": 1553,
+      "within_budget_at_p95": true
+    },
+    {
+      "annualized_return": 0.034987126766412156,
+      "boot_p50": 0.03420478873560272,
+      "boot_p95": 0.06022783721334345,
+      "boot_p99": 0.07681955072564699,
+      "daily_profit_factor": 1.2152744200223125,
+      "daily_sharpe": 1.0861149938648986,
+      "gross": 0.3,
+      "max_drawdown_fraction": 0.03364952838029048,
+      "prob_breach_budget": 0.00095,
+      "scored_days": 1553,
+      "within_budget_at_p95": true
+    },
+    {
+      "annualized_return": 0.04647735428189888,
+      "boot_p50": 0.0456367098683068,
+      "boot_p95": 0.08109596743469352,
+      "boot_p99": 0.10310916556120224,
+      "daily_profit_factor": 1.2149435247404654,
+      "daily_sharpe": 1.0846644831838486,
+      "gross": 0.4,
+      "max_drawdown_fraction": 0.04497335896330883,
+      "prob_breach_budget": 0.01285,
+      "scored_days": 1553,
+      "within_budget_at_p95": true
+    },
+    {
+      "annualized_return": 0.05784161960771336,
+      "boot_p50": 0.05696419768308335,
+      "boot_p95": 0.10193130223107631,
+      "boot_p99": 0.12904625832074315,
+      "daily_profit_factor": 1.2149097918216083,
+      "daily_sharpe": 1.0833578213278476,
+      "gross": 0.5,
+      "max_drawdown_fraction": 0.05635085010778772,
+      "prob_breach_budget": 0.05515,
+      "scored_days": 1553,
+      "within_budget_at_p95": false
+    },
+    {
+      "annualized_return": 0.06860211489944422,
+      "boot_p50": 0.06857806603276359,
+      "boot_p95": 0.12168674111761728,
+      "boot_p99": 0.15625161518061972,
+      "daily_profit_factor": 1.2133686329410376,
+      "daily_sharpe": 1.0738895211410837,
+      "gross": 0.6,
+      "max_drawdown_fraction": 0.06778200181372748,
+      "prob_breach_budget": 0.1358,
+      "scored_days": 1553,
+      "within_budget_at_p95": false
+    }
+  ],
+  "restricted_risk_honest_point": {
+    "annualized_return": 0.04647735428189888,
+    "boot_p50": 0.0456367098683068,
+    "boot_p95": 0.08109596743469352,
+    "boot_p99": 0.10310916556120224,
+    "daily_profit_factor": 1.2149435247404654,
+    "daily_sharpe": 1.0846644831838486,
+    "gross": 0.4,
+    "max_drawdown_fraction": 0.04497335896330883,
+    "prob_breach_budget": 0.01285,
+    "scored_days": 1553,
+    "within_budget_at_p95": true
+  },
+  "restricted_same_gross": {
+    "annualized_return": 0.05784161960771336,
+    "boot_p50": 0.05711045550557935,
+    "boot_p95": 0.10075156691307303,
+    "boot_p99": 0.1291988764412979,
+    "daily_profit_factor": 1.2149097918216083,
+    "daily_sharpe": 1.0833578213278476,
+    "max_drawdown_fraction": 0.05635085010778772,
+    "prob_breach_budget": 0.05245,
+    "scored_days": 1553,
+    "total_pnl": 24593.5757017875
+  },
+  "retention_at_same_gross": 0.7727124630985958,
+  "rolling_origins": [
+    {
+      "control_annualized": 0.02252433319309991,
+      "control_sharpe": 0.6582040896982609,
+      "origin": "2021-07-01",
+      "restricted_annualized": -0.002427430046387996,
+      "restricted_sharpe": -0.07315724418119197,
+      "retention": -0.10776923008453866
+    },
+    {
+      "control_annualized": 0.025235292279167314,
+      "control_sharpe": 0.7728064377820167,
+      "origin": "2022-01-01",
+      "restricted_annualized": 0.03290247801492224,
+      "restricted_sharpe": 1.1059514848875207,
+      "retention": 1.303827895113562
+    },
+    {
+      "control_annualized": 0.046662373407854896,
+      "control_sharpe": 0.947057551031668,
+      "origin": "2022-07-01",
+      "restricted_annualized": 0.01751064786053432,
+      "restricted_sharpe": 0.3917008661892242,
+      "retention": 0.3752626920084325
+    },
+    {
+      "control_annualized": 0.18383236559170835,
+      "control_sharpe": 2.2371917246026465,
+      "origin": "2023-01-01",
+      "restricted_annualized": 0.1475334182228949,
+      "restricted_sharpe": 1.9112519583890053,
+      "retention": 0.8025432178279563
+    }
+  ],
+  "test": "m08_delisted_name_exposure"
+}

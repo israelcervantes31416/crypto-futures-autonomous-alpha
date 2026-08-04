@@ -82,6 +82,20 @@ Estado epistémico, sin adornos: **TRAIN-informed**, como todo candidato de este
 regla honesta de riesgo es «mayor gross cuyo p95 bootstrap de DD ≤ 10%»; los titulares sin
 esa corrección sobreestiman 30–37%.
 
+**Haircut de expectativa forward, medido (MISSION-08 Fase B):** **7 de los 40 nombres
+congelados ya no cotizan** post-sello. Re-rankeando el libro sólo sobre los 33 supervivientes,
+la retención cruda es 77.3% y la **retención a riesgo honesto 62.1% — 4.65% contra 7.49%**. El
+mecanismo **no** es amplitud (las campañas caen 1.9%) sino **calidad de selección: −22.6% de PnL
+por campaña**. `FTMUSDT` solo aportaba **24.6% del PnL total** y es uno de los dos nombres donde
+el modelo de costes **subcobra**. Si los nombres de reemplazo se comportan como los
+supervivientes, la economía forward está más cerca de **5–6%** que de 7.49%. La medida está
+sesgada en ambas direcciones y así se declara; ver
+[[artifacts/results/m08_forward_universe_survival_and_delisting_exposure|supervivencia y exposición a delistings]].
+**Lo que no cambia:** nada mejor es live-eligible, y restringir el universo o subir legs sería
+ajustar a una propiedad de la ventana viva. El margen de diseño de hecho **mejora** forward: 33
+nombres vivos simultáneos dan 20 efectivos/día, así que 8 legs demandan 16 de 20 (ratio 0.800
+contra 0.881 en TRAIN).
+
 ## 6. Benchmark científico actual
 
 **Lineage-028 — hold dependiente del estado**: 9.24% a riesgo igualado, Sharpe 1.534,
