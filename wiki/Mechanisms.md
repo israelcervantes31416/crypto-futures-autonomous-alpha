@@ -2,7 +2,7 @@
 id: wiki-mechanisms
 type: hub
 status: active
-updated: 2026-08-02
+updated: 2026-08-03
 sources:
   - docs/research
   - artifacts/results
@@ -21,8 +21,12 @@ sources:
 - Momentum cross-sectional broad — replicó en Bybit y Binance. Por sí solo falló
   capacidad/riesgo; account netting más 16 slices resolvió capacidad y el overlay
   causal de volatilidad de [[Lineage 021 - Volatility Managed Momentum]] redujo
-  DD/PF a rango promovible en DEVELOPMENT. Su independencia real depende de la
-  SELECTION limpia, porque el overlay fue elegido sobre TRAIN.
+  DD/PF a rango promovible en DEVELOPMENT. El overlay fue elegido sobre TRAIN.
+  **Corrección posterior:** este punto decía que su independencia real dependía de
+  «la SELECTION limpia». El poder de ese gate se midió después en 13.6–13.7%, así
+  que no puede decidirlo; lo que sí lo sostiene es que el overlay sobrevivió al
+  **borrado** (L029-S2: sin él ningún gross entra en el presupuesto de DD) y a la
+  **sustitución por una alternativa ajustada** (L030-V4). Véase [[Splits and Gates]].
 
 ## Dónde vive el edge del momentum
 
