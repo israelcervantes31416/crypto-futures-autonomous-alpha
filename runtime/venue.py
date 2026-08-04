@@ -63,6 +63,12 @@ class SymbolFilters:
     step_size: float
     min_qty: float
     min_notional: float
+    # The venue's own listing date. Captured because the frozen universe rule turned out to
+    # carry a ~90-day listing-age requirement, and reconstructing that requirement from the
+    # panel alone is impossible on a short forward window: counting printed days inside a
+    # 32-day panel can never reach 90, so a naive port empties the universe. True listing age
+    # comes from here. Zero means the venue did not report it.
+    onboard_date_ms: int = 0
 
     def quantise(self, qty: float, price: float) -> tuple[float, str | None]:
         """Round a target quantity to what the venue would actually accept."""
@@ -167,6 +173,7 @@ class DemoReadOnlyClient:
                 step_size=float(f.get("LOT_SIZE", {}).get("stepSize", 0.0) or 0.0),
                 min_qty=float(f.get("LOT_SIZE", {}).get("minQty", 0.0) or 0.0),
                 min_notional=float(f.get("MIN_NOTIONAL", {}).get("notional", 0.0) or 0.0),
+                onboard_date_ms=int(s.get("onboardDate", 0) or 0),
             )
         return out
 

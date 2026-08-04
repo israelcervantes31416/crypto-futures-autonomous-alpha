@@ -409,13 +409,51 @@ class PointInTimeUniverseTests(unittest.TestCase):
         cls.frozen = rep.load_panel()
 
     def test_rule_reproduces_the_frozen_universe(self) -> None:
+        """Thresholds tightened after the rule-recovery work, and here is why they matter.
+
+        93.6% cell agreement is NOT economic equivalence: the earlier liquidity-rank-only
+        rebuild produced 5.78% annualised against the frozen array's 7.49% at the same cap and
+        leg count, Sharpe 1.187 against 1.367. Adding the full-ranking-window availability
+        condition lifts agreement to 0.947 and Jaccard to 0.892; adding the venue's listing-age
+        gate reaches 0.978 and 0.953 and recovers 98.1% of the economic gap. These floors sit
+        just under the full-window numbers so that removing that condition fails loudly.
+        """
         rebuilt = marketdata.point_in_time_membership(
             self.frozen["quote_volume"], self.frozen["day_ms"])
         member = self.frozen["membership"]
         agreement = float((rebuilt == member).mean())
         jaccard = float((rebuilt & member).sum() / max((rebuilt | member).sum(), 1))
-        self.assertGreater(agreement, 0.90)
-        self.assertGreater(jaccard, 0.85)
+        self.assertGreater(agreement, 0.94)
+        self.assertGreater(jaccard, 0.88)
+
+    def test_listing_age_gate_narrows_the_universe_and_is_opt_in(self) -> None:
+        """Supplying ages must bind; omitting them must not empty the universe."""
+        qv, day_ms = self.frozen["quote_volume"], self.frozen["day_ms"]
+        without = marketdata.point_in_time_membership(qv, day_ms)
+        n_sym = qv.shape[1]
+        young = np.zeros(n_sym)                      # every name below the threshold
+        old = np.full(n_sym, 10_000.0)               # every name far above it
+        gated_young = marketdata.point_in_time_membership(qv, day_ms, listing_age_days=young)
+        gated_old = marketdata.point_in_time_membership(qv, day_ms, listing_age_days=old)
+        self.assertEqual(int(gated_young.sum()), 0)
+        self.assertEqual(int(gated_old.sum()), int(without.sum()))
+        self.assertGreater(int(without.sum()), 0)
+
+    def test_a_panel_shorter_than_the_age_threshold_would_empty_a_panel_relative_gate(self) -> None:
+        """Why the gate reads the venue rather than counting printed days in the panel.
+
+        Measured on the real 31-day forward panel: a panel-relative 90-day history count gives
+        0.00 names per day. The venue's onboardDate is the only source that survives a short
+        forward window, and this test pins the reason so nobody 'simplifies' it back.
+        """
+        qv = self.frozen["quote_volume"][:31]
+        day_ms = self.frozen["day_ms"][:31]
+        printed = np.isfinite(qv) & (qv > 0)
+        panel_relative_age = printed.cumsum(axis=0)[-1].astype(float)
+        self.assertLess(float(panel_relative_age.max()), marketdata.MIN_LISTING_AGE_DAYS)
+        gated = marketdata.point_in_time_membership(
+            qv, day_ms, listing_age_days=panel_relative_age)
+        self.assertEqual(int(gated.sum()), 0)
 
     def test_universe_is_capped_at_twenty_names(self) -> None:
         rebuilt = marketdata.point_in_time_membership(

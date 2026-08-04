@@ -193,3 +193,25 @@ La retención de retorno del libro correlaciona **r = +0.919** con los nombres e
 Consecuencia aplicada: `runtime/policy.py` registra en cada intent el conteo previo al cap, el piso requerido, la holgura y una bandera de «pegado al piso»; `runtime/supervisor.py` lo publica en cada entrada `HEALTH`, con tests que fijan el comportamiento y uno que confirma que bajo el piso el runtime **rehúsa** en vez de comprometer un libro. Es observabilidad, no un gate nuevo: la bandera nunca suprime un intent por sí sola.
 
 **Dos retractaciones propias quedan asociadas a este hallazgo** y se conservan en [[log]] y en [[Risks]]: que los siete nombres deslistados fueran «picks desproporcionadamente buenos» (refutado: percentil 38 de la atrición aleatoria) y que la economía forward estuviera «más cerca de 5–6% que de 7.49%» (retirado: salió de una configuración más fina que TRAIN y que forward). Lo que sobrevive es concreto y sin cifra agregada: `FTMUSDT` aportaba 24.6% del PnL total y ya no es operable.
+
+## D-036 — La regla de universo del runtime estaba incompleta; recuperada contra ground truth
+
+Autoridad: agente, medición. Estado: `ACTIVE`.
+
+La regla que el runtime ejecutaba reproducía el array congelado en **93.6% de celdas**, y eso se trataba como equivalencia. No lo es: a igual cap e igual número de legs rendía **5.78% contra 7.49%** y Sharpe 1.187 contra 1.367. Un 6.4% de desacuerdo de membresía costaba **23% del retorno del candidato**, y el runtime usaba esa regla tanto en el intent como en el settlement.
+
+Faltaban dos condiciones de la regla congelada: **≥90 días de historia de listado** y haber impreso **todos** los días de la ventana de ranking. Se recuperaron por **ingeniería inversa contra el array congelado como ground truth, sin consultar PnL en ningún momento** — lo que hace legítima la búsqueda aquí donde una búsqueda por retorno no lo sería. Diecisiete candidatos enumerados y todos reportados; el mejor sube el acuerdo a **0.978** y el Jaccard a **0.953**, con 18.20 nombres/día contra los 18.17 congelados, y **cierra 98.1% del hueco económico** (7.45% contra 7.49%).
+
+**Implementación:** la edad de listado se lee del `onboardDate` del venue vía `exchangeInfo` —ya en la allowlist GET— y **no** contando días impresos en el panel, porque un conteo relativo al panel nunca alcanza 90 dentro de una ventana forward de 32 días y **vaciaría el universo**: medido, 0.00 nombres/día. Un test fija esa razón para que nadie la «simplifique» de vuelta. `listing_age_source` se registra en cada entrada `HEALTH`, así que si el venue deja de ser alcanzable y el gate deja de aplicarse en silencio, la cadena lo muestra.
+
+**Valor honesto, sin inflar:** forward es **no-op hoy** —la edad mediana de los supervivientes es 2,504 días y el gate no excluye a nadie—, así que **no** recupera 23% de retorno forward y afirmarlo sería falso. Lo que arregla es la **fidelidad del backtest** y con ella la futura medición de divergencia modelo-contra-shadow, que iba a venir sesgada 23% por una causa ajena al alpha y al venue. Más endurecimiento contingente: si un nombre del pool reaparece tras un hueco largo, el gate muerde correctamente.
+
+**Convergencia que importa:** D-034 explicó la ventaja de composición como efecto de tamaño. Esta decisión aporta la otra mitad — la regla congelada **contenía** el requisito de historia de listado que L038 había medido de forma independiente (Sharpe 0.706 → 0.998). El panel congelado es **majors de alta capitalización con listado establecido**, y ambas mitades están medidas.
+
+## D-037 — El cap de universo y el número de legs quedan validados
+
+Autoridad: agente, Lineage-040 bajo contrato predeclarado. Estado: `ACTIVE`.
+
+`POINT_IN_TIME_SIZE = 20` y `legs_per_side = 8` eran enteros heredados; el segundo lo examinó L035 y el primero **nunca** se había variado, pese a que desde 2021 el pool imprimía 37–40 nombres al día y sólo 20 se usaban. Nueve celdas de cap × legs, cada una en su propio gross honesto por presupuesto de drawdown: **ninguna satisface el criterio predeclarado** (las mejores llegan a 2 de 4 orígenes donde se exigían 3). El par heredado queda validado por un test que podía tumbarlo, y no se buscó un criterio más débil después de verlo.
+
+Diagnóstico predeclarado que **no promueve nada**: dentro de la familia construida por regla, **10 legs es el mejor conteo a todo cap**. Eso no contradice el acantilado de L035 sino que lo explica — L035 probó 10 legs contra 18.17 nombres, ratio de demanda 1.10, infeasible; a N=25 los mismos 10 legs quedan en ratio 0.85. **El invariante es el ratio de demanda, no el entero.** Cualquier explotación de esto exigiría un contrato nuevo y un comparador apples-to-apples, porque el sustrato construido por regla estaba 23% por debajo del array congelado mientras se corrió L040.

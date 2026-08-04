@@ -114,6 +114,20 @@ este libro (**r = +0.919**) con un piso mecánico en 2 × legs. Bajo el piso la 
 0.323 contra 0.898 por encima. El runtime ahora registra la holgura en cada intent y en cada
 `HEALTH`.
 
+**`DEFECTO OPERATIVO MATERIAL ENCONTRADO Y CORREGIDO`.** La regla de universo que el runtime
+ejecutaba reproducía el array congelado en 93.6% de celdas — y **93.6% de acuerdo no es
+equivalencia económica**: a igual cap e igual número de legs daba **5.78% contra 7.49%** y Sharpe
+1.187 contra 1.367. La regla congelada llevaba dos condiciones que faltaban: **≥90 días de
+historia de listado** y haber impreso todos los días de la ventana de ranking. Recuperadas por
+ingeniería inversa contra el array como ground truth (**sin consultar PnL nunca**), el acuerdo
+sube a **0.978/0.953** y la economía a **7.45% — 98.1% del hueco cerrado**. La edad de listado se
+toma del `onboardDate` del venue, no contando días en el panel, porque un conteo relativo al panel
+**nunca** alcanza 90 en 32 días y vaciaría el universo (medido: 0.00 nombres/día). **Valor
+honesto:** forward es **no-op** hoy (edad mediana 2,504 días, el gate no muerde a nadie) — lo que
+arregla es la **fidelidad del backtest** y por tanto la futura medición modelo-contra-shadow, que
+iba a estar sesgada 23% por una razón ajena al alpha y al venue. Detalle en
+[[artifacts/results/m08_universe_cap_and_the_recovered_rule|el cap y la regla recuperada]].
+
 ## 6. Benchmark científico actual
 
 **Lineage-028 — hold dependiente del estado**: 9.24% a riesgo igualado, Sharpe 1.534,
@@ -215,6 +229,16 @@ explícita.
   mecanismo**, lo que concentra la dependencia en dos sitios en vez de uno. El sesgo de
   composición, selección y survivorship parcial queda **reducido y acotado, no eliminado**: la
   lista sigue habiendo sido fijada con conocimiento del período. Ver [[Universe Composition]].
+  **Segunda mitad de la explicación, hallada por otra vía:** la regla congelada **contenía** un
+  requisito de **≥90 días de historia de listado**, recuperado por ingeniería inversa. L038 había
+  medido de forma independiente que exigir historia de listado sube el Sharpe de 0.706 a 0.998.
+  Dos rutas llegando al mismo factor: el panel congelado es **majors de alta capitalización con
+  listado establecido**, y ambas mitades están ahora medidas.
+- **El cap de universo (top-20) y el número de legs quedan VALIDADOS** por L040, un test que podía
+  tumbarlos: 9 celdas de cap × legs, ninguna pasa el criterio predeclarado. Diagnóstico que no
+  promueve nada: dentro de la familia por regla **10 legs es lo mejor a todo cap**, lo que no
+  contradice el acantilado de L035 sino que lo explica — **el invariante es el ratio de demanda,
+  no el entero**. Ver [[artifacts/results/m08_universe_cap_and_the_recovered_rule|L040]].
 - **Dos de los veinte floors no prueban lo que dicen**: `one_million_zero_capacity_breaches`
   es tautológico bajo el modelo de ejecución físicamente correcto, y
   `maximum_drawdown_fraction` prueba una trayectoria realizada, no una distribución. No se

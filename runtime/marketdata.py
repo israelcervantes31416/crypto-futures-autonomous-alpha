@@ -171,6 +171,15 @@ def _read(symbol: str, interval: str) -> dict[int, tuple[float, ...]]:
 
 POINT_IN_TIME_SIZE = 20
 POINT_IN_TIME_WINDOW = 30
+# Recovered, not chosen. The frozen membership array could not be reproduced by liquidity rank
+# alone: the rebuild agreed on 93.6% of cells and admitted about one extra name a day, and that
+# residual was worth 23% of the candidate's return -- 5.78% against 7.49% at the same cap and
+# leg count. Adding a listing-age requirement of 90 days plus a full ranking window lifts
+# agreement to 0.978 and Jaccard to 0.953, brings names/day to 18.20 against the frozen 18.17,
+# and recovers 98.1% of the economic gap. See artifacts/results/m08_membership_rule_recovery.json.
+# It also converges with Lineage-038, which independently measured that requiring listing history
+# lifts cross-sectional momentum Sharpe from 0.706 to 0.998.
+MIN_LISTING_AGE_DAYS = 90
 # Earliest day a universe may be formed. The liquidity window shrinks to whatever
 # history exists, so a short forward panel still gets a universe instead of none.
 POINT_IN_TIME_MIN_HISTORY = 20
@@ -178,7 +187,9 @@ POINT_IN_TIME_MIN_HISTORY = 20
 
 def point_in_time_membership(qv: np.ndarray, day_ms: np.ndarray,
                             size: int = POINT_IN_TIME_SIZE,
-                            window: int = POINT_IN_TIME_WINDOW) -> np.ndarray:
+                            window: int = POINT_IN_TIME_WINDOW,
+                            listing_age_days: np.ndarray | None = None,
+                            min_listing_age_days: int = MIN_LISTING_AGE_DAYS) -> np.ndarray:
     """The candidate's actual universe: top `size` by liquidity, refreshed monthly.
 
     Found by cross-validating the intraday panel against the frozen execution cache. The
@@ -218,8 +229,19 @@ def point_in_time_membership(qv: np.ndarray, day_ms: np.ndarray,
         if hist.shape[0] < 2:
             continue
         with np.errstate(invalid="ignore"):
-            med = np.nanmedian(np.where(np.isfinite(hist), hist, np.nan), axis=0)
+            masked = np.where(np.isfinite(hist) & (hist > 0), hist, np.nan)
+            med = np.nanmedian(masked, axis=0)
         have = np.isfinite(med) & (med > 0)
+        # Recovered components of the frozen rule. The full-window condition is availability,
+        # not performance: a name must have printed on every day of the ranking window. Listing
+        # age is supplied from the venue's own onboardDate rather than counted inside the panel,
+        # because counting inside a short forward window can never reach the threshold and would
+        # empty the universe -- measured: a naive panel-relative port gives 0.00 names/day on the
+        # 31-day forward panel.
+        if hist.shape[0] >= window:
+            have &= np.isfinite(masked).all(axis=0)
+        if listing_age_days is not None and min_listing_age_days > 0:
+            have &= np.asarray(listing_age_days) >= min_listing_age_days
         if not have.any():
             continue
         take = np.argsort(np.where(have, med, -np.inf))[::-1][:size]
@@ -230,7 +252,8 @@ def point_in_time_membership(qv: np.ndarray, day_ms: np.ndarray,
     return out
 
 
-def build_panel(symbols: list[str], start: date, end: date) -> dict:
+def build_panel(symbols: list[str], start: date, end: date,
+                listing_age_days: np.ndarray | None = None) -> dict:
     """A point-in-time panel in exactly the shape the replay engine consumes.
 
     Membership is real listing membership: a symbol counts as eligible on a day only
@@ -271,7 +294,7 @@ def build_panel(symbols: list[str], start: date, end: date) -> dict:
                     ex_open[i, j, s], ex_qv[i, j, s] = sb[0], sb[4]
 
     printed = np.isfinite(close) & np.isfinite(qv) & (qv > 0)
-    membership = point_in_time_membership(qv, day_ms) & printed
+    membership = point_in_time_membership(qv, day_ms, listing_age_days=listing_age_days) & printed
     zeros = np.zeros((n_days, n_sym))
     panel = {
         "day_ms": day_ms,

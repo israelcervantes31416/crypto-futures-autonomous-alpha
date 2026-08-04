@@ -935,3 +935,58 @@ configuracion operativa de ocho legs sigue sin explicarse y porque la ganancia p
 atada a la composicion. No se cambia de universo: C2 fallo y una regla mide peor donde el bot
 opera. El mandato del usuario de mantener el sesgo en los libros se cumple con severidad revisada
 y alcance declarado.
+
+## 2026-08-04 — MISSION-08 Fase B, segunda ronda: el cap validado y un defecto operativo material (Claude Code)
+
+- **`L040` cerrada `NO_PASS`, y el par heredado queda VALIDADO.** Contrato predeclarado y
+  commiteado antes de calcular nada. `POINT_IN_TIME_SIZE = 20` nunca se habia variado, pese a que
+  desde 2021 el pool congelado imprimia **37-40 nombres/dia** y solo 20 se usaban. Nueve celdas de
+  cap x legs, cada una en su gross honesto: **ninguna satisface el criterio predeclarado** (las
+  mejores llegan a 2 de 4 origenes donde se exigian 3). La regla de lectura estaba escrita **antes**
+  de ver los numeros y se aplico: no se busco un criterio mas debil.
+- **Diagnostico que no promueve nada:** dentro de la familia por regla, **10 legs es el mejor
+  conteo a todo cap** (7.03 / 9.13 / 7.77 contra 5.78 / 6.30 / 6.06 a ocho). No contradice el
+  acantilado de L035, lo **explica**: L035 probo 10 legs contra 18.17 nombres, ratio 1.10,
+  infeasible; a N=25 los mismos 10 legs quedan en 0.85. **El invariante es el ratio de demanda, no
+  el entero.**
+- **`DEFECTO OPERATIVO MATERIAL`, el subproducto que importa mas que el veredicto.** La celda
+  `N20_legs8` tiene **el mismo cap y los mismos legs** que el control y solo difiere en que la
+  membresia se reconstruyo con la regla del runtime en vez de leerse del array congelado. Da
+  **5.78% contra 7.49%** y Sharpe **1.186 contra 1.367**. Es decir: **93.6% de acuerdo de celdas no
+  es equivalencia economica**, y un 6.4% de desacuerdo valia **23% del retorno**. El runtime usaba
+  esa regla en intent **y** en settlement.
+- **Regla recuperada por ingenieria inversa contra ground truth.** El objetivo era el acuerdo con
+  el array congelado y **el PnL no se consulto en ningun momento**, que es lo que hace legitima una
+  busqueda aqui donde una busqueda por retorno no lo seria. Diecisiete candidatos enumerados y
+  todos reportados. Faltaban dos condiciones: **>=90 dias de historia de listado** y haber impreso
+  **todos** los dias de la ventana de ranking. Acuerdo 0.9365 -> **0.9781**, Jaccard 0.8725 ->
+  **0.9529**, nombres/dia 19.11 -> **18.20** contra los 18.17 congelados.
+- **Y cierra el hueco economico:** comprobado **despues** de elegir la reconstruccion por acuerdo,
+  asi que la eleccion no pudo hacerse sobre retornos. Array congelado 7.49% / Sharpe 1.367; regla
+  incumbente 5.78% / 1.187; **regla recuperada 7.45% / 1.369 — 98.1% del hueco cerrado**.
+- **`CONVERGENCIA` que explica la otra mitad de la ventaja de composicion.** L038 midio de forma
+  independiente que exigir historia de listado sube el Sharpe de 0.706 a 0.998. La regla congelada
+  **contenia** ese requisito. Junto con el efecto de tamano de L039, el panel congelado queda
+  descrito: **majors de alta capitalizacion con listado establecido**, y ambas mitades medidas.
+- **Corregido en el runtime, y la implementacion importa.** La edad de listado se lee del
+  `onboardDate` del venue via `exchangeInfo` —ya en la allowlist GET— y **no** contando dias
+  impresos en el panel, porque un conteo relativo al panel **nunca** alcanza 90 dentro de 32 dias y
+  **vaciaria el universo**: medido, **0.00 nombres/dia** en el panel forward de 31 dias. Un test
+  fija esa razon para que nadie la simplifique de vuelta. `listing_age_source` se registra en cada
+  `HEALTH`, asi que si el venue deja de ser alcanzable y el gate deja de aplicarse en silencio, la
+  cadena lo muestra. Vivo: `listing ages: venue_onboard_dates, median 2504d`.
+- **Valor honesto, sin inflar:** forward es **no-op hoy**. La edad mediana de los supervivientes es
+  2,504 dias, asi que el gate no excluye a nadie y **no** recupera 23% de retorno forward;
+  afirmarlo seria falso. Lo que arregla es la **fidelidad del backtest** y con ella la futura
+  medicion de divergencia modelo-contra-shadow, que iba a venir sesgada 23% por una causa ajena al
+  alpha y al venue. El momento es afortunado: ningun candidato ha alcanzado warmup, asi que nada se
+  ha liquidado y el registro forward arranca con la regla corregida en vez de empalmarse.
+- **Correccion propia de esta ronda:** dije que el margen de diseno **mejora** forward (0.800
+  contra 0.881). No mejora, **iguala** al regimen que importa: el pool imprimio 22.37 nombres/dia en
+  2020 pero **39.76 en 2021**, y el universo efectivo fue **exactamente 20.00 todos los anos desde
+  2021**, asi que el ratio ya era 0.800 post-2020. El 18.17 promedio lo arrastra 2020 solo. Lo que
+  protege forward es el **pool**: 33 imprimiendo contra un cap de 20 admite 13 delistings mas.
+- **Verificacion:** 258 tests PASS (cuatro nuevos sobre el gate de edad y la razon de leerlo del
+  venue), wiki lint sin errores ni warnings, tick del runtime limpio con la regla corregida
+  (cadena de 9 entradas, 32 dias post-sello, ningun candidato en warmup; primer dia liquidable
+  ~2026-08-21), tarea programada `CryptoFuturesShadowRuntime` corriendo con resultado 0.

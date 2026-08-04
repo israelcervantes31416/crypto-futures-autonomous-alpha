@@ -159,10 +159,41 @@ What would be wrong: quietly reporting frozen-panel numbers without this caveat,
 to a rule-based universe because it is more principled when it measurably performs worse. Both
 are dishonest, in opposite directions.
 
+## L040 — the cap is validated, and the runtime was running the wrong rule
+
+The cap `POINT_IN_TIME_SIZE = 20` had never been varied, though from 2021 the pool printed 37–40
+names a day and exactly 20 were used. Nine cells of cap × legs, each at its own risk-honest
+gross: **none satisfies the predeclared criterion** (best reach 2 of 4 origins where 3 were
+required). The inherited pair is validated by a test that could have overturned it, and no weaker
+criterion was sought afterwards.
+
+Diagnostic that promotes nothing: within the rule-built family **10 legs is the best count at
+every cap** (7.03 / 9.13 / 7.77 against 5.78 / 6.30 / 6.06 at eight). That does not contradict
+L035's cliff — it explains it. L035 tested ten legs against 18.17 names, a demand ratio of 1.10;
+at N=25 the same ten legs sit at 0.85. **The invariant is the demand ratio, not the integer.**
+
+**The by-product matters more than the verdict.** The `N20_legs8` cell is the *same* cap and legs
+as the control, differing only in that membership was rebuilt by the runtime's rule rather than
+read from the frozen array — and it gives **5.78% against 7.49%**, Sharpe 1.186 against 1.367. So
+**93.6% cell agreement is not economic equivalence**, and a 6.4% disagreement was worth 23% of
+return.
+
+Reverse-engineering against the frozen array as ground truth — **PnL never consulted**, which is
+what makes searching legitimate here — recovered two missing conditions: **≥90 days of listing
+history** and printing on every day of the ranking window. Agreement rises to **0.978**, Jaccard
+to **0.953**, names/day to 18.20 against the frozen 18.17, and the economics to **7.45% — 98.1%
+of the gap closed**.
+
+**And it converges with L038**, which measured independently that requiring listing history lifts
+Sharpe from 0.706 to 0.998. The frozen rule *contained* that requirement. Two routes to the same
+factor: the frozen forty is **large-capitalisation majors with established listing history**, and
+both halves are now measured. Detail in
+[[artifacts/results/m08_universe_cap_and_the_recovered_rule|the cap and the recovered rule]].
+
 ## The forward universe
 
 Whether these forty names still exist, what the seven that do not were worth, and the
 eligible-names-per-day risk metric that investigation turned up, are in
-[[Forward Universe Operability]]. The short version: the design margin **improves** forward, two
-of my own conclusions there were **retracted**, and the surviving finding is that eligible names
-per day drives this book's economics at **r = +0.919**.
+[[Forward Universe Operability]]. The short version: the design margin **equals** the post-2020
+regime rather than beating it, two of my own conclusions there were **retracted**, and the
+surviving finding is that eligible names per day drives this book's economics at **r = +0.919**.

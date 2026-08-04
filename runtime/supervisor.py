@@ -52,6 +52,10 @@ def _venue_facts(symbols: list[str]) -> dict:
                               "min_qty": f.min_qty, "min_notional": f.min_notional}
                           for s, f in sorted(filters.items())}
         out["symbols_with_filters"] = len(filters)
+        # The frozen universe rule carries a listing-age requirement that cannot be evaluated
+        # from a short forward panel, so true listing dates come from the venue.
+        out["onboard_date_ms"] = {s: f.onboard_date_ms for s, f in sorted(filters.items())
+                                  if f.onboard_date_ms}
         for probe in ("BTCUSDT", "TRBUSDT"):
             try:
                 out.setdefault("commission", {})[probe] = client.commission(probe)
@@ -173,19 +177,36 @@ def tick(as_of: date | None = None, verbose: bool = True) -> dict:
     complete_through = today - timedelta(days=1)
 
     acquisition = marketdata.acquire(policy.PANEL_UNIVERSE, POST_SEAL_START, complete_through)
-    panel = marketdata.build_panel(policy.PANEL_UNIVERSE, POST_SEAL_START, complete_through)
+
+    # Venue facts are fetched BEFORE the panel because the universe rule needs true listing
+    # ages, which the panel cannot supply on a short forward window.
+    facts = _venue_facts(policy.PANEL_UNIVERSE)
+    if verbose:
+        print(f"venue: reachable={facts['reachable']} "
+              f"filters={facts.get('symbols_with_filters', 0)} "
+              f"orders_enabled={ORDER_SUBMISSION_ENABLED}")
+
+    onboard = facts.get("onboard_date_ms") or {}
+    listing_age = None
+    if onboard:
+        ref_ms = int(np.datetime64(complete_through, "ms").astype("int64"))
+        listing_age = np.array(
+            [(ref_ms - onboard[s]) / 86_400_000.0 if s in onboard else -1.0
+             for s in policy.PANEL_UNIVERSE], dtype=float)
+    age_status = ("venue_onboard_dates" if listing_age is not None
+                  else "UNAVAILABLE_age_gate_not_applied")
+    if verbose:
+        print(f"listing ages: {age_status}"
+              + (f", median {float(np.median(listing_age)):.0f}d" if listing_age is not None else ""))
+
+    panel = marketdata.build_panel(policy.PANEL_UNIVERSE, POST_SEAL_START, complete_through,
+                                   listing_age_days=listing_age)
     history_days = int(panel["close"].shape[0])
     if verbose:
         print(f"acquired {acquisition['objects']} objects "
               f"({acquisition['verified']} checksum-verified, {acquisition['missing']} absent), "
               f"panel {history_days}d x {len(policy.PANEL_UNIVERSE)} sym, "
               f"sha {panel['panel_sha256'][:16]}...")
-
-    facts = _venue_facts(policy.PANEL_UNIVERSE)
-    if verbose:
-        print(f"venue: reachable={facts['reachable']} "
-              f"filters={facts.get('symbols_with_filters', 0)} "
-              f"orders_enabled={ORDER_SUBMISSION_ENABLED}")
 
     # Before enough post-seal history exists no candidate is eligible. That is a normal
     # state for a runtime started the month the seal ended, not an error: the tick must
@@ -289,6 +310,11 @@ def tick(as_of: date | None = None, verbose: bool = True) -> dict:
         "venue": {k: v for k, v in facts.items() if k != "filters"},
         "seal_floor": SEAL_END_EXCLUSIVE,
         "order_submission_enabled": ORDER_SUBMISSION_ENABLED,
+        # The universe rule's listing-age component. Recorded per tick because if the venue is
+        # unreachable the gate silently does not apply, and a book built without it is worth
+        # measurably less than the one the candidate was validated on.
+        "listing_age_source": age_status,
+        "listing_age_gate_days": marketdata.MIN_LISTING_AGE_DAYS,
         # Universe attrition is certain going forward and eligible-names-per-day is the
         # first-order driver of this book's economics (r = +0.919 across random attrition
         # draws). Surfacing it per candidate makes a shrinking universe visible in the chain
