@@ -1,0 +1,652 @@
+{
+  "hold": 5,
+  "in_out_correlation": -0.015750196428132458,
+  "momentum_control": {
+    "family": "MOM",
+    "in_sample": 1.0418056065024532,
+    "lookback": 28,
+    "out_ann": 0.12744441302647402,
+    "out_sample": 0.49658448272146993
+  },
+  "rows": [
+    {
+      "family": "MOM",
+      "in_sample": 0.6586769460511827,
+      "lookback": 3,
+      "out_ann": -0.024043863911165687,
+      "out_sample": -0.13324031833557975
+    },
+    {
+      "family": "RESID_MOM",
+      "in_sample": 0.2577208211410566,
+      "lookback": 3,
+      "out_ann": 0.03252848954664758,
+      "out_sample": 0.18488407248189553
+    },
+    {
+      "family": "RANGE_POS",
+      "in_sample": 1.2240230140317105,
+      "lookback": 3,
+      "out_ann": -0.12775891570885675,
+      "out_sample": -0.8880346583195561
+    },
+    {
+      "family": "DISTANCE_HIGH",
+      "in_sample": 1.02887859231872,
+      "lookback": 3,
+      "out_ann": -0.19743729251694134,
+      "out_sample": -1.1680450028725442
+    },
+    {
+      "family": "VOL_RATIO",
+      "in_sample": 0.5455683892169083,
+      "lookback": 3,
+      "out_ann": -0.02815844615933104,
+      "out_sample": -0.32646845804218644
+    },
+    {
+      "family": "INV_VOL",
+      "in_sample": -0.4708843008560875,
+      "lookback": 3,
+      "out_ann": -0.2999449141563911,
+      "out_sample": -1.4357871332264478
+    },
+    {
+      "family": "MOM_RISK_ADJ",
+      "in_sample": 0.5617578718021085,
+      "lookback": 3,
+      "out_ann": -0.008008600185804597,
+      "out_sample": -0.05509340189100387
+    },
+    {
+      "family": "VOL_SHOCK",
+      "in_sample": -0.09235190606437257,
+      "lookback": 3,
+      "out_ann": -0.09406903563295803,
+      "out_sample": -0.859760105772978
+    },
+    {
+      "family": "AMIHUD",
+      "in_sample": 1.1216057084772038,
+      "lookback": 3,
+      "out_ann": -0.016084174472760757,
+      "out_sample": -0.07014711286421649
+    },
+    {
+      "family": "DOLLAR_VOL_TREND",
+      "in_sample": -1.2264404161785132,
+      "lookback": 3,
+      "out_ann": -0.03761412548238706,
+      "out_sample": -0.26374961182181395
+    },
+    {
+      "family": "SKEW",
+      "in_sample": 0.32846492049604975,
+      "lookback": 3,
+      "out_ann": -0.1368159297897013,
+      "out_sample": -1.3178200354491603
+    },
+    {
+      "family": "MAX_RET",
+      "in_sample": 0.6131094077703142,
+      "lookback": 3,
+      "out_ann": 0.033011038729339866,
+      "out_sample": 0.1657396814587435
+    },
+    {
+      "family": "UP_DAY_FRACTION",
+      "in_sample": -0.48377216151299657,
+      "lookback": 3,
+      "out_ann": 0.09241025903824267,
+      "out_sample": 0.6239130683890528
+    },
+    {
+      "family": "PARKINSON",
+      "in_sample": 0.23890451134270746,
+      "lookback": 3,
+      "out_ann": -0.2988410546080354,
+      "out_sample": -1.1001634743833737
+    },
+    {
+      "family": "INTRADAY_MOM",
+      "in_sample": 0.31934489344801315,
+      "lookback": 3,
+      "out_ann": -0.0765779799232717,
+      "out_sample": -0.5135273948354964
+    },
+    {
+      "family": "OVERNIGHT",
+      "in_sample": -0.08032694403649299,
+      "lookback": 3,
+      "out_ann": -0.03142096724919788,
+      "out_sample": -0.17993347909723592
+    },
+    {
+      "family": "FUNDING",
+      "in_sample": 0.0890304682599062,
+      "lookback": 3,
+      "out_ann": -0.00991193770946439,
+      "out_sample": -0.04965916270276
+    },
+    {
+      "family": "FUNDING_CHG",
+      "in_sample": -0.3140980010231648,
+      "lookback": 3,
+      "out_ann": -0.21318518468027314,
+      "out_sample": -1.5751222321419653
+    },
+    {
+      "family": "MOM",
+      "in_sample": 0.27227153557975126,
+      "lookback": 7,
+      "out_ann": 0.07488985543253421,
+      "out_sample": 0.3386262989187456
+    },
+    {
+      "family": "RESID_MOM",
+      "in_sample": -0.09922791426679382,
+      "lookback": 7,
+      "out_ann": 0.08634942185378847,
+      "out_sample": 0.3902420516897497
+    },
+    {
+      "family": "RANGE_POS",
+      "in_sample": 1.0420998862260016,
+      "lookback": 7,
+      "out_ann": 0.015317697643287853,
+      "out_sample": 0.08788830648865928
+    },
+    {
+      "family": "DISTANCE_HIGH",
+      "in_sample": 0.9173294582057563,
+      "lookback": 7,
+      "out_ann": -0.07775188345965564,
+      "out_sample": -0.40437981272665646
+    },
+    {
+      "family": "VOL_RATIO",
+      "in_sample": 1.083946696528031,
+      "lookback": 7,
+      "out_ann": -0.04223055839372874,
+      "out_sample": -0.4254353962596312
+    },
+    {
+      "family": "INV_VOL",
+      "in_sample": 0.554050370282089,
+      "lookback": 7,
+      "out_ann": -0.2345961617827914,
+      "out_sample": -0.9021521193610916
+    },
+    {
+      "family": "MOM_RISK_ADJ",
+      "in_sample": 0.7259859986824947,
+      "lookback": 7,
+      "out_ann": 0.12447535573268129,
+      "out_sample": 0.6221229092280405
+    },
+    {
+      "family": "VOL_SHOCK",
+      "in_sample": -0.30618203277804085,
+      "lookback": 7,
+      "out_ann": -0.03226189132703847,
+      "out_sample": -0.19959425500872946
+    },
+    {
+      "family": "AMIHUD",
+      "in_sample": 0.9817562594713151,
+      "lookback": 7,
+      "out_ann": 0.0014348770735968137,
+      "out_sample": 0.006056188321237091
+    },
+    {
+      "family": "DOLLAR_VOL_TREND",
+      "in_sample": -0.8203468751199976,
+      "lookback": 7,
+      "out_ann": 0.22448741403833336,
+      "out_sample": 1.2010672081850544
+    },
+    {
+      "family": "SKEW",
+      "in_sample": -0.5215572670966213,
+      "lookback": 7,
+      "out_ann": -0.1715547215003846,
+      "out_sample": -1.0972663298878549
+    },
+    {
+      "family": "MAX_RET",
+      "in_sample": -0.13489584716017838,
+      "lookback": 7,
+      "out_ann": 0.101428209714369,
+      "out_sample": 0.41970870450687
+    },
+    {
+      "family": "UP_DAY_FRACTION",
+      "in_sample": -0.5716664361442918,
+      "lookback": 7,
+      "out_ann": 0.1978376813667852,
+      "out_sample": 1.0718912368151823
+    },
+    {
+      "family": "PARKINSON",
+      "in_sample": 0.09260030822340969,
+      "lookback": 7,
+      "out_ann": -0.2694935239335583,
+      "out_sample": -0.9569055216371058
+    },
+    {
+      "family": "INTRADAY_MOM",
+      "in_sample": -0.14354919161513965,
+      "lookback": 7,
+      "out_ann": -0.2159449611501028,
+      "out_sample": -1.1043376216818321
+    },
+    {
+      "family": "OVERNIGHT",
+      "in_sample": -0.5488958138820151,
+      "lookback": 7,
+      "out_ann": 0.11533852175100635,
+      "out_sample": 0.5248040156269952
+    },
+    {
+      "family": "FUNDING",
+      "in_sample": 0.08177028445161375,
+      "lookback": 7,
+      "out_ann": -0.026898202808101446,
+      "out_sample": -0.12959622386336456
+    },
+    {
+      "family": "FUNDING_CHG",
+      "in_sample": 0.16128107917188828,
+      "lookback": 7,
+      "out_ann": -0.17799470409404503,
+      "out_sample": -0.9457938666999075
+    },
+    {
+      "family": "MOM",
+      "in_sample": 0.7617847158701576,
+      "lookback": 14,
+      "out_ann": 0.2441889695584503,
+      "out_sample": 0.9931184221658116
+    },
+    {
+      "family": "RESID_MOM",
+      "in_sample": 0.48919785175324104,
+      "lookback": 14,
+      "out_ann": 0.2092674694620564,
+      "out_sample": 0.8623190741860972
+    },
+    {
+      "family": "RANGE_POS",
+      "in_sample": 1.3012680621394166,
+      "lookback": 14,
+      "out_ann": 0.14601163027168013,
+      "out_sample": 0.7796755369027639
+    },
+    {
+      "family": "DISTANCE_HIGH",
+      "in_sample": 1.0330290363444736,
+      "lookback": 14,
+      "out_ann": -0.02027284842440316,
+      "out_sample": -0.10061629846596083
+    },
+    {
+      "family": "VOL_RATIO",
+      "in_sample": 0.0017712011524863268,
+      "lookback": 14,
+      "out_ann": -0.08661545327136748,
+      "out_sample": -0.6015670924215314
+    },
+    {
+      "family": "INV_VOL",
+      "in_sample": 0.6500452794033049,
+      "lookback": 14,
+      "out_ann": -0.2747145951517883,
+      "out_sample": -0.9992269094934833
+    },
+    {
+      "family": "MOM_RISK_ADJ",
+      "in_sample": 0.9756129765712316,
+      "lookback": 14,
+      "out_ann": 0.2531302420212883,
+      "out_sample": 1.1778296843802831
+    },
+    {
+      "family": "VOL_SHOCK",
+      "in_sample": -0.4660856591661061,
+      "lookback": 14,
+      "out_ann": 0.002273458953102608,
+      "out_sample": 0.01205654952236644
+    },
+    {
+      "family": "AMIHUD",
+      "in_sample": 0.6878695727449332,
+      "lookback": 14,
+      "out_ann": 0.061774746526035526,
+      "out_sample": 0.24914714549416467
+    },
+    {
+      "family": "DOLLAR_VOL_TREND",
+      "in_sample": 0.1577621405809665,
+      "lookback": 14,
+      "out_ann": 0.11060527041543002,
+      "out_sample": 0.5132034941263474
+    },
+    {
+      "family": "SKEW",
+      "in_sample": -0.10479910508025299,
+      "lookback": 14,
+      "out_ann": 0.021350327666065167,
+      "out_sample": 0.12124013561443774
+    },
+    {
+      "family": "MAX_RET",
+      "in_sample": -0.37478879354356653,
+      "lookback": 14,
+      "out_ann": 0.11075093266972595,
+      "out_sample": 0.44668526097093364
+    },
+    {
+      "family": "UP_DAY_FRACTION",
+      "in_sample": 0.0360156647467955,
+      "lookback": 14,
+      "out_ann": 0.1402012882014225,
+      "out_sample": 0.7184454271819037
+    },
+    {
+      "family": "PARKINSON",
+      "in_sample": 0.45488618735808906,
+      "lookback": 14,
+      "out_ann": -0.2700828572308591,
+      "out_sample": -0.9252788229979049
+    },
+    {
+      "family": "INTRADAY_MOM",
+      "in_sample": 0.08662235010920581,
+      "lookback": 14,
+      "out_ann": -0.10262855248866065,
+      "out_sample": -0.4630625845769337
+    },
+    {
+      "family": "OVERNIGHT",
+      "in_sample": 0.3233446576409097,
+      "lookback": 14,
+      "out_ann": 0.3539826135253177,
+      "out_sample": 1.4629908638929576
+    },
+    {
+      "family": "FUNDING",
+      "in_sample": -0.009321940281078753,
+      "lookback": 14,
+      "out_ann": 0.07690606713235125,
+      "out_sample": 0.350141890660234
+    },
+    {
+      "family": "FUNDING_CHG",
+      "in_sample": 0.4962918103595522,
+      "lookback": 14,
+      "out_ann": -0.34059271287367504,
+      "out_sample": -1.6740349239285055
+    },
+    {
+      "family": "MOM",
+      "in_sample": 1.0418056065024532,
+      "lookback": 28,
+      "out_ann": 0.12744441302647402,
+      "out_sample": 0.49658448272146993
+    },
+    {
+      "family": "RESID_MOM",
+      "in_sample": 0.623316477622661,
+      "lookback": 28,
+      "out_ann": 0.10652202230134956,
+      "out_sample": 0.4075657960629453
+    },
+    {
+      "family": "RANGE_POS",
+      "in_sample": 1.3703397072826626,
+      "lookback": 28,
+      "out_ann": 0.1991755686947187,
+      "out_sample": 0.9532073957656172
+    },
+    {
+      "family": "DISTANCE_HIGH",
+      "in_sample": 1.2783491489440924,
+      "lookback": 28,
+      "out_ann": 0.013184460592405075,
+      "out_sample": 0.060160074718009916
+    },
+    {
+      "family": "VOL_RATIO",
+      "in_sample": -0.4289786045680183,
+      "lookback": 28,
+      "out_ann": -0.06752366787601582,
+      "out_sample": -0.37905322096207933
+    },
+    {
+      "family": "INV_VOL",
+      "in_sample": 0.5714732036074863,
+      "lookback": 28,
+      "out_ann": -0.11343336937688868,
+      "out_sample": -0.3965365435464857
+    },
+    {
+      "family": "MOM_RISK_ADJ",
+      "in_sample": 1.087933485053013,
+      "lookback": 28,
+      "out_ann": 0.1468890676380316,
+      "out_sample": 0.6228677249112785
+    },
+    {
+      "family": "VOL_SHOCK",
+      "in_sample": -0.5113156466766694,
+      "lookback": 28,
+      "out_ann": 0.17385953470369192,
+      "out_sample": 0.8466083404161505
+    },
+    {
+      "family": "AMIHUD",
+      "in_sample": 1.1424445307761866,
+      "lookback": 28,
+      "out_ann": -0.06446225016497267,
+      "out_sample": -0.2639337589042667
+    },
+    {
+      "family": "DOLLAR_VOL_TREND",
+      "in_sample": -0.007685075150098984,
+      "lookback": 28,
+      "out_ann": -0.05000793864521584,
+      "out_sample": -0.21459371618132983
+    },
+    {
+      "family": "SKEW",
+      "in_sample": 0.1443474681264095,
+      "lookback": 28,
+      "out_ann": 0.016194571417902866,
+      "out_sample": 0.08188471512912533
+    },
+    {
+      "family": "MAX_RET",
+      "in_sample": -0.8727493532212632,
+      "lookback": 28,
+      "out_ann": 0.07212749158863903,
+      "out_sample": 0.278583500153417
+    },
+    {
+      "family": "UP_DAY_FRACTION",
+      "in_sample": 0.10035884487127504,
+      "lookback": 28,
+      "out_ann": 0.0007085175768218643,
+      "out_sample": 0.003481009720136601
+    },
+    {
+      "family": "PARKINSON",
+      "in_sample": 0.3315405340194594,
+      "lookback": 28,
+      "out_ann": -0.22274681739071434,
+      "out_sample": -0.744585124297193
+    },
+    {
+      "family": "INTRADAY_MOM",
+      "in_sample": 0.7088179458594087,
+      "lookback": 28,
+      "out_ann": -0.08785446022131829,
+      "out_sample": -0.35384719248613133
+    },
+    {
+      "family": "OVERNIGHT",
+      "in_sample": 0.4228078422285896,
+      "lookback": 28,
+      "out_ann": 0.08295553307353151,
+      "out_sample": 0.32181125210580974
+    },
+    {
+      "family": "FUNDING",
+      "in_sample": -0.08085331145744332,
+      "lookback": 28,
+      "out_ann": 0.20128313890322633,
+      "out_sample": 0.8519971463657402
+    },
+    {
+      "family": "FUNDING_CHG",
+      "in_sample": 0.8411780593241875,
+      "lookback": 28,
+      "out_ann": 0.013685965624748993,
+      "out_sample": 0.06266025550923861
+    },
+    {
+      "family": "MOM",
+      "in_sample": 0.7565381746368753,
+      "lookback": 60,
+      "out_ann": -0.02327628965986075,
+      "out_sample": -0.09118379354288532
+    },
+    {
+      "family": "RESID_MOM",
+      "in_sample": 0.3548184933894539,
+      "lookback": 60,
+      "out_ann": -0.002535715847867296,
+      "out_sample": -0.009884720595293259
+    },
+    {
+      "family": "RANGE_POS",
+      "in_sample": 1.2866896643613592,
+      "lookback": 60,
+      "out_ann": 0.0931236398456973,
+      "out_sample": 0.414830842328278
+    },
+    {
+      "family": "DISTANCE_HIGH",
+      "in_sample": 1.3923323083175674,
+      "lookback": 60,
+      "out_ann": -0.05898411566267929,
+      "out_sample": -0.252109919475621
+    },
+    {
+      "family": "VOL_RATIO",
+      "in_sample": -0.03092379947099041,
+      "lookback": 60,
+      "out_ann": 0.12840378603400107,
+      "out_sample": 0.622320238611922
+    },
+    {
+      "family": "INV_VOL",
+      "in_sample": 0.38096596197481547,
+      "lookback": 60,
+      "out_ann": -0.113010229523546,
+      "out_sample": -0.3915271111165029
+    },
+    {
+      "family": "MOM_RISK_ADJ",
+      "in_sample": 1.2772937728745963,
+      "lookback": 60,
+      "out_ann": -0.006870398654320427,
+      "out_sample": -0.02927472830427784
+    },
+    {
+      "family": "VOL_SHOCK",
+      "in_sample": -0.13089045513891576,
+      "lookback": 60,
+      "out_ann": 0.1944440299138464,
+      "out_sample": 0.9270178348930315
+    },
+    {
+      "family": "AMIHUD",
+      "in_sample": 1.0746380201103358,
+      "lookback": 60,
+      "out_ann": 0.035800573080979586,
+      "out_sample": 0.14290648085447127
+    },
+    {
+      "family": "DOLLAR_VOL_TREND",
+      "in_sample": -0.7527050233065359,
+      "lookback": 60,
+      "out_ann": 0.08323879809752899,
+      "out_sample": 0.33689539313241057
+    },
+    {
+      "family": "SKEW",
+      "in_sample": -0.0697052168348017,
+      "lookback": 60,
+      "out_ann": -0.06471478742288106,
+      "out_sample": -0.3180039489788003
+    },
+    {
+      "family": "MAX_RET",
+      "in_sample": -0.7192105323297796,
+      "lookback": 60,
+      "out_ann": 0.05248485627353219,
+      "out_sample": 0.2012612117397827
+    },
+    {
+      "family": "UP_DAY_FRACTION",
+      "in_sample": 0.7006387307233808,
+      "lookback": 60,
+      "out_ann": -0.08090809793172027,
+      "out_sample": -0.3719863170831774
+    },
+    {
+      "family": "PARKINSON",
+      "in_sample": 0.29149790457498004,
+      "lookback": 60,
+      "out_ann": -0.1880142914437696,
+      "out_sample": -0.6509597909830022
+    },
+    {
+      "family": "INTRADAY_MOM",
+      "in_sample": 0.6381312507374487,
+      "lookback": 60,
+      "out_ann": 0.09010712983938048,
+      "out_sample": 0.3855630801287956
+    },
+    {
+      "family": "OVERNIGHT",
+      "in_sample": -0.03466754175457514,
+      "lookback": 60,
+      "out_ann": -0.08757750562220305,
+      "out_sample": -0.34910183281826845
+    },
+    {
+      "family": "FUNDING",
+      "in_sample": -0.39092285172386804,
+      "lookback": 60,
+      "out_ann": 0.08700144142907489,
+      "out_sample": 0.35505774760315273
+    },
+    {
+      "family": "FUNDING_CHG",
+      "in_sample": 0.1137750248365393,
+      "lookback": 60,
+      "out_ann": 0.08292609740531227,
+      "out_sample": 0.3884069131887802
+    }
+  ],
+  "screen_pick": {
+    "family": "DISTANCE_HIGH",
+    "in_sample": 1.3923323083175674,
+    "lookback": 60,
+    "out_ann": -0.05898411566267929,
+    "out_sample": -0.252109919475621
+  },
+  "split_date": "2023-01-01",
+  "top10_sign_agreement": 5
+}

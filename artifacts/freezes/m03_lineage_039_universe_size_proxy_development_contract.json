@@ -1,0 +1,74 @@
+{
+  "lineage": "M03-LINEAGE-039-UNIVERSE-SIZE-PROXY",
+  "declared_at_utc": "2026-08-03",
+  "declared_before_computing_any_number": true,
+  "mission": "MISSION-08 Phase B",
+  "question": "Lineage-038 asked whether a causal rule can reproduce the frozen forty and answered no, reaching 78 percent of control Sharpe. But its rule ranked by TURNOVER (trailing median quote volume) plus listing age. Lineage-037 had already measured that volume is not quality. So the discriminator L038 was missing is SIZE, measured independently of turnover. This tests it.",
+  "why_it_matters": "the composition advantage of the frozen forty is the project's first registered durable risk and it is currently unexplained. If a causal size proxy reproduces it, the risk converts into a rule: reproducible, hindsight-free, and applicable forward to instruments that do not exist yet, which also removes the runtime's dependence on a hand-fixed list. If nothing reproduces it, the risk stands and every figure on that panel keeps its caveat.",
+
+  "substrate": {
+    "panel": "data/derived/intraday/train_15m_panel_extended.npz",
+    "panel_sha256": "806292d4d58f114a8d98ab26c52832c42b7ade9d540ebde2935a5700d8a4eb9c",
+    "window": "2020-01-01..2024-12-31, TRAIN only, already spent",
+    "sealed_windows_touched": "none. No network, no credentials, no 2025, no 2026H1.",
+    "funding": "zeroed uniformly, exactly as Lineage-037 and Lineage-038, so this compares universe rule against universe rule and is directly comparable to their numbers",
+    "control": "the frozen forty using the frozen membership array itself under the identical construction. Not a rebuild."
+  },
+
+  "inherited_without_research": {
+    "min_history_days": 200,
+    "reason": "Lineage-038 measured that requiring 200 days of prior history raises rule Sharpe from 0.706 to 0.998, and that more age then hurts. That value is inherited as a measured fact and is NOT re-searched here, so this lineage adds no free parameter on the age axis.",
+    "lookback": 14,
+    "hold": 5,
+    "refresh_window_days": 30,
+    "execution": "16 slices from the 00:30 UTC bar, unchanged"
+  },
+
+  "ranking_proxies_all_reported": [
+    {
+      "name": "LIQ",
+      "definition": "trailing 30-day median daily quote volume",
+      "role": "anchor. Reproduces the Lineage-038 rule so this run is verifiable against it."
+    },
+    {
+      "name": "TICKET",
+      "definition": "trailing 30-day median of daily quote volume divided by daily trade count, i.e. mean notional per trade",
+      "economic_reading": "large-capitalisation majors are traded in larger tickets; high-turnover mid caps are churned in small ones. Turnover cannot see this and trade count was never used as a universe criterion in this project."
+    },
+    {
+      "name": "DEPTH",
+      "definition": "trailing 30-day median quote volume divided by trailing 30-day mean absolute daily log return (inverse Amihud illiquidity)",
+      "economic_reading": "dollars that trade per unit of price movement. This is size measured as resilience rather than as activity, and it is the direct formalisation of 'volume is not quality'."
+    },
+    {
+      "name": "SIZE",
+      "definition": "cross-sectional rank average of TICKET and DEPTH at each refresh",
+      "economic_reading": "one composite, declared in advance, so that a composite cannot be assembled after seeing which single proxy won."
+    }
+  ],
+
+  "grid": {
+    "universe_sizes": [20, 30],
+    "legs_per_side": [4, 8],
+    "gross_ladder": [0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60],
+    "operating_point_rule": "highest gross whose stationary-bootstrap p95 drawdown is within the 10 percent budget. Identical to every candidate since Lineage-024.",
+    "cells": 16
+  },
+
+  "predeclared_criteria": {
+    "C1_EXPLANATION": "a proxy explains the composition advantage if and only if its best cell reaches at least 95 percent of the control's Sharpe at the same leg count AND its share of holdings inside the frozen forty is at least 0.75. Both conditions, not either.",
+    "C2_IMPROVEMENT_PROMOTION_GRADE": "beats the control on annualised return in at least 3 of 4 rolling origins AND on Sharpe in at least 3 of 4 rolling origins AND improves walk-forward Sharpe in BOTH halves (2020-2022 and 2023-2024). Partial improvement is declared here, before running, to be FAILURE.",
+    "C3_NULL": "if no proxy satisfies C1, the composition advantage remains unexplained, the durable risk stands unchanged, and the universe is NOT switched. Switching to a rule-based universe because it is more principled while it measures worse would be dishonest in the opposite direction."
+  },
+
+  "declared_limitations": [
+    "the 80-symbol pool is the frozen forty plus the 40 most liquid USDT perps with at least 900 live TRAIN days, so the alternatives are themselves volume-screened and age-screened. A negative result therefore bounds 'no size proxy within this pool reproduces the panel', NOT 'no rule over all listed perpetuals'.",
+    "the full 396-symbol universe cannot be used: it has daily bars only, and the promotable engine needs intraday execution bars. Substituting a daily fill model would change the engine under test.",
+    "market capitalisation itself is not available to this project. Every proxy here is a microstructure stand-in for it, and a stand-in failing does not prove capitalisation would fail.",
+    "TRAIN is already spent, so nothing here can be clean out-of-sample evidence. Walk-forward across the two halves is the strongest available standard and it is the one applied."
+  ],
+
+  "declared_prediction_before_running": "I expect TICKET and DEPTH to beat plain LIQ and to close part of the gap L038 left at 78 percent of control Sharpe, because 'volume is not quality' points directly at turnover-versus-size. I do NOT expect any of them to reach the 95 percent threshold of C1, because the panel probably encodes information no microstructure proxy carries. Recorded before computing anything so that being wrong in either direction is informative.",
+
+  "what_would_make_this_lineage_wasted": "nothing measured here changes an economic decision unless C1 or C2 fires. It is run because the alternative is leaving the project's first registered risk permanently unexamined while every reported figure depends on it."
+}

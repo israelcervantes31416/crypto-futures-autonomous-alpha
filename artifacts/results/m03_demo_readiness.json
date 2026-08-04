@@ -1,0 +1,139 @@
+{
+  "blockers": [
+    {
+      "blocker": "venue",
+      "detail": "the Demo account reports canTrade false, so the venue itself would reject orders",
+      "under_my_control": false
+    },
+    {
+      "blocker": "size",
+      "detail": "at the account balance of $4,996.30 not one child order clears the venue's minimum size filters. Full 16-slice routing needs about $80,000.",
+      "under_my_control": false
+    },
+    {
+      "blocker": "gate",
+      "detail": "ORDER_SUBMISSION_ENABLED is False. Opening it is a human decision and I will not open it.",
+      "under_my_control": false
+    }
+  ],
+  "by_capital": {
+    "actual_demo_balance": {
+      "capital": 4996.30112853,
+      "child_notional": 3.12268820533125,
+      "children_constructed": 128,
+      "example_wire_params": null,
+      "exit_orders_constructed": 8,
+      "exit_orders_submittable": 7,
+      "preflight": {
+        "duplicate_client_order_ids": [],
+        "exposure": {
+          "breaches": [],
+          "gross_fraction_of_capital": 0.08,
+          "gross_notional": 399.7040902824,
+          "largest_symbol_fraction_of_capital": 0.01,
+          "legs": 8,
+          "limits": {
+            "max_gross_fraction": 0.75,
+            "max_legs": 16,
+            "max_single_symbol_fraction": 0.15
+          },
+          "ok": true
+        },
+        "order_submission_enabled": false,
+        "reject_reasons": {
+          "below_min_notional": 96,
+          "below_min_qty": 32
+        },
+        "rejected": 128,
+        "submittable": 0,
+        "total_notional": 0
+      },
+      "target_leg_notional": 49.9630112853
+    },
+    "specified_100k": {
+      "capital": 100000.0,
+      "child_notional": 62.5,
+      "children_constructed": 128,
+      "example_wire_params": {
+        "newClientOrderId": "cfad0a41780f0186d1e9498",
+        "quantity": "329",
+        "side": "SELL",
+        "symbol": "ADAUSDT",
+        "type": "MARKET"
+      },
+      "exit_orders_constructed": 8,
+      "exit_orders_submittable": 8,
+      "preflight": {
+        "duplicate_client_order_ids": [],
+        "exposure": {
+          "breaches": [],
+          "gross_fraction_of_capital": 0.08,
+          "gross_notional": 8000.0,
+          "largest_symbol_fraction_of_capital": 0.01,
+          "legs": 8,
+          "limits": {
+            "max_gross_fraction": 0.75,
+            "max_legs": 16,
+            "max_single_symbol_fraction": 0.15
+          },
+          "ok": true
+        },
+        "order_submission_enabled": false,
+        "reject_reasons": {},
+        "rejected": 0,
+        "submittable": 128,
+        "total_notional": 7833.57776
+      },
+      "target_leg_notional": 1000.0
+    }
+  },
+  "candidate": {
+    "gross_fraction": 0.4,
+    "hold_budget_divisor": 5,
+    "name": "L028_STATE_HOLD",
+    "warmup_days": 281
+  },
+  "credentials": {
+    "credentials": "LOADED_IN_MEMORY_ONLY",
+    "environment": "BINANCE_DEMO_TESTNET_ONLY",
+    "mainnet_reached": false,
+    "orders_sent": 0,
+    "values_exposed": "none"
+  },
+  "demo_account": {
+    "available_balance": 4996.30112853,
+    "can_trade": false,
+    "note": "canTrade being true is a venue capability flag and is NOT an authorisation to send orders",
+    "total_maintenance_margin": 0.0,
+    "total_wallet_balance": 4996.30112853
+  },
+  "mainnet_reached": false,
+  "open_positions_on_venue": {},
+  "orders_sent": 0,
+  "question": "is the order path complete, and what exactly blocks real Demo fills",
+  "real_capital_used": 0,
+  "representative_book": {
+    "long": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT",
+      "XRPUSDT"
+    ],
+    "note": "the champion is not live-eligible yet, so these are the most liquid frozen-panel names rather than a live signal. Declared, because a readiness check that pretended to be a live decision would be worse than useless.",
+    "short": [
+      "ZECUSDT",
+      "DOGEUSDT",
+      "BNBUSDT",
+      "ADAUSDT"
+    ]
+  },
+  "what_demo_fills_would_and_would_not_prove": "they would validate the data path, order construction, fill handling, cost model and reconciliation. They would NOT demonstrate profitability: testnet runs its own order book with synthetic liquidity and prices that drift from mainnet, which is why MISSION-06 section 7 states Demo exists to learn whether engineering preserves or destroys an estimated edge rather than to establish one.",
+  "what_is_complete": [
+    "deterministic client order ids, so a retry after a timeout cannot double-fill",
+    "construction and quantisation against the venue's real tick, step, minQty and minNotional filters, with rejection rather than silent shrinkage",
+    "exposure and kill-switch guards running before anything would be sent",
+    "reduceOnly exit construction that flattens open positions",
+    "three-way fill reconciliation: intended against summed fills against venue position, with drift surfaced as a halt condition",
+    "restart recovery from the append-only ledger rather than from memory"
+  ]
+}

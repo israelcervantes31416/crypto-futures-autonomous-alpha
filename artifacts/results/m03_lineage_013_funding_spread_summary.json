@@ -1,0 +1,29 @@
+{
+  "candidate_id": "L013-BTC-ETH-USDT-USDC-FUNDING-SPREAD-21E-1BP",
+  "contract_sha256": "5b2052f7f35e1d9805e552084fad6df130bf9faec8aa6d9c151291cbd83d6a63",
+  "data_manifest_sha256": "c1ee849e78931d63f71a02cf07bdd4243bf73097da63d7f382c037e996e5a8d8",
+  "engine_sha256": "c14ea0e34b0f0b8676848dca9ce51e42fbb0cd83d64e0f8b996eeca2c0bd030b",
+  "external_result_sha256": "d4f822685e16cb9389eea05e85a1b5164727bbc4bef6d5ed918610c95822b066",
+  "baseline": {
+    "annualized_return": 0.0004274081922246842,
+    "completed_campaigns": 3,
+    "daily_sharpe": 0.11437297258881611,
+    "funding_pnl_usd": 179.01099514922535,
+    "maximum_drawdown_fraction": 0.00412315882756983,
+    "net_pnl_usd": 85.48163844493683,
+    "price_pnl_usd": -33.55681645399773,
+    "scalable_capital_usd": 166369.48665939528
+  },
+  "adverse": {
+    "annualized_return": -0.0005040037877726718,
+    "net_pnl_usd": -100.80075755453436
+  },
+  "controls": {
+    "inverted_zero_cost_net_pnl_usd": -51.03240298680612,
+    "zero_funding_net_pnl_usd": -92.16132765094517
+  },
+  "demo_state_changed": false,
+  "parameters_optimized": false,
+  "selection_2026_acquired": false,
+  "verdict": "DEVELOPMENT_FAIL_LINEAGE_CLOSED"
+}

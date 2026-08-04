@@ -1,13 +1,30 @@
 # crypto-futures-autonomous-alpha
 
-Repositorio limpio para especificación, investigación verificable y eventual operación de un bot cuantitativo de futuros cripto. Este repositorio no contiene datasets, credenciales, runtimes heredados ni código de replay.
+Repositorio y bóveda Obsidian canónica para la investigación verificable y la eventual
+operación de un bot cuantitativo de futuros cripto de Binance.
 
-Estado de MISSION-01:
+**Esta portada es estable y no contiene estado del proyecto.** El candidato, las métricas, el
+runtime, los splits, los gates, los riesgos, la rama y el PR viven **únicamente** en
+[`PROJECT_STATE.md`](PROJECT_STATE.md).
 
-- El motor causal mínimo pasa 30/30 fixtures y reproduce determinísticamente los 12 candidatos B33.
-- B33 terminó `NO_PASS`: el mejor edge de SELECTION falló concentración mensual y capacidad.
-- Tres familias intradía LONG/SHORT/FLAT agotaron sus presupuestos en DEVELOPMENT sin candidato promovible.
-- SELECTION se usó una vez para el conjunto B33 congelado; `CONFIRMATION` permanece sellada.
-- Estado terminal de la misión: `NO_PASS`. No existe candidato, runner operativo ni autorización para Demo, mainnet, credenciales, órdenes o capital.
+## Por dónde entrar
 
-Punto de entrada de Codex: `AGENTS.md` → `PROJECT_STATE.md` en Obsidian → misión activa o estado terminal → manifests focales.
+| Archivo | Para qué |
+| --- | --- |
+| [`PROJECT_STATE.md`](PROJECT_STATE.md) | Única autoridad del estado actual y punto exacto de reanudación. **Empieza aquí.** |
+| [`CLAUDE.md`](CLAUDE.md) | Contrato permanente de Claude Code: mandato, autoridad, límites, integridad. |
+| [`AGENTS.md`](AGENTS.md) | Contrato permanente de Codex. Simétrico al anterior. |
+| [`index.md`](index.md) | Router de la LLM Wiki hacia las páginas focales. |
+| [`docs/missions/`](docs/missions) | Misiones. La activa se declara en `PROJECT_STATE.md` §3. |
+| [`DECISIONS.md`](DECISIONS.md) | Decisiones durables y su procedencia. |
+| [`DATA_CATALOG.json`](DATA_CATALOG.json) | Catálogo maestro de datasets: punteros, ventanas, splits, checksums. |
+| [`log.md`](log.md) | Historia append-only, incluidas correcciones y retractaciones. |
+
+## Convenciones invariantes
+
+- `.obsidian/` es configuración local y está fuera de Git.
+- Datasets, credenciales, fills y ledgers grandes permanecen fuera del repositorio; sólo se
+  versionan manifests, contratos y resultados.
+- `python tools/wiki_lint.py` valida el grafo de la wiki y los invariantes de deriva antes de
+  cada checkpoint.
+- `docs/archive/` contiene material `archived-noncanonical`: sin autoridad, sólo procedencia.

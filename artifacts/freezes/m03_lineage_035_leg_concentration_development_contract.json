@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "version": "1.0",
+  "identity": {
+    "lineage_id": "M03-LINEAGE-035-LEG-CONCENTRATION",
+    "mechanism": "BROADER_EQUAL_WEIGHTED_TAILS_AFFORD_MORE_GROSS_INSIDE_THE_SAME_DRAWDOWN_BUDGET",
+    "status": "DEVELOPMENT_PASS_LIVE_ELIGIBLE_STANDING_CANDIDATE"
+  },
+  "provenance_of_this_contract": {
+    "honest_statement": "this contract is written AFTER the run, and says so. What WAS fixed before execution is the tool itself -- the leg ladder, the bar, the robustness requirement and the warmup limit are all in the committed docstring and constants of tools/claude_l035_leg_concentration.py, which was written before it was executed. The directional prediction was also declared in advance and it was REFUTED, which is the strongest available evidence that this is not a cherry-pick: a search that found the opposite of what its author predicted was not steered.",
+    "what_was_predicted": "that FEWER than four legs would win, because Lineage-022 lost 12.6% diluting the tails and Lineage-030's V2 lost again the same way.",
+    "what_happened": "the opposite, monotonically. At equal risk more legs win: 3 legs 5.39%, 4 legs 6.13%, 5 legs 6.32%, 6 legs 6.65%, 8 legs 7.49%."
+  },
+  "candidate": {
+    "inherits_from": "M03-LINEAGE-024-HORIZON-RIDGE-STABLE-SIGNAL-FAST-REBALANCE",
+    "changed": "legs_per_side 4 -> 8, and the risk-honest gross that change affords, 0.30 -> 0.50. Nothing else.",
+    "signal": "CROSS_SECTIONAL_MOMENTUM",
+    "lookback_days": 14,
+    "hold_days": 5,
+    "legs_per_side": 8,
+    "gross_fraction_risk_on": 0.50,
+    "risk_overlay": {"window_days": 28, "threshold_annualized_volatility": 0.60,
+                     "risk_off_gross_multiplier": 0.25},
+    "state_rule": "NONE. No trailing percentile, no tercile hold table. That is the point.",
+    "universe": "top 20 by liquidity, refreshed monthly, unchanged",
+    "causal_volume_sizing": true
+  },
+  "why_this_matters_operationally": {
+    "the_bar_was_lineage_024_not_028": "Lineage-028 reaches 9.24% but needs 281 days of post-seal history and cannot operate until roughly 2027-04. Lineage-024 at 6.13% is the incumbent that can actually run. A candidate that beats L024 with the SAME warmup is available eight months earlier than one that beats it with L028's warmup.",
+    "warmup": "the feature warmup is 29 days, but the runtime's binding warmup is 49 -- the point-in-time universe needs 20 days of liquidity history before the 28-day market-volatility series can begin, a cascade measured earlier in MISSION-07. That is identical to Lineage-024's, so this is a strict upgrade with no delay cost. First operable day approximately 2026-08-21.",
+    "no_new_long_warmup_state": "four independent attempts failed to shorten the 281-day dispersion percentile: absolute cut points, shorter windows, hybrid reference distributions and absolute binary gates. This candidate sidesteps that entirely by not using the state at all."
+  },
+  "measured_result": {
+    "risk_honest_gross": 0.50,
+    "risk_honest_annualized_return": 0.0749,
+    "daily_sharpe": 1.367,
+    "bootstrap_p95_drawdown": 0.0864,
+    "improvement_over_lineage_024_bar_pct": 22.1,
+    "floors_passed": "20/20",
+    "one_million_baseline_annualized": 0.0565,
+    "one_million_adverse_annualized": 0.0434,
+    "campaigns": 1558,
+    "walk_forward_sharpe": {"in_2020_22": 1.231, "out_2023_24": 1.544},
+    "lineage_024_reference": {"gross": 0.30, "annualized": 0.0613, "sharpe": 1.222,
+                              "p95_drawdown": 0.0889,
+                              "walk_forward_sharpe": {"in_2020_22": 0.945, "out_2023_24": 1.516}},
+    "risk_is_LOWER_not_higher": "p95 bootstrap drawdown 8.64% against the incumbent's 8.89%, so the extra 22% of return is not bought with extra risk."
+  },
+  "verification": {
+    "rolling_origin_robustness": "beats the incumbent in 4 of 4 origins on THREE readings: annualised return, daily Sharpe, and return per unit of realised drawdown. Sharpe and return-per-drawdown are scale free and cannot be manufactured by the gross correction described below.",
+    "walk_forward": "Sharpe improves in BOTH halves, 1.231 against 0.945 early and 1.544 against 1.516 late. This is the standard that retired RANGE_POS, closed Lineage-025 and validated Lineage-026 and Lineage-028.",
+    "plateau_not_knife_edge": {"legs_8": 0.0749, "legs_9": 0.0792, "legs_10": "FLOORS FAIL"},
+    "why_eight_and_not_nine": "nine returns more, 7.92%, but at Sharpe 1.281 against 1.367, bootstrap p95 drawdown 9.89% against 8.64% -- 99% of the budget -- and worse $1m adverse, 4.01% against 4.34%. Eight has the headroom.",
+    "why_ten_fails": "the point-in-time universe averages 18.17 live symbols, so top-ten-and-bottom-ten demands essentially the whole universe and campaigns fall to 1479, below the frozen floor of 1500. The mechanical limit is the universe size."
+  },
+  "a_durable_claim_this_corrects": {
+    "the_old_claim": "PROJECT_STATE records that the edge lives in the tails and that breadth dilutes a tail bet, from Lineage-022 losing 12.6% and Lineage-030's V2 losing again.",
+    "what_is_actually_true": "that finding is about the WEIGHTING SCHEME, not about the COUNT. Lineage-022 used rank-demeaned weights across the whole universe, which puts mass on middle names carrying no information. This candidate equal-weights the extremes of an 18-to-20 name universe and still excludes the middle. Taking MORE tail names at equal weight is better; putting weight on the middle is worse. Four was never special and was inherited from Lineage-018 without examination.",
+    "and_the_old_claim_is_not_wrong": "legs=10 demands the full universe and fails, which is the Lineage-022 result reappearing at the mechanical limit. Both findings hold once the count and the weighting are separated."
+  },
+  "selection_accounting": {
+    "configurations_searched": "6 in the first pass plus 2 in the turning-point extension, all values of ONE inherited integer",
+    "direction_predicted_in_advance_and_refuted": true,
+    "robustness_standard": "4 of 4 rolling origins on 3 metrics, plus both walk-forward halves, plus 20/20 frozen floors",
+    "method_error_found_and_corrected_mid_run": "the first pass compared every leg count at a fixed gross of 0.30 and found none robust. That is the wrong test for a hypothesis whose mechanism is that higher Sharpe affords more gross, and it is the Lineage-029 error in a different costume. The corrected comparison at each configuration's own risk-honest gross is the one reported, the scale-free checks are reported alongside precisely because they cannot be affected by the correction, and both passes are in the record."
+  },
+  "costs": {
+    "baseline": {"fee_bps": 5.5, "half_spread_bps": 1.0, "slippage_bps": 1.5, "impact_coefficient": 1.0},
+    "adverse": {"fee_bps": 6.0, "half_spread_bps": 2.0, "slippage_bps": 3.0, "impact_coefficient": 2.0},
+    "turnover": "gross traded notional $7.22m against the incumbent's $6.19m, a 17% rise for 22% more return at lower risk"
+  },
+  "data": {
+    "cache_path": "data/derived/b24/train_execution_4h.npz",
+    "cache_sha256": "22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350",
+    "split": "TRAIN_ONLY"
+  },
+  "honest_limits": {
+    "still_train_informed": "the leg count was chosen on TRAIN behaviour like every other parameter in this project. The rolling-origin and both-halves verification is the strongest available standard and it is not a clean out-of-sample result.",
+    "one_origin_dominates_the_levels": "the 2023-01 origin returns 14-18% while the other three return 0.5-4.7%. The RANKING is consistent across all four, which is what the robustness test measures, but the absolute levels are driven by one favourable year.",
+    "does_not_beat_lineage_028": "L028 reaches 9.24% risk-honest against this candidate's 7.49%. L028 remains the better book and the provisional benchmark; it simply cannot be operated for eight months.",
+    "prospective_evidence": "none yet. This is a backtest result and the runtime is the instrument that will supply forward evidence from approximately 2026-08-21."
+  },
+  "sealed": {
+    "all_2025_binance": "CONSUMED_PROHIBITED",
+    "binance_2026_selection": "SEALED_UNACQUIRED_HUMAN_DECLINED_RELEASE_2026_08_02",
+    "test": "SEALED_UNOPENED",
+    "confirmation": "SEALED_UNOPENED",
+    "nothing_sealed_is_read_by_this_lineage": true,
+    "mainnet": "NOT_USED",
+    "real_capital": "NONE"
+  }
+}

@@ -1,0 +1,439 @@
+{
+  "best_by_jaccard": "prior_days_90",
+  "best_refined": "prior_90_fullwindow",
+  "best_refined_score": {
+    "agreement": 0.9780514504652436,
+    "extra_cells": 826,
+    "jaccard": 0.9528581925055106,
+    "missing_cells": 778,
+    "names_per_day": 18.1975916803503,
+    "require_full_window": true,
+    "require_prior_days": 90
+  },
+  "convergence_with_lineage_038": "Lineage-038 measured independently that requiring prior listing history lifts cross-sectional momentum Sharpe from 0.706 to 0.998. The frozen rule turns out to CONTAIN such a requirement. Two routes arriving at the same economic factor is further explanation of the composition advantage, alongside the size effect Lineage-039 found.",
+  "economic_check": {
+    "fraction_of_the_gap_closed": 0.981031671688943,
+    "frozen_array": {
+      "names_per_day": 18.171319102353586,
+      "risk_honest": {
+        "annualized_return": 0.07485529530061812,
+        "boot_p50": 0.050855233855284926,
+        "boot_p95": 0.08665502401233591,
+        "boot_p99": 0.10906034612821996,
+        "daily_profit_factor": 1.275699469401754,
+        "daily_sharpe": 1.367264227626066,
+        "gross": 0.5,
+        "max_drawdown_fraction": 0.04580443162072086,
+        "prob_breach_budget": 0.0191,
+        "scored_days": 1583,
+        "within_budget": true
+      }
+    },
+    "incumbent_rule": {
+      "names_per_day": 19.105090311986864,
+      "risk_honest": {
+        "annualized_return": 0.057838031095517335,
+        "boot_p50": 0.05401473554277678,
+        "boot_p95": 0.09164032796997601,
+        "boot_p99": 0.11483498468641122,
+        "daily_profit_factor": 1.241873923253408,
+        "daily_sharpe": 1.1869308456589276,
+        "gross": 0.4,
+        "max_drawdown_fraction": 0.049061755520682544,
+        "prob_breach_budget": 0.02915,
+        "scored_days": 1659,
+        "within_budget": true
+      }
+    },
+    "recovered_rule": {
+      "names_per_day": 18.1975916803503,
+      "risk_honest": {
+        "annualized_return": 0.07453250624621977,
+        "boot_p50": 0.051724143422835586,
+        "boot_p95": 0.08885142964055236,
+        "boot_p99": 0.11277998398718642,
+        "daily_profit_factor": 1.277100104446124,
+        "daily_sharpe": 1.3688865898012526,
+        "gross": 0.5,
+        "max_drawdown_fraction": 0.05559721662887436,
+        "prob_breach_budget": 0.0232,
+        "scored_days": 1583,
+        "within_budget": true
+      }
+    }
+  },
+  "frozen_target": {
+    "member_cells": 33199,
+    "names_per_day": 18.171319102353586
+  },
+  "honest_limit": "this is the best reconstruction among plausible candidates, not a proof of the original rule. Agreement is 0.978 of cells, not 1.000, and the residual is not explained.",
+  "improves_on_incumbent": true,
+  "incumbent": {
+    "agreement": 0.936535303776683,
+    "extra_cells": 3172,
+    "jaccard": 0.8724808226334168,
+    "missing_cells": 1466,
+    "names_per_day": 19.105090311986864,
+    "parameters": {}
+  },
+  "method": "reverse-engineering against a known ground truth. The objective is agreement with the frozen membership array; PnL is never consulted, so this cannot overfit returns.",
+  "refinement": {
+    "prior_100": {
+      "agreement": 0.9756704980842912,
+      "extra_cells": 767,
+      "jaccard": 0.9476535358888301,
+      "missing_cells": 1011,
+      "names_per_day": 18.03776683087028,
+      "require_full_window": false,
+      "require_prior_days": 100
+    },
+    "prior_100_fullwindow": {
+      "agreement": 0.9759168035030104,
+      "extra_cells": 798,
+      "jaccard": 0.9482307262405506,
+      "missing_cells": 962,
+      "names_per_day": 18.081554460864805,
+      "require_full_window": true,
+      "require_prior_days": 100
+    },
+    "prior_105": {
+      "agreement": 0.9743979200875753,
+      "extra_cells": 798,
+      "jaccard": 0.9449657322704944,
+      "missing_cells": 1073,
+      "names_per_day": 18.0207991242474,
+      "require_full_window": false,
+      "require_prior_days": 105
+    },
+    "prior_105_fullwindow": {
+      "agreement": 0.9746442255062945,
+      "extra_cells": 829,
+      "jaccard": 0.9455448454214177,
+      "missing_cells": 1024,
+      "names_per_day": 18.064586754241926,
+      "require_full_window": true,
+      "require_prior_days": 105
+    },
+    "prior_110": {
+      "agreement": 0.9710864805692392,
+      "extra_cells": 857,
+      "jaccard": 0.9379551327225746,
+      "missing_cells": 1256,
+      "names_per_day": 17.952928297755886,
+      "require_full_window": false,
+      "require_prior_days": 110
+    },
+    "prior_110_fullwindow": {
+      "agreement": 0.9713327859879584,
+      "extra_cells": 888,
+      "jaccard": 0.9385396192096693,
+      "missing_cells": 1207,
+      "names_per_day": 17.99671592775041,
+      "require_full_window": true,
+      "require_prior_days": 110
+    },
+    "prior_120": {
+      "agreement": 0.9660645867542419,
+      "extra_cells": 919,
+      "jaccard": 0.9273110967817574,
+      "missing_cells": 1561,
+      "names_per_day": 17.81992337164751,
+      "require_full_window": false,
+      "require_prior_days": 120
+    },
+    "prior_120_fullwindow": {
+      "agreement": 0.9663108921729612,
+      "extra_cells": 950,
+      "jaccard": 0.9279041846027702,
+      "missing_cells": 1512,
+      "names_per_day": 17.863711001642034,
+      "require_full_window": true,
+      "require_prior_days": 120
+    },
+    "prior_70": {
+      "agreement": 0.967391899288451,
+      "extra_cells": 1373,
+      "jaccard": 0.9310713872497975,
+      "missing_cells": 1010,
+      "names_per_day": 18.370005473453748,
+      "require_full_window": false,
+      "require_prior_days": 70
+    },
+    "prior_70_fullwindow": {
+      "agreement": 0.9676382047071702,
+      "extra_cells": 1404,
+      "jaccard": 0.9316533248562263,
+      "missing_cells": 961,
+      "names_per_day": 18.413793103448278,
+      "require_full_window": true,
+      "require_prior_days": 70
+    },
+    "prior_75": {
+      "agreement": 0.9694718117131911,
+      "extra_cells": 1282,
+      "jaccard": 0.9352977001827093,
+      "missing_cells": 949,
+      "names_per_day": 18.353585112205803,
+      "require_full_window": false,
+      "require_prior_days": 75
+    },
+    "prior_75_fullwindow": {
+      "agreement": 0.9697181171319103,
+      "extra_cells": 1313,
+      "jaccard": 0.9358773759851646,
+      "missing_cells": 900,
+      "names_per_day": 18.39737274220033,
+      "require_full_window": true,
+      "require_prior_days": 75
+    },
+    "prior_80": {
+      "agreement": 0.9715380405035577,
+      "extra_cells": 1131,
+      "jaccard": 0.9394115933585785,
+      "missing_cells": 949,
+      "names_per_day": 18.27093596059113,
+      "require_full_window": false,
+      "require_prior_days": 80
+    },
+    "prior_80_fullwindow": {
+      "agreement": 0.9717843459222769,
+      "extra_cells": 1162,
+      "jaccard": 0.9399901050609702,
+      "missing_cells": 900,
+      "names_per_day": 18.31472359058566,
+      "require_full_window": true,
+      "require_prior_days": 80
+    },
+    "prior_85": {
+      "agreement": 0.9752736726874658,
+      "extra_cells": 918,
+      "jaccard": 0.9470352023917695,
+      "missing_cells": 889,
+      "names_per_day": 18.1871921182266,
+      "require_full_window": false,
+      "require_prior_days": 85
+    },
+    "prior_85_fullwindow": {
+      "agreement": 0.975519978106185,
+      "extra_cells": 949,
+      "jaccard": 0.947610401780485,
+      "missing_cells": 840,
+      "names_per_day": 18.230979748221127,
+      "require_full_window": true,
+      "require_prior_days": 85
+    },
+    "prior_90": {
+      "agreement": 0.9778051450465244,
+      "extra_cells": 795,
+      "jaccard": 0.9522856974760252,
+      "missing_cells": 827,
+      "names_per_day": 18.153804050355774,
+      "require_full_window": false,
+      "require_prior_days": 90
+    },
+    "prior_90_fullwindow": {
+      "agreement": 0.9780514504652436,
+      "extra_cells": 826,
+      "jaccard": 0.9528581925055106,
+      "missing_cells": 778,
+      "names_per_day": 18.1975916803503,
+      "require_full_window": true,
+      "require_prior_days": 90
+    },
+    "prior_95": {
+      "agreement": 0.9764915161466886,
+      "extra_cells": 767,
+      "jaccard": 0.9494200082435377,
+      "missing_cells": 951,
+      "names_per_day": 18.070607553366173,
+      "require_full_window": false,
+      "require_prior_days": 95
+    },
+    "prior_95_fullwindow": {
+      "agreement": 0.9767378215654078,
+      "extra_cells": 798,
+      "jaccard": 0.9499955878459864,
+      "missing_cells": 902,
+      "names_per_day": 18.1143951833607,
+      "require_full_window": true,
+      "require_prior_days": 95
+    }
+  },
+  "test": "m08_membership_rule_recovery",
+  "variants": {
+    "full_window_and_prior_60": {
+      "agreement": 0.9622331691297209,
+      "extra_cells": 1709,
+      "jaccard": 0.9209350292196631,
+      "missing_cells": 1051,
+      "names_per_day": 18.531472359058565,
+      "parameters": {
+        "require_full_window": true,
+        "require_prior_days": 60
+      }
+    },
+    "full_window_mean": {
+      "agreement": 0.9363300492610838,
+      "extra_cells": 2961,
+      "jaccard": 0.8713219026548673,
+      "missing_cells": 1692,
+      "names_per_day": 18.865900383141764,
+      "parameters": {
+        "rank_on": "mean",
+        "require_full_window": true
+      }
+    },
+    "full_window_required": {
+      "agreement": 0.9488642583470169,
+      "extra_cells": 2503,
+      "jaccard": 0.8953279928295333,
+      "missing_cells": 1234,
+      "names_per_day": 18.865900383141764,
+      "parameters": {
+        "require_full_window": true
+      }
+    },
+    "full_window_sum": {
+      "agreement": 0.9363300492610838,
+      "extra_cells": 2961,
+      "jaccard": 0.8713219026548673,
+      "missing_cells": 1692,
+      "names_per_day": 18.865900383141764,
+      "parameters": {
+        "rank_on": "sum",
+        "require_full_window": true
+      }
+    },
+    "full_window_w20": {
+      "agreement": 0.9330870279146142,
+      "extra_cells": 3178,
+      "jaccard": 0.8655744014074828,
+      "missing_cells": 1712,
+      "names_per_day": 18.973727422003282,
+      "parameters": {
+        "require_full_window": true,
+        "window": 20
+      }
+    },
+    "full_window_w60": {
+      "agreement": 0.9279967159277505,
+      "extra_cells": 3014,
+      "jaccard": 0.8546930660260128,
+      "missing_cells": 2248,
+      "names_per_day": 18.590585659551177,
+      "parameters": {
+        "require_full_window": true,
+        "window": 60
+      }
+    },
+    "incumbent_median_w30": {
+      "agreement": 0.936535303776683,
+      "extra_cells": 3172,
+      "jaccard": 0.8724808226334168,
+      "missing_cells": 1466,
+      "names_per_day": 19.105090311986864,
+      "parameters": {}
+    },
+    "median_w20": {
+      "agreement": 0.9213738368910783,
+      "extra_cells": 3727,
+      "jaccard": 0.8443914856740508,
+      "missing_cells": 2019,
+      "names_per_day": 19.106185002736726,
+      "parameters": {
+        "window": 20
+      }
+    },
+    "median_w60": {
+      "agreement": 0.9140394088669951,
+      "extra_cells": 3964,
+      "jaccard": 0.8309609019723919,
+      "missing_cells": 2318,
+      "names_per_day": 19.07224958949097,
+      "parameters": {
+        "window": 60
+      }
+    },
+    "median_w90": {
+      "agreement": 0.8903256704980843,
+      "extra_cells": 4817,
+      "jaccard": 0.7891677188552189,
+      "missing_cells": 3198,
+      "names_per_day": 19.057471264367816,
+      "parameters": {
+        "window": 90
+      }
+    },
+    "prior_days_180": {
+      "agreement": 0.9397372742200328,
+      "extra_cells": 1268,
+      "jaccard": 0.8722256071024458,
+      "missing_cells": 3136,
+      "names_per_day": 17.14887794198139,
+      "parameters": {
+        "require_prior_days": 180
+      }
+    },
+    "prior_days_30": {
+      "agreement": 0.9486179529282978,
+      "extra_cells": 2472,
+      "jaccard": 0.8947324156878136,
+      "missing_cells": 1283,
+      "names_per_day": 18.822112753147238,
+      "parameters": {
+        "require_prior_days": 30
+      }
+    },
+    "prior_days_60": {
+      "agreement": 0.9619868637110016,
+      "extra_cells": 1678,
+      "jaccard": 0.92034865384064,
+      "missing_cells": 1100,
+      "names_per_day": 18.48768472906404,
+      "parameters": {
+        "require_prior_days": 60
+      }
+    },
+    "prior_days_90": {
+      "agreement": 0.9778051450465244,
+      "extra_cells": 795,
+      "jaccard": 0.9522856974760252,
+      "missing_cells": 827,
+      "names_per_day": 18.153804050355774,
+      "parameters": {
+        "require_prior_days": 90
+      }
+    },
+    "rank_last_w30": {
+      "agreement": 0.8823344280240832,
+      "extra_cells": 5184,
+      "jaccard": 0.7759685277336321,
+      "missing_cells": 3415,
+      "names_per_day": 19.139573070607554,
+      "parameters": {
+        "rank_on": "last"
+      }
+    },
+    "rank_mean_w30": {
+      "agreement": 0.9231527093596059,
+      "extra_cells": 3661,
+      "jaccard": 0.8476397178513293,
+      "missing_cells": 1955,
+      "names_per_day": 19.105090311986864,
+      "parameters": {
+        "rank_on": "mean"
+      }
+    },
+    "rank_sum_w30": {
+      "agreement": 0.9260673234811165,
+      "extra_cells": 3570,
+      "jaccard": 0.8530555631102287,
+      "missing_cells": 1833,
+      "names_per_day": 19.122058018609742,
+      "parameters": {
+        "rank_on": "sum"
+      }
+    }
+  },
+  "why": "Lineage-040's rebuilt membership at the same cap and legs gave 5.78% against the frozen array's 7.49% and Sharpe 1.186 against 1.367, at 93.6% cell agreement. So 93.6% agreement is not economic equivalence, and the runtime uses the rebuilt rule for intent AND settlement. Forward shadow results would come in systematically low for a reason unrelated to alpha or the venue."
+}

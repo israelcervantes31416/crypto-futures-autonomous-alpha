@@ -1,0 +1,182 @@
+{
+  "authoritative_results": {
+    "development": {
+      "path": "artifacts/results/m03_lineage_007_funding_hysteresis.json",
+      "sha256": "7310617854ffd01e2ca91ae7ab6d417544ac7d317a5eb9f90f4e670dba86bcaf"
+    },
+    "robustness": {
+      "path": "artifacts/results/m03_lineage_007_robustness.json",
+      "sha256": "7794ad281534de15a2b1e58c0fc60ff80093a66d3e86cc96817570f7034efba1"
+    },
+    "target_operability": {
+      "path": "artifacts/results/m03_lineage_006_binance_operability.json",
+      "sha256": "d012b442a960a7dba724f9c14f16ae11752518eeb8afba86f9b8bcc836d5d1f2"
+    }
+  },
+  "candidate": {
+    "adverse_funding_sweep_bps": 50.0,
+    "adverse_transition_bps_per_side": 25.0,
+    "baseline_funding_sweep_bps": 25.0,
+    "baseline_transition_bps_per_side": 18.0,
+    "capital_redistributed_when_flat": false,
+    "entry_trailing_funding": 0.0072,
+    "equal_fixed_sleeves": true,
+    "exit_trailing_funding": 0.0036,
+    "lookback_complete_days": 28,
+    "reference_capital_usd": 100000.0,
+    "symbols": [
+      "BTCUSD_PERP",
+      "ETHUSD_PERP",
+      "XRPUSD_PERP"
+    ]
+  },
+  "candidate_id": "M03-LINEAGE-007-CAUSAL-FUNDING-HYSTERESIS",
+  "candidate_unique": true,
+  "code_allowlist": [
+    {
+      "bytes": 17204,
+      "path": "alpha_engine/lineage_005_carry_replay.py",
+      "sha256": "9ec7d269f65609f1d32802df4ddc232128c6f1454568521e9accf281641d287b"
+    },
+    {
+      "bytes": 7755,
+      "path": "alpha_engine/lineage_006_binance_operability.py",
+      "sha256": "0d602a3dfc762fde0110cb8f294834a0c3aaa5838ab779fa6515c5dbf0ab6e68"
+    },
+    {
+      "bytes": 15113,
+      "path": "alpha_engine/lineage_006_binance_replay.py",
+      "sha256": "7a263e17effda951e51581ee1e09b4d0e8630147384181520eb5b08f11cb98a9"
+    },
+    {
+      "bytes": 6631,
+      "path": "alpha_engine/lineage_006_capacity.py",
+      "sha256": "13c4644b624105a64d6af7db5173301df8bfc1cbbbb8a125b80a2a6d753fb2a8"
+    },
+    {
+      "bytes": 21192,
+      "path": "alpha_engine/lineage_006_inverse_carry.py",
+      "sha256": "b643ee24a330de59de1dab18d17c9f848bde4abc083ce4fd9fc24d8cb3a49101"
+    },
+    {
+      "bytes": 14622,
+      "path": "alpha_engine/lineage_007_funding_hysteresis.py",
+      "sha256": "f32b27a261c58d5ab47125aa6f7e958419afb3a25e834c99ba507c36b2d1bbc8"
+    },
+    {
+      "bytes": 5193,
+      "path": "alpha_engine/lineage_007_selection_contract.py",
+      "sha256": "d272f1afa536ca3ed909d96fe3f9c3a5fc506bc4ef8da065054ae098f7b95850"
+    },
+    {
+      "bytes": 17612,
+      "path": "alpha_engine/portfolio.py",
+      "sha256": "f5806f123f08a2be74b821f4e0d6188a38109c2098fa105a1ed13863fe8e1e00"
+    }
+  ],
+  "development_data": {
+    "binance_public_funding_manifest_sha256": "d598009aa0a060865be7d0b9a31b01a9e1888ab87051dc9ae0cdf25a75b83a6b",
+    "binance_static_manifest_sha256": "e1c278a559dfbe9769af988dcec20ebaebbcbfd90927ad35439ddb315760345f"
+  },
+  "freeze_id": "M03-LINEAGE-007-SELECTION-2025",
+  "freeze_sha256": "5d591fa4835bdf944ee495b1fea377c3f928dba167b077bd5c8afc0a10406433",
+  "independent_cross_agent_reproduction": "PENDING",
+  "parameters_optimized": false,
+  "phase": "AWAITING_SELECTION_AUTHORIZATION",
+  "post_selection": {
+    "fail": "CONSUME_2025_CLOSE_CANDIDATE_CONTINUE_DEVELOPMENT",
+    "pass": "AWAITING_CONFIRMATION_AUTHORIZATION",
+    "retuning_against_2025_allowed": false
+  },
+  "prohibited": [
+    "TEST",
+    "CONFIRMATION",
+    "CREDENTIALS",
+    "ACCOUNT_ENDPOINTS",
+    "ORDER_ENDPOINTS",
+    "BINANCE_DEMO",
+    "CAPITAL",
+    "SHADOW",
+    "PERSISTENT_PROCESS"
+  ],
+  "schema_version": "1.0",
+  "selection_data_contract": {
+    "imputation_allowed": false,
+    "non_scored_boundary_open_ms": 1767225600000,
+    "open_once": true,
+    "score_period_ms": [
+      1735689600000,
+      1767225600000
+    ],
+    "score_start_state": "FLAT",
+    "sources": [
+      "BINANCE_OFFICIAL_CHECKSUMMED_STATIC_SPOT_1D_KLINES",
+      "BINANCE_OFFICIAL_CHECKSUMMED_STATIC_COIN_M_1D_KLINES",
+      "BINANCE_PUBLIC_GET_DAPI_V1_FUNDING_RATE"
+    ],
+    "status": "SEALED_UNACQUIRED",
+    "warmup_period_ms": [
+      1733270400000,
+      1735689600000
+    ]
+  },
+  "selection_floors": {
+    "adverse_net_pnl_positive": true,
+    "baseline_net_pnl_positive": true,
+    "capacity_margin_liquidation_all_pass": true,
+    "funding_inverted_net_pnl_negative": true,
+    "funding_zero_basis_only_net_pnl_negative": true,
+    "leave_best_month_pnl_positive": true,
+    "leave_best_symbol_pnl_positive": true,
+    "maximum_drawdown_fraction": 0.05,
+    "maximum_single_symbol_share": 0.6,
+    "minimum_active_days_per_symbol": 90,
+    "minimum_positive_quarters": 3,
+    "minimum_total_active_symbol_days": 270,
+    "positive_chronological_halves": 2
+  },
+  "spec_allowlist": [
+    {
+      "bytes": 1811,
+      "path": "docs/research/M03_LINEAGE_006_BINANCE_OPERABILITY_SPEC.md",
+      "sha256": "cd3c699b4f9cdcf906606fcbbbed2a7ab7f12e023defa8e10dadc76694b11cf7"
+    },
+    {
+      "bytes": 2579,
+      "path": "docs/research/M03_LINEAGE_007_CAUSAL_FUNDING_HYSTERESIS_SPEC.md",
+      "sha256": "6c19bab4d7abe7ef76994824e697c15920f4033ed5dba16910380a990c74c1b1"
+    },
+    {
+      "bytes": 1265,
+      "path": "docs/research/M03_LINEAGE_007_ROBUSTNESS_SPEC.md",
+      "sha256": "3ce109054ef0404f8b3eed414514fb0222d8ba273aa79ccce47ec832d731a8f1"
+    },
+    {
+      "bytes": 2540,
+      "path": "docs/research/M03_LINEAGE_007_SELECTION_FREEZE_SPEC.md",
+      "sha256": "27c10533641beb7ed0184c8a7b72518592955e1ff82b8d002a0e06dbad6dff7e"
+    }
+  ],
+  "test_allowlist": [
+    {
+      "bytes": 1602,
+      "path": "tests/test_lineage_006_binance_operability.py",
+      "sha256": "cc2f807f1579512bf66a655fd650ff76ea903c239d47734c3646cc7228b67c0c"
+    },
+    {
+      "bytes": 1404,
+      "path": "tests/test_lineage_006_binance_replay.py",
+      "sha256": "ad9b6282533270afcb2b804105b48cd66bcbd2dcf2eb750279241de23f10a77d"
+    },
+    {
+      "bytes": 3525,
+      "path": "tests/test_lineage_007_funding_hysteresis.py",
+      "sha256": "da5f8119842fb56ab87204aa42ac4009718d386963172e8f35898856c92dd804"
+    },
+    {
+      "bytes": 1769,
+      "path": "tests/test_lineage_007_selection_contract.py",
+      "sha256": "e6a0432c0cdd43919e54e37968e97dcbc59cb4e6008e906539d8ee9ec493a242"
+    }
+  ]
+}

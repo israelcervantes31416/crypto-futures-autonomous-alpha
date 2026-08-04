@@ -1,0 +1,29 @@
+{
+  "best": {
+    "label": "RANGE_POS_28",
+    "sharpe": 1.2200828179966365,
+    "t": 2.728001378529171
+  },
+  "configurations": 90,
+  "effective_independent_tries": 70.93012376997793,
+  "note": "two-sided statistic because a screen tests reversals too; proxy series with flat costs at a fixed hold, so it ranks across signals but not across holds",
+  "p_reality_check_screen": 0.32375,
+  "p_single_configuration": 0.0055,
+  "ranking": {
+    "AMIHUD_60": 0.7304274183928025,
+    "DISTANCE_HIGH_28": 0.8779135048058297,
+    "DISTANCE_HIGH_60": 0.8396411533814608,
+    "DOLLAR_VOL_TREND_3": -0.8923776077411867,
+    "FUNDING_CHG_3": -0.7204505495034244,
+    "INV_VOL_3": -0.8351788523674675,
+    "MOM_14": 0.8314137158463047,
+    "MOM_28": 0.8477241629784206,
+    "MOM_RISK_ADJ_14": 1.0266184374775118,
+    "MOM_RISK_ADJ_28": 0.921594204948947,
+    "MOM_RISK_ADJ_60": 0.8281317658128646,
+    "RANGE_POS_14": 1.1211897770042876,
+    "RANGE_POS_28": 1.2200828179966365,
+    "RANGE_POS_60": 0.9816113060591517,
+    "RANGE_POS_7": 0.7343227790263507
+  }
+}

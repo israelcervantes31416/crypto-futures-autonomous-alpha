@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "record_id": "M03-LINEAGE-002-SELECTION-CONSUMED-20260801-001",
+  "phase": "SELECTION",
+  "freeze_sha256": "87622f1331eba9b174a60185d7eefe4f309a81bc671ad1783ca038ab62fcbd52",
+  "authorization_record_sha256": "6d4b314048651eb6d2013cd56034f7c14112bef9b6a0ac507f15bba4eb470075",
+  "candidate_id": "MH-20a93f149431",
+  "candidate_hash": "20a93f1494311e780b461d1be49d4770730b8a542eff2394deaa818ded018174",
+  "result_path": "artifacts/results/m03_lineage_002_selection.json",
+  "result_sha256": "4c67be8dcbfcbc297e0997be9234a604fa27e1f4fafdf5ebc592aa6e753fe23a",
+  "result_sha256_scope": "GENERATED_WINDOWS_WORKTREE_BYTES_CRLF",
+  "versioned_result_sha256": "619a90ed6305855d18e53eb64361dd545ad327aacad57ceb5f157d83e180f652",
+  "versioned_result_sha256_scope": "GIT_NORMALIZED_CONTENT_BYTES_LF",
+  "data": {
+    "authorized_validation_files_opened": 35,
+    "validation_source_aggregate_sha256": "14a1cea8e10dbb5ffb2a34074a9c66fe85cfa8fabd6d90e420d7254b7108438b",
+    "validation_cache_sha256": "5444789cc4d0d4756a70de5632936e2115cad0fe36afd0b8885ab3ab555f89a6",
+    "selection_context_sha256": "d658426704bf52f0a67065f7f7d2a500a721d149f8c1df4dc9e97b740ef6d211",
+    "source_period_ms": [1765152000000, 1775001600000],
+    "economic_period_ms": [1767225600000, 1775001600000],
+    "economic_days": 90,
+    "b10_validation_policy": "CONSUMED_PROHIBITED_FOR_DEVELOPMENT_OR_RETUNING",
+    "b10_test_confirmation": "SEALED_UNOPENED"
+  },
+  "verdict": "NO_PASS",
+  "observed": {
+    "net_pnl": -777.7897045623508,
+    "annualized_return_fraction": -0.031565298843488736,
+    "max_drawdown_fraction": 0.0806271468836389,
+    "daily_sharpe_zero_rate": -0.23772978312947676,
+    "daily_profit_factor": 0.9631794846100271,
+    "positive_chronological_halves": 1,
+    "positive_months_fraction": 0.6666666666666666,
+    "adverse_cost_net_pnl": -995.5570584786764,
+    "capacity_breaches": 0
+  },
+  "failed_floors": [
+    "net_pnl",
+    "annualized_return_fraction",
+    "daily_sharpe_zero_rate",
+    "daily_profit_factor",
+    "positive_chronological_halves",
+    "leave_best_month_pnl",
+    "leave_best_symbol_pnl",
+    "max_single_symbol_share",
+    "adverse_cost_net_pnl"
+  ],
+  "decision": {
+    "lineage": "CLOSED",
+    "family": "XS_QUALITY_TREND_CLOSED_WITH_CORRELATED_VARIANTS",
+    "waiver": false,
+    "retune_against_consumed_holdout": false,
+    "confirmation_requested": false
+  },
+  "independent_cross_agent_reproduction": "PENDING"
+}

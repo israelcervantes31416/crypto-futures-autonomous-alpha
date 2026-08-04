@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "freeze_id": "M02-PRESELECTION-20260801-001",
+  "created_utc": "2026-08-01T20:39:21Z",
+  "mission": "MISSION_02_AUTONOMOUS_MULTI_HORIZON_BINANCE_FUTURES_ALPHA",
+  "mission_sha256": "e7028d108505d730b640b2b95b18b44a9391463949a8390fcfddc190230eeb43",
+  "phase_completed": "DEVELOPMENT",
+  "next_phase": "SELECTION",
+  "portfolio_id": "M02-MH-PORTFOLIO-001",
+  "portfolio": {
+    "reference_capital": 100000.0,
+    "operational_capital_ceiling_without_requalification": 250000.0,
+    "gross_fraction": 0.5,
+    "leverage": false,
+    "weights": {
+      "cross_sectional_momentum": 0.3333333333333333,
+      "cross_sectional_carry": 0.3333333333333333,
+      "cross_sectional_taker_flow": 0.3333333333333333
+    },
+    "components": {
+      "cross_sectional_momentum": "cedfd1b275306578d91262d3ce1bc2e743acd047958e47b92665c222ed3f8518",
+      "cross_sectional_carry": "bd574bdc991331c8efd5e2cac7745a5998fa646e22ce85b9a9841d3500f1bd45",
+      "cross_sectional_taker_flow": "0751898d20b26e44c21fa51fd6e3d799a63d2a5bd3ef972aa2f2d8c6c794a872"
+    }
+  },
+  "execution": {
+    "decision_event": "prior day 23:45 UTC close",
+    "entry_exit_event": "third posterior 15-minute open at 00:30 UTC",
+    "fee_bps_per_side": 5.5,
+    "half_spread_bps_per_side": 1.0,
+    "slippage_bps_per_side": 1.5,
+    "impact": "10 * sqrt(realized execution-bar participation) bps",
+    "participation_cap": 0.02,
+    "causal_sizing": "0.25% of trailing 20-day p10 00:30 execution-bar quote volume",
+    "common_notional_across_long_short_legs": true,
+    "funding_included": true,
+    "emergency_missing_data_exit": "last valid close with adverse 10% penalty"
+  },
+  "data": {
+    "dataset_id": "b24_multiyear_c5837d35e1ebe8836e05",
+    "development_split": "TRAIN_ONLY",
+    "development_period": ["2020-01-01", "2025-01-01"],
+    "source_train_aggregate_sha256": "dfc7f9f0dbba4d27af05464702abce65e7a931213b481c3b3b0c17e1a107ce55",
+    "universe_monthly_sha256": "c420bd8c7281c866e554a6c086470c3a0c5502cd254a3b7e721d3afbf15d5809",
+    "daily_cache_sha256": "f4df986f0cbe971fe957f884f96631af7330c5b266361fb995d1f6357e127e22",
+    "validation_status": "SEALED_UNOPENED",
+    "test_confirmation_status": "SEALED_UNOPENED",
+    "future_universe_metadata_exposure": "Membership metadata for 2025-2026 was visible in the root universe manifest during dataset routing; no sealed economic array was opened and future membership was not used in design."
+  },
+  "research_budget": {
+    "candidate_configurations": 228,
+    "families": 8,
+    "weights_optimized": false,
+    "bootstrap_seed": 20260801,
+    "bootstrap_draws": 5000,
+    "control_seed": 20260803
+  },
+  "selection_floors": {
+    "net_return_fraction": {"op": ">=", "value": 0.05},
+    "annualized_return_fraction": {"op": ">=", "value": 0.05},
+    "max_drawdown_fraction": {"op": "<=", "value": 0.15},
+    "daily_sharpe_zero_rate": {"op": ">=", "value": 0.7},
+    "daily_profit_factor": {"op": ">=", "value": 1.05},
+    "positive_chronological_halves": {"op": "==", "value": 2},
+    "positive_quarters_fraction": {"op": ">=", "value": 0.75},
+    "leave_best_month_pnl": {"op": ">", "value": 0.0},
+    "leave_best_symbol_pnl": {"op": ">", "value": 0.0},
+    "adverse_cost_net_pnl": {"op": ">", "value": 0.0},
+    "capacity_breaches": {"op": "==", "value": 0},
+    "unauthorized_sealed_files_opened": {"op": "==", "value": 0}
+  },
+  "code_sha256": {
+    "alpha_engine/b24_data.py": "e49c268a050342613affe713b83f42b07659fb6c3055e413df97abe4decfe7e2",
+    "alpha_engine/multi_horizon.py": "f38fd044a5e21fae92ce721a4afb72070fb3a453306d06900fdbc13999d11fe3",
+    "alpha_engine/portfolio.py": "c8cc0cbd831457a988747e1d9c2a4079d5a9b90b4ffe0845931ab7d51c969994",
+    "alpha_engine/selection.py": "b5f6be0786757a87099ebdd7bed763066586aa9d41101abb32dfe6dd165bab9f",
+    "tests/test_multi_horizon.py": "f6686cb713dc7ed1728dcb75994ed1a1b404c726ff2c22d91da3f802d458a8ec"
+  },
+  "artifact_sha256": {
+    "artifacts/results/m02_development_portfolio.json": "a926e3ba9e4ded35d3423e0cebea71664cd9bfaab9d9f3f352ca0acaa633870e",
+    "artifacts/results/m02_family_summary.json": "7bd32163453172a53009288aadc41e7f4a551bbba71fe269f3cbf2a2a6d4894b",
+    "local_unversioned_ledger": "5e4e8ae23a4c7508e9f801bd4fd59416bf1787b811c04172a34c23df618a91f7"
+  },
+  "verification": {
+    "tests": "35/35 PASS (30 economic fixtures + 5 M02 tests)",
+    "development_sealed_files_opened": 0,
+    "ledger_rows": 20284,
+    "ledger_reconciled": true,
+    "confirmation_opened": false,
+    "independent_cross_agent_reproduction": "PENDING"
+  }
+}

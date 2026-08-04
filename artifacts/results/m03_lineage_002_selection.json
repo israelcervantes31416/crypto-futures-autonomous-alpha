@@ -1,0 +1,236 @@
+{
+  "adverse_cost_stress": {
+    "capacity_breaches": 0,
+    "max_drawdown_fraction": 0.08112002939589784,
+    "net_pnl": -995.5570584786764
+  },
+  "annualized_turnover_fraction": 5.294157071049912,
+  "authorization_record_sha256": "6d4b314048651eb6d2013cd56034f7c14112bef9b6a0ac507f15bba4eb470075",
+  "authorized_validation_files_opened": 35,
+  "campaign_profit_factor": 0.9259494749907035,
+  "candidate_hash": "20a93f1494311e780b461d1be49d4770730b8a542eff2394deaa818ded018174",
+  "candidate_id": "MH-20a93f149431",
+  "capacity_breaches": 0,
+  "capacity_scaled_entries": 0,
+  "confirmation_opened": false,
+  "data_derivation": {
+    "dataset_id": "b10_multiasset_6d0133d5494d6aa2a3a0",
+    "days": 114,
+    "manifest_sha256": "e43076bc35b9af4b540602fde0548dcd2a06b929218700e1a6efe2d352c658ca",
+    "output_sha256": "5444789cc4d0d4756a70de5632936e2115cad0fe36afd0b8885ab3ab555f89a6",
+    "schema_version": "1.0",
+    "sealed_files_opened": 35,
+    "source": "BINANCE_USDS_M_PUBLIC_FAPI",
+    "source_end_ms_exclusive": 1775001600000,
+    "source_hashes_verified": 35,
+    "source_split_aggregate_sha256": "14a1cea8e10dbb5ffb2a34074a9c66fe85cfa8fabd6d90e420d7254b7108438b",
+    "source_start_ms": 1765152000000,
+    "split": "VALIDATION",
+    "survivorship_bias_fully_eliminated": false,
+    "symbols": 35
+  },
+  "data_invalid_exits": 0,
+  "dataset": "b10_multiasset_6d0133d5494d6aa2a3a0:VALIDATION",
+  "economic_selection_period_ms": [
+    1767225600000,
+    1775001600000
+  ],
+  "execution_config": {
+    "fee_bps": 5.5,
+    "half_spread_bps": 1.0,
+    "impact_coefficient": 1.0,
+    "latency_bars": 3,
+    "participation_cap": 0.02,
+    "slippage_bps": 1.5
+  },
+  "gross_fraction": 0.5,
+  "independent_cross_agent_reproduction": "PENDING",
+  "leverage": false,
+  "lineage_id": "M02-LINEAGE-002-IDIO-TREND",
+  "metrics": {
+    "annualized_return_fraction": -0.031565298843488736,
+    "annualized_volatility_fraction": 0.13277805762476577,
+    "chronological_halves_pnl": [
+      2380.0495742299,
+      -3157.839278792251
+    ],
+    "daily_profit_factor": 0.9631794846100271,
+    "daily_sharpe_zero_rate": -0.23772978312947676,
+    "expected_shortfall_975_daily_fraction": 0.017325437442593666,
+    "fixed_capital_equivalent_cagr": -0.031191869970989772,
+    "leave_best_month_pnl": -2039.0408561751594,
+    "leave_best_symbol_pnl": -5213.839484277616,
+    "max_drawdown": 8062.714688363889,
+    "max_drawdown_fraction": 0.0806271468836389,
+    "max_single_symbol_share": null,
+    "months_observed": 3,
+    "net_pnl": -777.7897045623508,
+    "net_return_fraction": -0.007777897045623508,
+    "pnl_by_symbol": {
+      "1000PEPEUSDT": 239.31791890314327,
+      "ADAUSDT": -706.9339703082924,
+      "AVAXUSDT": 79.12442500527659,
+      "BNBUSDT": -1856.7666895535642,
+      "BTCUSDT": -866.6466039434296,
+      "DOGEUSDT": 760.0891685969636,
+      "ETHUSDT": -466.81804953181233,
+      "HYPEUSDT": -1149.0632325809486,
+      "LTCUSDT": 4.25588332748282,
+      "PAXGUSDT": 174.57390253359873,
+      "PIPPINUSDT": 4436.049779715266,
+      "RIVERUSDT": -2154.115326672986,
+      "SOLUSDT": -406.81348077253153,
+      "SUIUSDT": 1119.212954797109,
+      "XRPUSDT": 570.6035188640316,
+      "ZECUSDT": -553.8599029416586
+    },
+    "pnl_by_year": {
+      "2026": -777.7897045623528
+    },
+    "positive_chronological_halves": 1,
+    "positive_months": 2,
+    "positive_months_fraction": 0.6666666666666666,
+    "positive_quarters": 0,
+    "positive_quarters_fraction": 0.0,
+    "positive_years": 0,
+    "quarters_observed": 1,
+    "worst_month_pnl": -2352.219889691428,
+    "years_observed": 1
+  },
+  "parameters": {
+    "family": "XS_QUALITY_TREND",
+    "gross_fraction": 0.5,
+    "hold_days": 14,
+    "legs_per_side": 4,
+    "liquidity_sizing_fraction": 0.0025,
+    "lookback_days": 14,
+    "signal": "IDIO_TREND"
+  },
+  "phase": "SELECTION",
+  "preselection_freeze_sha256": "87622f1331eba9b174a60185d7eefe4f309a81bc671ad1783ca038ab62fcbd52",
+  "realized_capacity_scaled_entries": 0,
+  "reference_capital": 100000.0,
+  "selection_checks": {
+    "adverse_cost_net_pnl": {
+      "contract": {
+        "op": ">",
+        "value": 0.0
+      },
+      "observed": -995.5570584786764,
+      "passed": false
+    },
+    "annualized_return_fraction": {
+      "contract": {
+        "op": ">=",
+        "value": 0.08
+      },
+      "observed": -0.031565298843488736,
+      "passed": false
+    },
+    "capacity_breaches": {
+      "contract": {
+        "op": "==",
+        "value": 0
+      },
+      "observed": 0,
+      "passed": true
+    },
+    "daily_profit_factor": {
+      "contract": {
+        "op": ">=",
+        "value": 1.1
+      },
+      "observed": 0.9631794846100271,
+      "passed": false
+    },
+    "daily_sharpe_zero_rate": {
+      "contract": {
+        "op": ">=",
+        "value": 0.75
+      },
+      "observed": -0.23772978312947676,
+      "passed": false
+    },
+    "leave_best_month_pnl": {
+      "contract": {
+        "op": ">",
+        "value": 0.0
+      },
+      "observed": -2039.0408561751594,
+      "passed": false
+    },
+    "leave_best_symbol_pnl": {
+      "contract": {
+        "op": ">",
+        "value": 0.0
+      },
+      "observed": -5213.839484277616,
+      "passed": false
+    },
+    "max_drawdown_fraction": {
+      "contract": {
+        "op": "<=",
+        "value": 0.1
+      },
+      "observed": 0.0806271468836389,
+      "passed": true
+    },
+    "max_single_symbol_share": {
+      "contract": {
+        "op": "<=",
+        "value": 0.35
+      },
+      "observed": null,
+      "passed": false
+    },
+    "net_pnl": {
+      "contract": {
+        "op": ">",
+        "value": 0.0
+      },
+      "observed": -777.7897045623508,
+      "passed": false
+    },
+    "positive_chronological_halves": {
+      "contract": {
+        "op": "==",
+        "value": 2
+      },
+      "observed": 1,
+      "passed": false
+    },
+    "positive_months_fraction": {
+      "contract": {
+        "op": ">=",
+        "value": 0.5
+      },
+      "observed": 0.6666666666666666,
+      "passed": true
+    },
+    "unauthorized_sealed_files_opened": {
+      "contract": {
+        "op": "==",
+        "value": 0
+      },
+      "observed": 0,
+      "passed": true
+    }
+  },
+  "selection_context": {
+    "context_sha256": "d658426704bf52f0a67065f7f7d2a500a721d149f8c1df4dc9e97b740ef6d211",
+    "economic_days": 90,
+    "economic_start_ms": 1767225600000,
+    "overlap_policy": "CAUSAL_SIGNAL_WARMUP_NO_TRADING_NO_PNL",
+    "overlap_warmup_days": 24,
+    "train_cache_sha256": "cfe658ee93eb0eeee2f627fc379bef0f019a1b7d20121b05976613cb6129a6d9",
+    "validation_cache_rows": 114,
+    "validation_cache_sha256": "5444789cc4d0d4756a70de5632936e2115cad0fe36afd0b8885ab3ab555f89a6",
+    "validation_days": 114,
+    "validation_end_ms_exclusive": 1775001600000,
+    "validation_source_warmup_rows_discarded": 0,
+    "validation_start_ms": 1765152000000,
+    "warmup_days": 90
+  },
+  "selection_passed": false,
+  "test_confirmation": "SEALED_UNOPENED"
+}

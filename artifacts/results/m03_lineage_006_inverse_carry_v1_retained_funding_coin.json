@@ -1,0 +1,394 @@
+{
+  "adverse_cost": {
+    "active_symbol_days": 4833,
+    "components": {
+      "coin_and_inverse_mark_pnl": 28489.235380039652,
+      "funding_pnl": 34523.95298545598,
+      "net_pnl": 62513.188365495625,
+      "transition_cost_pnl": 500.00000000000006
+    },
+    "metrics": {
+      "annualized_return_fraction": 0.12670889040231562,
+      "annualized_volatility_fraction": 0.23892517007969302,
+      "chronological_halves_pnl": [
+        5887.618232089429,
+        56625.57013340619
+      ],
+      "daily_profit_factor": 1.1409264683400842,
+      "daily_sharpe_zero_rate": 0.5303287651110685,
+      "expected_shortfall_975_daily_fraction": 0.04354028583268272,
+      "fixed_capital_equivalent_cagr": 0.1034313511586824,
+      "leave_best_month_pnl": 29907.389961585635,
+      "leave_best_symbol_pnl": 26185.035725794572,
+      "max_drawdown": 36313.00295443371,
+      "max_drawdown_fraction": 0.3631300295443371,
+      "max_single_symbol_share": 0.5811278162185773,
+      "months_observed": 60,
+      "net_pnl": 62513.18836549562,
+      "net_return_fraction": 0.6251318836549562,
+      "pnl_by_symbol": {
+        "BTCUSD": 15693.167046288507,
+        "ETHUSD": 10491.868679506082,
+        "XRPUSD": 36328.152639701046
+      },
+      "pnl_by_year": {
+        "2021": 5289.825406136676,
+        "2022": -4080.636588137069,
+        "2023": 12341.447413484819,
+        "2024": 47226.509635906565,
+        "2025": 1736.0424981046617
+      },
+      "positive_chronological_halves": 2,
+      "positive_months": 34,
+      "positive_months_fraction": 0.5666666666666667,
+      "positive_quarters": 12,
+      "positive_quarters_fraction": 0.6,
+      "positive_years": 4,
+      "quarters_observed": 20,
+      "worst_month_pnl": -21164.637185342046,
+      "years_observed": 5
+    }
+  },
+  "b10_test_confirmation": "SEALED_UNOPENED",
+  "b10_validation_policy": "CONSUMED_PROHIBITED_NOT_READ",
+  "baseline": {
+    "active_symbol_days": 4833,
+    "components": {
+      "coin_and_inverse_mark_pnl": 28489.235380039652,
+      "funding_pnl": 34523.95298545598,
+      "net_pnl": 62653.188365495625,
+      "transition_cost_pnl": 360.0
+    },
+    "metrics": {
+      "annualized_return_fraction": 0.1269926584378317,
+      "annualized_volatility_fraction": 0.23892296081083994,
+      "chronological_halves_pnl": [
+        5957.618232089429,
+        56695.57013340619
+      ],
+      "daily_profit_factor": 1.1412866683318488,
+      "daily_sharpe_zero_rate": 0.5315213657442255,
+      "expected_shortfall_975_daily_fraction": 0.04354028583268272,
+      "fixed_capital_equivalent_cagr": 0.10362395772295341,
+      "leave_best_month_pnl": 30047.389961585635,
+      "leave_best_symbol_pnl": 26278.369059127894,
+      "max_drawdown": 36313.00295443371,
+      "max_drawdown_fraction": 0.3631300295443371,
+      "max_single_symbol_share": 0.5805741137094321,
+      "months_observed": 60,
+      "net_pnl": 62653.18836549562,
+      "net_return_fraction": 0.6265318836549562,
+      "pnl_by_symbol": {
+        "BTCUSD": 15739.83371295517,
+        "ETHUSD": 10538.535346172745,
+        "XRPUSD": 36374.819306367724
+      },
+      "pnl_by_year": {
+        "2021": 5359.825406136676,
+        "2022": -4080.636588137069,
+        "2023": 12341.447413484819,
+        "2024": 47226.509635906565,
+        "2025": 1806.0424981046617
+      },
+      "positive_chronological_halves": 2,
+      "positive_months": 34,
+      "positive_months_fraction": 0.5666666666666667,
+      "positive_quarters": 12,
+      "positive_quarters_fraction": 0.6,
+      "positive_years": 4,
+      "quarters_observed": 20,
+      "worst_month_pnl": -21164.637185342046,
+      "years_observed": 5
+    }
+  },
+  "binance_endpoints_called": 0,
+  "controls": {
+    "funding_sign_inverted": {
+      "active_symbol_days": 4833,
+      "components": {
+        "coin_and_inverse_mark_pnl": -28427.77828067988,
+        "funding_pnl": -34523.95298545598,
+        "net_pnl": -63311.73126613585,
+        "transition_cost_pnl": 360.0
+      },
+      "metrics": {
+        "annualized_return_fraction": -0.12832746861795852,
+        "annualized_volatility_fraction": 0.24151778630317952,
+        "chronological_halves_pnl": [
+          -6298.625346082894,
+          -57013.10592005296
+        ],
+        "daily_profit_factor": 0.877784743264576,
+        "daily_sharpe_zero_rate": -0.5313375490154082,
+        "expected_shortfall_975_daily_fraction": 0.044859877518417995,
+        "fixed_capital_equivalent_cagr": -0.1839187706736024,
+        "leave_best_month_pnl": -84528.98416195616,
+        "leave_best_symbol_pnl": -52418.666475083155,
+        "max_drawdown": 96793.79213080785,
+        "max_drawdown_fraction": 0.9679379213080785,
+        "max_single_symbol_share": null,
+        "months_observed": 60,
+        "net_pnl": -63311.73126613586,
+        "net_return_fraction": -0.6331173126613586,
+        "pnl_by_symbol": {
+          "BTCUSD": -15833.178596964397,
+          "ETHUSD": -10893.064791052708,
+          "XRPUSD": -36585.48787811874
+        },
+        "pnl_by_year": {
+          "2021": -5706.611169555886,
+          "2022": 4176.4536741710535,
+          "2023": -12494.307633928935,
+          "2024": -46803.348833424985,
+          "2025": -2483.9173033971088
+        },
+        "positive_chronological_halves": 0,
+        "positive_months": 19,
+        "positive_months_fraction": 0.31666666666666665,
+        "positive_quarters": 6,
+        "positive_quarters_fraction": 0.3,
+        "positive_years": 1,
+        "quarters_observed": 20,
+        "worst_month_pnl": -33285.005584173225,
+        "years_observed": 5
+      }
+    },
+    "funding_zero_basis_only": {
+      "active_symbol_days": 4833,
+      "components": {
+        "coin_and_inverse_mark_pnl": 30.728549679886783,
+        "funding_pnl": 0.0,
+        "net_pnl": -329.2714503201132,
+        "transition_cost_pnl": 360.0
+      },
+      "metrics": {
+        "annualized_return_fraction": -0.0006674050900633815,
+        "annualized_volatility_fraction": 0.009625151128843688,
+        "chronological_halves_pnl": [
+          -170.503556996744,
+          -158.7678933233692
+        ],
+        "daily_profit_factor": 0.9883217501639427,
+        "daily_sharpe_zero_rate": -0.06933969982698442,
+        "expected_shortfall_975_daily_fraction": 0.0015356681064154628,
+        "fixed_capital_equivalent_cagr": -0.0006682828946914521,
+        "leave_best_month_pnl": -742.6116178960219,
+        "leave_best_symbol_pnl": -282.59900831554114,
+        "max_drawdown": 1266.598053926231,
+        "max_drawdown_fraction": 0.012665980539262309,
+        "max_single_symbol_share": null,
+        "months_observed": 60,
+        "net_pnl": -329.2714503201132,
+        "net_return_fraction": -0.003292714503201132,
+        "pnl_by_symbol": {
+          "BTCUSD": -46.672442004572076,
+          "ETHUSD": -177.26472243996977,
+          "XRPUSD": -105.33428587557137
+        },
+        "pnl_by_year": {
+          "2021": -173.39288170960936,
+          "2022": 47.908543017023476,
+          "2023": -76.43011022210703,
+          "2024": 211.58040124075342,
+          "2025": -338.9374026461737
+        },
+        "positive_chronological_halves": 0,
+        "positive_months": 26,
+        "positive_months_fraction": 0.43333333333333335,
+        "positive_quarters": 7,
+        "positive_quarters_fraction": 0.35,
+        "positive_years": 2,
+        "quarters_observed": 20,
+        "worst_month_pnl": -339.6035901316136,
+        "years_observed": 5
+      }
+    }
+  },
+  "cost_contract": {
+    "adverse_transition_bps": 25.0,
+    "baseline_transition_bps": 18.0
+  },
+  "development_screen_passed": true,
+  "economic_screen_passed": true,
+  "independent_cross_agent_reproduction": "PENDING",
+  "ledger": {
+    "path": "C:\\Users\\israe\\TradingData\\crypto-futures-autonomous-alpha\\lineage_006_inverse_carry_ledger.npz",
+    "reconciled": true,
+    "rows": 5406,
+    "sha256": "f7ac3fc48d0d1ee3bb0480e5bc15689d344e8bfbcf9afe67086afb27bd815e33",
+    "versioned": false
+  },
+  "lineage_id": "M03-LINEAGE-006-INVERSE-COIN-COLLATERAL-CARRY",
+  "mechanism": "coin collateral plus short inverse perpetual",
+  "metadata": {
+    "coverage": {
+      "BTCUSD": {
+        "common_days": 1617,
+        "first_day_ms": 1625443200000,
+        "last_day_ms": 1765065600000,
+        "spot_symbol": "BTCUSDT"
+      },
+      "ETHUSD": {
+        "common_days": 1617,
+        "first_day_ms": 1625443200000,
+        "last_day_ms": 1765065600000,
+        "spot_symbol": "ETHUSDT"
+      },
+      "XRPUSD": {
+        "common_days": 1602,
+        "first_day_ms": 1626739200000,
+        "last_day_ms": 1765065600000,
+        "spot_symbol": "XRPUSDT"
+      }
+    },
+    "funding_manifest_sha256": "d35ff86bffac89fd2933cb212bbdc8ba854b7a5c27c0df8cbc9d5328fd209ac3",
+    "inverse_kline_manifest_sha256": "24ae7c10af1b8aa82cd06282953b53f382453fb89c576a848afc3fa8706976a1",
+    "period_ms": [
+      1609459200000,
+      1765152000000
+    ],
+    "spot_kline_manifest_sha256": "7cc536b76ad324133ba3d018d3678ad5b7296e17ef5847ac0018b49fbc65bb48"
+  },
+  "parameters_optimized": false,
+  "phase": "DEVELOPMENT_INVERSE_CARRY_SCREEN",
+  "qualification_status": "NOT_QUALIFIED_EVENT_TIME_CAPACITY_AND_VENUE_REPLICATION_REQUIRED",
+  "risk_contract": {
+    "core_maximum_maintenance_rate": 0.02,
+    "maintenance_rates": [
+      0.005,
+      0.01,
+      0.02,
+      0.05
+    ],
+    "minimum_maintenance_buffer": 1.5,
+    "negative_funding_charged_before_stress": true,
+    "positive_funding_excluded": true
+  },
+  "risk_grid": [
+    {
+      "by_symbol": [
+        {
+          "conservative_funding_debits_coin": 0.09128020479061802,
+          "minimum_coin_equity": 0.17213358122747646,
+          "minimum_day_ms": 1759708800000,
+          "minimum_maintenance_buffer": 130.08802683132964,
+          "symbol": "BTCUSD"
+        },
+        {
+          "conservative_funding_debits_coin": 1.4946378917201075,
+          "minimum_coin_equity": 5.226521682220357,
+          "minimum_day_ms": 1755993600000,
+          "minimum_maintenance_buffer": 155.7479894913037,
+          "symbol": "ETHUSD"
+        },
+        {
+          "conservative_funding_debits_coin": 7283.018421240591,
+          "minimum_coin_equity": 1876.837291488344,
+          "minimum_day_ms": 1752796800000,
+          "minimum_maintenance_buffer": 41.28545497604279,
+          "symbol": "XRPUSD"
+        }
+      ],
+      "maintenance_rate": 0.005,
+      "minimum_sleeve_coin_equity": 0.17213358122747646,
+      "minimum_sleeve_maintenance_buffer": 41.28545497604279,
+      "passed": true
+    },
+    {
+      "by_symbol": [
+        {
+          "conservative_funding_debits_coin": 0.09128020479061802,
+          "minimum_coin_equity": 0.17213358122747646,
+          "minimum_day_ms": 1759708800000,
+          "minimum_maintenance_buffer": 65.04401341566482,
+          "symbol": "BTCUSD"
+        },
+        {
+          "conservative_funding_debits_coin": 1.4946378917201075,
+          "minimum_coin_equity": 5.226521682220357,
+          "minimum_day_ms": 1755993600000,
+          "minimum_maintenance_buffer": 77.87399474565186,
+          "symbol": "ETHUSD"
+        },
+        {
+          "conservative_funding_debits_coin": 7283.018421240591,
+          "minimum_coin_equity": 1876.837291488344,
+          "minimum_day_ms": 1752796800000,
+          "minimum_maintenance_buffer": 20.642727488021396,
+          "symbol": "XRPUSD"
+        }
+      ],
+      "maintenance_rate": 0.01,
+      "minimum_sleeve_coin_equity": 0.17213358122747646,
+      "minimum_sleeve_maintenance_buffer": 20.642727488021396,
+      "passed": true
+    },
+    {
+      "by_symbol": [
+        {
+          "conservative_funding_debits_coin": 0.09128020479061802,
+          "minimum_coin_equity": 0.17213358122747646,
+          "minimum_day_ms": 1759708800000,
+          "minimum_maintenance_buffer": 32.52200670783241,
+          "symbol": "BTCUSD"
+        },
+        {
+          "conservative_funding_debits_coin": 1.4946378917201075,
+          "minimum_coin_equity": 5.226521682220357,
+          "minimum_day_ms": 1755993600000,
+          "minimum_maintenance_buffer": 38.93699737282593,
+          "symbol": "ETHUSD"
+        },
+        {
+          "conservative_funding_debits_coin": 7283.018421240591,
+          "minimum_coin_equity": 1876.837291488344,
+          "minimum_day_ms": 1752796800000,
+          "minimum_maintenance_buffer": 10.321363744010698,
+          "symbol": "XRPUSD"
+        }
+      ],
+      "maintenance_rate": 0.02,
+      "minimum_sleeve_coin_equity": 0.17213358122747646,
+      "minimum_sleeve_maintenance_buffer": 10.321363744010698,
+      "passed": true
+    },
+    {
+      "by_symbol": [
+        {
+          "conservative_funding_debits_coin": 0.09128020479061802,
+          "minimum_coin_equity": 0.17213358122747646,
+          "minimum_day_ms": 1759708800000,
+          "minimum_maintenance_buffer": 13.008802683132963,
+          "symbol": "BTCUSD"
+        },
+        {
+          "conservative_funding_debits_coin": 1.4946378917201075,
+          "minimum_coin_equity": 5.226521682220357,
+          "minimum_day_ms": 1755993600000,
+          "minimum_maintenance_buffer": 15.57479894913037,
+          "symbol": "ETHUSD"
+        },
+        {
+          "conservative_funding_debits_coin": 7283.018421240591,
+          "minimum_coin_equity": 1876.837291488344,
+          "minimum_day_ms": 1752796800000,
+          "minimum_maintenance_buffer": 4.1285454976042795,
+          "symbol": "XRPUSD"
+        }
+      ],
+      "maintenance_rate": 0.05,
+      "minimum_sleeve_coin_equity": 0.17213358122747646,
+      "minimum_sleeve_maintenance_buffer": 4.1285454976042795,
+      "passed": true
+    }
+  ],
+  "schema_version": "1.0",
+  "sealed_files_opened": 0,
+  "structural_margin_screen_passed": true,
+  "symbols": [
+    "BTCUSD",
+    "ETHUSD",
+    "XRPUSD"
+  ],
+  "symbols_selected_by_performance": false
+}

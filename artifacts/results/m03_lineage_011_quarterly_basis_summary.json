@@ -1,0 +1,37 @@
+{
+  "candidate_id": "L011-BTC-COIN-M-DELIVERY-BASIS-60D-10PCT",
+  "contract_sha256": "29109c08f682c8edaf7466a7ed0be6cc0eeca714f2be6351b3ab14b3dc7e33dd",
+  "data_manifest_sha256": "aae360745b0a16362da9168a06bdfaf33305afae8023e46f13d924b1947f3511",
+  "engine_sha256": "fe8a8f2794a5b1da468948c27739943efb136c2e920fc1e57d3a18e557fc229c",
+  "external_result_sha256": "6cb1ea8ae3f88f603694efc67ec136bea9a5feb2bb633ac60fceac0395dba953",
+  "ledger_sha256": "2d6362d30981b87d9e65817f15692aef19e0c43de31cadefc2eb1971a728ef16",
+  "parameters_optimized": false,
+  "phase": "DEVELOPMENT",
+  "sealed_holdout_acquired": false,
+  "baseline": {
+    "annualized_return": 0.033416216931228815,
+    "data_valid_contracts": 17,
+    "entered_contracts": 6,
+    "maximum_drawdown_fraction": 0.0480652567108511,
+    "maximum_single_contract_positive_pnl_share": 0.34556206725536237,
+    "minimum_scalable_capital_usd": 6631.268436578171,
+    "net_pnl_usd": 14766.262594662097,
+    "positive_years_2021_2024": 2
+  },
+  "adverse": {
+    "annualized_return": 0.05089049065067826,
+    "entered_contracts": 6,
+    "minimum_maintenance_ratio": 19.98615088251781,
+    "net_pnl_usd": 22487.95397951943,
+    "positive_contract_fraction": 1.0
+  },
+  "failed_floors": [
+    "all_contracts_data_valid",
+    "entered_contracts_at_least_8",
+    "annualized_return_baseline_at_least_6pct",
+    "adverse_at_least_3_positive_years_2021_2024",
+    "baseline_single_contract_share_at_most_30pct",
+    "capacity_reference_and_500k"
+  ],
+  "verdict": "DEVELOPMENT_FAIL_LINEAGE_CLOSED"
+}

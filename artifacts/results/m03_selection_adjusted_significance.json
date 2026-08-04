@@ -1,0 +1,52 @@
+{
+  "caveats": [
+    "lineages are not mutually independent, so K=23 overstates independent tries",
+    "each lineage contained variants, so K=23 also understates total looks",
+    "Lineage-021 carries evidence a pure-noise survivor would not: cross-venue replication, a losing exact inversion, funding independence and an independent cross-agent reproduction"
+  ],
+  "declared_lineages": 23,
+  "note": "measurement only; nothing fitted, selected or promoted",
+  "selection_adjusted": [
+    {
+      "adjusted_p": 0.00637,
+      "expected_max_t": -0.0038830384880164525,
+      "k": 1
+    },
+    {
+      "adjusted_p": 0.03072,
+      "expected_max_t": 1.1615003414512948,
+      "k": 5
+    },
+    {
+      "adjusted_p": 0.062315,
+      "expected_max_t": 1.538935556439849,
+      "k": 10
+    },
+    {
+      "adjusted_p": 0.136555,
+      "expected_max_t": 1.9306291256373467,
+      "k": 23
+    },
+    {
+      "adjusted_p": 0.271845,
+      "expected_max_t": 2.248814578256346,
+      "k": 50
+    },
+    {
+      "adjusted_p": 0.471895,
+      "expected_max_t": 2.507735534361695,
+      "k": 100
+    },
+    {
+      "adjusted_p": 0.79629,
+      "expected_max_t": 2.8190701135733947,
+      "k": 250
+    }
+  ],
+  "sharpe": 1.1532327764394776,
+  "single_test_p_one_sided": 0.006344805207977977,
+  "t_stat": 2.4923634755529442,
+  "unconsumed_public_holdout_years": 0.4216290212183436,
+  "years": 4.670773442847365,
+  "years_of_clean_data_needed_at_k23": 6.084197205749334
+}

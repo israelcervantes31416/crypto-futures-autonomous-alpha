@@ -1,0 +1,468 @@
+{
+  "best_cell_by_return": "N25_legs10",
+  "best_cell_by_sharpe": "N30_legs10",
+  "contract": "artifacts/freezes/m03_lineage_040_universe_cap_and_legs_development_contract.json",
+  "control": {
+    "campaigns": 1558,
+    "floors_failed": [],
+    "floors_pass": true,
+    "legs_per_side": 8,
+    "names_per_day": 18.171319102353586,
+    "operating_point": {
+      "annualized_return": 0.07485529530061812,
+      "boot_p50": 0.050663230518579266,
+      "boot_p95": 0.08595455160874048,
+      "boot_p99": 0.10948963641486914,
+      "daily_profit_factor": 1.275699469401754,
+      "daily_sharpe": 1.367264227626066,
+      "gross": 0.5,
+      "max_drawdown_fraction": 0.04580443162072086,
+      "prob_breach_budget": 0.0189,
+      "scored_days": 1583,
+      "within_budget_at_p95": true
+    },
+    "walk_forward": {
+      "in_2020_22": {
+        "annualized_return": 0.04832656376612927,
+        "daily_profit_factor": 1.2166501840347423,
+        "daily_sharpe": 1.2307500591880352,
+        "max_drawdown_fraction": 0.034631006403540894,
+        "scored_days": 852
+      },
+      "out_2023_24": {
+        "annualized_return": 0.1057752395788459,
+        "daily_profit_factor": 1.3225073927776783,
+        "daily_sharpe": 1.543971283680077,
+        "max_drawdown_fraction": 0.04580443162072081,
+        "scored_days": 731
+      }
+    }
+  },
+  "correction_carried": {
+    "also_corrected": "Lineage-035's cliff at ten legs is better described as ten legs demanding the ENTIRE capped universe (20 of 20), which is the Lineage-022 whole-universe failure mode. It is not a consequence of listing dates.",
+    "claim_being_corrected": "that the frozen universe averaged 18.17 eligible names per day because most of the forty had not listed yet in 2020-21, and therefore that the forward design margin IMPROVES (ratio 0.800 forward against 0.881 on TRAIN)",
+    "corrected_statement": "from 2021 onward the effective universe was 20.00 and the eight-leg demand ratio was already 16/20 = 0.800 -- identical to forward, not worse than it. The forward margin is EQUAL to the regime that matters, not better. The headroom claim survives but its reason changes: forward safety comes from 33 names printing against a cap of 20, so 13 could delist before the cap stops binding.",
+    "what_the_data_says": "the frozen pool printed 22.37 names/day in 2020 but 39.76 in 2021, 39.00 in 2022, 38.00 in 2023 and 37.39 in 2024. Effective names after the cap were 10.87 in 2020 and exactly 20.00 in every year from 2021. The 18.17 average is dragged almost entirely by 2020 alone."
+  },
+  "criteria": {
+    "C1_PROMOTION": {
+      "cells_satisfying": [],
+      "satisfied": false
+    },
+    "C3_NULL_inherited_pair_validated": true
+  },
+  "declared_limitations": [
+    "TRAIN is spent, so nothing here is clean out-of-sample evidence. Walk-forward across both halves is the strongest available standard and it is the one applied.",
+    "2020 contributes little to the cap comparison because the pool printed only 22.37 names that year, so the cap barely bound. The test is effectively powered by 2021-2024.",
+    "the rebuilt membership rule differs from the frozen array in roughly 6 percent of cells. That residual is a confound on every cell including the N=20 rebuild, which is why the reproduction gate is mandatory and why the N=20 rebuild is reported alongside the frozen control rather than in place of it.",
+    "the earlier finding that the permissive universe rule costs 2.41 pp of annual return compared N=20 against 35.3 uncapped names with six times lower median dollar volume. It is a two-point comparison, not a curve, and this lineage supplies the curve between those points."
+  ],
+  "declared_prediction_before_running": "I expect the best cell to be N=25 with 9 legs, gaining single digits in percentage terms, and I expect N=30 with 10 legs to be worse because names 26 to 30 are the weakest majors in the pool. I expect the incumbent N=20 / legs 8 NOT to be the best cell -- and if it is, that is strong validation of two integers nobody chose deliberately. Two prior measurements cut in opposite directions and are declared so the surprise is informative either way: Lineage-037 and Lineage-039 found that adding worse names hurts, but here the additional names come from the same size-selected frozen pool rather than from a volume ranking of the wider market; and the 396-symbol breadth test located a Sharpe peak near N=40 to 60, so moving from 20 to 30 travels toward that peak rather than past it.",
+  "grid": {
+    "N20_legs10": {
+      "campaigns": 1465,
+      "clears_origin_and_walk_forward_clauses": false,
+      "demand_ratio": 1.0429272748030598,
+      "floors_failed": null,
+      "floors_pass": null,
+      "legs_per_side": 10,
+      "names_per_day": 19.1767925561029,
+      "operating_point": {
+        "annualized_return": 0.07027870110293873,
+        "boot_p50": 0.0546443601132557,
+        "boot_p95": 0.09250013551061187,
+        "boot_p99": 0.11722081320473828,
+        "daily_profit_factor": 1.2583069499375268,
+        "daily_sharpe": 1.2276505805216849,
+        "gross": 0.6,
+        "max_drawdown_fraction": 0.058027065245296765,
+        "prob_breach_budget": 0.0312,
+        "scored_days": 1597,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 2,
+      "origins_beating_control_sharpe": 2,
+      "origins_total": 4,
+      "satisfies_C1": false,
+      "universe_cap": 20,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.05361687142317679,
+          "daily_profit_factor": 1.2510685648712698,
+          "daily_sharpe": 1.2197927055671123,
+          "max_drawdown_fraction": 0.03127678666283432,
+          "scored_days": 866
+        },
+        "out_2023_24": {
+          "annualized_return": 0.09001761287130236,
+          "daily_profit_factor": 1.2636709165227533,
+          "daily_sharpe": 1.2894599451787556,
+          "max_drawdown_fraction": 0.05802706524529669,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "N20_legs8": {
+      "campaigns": 1614,
+      "clears_origin_and_walk_forward_clauses": false,
+      "demand_ratio": 0.8343418198424478,
+      "floors_failed": null,
+      "floors_pass": null,
+      "legs_per_side": 8,
+      "names_per_day": 19.1767925561029,
+      "operating_point": {
+        "annualized_return": 0.057778111899431876,
+        "boot_p50": 0.05413045838382618,
+        "boot_p95": 0.09257827824461252,
+        "boot_p99": 0.11844675295392491,
+        "daily_profit_factor": 1.2416339827039733,
+        "daily_sharpe": 1.1857755605828213,
+        "gross": 0.4,
+        "max_drawdown_fraction": 0.049061755520682544,
+        "prob_breach_budget": 0.03215,
+        "scored_days": 1659,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 0,
+      "origins_beating_control_sharpe": 0,
+      "origins_total": 4,
+      "satisfies_C1": false,
+      "universe_cap": 20,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.04028360091903011,
+          "daily_profit_factor": 1.183371237852008,
+          "daily_sharpe": 0.9251793526230999,
+          "max_drawdown_fraction": 0.049061755520682544,
+          "scored_days": 928
+        },
+        "out_2023_24": {
+          "annualized_return": 0.07998728589370388,
+          "daily_profit_factor": 1.30323305813047,
+          "daily_sharpe": 1.4646334888832437,
+          "max_drawdown_fraction": 0.04432400849817934,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "N20_legs9": {
+      "campaigns": 1577,
+      "clears_origin_and_walk_forward_clauses": false,
+      "demand_ratio": 0.9386345473227538,
+      "floors_failed": null,
+      "floors_pass": null,
+      "legs_per_side": 9,
+      "names_per_day": 19.1767925561029,
+      "operating_point": {
+        "annualized_return": 0.04499125364905223,
+        "boot_p50": 0.05049356224627598,
+        "boot_p95": 0.08951757341527189,
+        "boot_p99": 0.11419475375245844,
+        "daily_profit_factor": 1.203043807943168,
+        "daily_sharpe": 1.0067732476791627,
+        "gross": 0.4,
+        "max_drawdown_fraction": 0.041015532951641544,
+        "prob_breach_budget": 0.02515,
+        "scored_days": 1625,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 0,
+      "origins_beating_control_sharpe": 0,
+      "origins_total": 4,
+      "satisfies_C1": false,
+      "universe_cap": 20,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.025326379316278073,
+          "daily_profit_factor": 1.1262024997285136,
+          "daily_sharpe": 0.6550781268596182,
+          "max_drawdown_fraction": 0.03488090261226825,
+          "scored_days": 894
+        },
+        "out_2023_24": {
+          "annualized_return": 0.06904104524070763,
+          "daily_profit_factor": 1.2793503815674518,
+          "daily_sharpe": 1.351038101880045,
+          "max_drawdown_fraction": 0.041015532951641474,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "N25_legs10": {
+      "campaigns": 1552,
+      "clears_origin_and_walk_forward_clauses": false,
+      "demand_ratio": 0.8507963118189439,
+      "floors_failed": null,
+      "floors_pass": null,
+      "legs_per_side": 10,
+      "names_per_day": 23.507389162561577,
+      "operating_point": {
+        "annualized_return": 0.0913291123761098,
+        "boot_p50": 0.058100146024723257,
+        "boot_p95": 0.09462905883621847,
+        "boot_p99": 0.11752328673411606,
+        "daily_profit_factor": 1.2806871271683993,
+        "daily_sharpe": 1.3397592758620793,
+        "gross": 0.6,
+        "max_drawdown_fraction": 0.04840358434410658,
+        "prob_breach_budget": 0.0333,
+        "scored_days": 1597,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 1,
+      "origins_beating_control_sharpe": 0,
+      "origins_total": 4,
+      "satisfies_C1": false,
+      "universe_cap": 25,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.07250103376480739,
+          "daily_profit_factor": 1.2526412701075786,
+          "daily_sharpe": 1.206139494027618,
+          "max_drawdown_fraction": 0.04840358434410658,
+          "scored_days": 866
+        },
+        "out_2023_24": {
+          "annualized_return": 0.11363433272821356,
+          "daily_profit_factor": 1.3063959756737755,
+          "daily_sharpe": 1.482456765045096,
+          "max_drawdown_fraction": 0.04808417414004206,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "N25_legs8": {
+      "campaigns": 1659,
+      "clears_origin_and_walk_forward_clauses": false,
+      "demand_ratio": 0.680637049455155,
+      "floors_failed": null,
+      "floors_pass": null,
+      "legs_per_side": 8,
+      "names_per_day": 23.507389162561577,
+      "operating_point": {
+        "annualized_return": 0.06297700263350733,
+        "boot_p50": 0.05381956365039467,
+        "boot_p95": 0.08975147827241968,
+        "boot_p99": 0.11278933053317436,
+        "daily_profit_factor": 1.2335262173111265,
+        "daily_sharpe": 1.1680787744534553,
+        "gross": 0.4,
+        "max_drawdown_fraction": 0.049061755520682544,
+        "prob_breach_budget": 0.0228,
+        "scored_days": 1659,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 0,
+      "origins_beating_control_sharpe": 1,
+      "origins_total": 4,
+      "satisfies_C1": false,
+      "universe_cap": 25,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.04415023701863141,
+          "daily_profit_factor": 1.174086960996911,
+          "daily_sharpe": 0.8829649756388234,
+          "max_drawdown_fraction": 0.049061755520682544,
+          "scored_days": 928
+        },
+        "out_2023_24": {
+          "annualized_return": 0.08687746568495038,
+          "daily_profit_factor": 1.2994978685024072,
+          "daily_sharpe": 1.4846303571552224,
+          "max_drawdown_fraction": 0.03725572389979894,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "N25_legs9": {
+      "campaigns": 1580,
+      "clears_origin_and_walk_forward_clauses": false,
+      "demand_ratio": 0.7657166806370495,
+      "floors_failed": null,
+      "floors_pass": null,
+      "legs_per_side": 9,
+      "names_per_day": 23.507389162561577,
+      "operating_point": {
+        "annualized_return": 0.07278632094561237,
+        "boot_p50": 0.058037769067910555,
+        "boot_p95": 0.09743971754594613,
+        "boot_p99": 0.12232666060974906,
+        "daily_profit_factor": 1.2381558845415424,
+        "daily_sharpe": 1.176640854068935,
+        "gross": 0.5,
+        "max_drawdown_fraction": 0.04376843907567463,
+        "prob_breach_budget": 0.0433,
+        "scored_days": 1625,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 0,
+      "origins_beating_control_sharpe": 0,
+      "origins_total": 4,
+      "satisfies_C1": false,
+      "universe_cap": 25,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.0511905939019456,
+          "daily_profit_factor": 1.1816565052952415,
+          "daily_sharpe": 0.9035492253805569,
+          "max_drawdown_fraction": 0.04283001790315897,
+          "scored_days": 894
+        },
+        "out_2023_24": {
+          "annualized_return": 0.0991975110646795,
+          "daily_profit_factor": 1.296321348594377,
+          "daily_sharpe": 1.465317753360556,
+          "max_drawdown_fraction": 0.043768439075674716,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "N30_legs10": {
+      "campaigns": 1555,
+      "clears_origin_and_walk_forward_clauses": false,
+      "demand_ratio": 0.720894904018782,
+      "floors_failed": null,
+      "floors_pass": null,
+      "legs_per_side": 10,
+      "names_per_day": 27.743295019157088,
+      "operating_point": {
+        "annualized_return": 0.07774390898313566,
+        "boot_p50": 0.054056316452901015,
+        "boot_p95": 0.08864176816930117,
+        "boot_p99": 0.10990814454005811,
+        "daily_profit_factor": 1.2742650628763337,
+        "daily_sharpe": 1.3653078858528478,
+        "gross": 0.5,
+        "max_drawdown_fraction": 0.05072667369814115,
+        "prob_breach_budget": 0.02125,
+        "scored_days": 1597,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 1,
+      "origins_beating_control_sharpe": 1,
+      "origins_total": 4,
+      "satisfies_C1": false,
+      "universe_cap": 30,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.05305211810871452,
+          "daily_profit_factor": 1.2060834099846474,
+          "daily_sharpe": 1.0432766604544041,
+          "max_drawdown_fraction": 0.05072667369814115,
+          "scored_days": 866
+        },
+        "out_2023_24": {
+          "annualized_return": 0.10699574331589719,
+          "daily_profit_factor": 1.3404226550965586,
+          "daily_sharpe": 1.687424104435728,
+          "max_drawdown_fraction": 0.03264540681042637,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "N30_legs8": {
+      "campaigns": 1659,
+      "clears_origin_and_walk_forward_clauses": false,
+      "demand_ratio": 0.5767159232150255,
+      "floors_failed": null,
+      "floors_pass": null,
+      "legs_per_side": 8,
+      "names_per_day": 27.743295019157088,
+      "operating_point": {
+        "annualized_return": 0.060628556185465705,
+        "boot_p50": 0.05825161592649583,
+        "boot_p95": 0.09892582390050414,
+        "boot_p99": 0.12618894740381736,
+        "daily_profit_factor": 1.2191729604158412,
+        "daily_sharpe": 1.1351963890797603,
+        "gross": 0.4,
+        "max_drawdown_fraction": 0.049061755520682544,
+        "prob_breach_budget": 0.0472,
+        "scored_days": 1659,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 0,
+      "origins_beating_control_sharpe": 1,
+      "origins_total": 4,
+      "satisfies_C1": false,
+      "universe_cap": 30,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.034309748072507903,
+          "daily_profit_factor": 1.1285240306198774,
+          "daily_sharpe": 0.6869927319813066,
+          "max_drawdown_fraction": 0.049061755520682544,
+          "scored_days": 928
+        },
+        "out_2023_24": {
+          "annualized_return": 0.09404012106757902,
+          "daily_profit_factor": 1.3255074773453142,
+          "daily_sharpe": 1.6356078115804549,
+          "max_drawdown_fraction": 0.03467625430674505,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "N30_legs9": {
+      "campaigns": 1625,
+      "clears_origin_and_walk_forward_clauses": false,
+      "demand_ratio": 0.6488054136169037,
+      "floors_failed": null,
+      "floors_pass": null,
+      "legs_per_side": 9,
+      "names_per_day": 27.743295019157088,
+      "operating_point": {
+        "annualized_return": 0.05139679755445208,
+        "boot_p50": 0.05626502315380356,
+        "boot_p95": 0.09853417920720825,
+        "boot_p99": 0.12522375392006638,
+        "daily_profit_factor": 1.1986055523515295,
+        "daily_sharpe": 1.0314053619322987,
+        "gross": 0.4,
+        "max_drawdown_fraction": 0.041707126691457735,
+        "prob_breach_budget": 0.04575,
+        "scored_days": 1625,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 0,
+      "origins_beating_control_sharpe": 1,
+      "origins_total": 4,
+      "satisfies_C1": false,
+      "universe_cap": 30,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.023399505880307835,
+          "daily_profit_factor": 1.0939293070514748,
+          "daily_sharpe": 0.5072186219947459,
+          "max_drawdown_fraction": 0.041707126691457735,
+          "scored_days": 894
+        },
+        "out_2023_24": {
+          "annualized_return": 0.08563698737207855,
+          "daily_profit_factor": 1.316453649299199,
+          "daily_sharpe": 1.5861464662284905,
+          "max_drawdown_fraction": 0.03292313052282832,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    }
+  },
+  "lineage": "M03-LINEAGE-040-UNIVERSE-CAP-AND-LEGS",
+  "multiple_testing_declared": "this IS a search over nine correlated cells and it spends testing budget. No claim of a free parameter is made. The defence is not that the search is small but that the acceptance standard is the one that retired RANGE_POS, closed Lineage-025 and validated Lineage-026 and Lineage-028: four rolling origins plus improvement in BOTH walk-forward halves. A single-window winner will not be promoted.",
+  "question": "Two integers govern this book's universe and only one has ever been examined. Lineage-035 varied legs_per_side against a FIXED top-20 liquidity cap and found a cliff at ten legs. The cap itself -- POINT_IN_TIME_SIZE = 20 -- was inherited and never varied. From 2021 onward the frozen pool printed 37 to 40 names a day and exactly 20 were used, so 17 to 20 majors from the same size-selected pool were discarded every single day.",
+  "reproduction_gate": {
+    "agreement": 0.9355911330049261,
+    "jaccard": 0.8709385539195525,
+    "passed": true
+  },
+  "verdict": "NO_PASS_INHERITED_PAIR_VALIDATED"
+}

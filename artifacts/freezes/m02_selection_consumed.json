@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "selection_id": "M02-SELECTION-2025-001",
+  "preselection_freeze_sha256": "25e854bb35a12d6ad0aad4e8f2b638eee55ce8c1d664a1b449ee64694705d687",
+  "authorization_record_sha256": "c5ec0341bdbe9308f30568c539242e106c2424cd8d3d176c62a81be7e7024fec",
+  "dataset": "b24_multiyear_c5837d35e1ebe8836e05:VALIDATION",
+  "period": ["2025-01-01", "2026-01-01"],
+  "source_split_aggregate_sha256": "8717b4bb8a295619bfa0a5c5d7057316101a71877fcee838a9bcfd26cf32e7b0",
+  "derived_cache_sha256": "7516d8857c3eae77a16cbd2facb69eec37c725ccc3a8268c2b3024c177ae38a3",
+  "selection_result_sha256": "ee783461722b8a22a8767bde9ecdbef08c97fe1d1183403ad42b250444126422",
+  "sealed_validation_files_opened": 40,
+  "selection_passed": false,
+  "verdict": "NO_PASS",
+  "failed_floors": [
+    "net_return_fraction",
+    "annualized_return_fraction",
+    "daily_sharpe_zero_rate"
+  ],
+  "lineage_status": "CLOSED_NO_RETUNE",
+  "validation_cache_policy": "CONSUMED_PROHIBITED_FOR_DEVELOPMENT",
+  "test_confirmation_status": "SEALED_UNOPENED",
+  "confirmation_opened": false,
+  "independent_cross_agent_reproduction": "PENDING"
+}

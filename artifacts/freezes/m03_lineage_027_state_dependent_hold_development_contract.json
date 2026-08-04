@@ -1,0 +1,98 @@
+{
+  "candidate": {
+    "gross_fraction_risk_on": 0.5,
+    "inherits_from": "M03-LINEAGE-026-IDIOSYNCRATIC-DISPERSION-GATE",
+    "legs_per_side": 4,
+    "lookback_days": 14,
+    "signal": "CROSS_SECTIONAL_MOMENTUM",
+    "changed_from_lineage_026": "the holding period becomes state-dependent instead of fixed at 5. The gate becomes the low-dispersion arm of that mapping rather than a separate switch. Signal, universe, gross, costs, funding, netting, 16-slice execution, participation cap, gap policy and the 28d/60%/0.25 overlay are untouched."
+  },
+  "costs": {
+    "adverse": {"fee_bps": 6.0, "half_spread_bps": 2.0, "impact_coefficient": 2.0, "slippage_bps": 3.0},
+    "baseline": {"fee_bps": 5.5, "half_spread_bps": 1.0, "impact_coefficient": 1.0, "slippage_bps": 1.5}
+  },
+  "created_before_lineage_027_engine_replay": true,
+  "data": {
+    "cache_path": "data/derived/b24/train_execution_4h.npz",
+    "cache_sha256": "22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350",
+    "split": "TRAIN_ONLY"
+  },
+  "execution": {
+    "account_gross_normalisation": "with a variable hold the number of active vintages fluctuates, so the account rescales the aggregate target to the gross budget each day. Without it gross would drift with the state instead of staying controlled.",
+    "causal_volume_sizing": true,
+    "otherwise_unchanged_from_lineage_026": true
+  },
+  "floors": {
+    "adverse_annualized_return_minimum": 0.03,
+    "baseline_annualized_return_minimum": 0.05,
+    "baseline_daily_profit_factor_minimum": 1.2,
+    "baseline_daily_sharpe_minimum": 0.8,
+    "both_chronological_halves_positive": true,
+    "decision_campaigns_minimum": 1500,
+    "delayed_adverse_both_halves_positive": true,
+    "half_volume_positive_without_capacity_breach": true,
+    "leave_best_symbol_positive": true,
+    "leave_best_year_positive": true,
+    "maximum_drawdown_fraction": 0.1,
+    "maximum_positive_symbol_share": 0.4,
+    "minimum_adverse_margin_buffer": 10.0,
+    "one_million_adverse_annualized_return_minimum": 0.03,
+    "one_million_baseline_annualized_return_minimum": 0.05,
+    "one_million_zero_capacity_breaches": true,
+    "positive_quarters_minimum": 12,
+    "positive_years_minimum": 4,
+    "signal_inversion_gross_negative": true,
+    "zero_funding_retention_minimum": 0.7
+  },
+  "identity": {
+    "lineage_id": "M03-LINEAGE-027-STATE-DEPENDENT-HOLD",
+    "mechanism": "HOLDING_PERIOD_CHOSEN_BY_IDIOSYNCRATIC_DISPERSION_STATE"
+  },
+  "measurement_that_motivated_it": {
+    "note": "every horizon sweep in this project varied a FIXED hold. A hold that depends on the state was never tested.",
+    "per_day_tail_spread_bp_by_state_and_hold": {
+      "idio_high": {"h1": 58.9, "h10": 33.9, "h2": 55.1, "h21": 26.4, "h3": 50.6, "h5": 40.2},
+      "idio_low": {"h1": 8.7, "h10": -5.3, "h2": 2.1, "h21": -5.2, "h3": 1.5, "h5": -4.0},
+      "idio_mid": {"h1": 15.7, "h10": 24.6, "h2": 17.9, "h21": 16.6, "h3": 20.0, "h5": 23.9}
+    },
+    "state_persistence_autocorrelation": {"1d": 0.98, "10d": 0.764, "21d": 0.503, "5d": 0.883},
+    "why_persistence_matters": "at 0.98 daily autocorrelation the state is knowable in advance rather than only contemporaneously, so conditioning on it is not a disguised look-ahead"
+  },
+  "promotion_rule": {
+    "all_twenty_floors_must_pass": true,
+    "must_beat_lineage_026_on": ["daily_sharpe", "risk_honest_annualized_return"],
+    "partial_improvement_is_failure": true,
+    "walk_forward_sharpe_must_improve_in_both_windows": true,
+    "lineage_026_reference": {
+      "daily_sharpe": 1.222,
+      "annualized_return": 0.0980,
+      "risk_honest_annualized_at_p95_drawdown": 0.0708,
+      "risk_honest_gross": 0.35,
+      "walk_forward_sharpe": {"in_2020_22": 0.911, "out_2023_24": 1.543}
+    }
+  },
+  "provenance": {
+    "honest_status": "TRAIN-INFORMED. The tercile-to-hold mapping was read off the measured per-day table and the flat arm follows the Lineage-026 quintile finding, so both were selected on TRAIN measurements. Same epistemic standing as the Lineage-021 overlay, the Lineage-024 horizon and the Lineage-026 gate. Not a clean out-of-sample result.",
+    "proxy_evidence_only": "a unit-gross linear-cost proxy ranked this architecture at Sharpe 1.366 against 0.920 for Lineage-026, with 1.366 and 1.393 across the two windows. The same proxy overstates a fixed hold of 1 by roughly fivefold against the full engine, so the ranking is suggestive and the levels are not to be believed until the engine replays it.",
+    "risk_flagged_in_advance": "hold 1 in the high-dispersion state turns the whole book over daily. Participation caps, market impact and slicing will bite far harder than a linear proxy cost, and that is the most likely way this fails."
+  },
+  "schema_version": "1.0",
+  "sealed": {
+    "all_2025_binance": "CONSUMED_PROHIBITED",
+    "binance_2026_selection": "SEALED_UNACQUIRED_HUMAN_DECLINED_RELEASE_2026_08_02",
+    "confirmation": "SEALED_UNOPENED",
+    "test": "SEALED_UNOPENED",
+    "tradfi_perpetual_2026h1": "NOT_AUTHORISED_HUMAN_DECLINED_2026_08_02"
+  },
+  "state_rule": {
+    "definition": "trailing 252-day percentile rank of one minus the average pairwise correlation of eligible daily returns over the prior 28 days",
+    "mapping_primary": {"high_tercile": "hold 1", "low_tercile": "stand flat",
+                        "mid_tercile": "hold 10"},
+    "mapping_secondary_reported_not_promoted": {"high_tercile": "hold 1",
+                                                "low_tercile": "hold 5",
+                                                "mid_tercile": "hold 10"},
+    "selection_basis": "for each tercile the horizon maximising measured per-day tail spread on the declared ladder; the low arm stands flat because its risk-adjusted edge measured 0.002 in the Lineage-026 quintile map",
+    "terciles": [0.3333333333333333, 0.6666666666666666]
+  },
+  "version": "1.0"
+}

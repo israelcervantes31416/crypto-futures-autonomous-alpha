@@ -1,0 +1,807 @@
+{
+  "adverse_cost": {
+    "campaigns_by_side": {
+      "long": 1017,
+      "short": 519
+    },
+    "capacity_breaches": 65,
+    "components": {
+      "execution_cost_attribution": 9228.827475252267,
+      "fees": 10766.01514090664,
+      "funding_pnl": -604.6165688900521,
+      "long_net_pnl": 176.05956469139375,
+      "net_pnl": -13828.063576751376,
+      "price_pnl": -2457.4318669546838,
+      "short_net_pnl": -14004.12314144277
+    },
+    "diagnostics_by_symbol": {
+      "ADAUSDT": {
+        "capacity_breaches": 8,
+        "overlap_skips": 170,
+        "signals": 326
+      },
+      "AVAXUSDT": {
+        "capacity_breaches": 22,
+        "overlap_skips": 143,
+        "signals": 293
+      },
+      "BNBUSDT": {
+        "capacity_breaches": 2,
+        "overlap_skips": 166,
+        "signals": 313
+      },
+      "BTCUSDT": {
+        "capacity_breaches": 0,
+        "overlap_skips": 206,
+        "signals": 377
+      },
+      "DOGEUSDT": {
+        "capacity_breaches": 7,
+        "overlap_skips": 195,
+        "signals": 362
+      },
+      "ETHUSDT": {
+        "capacity_breaches": 0,
+        "overlap_skips": 189,
+        "signals": 351
+      },
+      "LINKUSDT": {
+        "capacity_breaches": 11,
+        "overlap_skips": 157,
+        "signals": 299
+      },
+      "LTCUSDT": {
+        "capacity_breaches": 14,
+        "overlap_skips": 164,
+        "signals": 311
+      },
+      "SOLUSDT": {
+        "capacity_breaches": 0,
+        "overlap_skips": 165,
+        "signals": 309
+      },
+      "XRPUSDT": {
+        "capacity_breaches": 1,
+        "overlap_skips": 181,
+        "signals": 331
+      }
+    },
+    "metrics": {
+      "campaigns": 1536,
+      "chronological_halves_pnl": [
+        -9092.058417670583,
+        -4736.0051590807925
+      ],
+      "expectancy": -9.002645557780843,
+      "expected_shortfall_975_daily_fraction": 0.015197527422737266,
+      "gross_loss": 72088.83098588929,
+      "gross_profit": 58260.767409137916,
+      "leave_best_day_pnl": -15731.079168398403,
+      "leave_best_month_pnl": -15273.155551798207,
+      "leave_best_symbol_pnl": -14946.749364085967,
+      "leave_best_trade_pnl": -14778.248458364691,
+      "leave_best_week_pnl": -15377.306135576293,
+      "max_drawdown": 19428.296292245803,
+      "max_drawdown_fraction": 0.19428296292245803,
+      "max_single_month_share": null,
+      "max_single_symbol_share": null,
+      "net_pnl": -13828.063576751376,
+      "net_return_fraction": -0.13828063576751376,
+      "pnl_by_quarter": {
+        "2021-Q4": -578.0995055086498,
+        "2022-Q1": -2641.4475173084143,
+        "2022-Q2": -2843.3609817888173,
+        "2022-Q3": -1190.2605070115471,
+        "2022-Q4": -3042.0151156986362,
+        "2023-Q1": -7878.433670614536,
+        "2023-Q2": 2404.520612043505,
+        "2023-Q3": 1675.6417282044363,
+        "2023-Q4": 265.3913809312911
+      },
+      "pnl_by_symbol": {
+        "ADAUSDT": -3209.639893232433,
+        "AVAXUSDT": -353.0275447477646,
+        "BNBUSDT": -818.161874502926,
+        "BTCUSDT": -598.4055611390753,
+        "DOGEUSDT": -1272.8769658672365,
+        "ETHUSDT": -1918.6716847958528,
+        "LINKUSDT": -781.0756733854828,
+        "LTCUSDT": -1715.5977782712898,
+        "SOLUSDT": -4279.2923881439065,
+        "XRPUSDT": 1118.6857873345903
+      },
+      "positive_quarters": 3,
+      "profit_factor": 0.8081802217120418,
+      "quarters_observed": 9,
+      "win_rate": 0.474609375
+    },
+    "p95_participation": 0.0138007918134995,
+    "worst_participation": 0.06015622320505856
+  },
+  "b33_selection_used": false,
+  "baseline": {
+    "campaigns_by_side": {
+      "long": 1017,
+      "short": 519
+    },
+    "capacity_breaches": 65,
+    "components": {
+      "execution_cost_attribution": 4614.413737626133,
+      "fees": 8459.043945741849,
+      "funding_pnl": -604.6165688900521,
+      "long_net_pnl": 4772.381330800098,
+      "net_pnl": -6906.678643960399,
+      "price_pnl": 2156.981870671502,
+      "short_net_pnl": -11679.059974760497
+    },
+    "diagnostics_by_symbol": {
+      "ADAUSDT": {
+        "capacity_breaches": 8,
+        "overlap_skips": 170,
+        "signals": 326
+      },
+      "AVAXUSDT": {
+        "capacity_breaches": 22,
+        "overlap_skips": 143,
+        "signals": 293
+      },
+      "BNBUSDT": {
+        "capacity_breaches": 2,
+        "overlap_skips": 166,
+        "signals": 313
+      },
+      "BTCUSDT": {
+        "capacity_breaches": 0,
+        "overlap_skips": 206,
+        "signals": 377
+      },
+      "DOGEUSDT": {
+        "capacity_breaches": 7,
+        "overlap_skips": 195,
+        "signals": 362
+      },
+      "ETHUSDT": {
+        "capacity_breaches": 0,
+        "overlap_skips": 189,
+        "signals": 351
+      },
+      "LINKUSDT": {
+        "capacity_breaches": 11,
+        "overlap_skips": 157,
+        "signals": 299
+      },
+      "LTCUSDT": {
+        "capacity_breaches": 14,
+        "overlap_skips": 164,
+        "signals": 311
+      },
+      "SOLUSDT": {
+        "capacity_breaches": 0,
+        "overlap_skips": 165,
+        "signals": 309
+      },
+      "XRPUSDT": {
+        "capacity_breaches": 1,
+        "overlap_skips": 181,
+        "signals": 331
+      }
+    },
+    "metrics": {
+      "campaigns": 1536,
+      "chronological_halves_pnl": [
+        -5975.297837062463,
+        -931.3808068979397
+      ],
+      "expectancy": -4.496535575495054,
+      "expected_shortfall_975_daily_fraction": 0.01459342386034617,
+      "gross_loss": 68570.02536323166,
+      "gross_profit": 61663.34671927127,
+      "leave_best_day_pnl": -8862.005103769785,
+      "leave_best_month_pnl": -8712.176343771576,
+      "leave_best_symbol_pnl": -8693.283705479858,
+      "leave_best_trade_pnl": -7860.625786592837,
+      "leave_best_week_pnl": -8520.11782159815,
+      "max_drawdown": 15123.136426495124,
+      "max_drawdown_fraction": 0.15123136426495123,
+      "max_single_month_share": null,
+      "max_single_symbol_share": null,
+      "net_pnl": -6906.678643960403,
+      "net_return_fraction": -0.06906678643960402,
+      "pnl_by_quarter": {
+        "2021-Q4": -555.2528636467489,
+        "2022-Q1": -1888.638137213849,
+        "2022-Q2": -1903.5812608409135,
+        "2022-Q3": -458.23382563769746,
+        "2022-Q4": -2219.2618274808783,
+        "2023-Q1": -6731.110040622833,
+        "2023-Q2": 3287.4901994061934,
+        "2023-Q3": 2260.5203040372303,
+        "2023-Q4": 1301.3888080390975
+      },
+      "pnl_by_symbol": {
+        "ADAUSDT": -2487.2608007446715,
+        "AVAXUSDT": 360.07362645439764,
+        "BNBUSDT": -147.93413460368913,
+        "BTCUSDT": 105.58032746524317,
+        "DOGEUSDT": -510.0900657336637,
+        "ETHUSDT": -1245.3286430101168,
+        "LINKUSDT": -110.01252266821558,
+        "LTCUSDT": -1015.6733471513908,
+        "SOLUSDT": -3642.6381454877455,
+        "XRPUSDT": 1786.605061519455
+      },
+      "positive_quarters": 3,
+      "profit_factor": 0.8992755419387104,
+      "quarters_observed": 9,
+      "win_rate": 0.50390625
+    },
+    "p95_participation": 0.0138007918134995,
+    "worst_participation": 0.06015622320505856
+  },
+  "candidate": {
+    "decision": "COMPLETED_UTC_HOUR",
+    "distribution_days": 28,
+    "hold_hours": 4,
+    "maximum_portfolio_gross_fraction": 0.5,
+    "minimum_absolute_price_z": 1.5,
+    "notional_per_campaign": 5000.0,
+    "oi_causal_quantile": 0.05,
+    "oi_lag_bars": 1,
+    "shock_lookback_hours": 4
+  },
+  "candidate_parameters_changed_after_result": false,
+  "controls": {
+    "direction_inverted_before_cost": {
+      "campaigns_by_side": {
+        "long": 519,
+        "short": 1017
+      },
+      "capacity_breaches": 0,
+      "components": {
+        "execution_cost_attribution": 0.0,
+        "fees": 0.0,
+        "funding_pnl": 604.6165688900521,
+        "long_net_pnl": 7275.335882117173,
+        "net_pnl": -6166.7790394075555,
+        "price_pnl": -6771.395608297607,
+        "short_net_pnl": -13442.114921524728
+      },
+      "diagnostics_by_symbol": {
+        "ADAUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 170,
+          "signals": 326
+        },
+        "AVAXUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 143,
+          "signals": 293
+        },
+        "BNBUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 166,
+          "signals": 313
+        },
+        "BTCUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 206,
+          "signals": 377
+        },
+        "DOGEUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 195,
+          "signals": 362
+        },
+        "ETHUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 189,
+          "signals": 351
+        },
+        "LINKUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 157,
+          "signals": 299
+        },
+        "LTCUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 164,
+          "signals": 311
+        },
+        "SOLUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 165,
+          "signals": 309
+        },
+        "XRPUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 181,
+          "signals": 331
+        }
+      },
+      "metrics": {
+        "campaigns": 1536,
+        "chronological_halves_pnl": [
+          71.91245037273904,
+          -6238.691489780294
+        ],
+        "expectancy": -4.014830103780961,
+        "expected_shortfall_975_daily_fraction": 0.012817173405644951,
+        "gross_loss": 68535.57875186326,
+        "gross_profit": 62368.7997124557,
+        "leave_best_day_pnl": -9344.02200149875,
+        "leave_best_month_pnl": -9911.098821343487,
+        "leave_best_symbol_pnl": -8594.47153553373,
+        "leave_best_trade_pnl": -7881.634045790923,
+        "leave_best_week_pnl": -9496.881943735701,
+        "max_drawdown": 13138.510287531084,
+        "max_drawdown_fraction": 0.13138510287531083,
+        "max_single_month_share": null,
+        "max_single_symbol_share": null,
+        "net_pnl": -6166.7790394075555,
+        "net_return_fraction": -0.06166779039407556,
+        "pnl_by_quarter": {
+          "2021-Q4": 512.6111323422483,
+          "2022-Q1": 451.58539796538867,
+          "2022-Q2": 121.19274570554487,
+          "2022-Q3": -920.9102787103185,
+          "2022-Q4": 667.7013850718953,
+          "2023-Q1": 4559.473276068648,
+          "2023-Q2": -4948.489464157756,
+          "2023-Q3": -3358.1285201791193,
+          "2023-Q4": -3251.8147135140853
+        },
+        "pnl_by_symbol": {
+          "ADAUSDT": 1140.169181369543,
+          "AVAXUSDT": -1674.722141735653,
+          "BNBUSDT": -1110.7886644350478,
+          "BTCUSDT": -1493.8875505061212,
+          "DOGEUSDT": -921.4227224855986,
+          "ETHUSDT": -76.15806858106227,
+          "LINKUSDT": -1130.252939904728,
+          "LTCUSDT": -272.6278226917225,
+          "SOLUSDT": 2427.692496126175,
+          "XRPUSDT": -3054.780806563338
+        },
+        "positive_quarters": 5,
+        "profit_factor": 0.9100207636425642,
+        "quarters_observed": 9,
+        "win_rate": 0.4518229166666667
+      },
+      "p95_participation": 0.0,
+      "worst_participation": 0.0
+    },
+    "entry_delay_plus_15_minutes": {
+      "campaigns_by_side": {
+        "long": 1017,
+        "short": 519
+      },
+      "capacity_breaches": 47,
+      "components": {
+        "execution_cost_attribution": 4604.877080932582,
+        "fees": 8455.889146740637,
+        "funding_pnl": -549.2474281223963,
+        "long_net_pnl": 232.72465861524847,
+        "net_pnl": -10209.788724471671,
+        "price_pnl": -1204.6521496086382,
+        "short_net_pnl": -10442.51338308692
+      },
+      "diagnostics_by_symbol": {
+        "ADAUSDT": {
+          "capacity_breaches": 5,
+          "overlap_skips": 170,
+          "signals": 326
+        },
+        "AVAXUSDT": {
+          "capacity_breaches": 13,
+          "overlap_skips": 143,
+          "signals": 293
+        },
+        "BNBUSDT": {
+          "capacity_breaches": 1,
+          "overlap_skips": 166,
+          "signals": 313
+        },
+        "BTCUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 206,
+          "signals": 377
+        },
+        "DOGEUSDT": {
+          "capacity_breaches": 7,
+          "overlap_skips": 195,
+          "signals": 362
+        },
+        "ETHUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 189,
+          "signals": 351
+        },
+        "LINKUSDT": {
+          "capacity_breaches": 11,
+          "overlap_skips": 157,
+          "signals": 299
+        },
+        "LTCUSDT": {
+          "capacity_breaches": 10,
+          "overlap_skips": 164,
+          "signals": 311
+        },
+        "SOLUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 165,
+          "signals": 309
+        },
+        "XRPUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 181,
+          "signals": 331
+        }
+      },
+      "metrics": {
+        "campaigns": 1536,
+        "chronological_halves_pnl": [
+          -4619.4878408075165,
+          -5590.300883664155
+        ],
+        "expectancy": -6.646997867494577,
+        "expected_shortfall_975_daily_fraction": 0.014555316638640145,
+        "gross_loss": 69168.44099691718,
+        "gross_profit": 58958.65227244551,
+        "leave_best_day_pnl": -12535.811897140266,
+        "leave_best_month_pnl": -11875.113734501942,
+        "leave_best_symbol_pnl": -10462.83382851302,
+        "leave_best_trade_pnl": -11346.066111297187,
+        "leave_best_week_pnl": -11708.840744521178,
+        "max_drawdown": 13644.002028109784,
+        "max_drawdown_fraction": 0.13644002028109783,
+        "max_single_month_share": null,
+        "max_single_symbol_share": null,
+        "net_pnl": -10209.788724471671,
+        "net_return_fraction": -0.10209788724471672,
+        "pnl_by_quarter": {
+          "2021-Q4": -387.93876891618453,
+          "2022-Q1": -1992.986942057985,
+          "2022-Q2": -1080.880331960108,
+          "2022-Q3": 118.22373386327077,
+          "2022-Q4": -2043.7628565113912,
+          "2023-Q1": -7382.273714651059,
+          "2023-Q2": 1763.9506473771098,
+          "2023-Q3": 574.3659805489256,
+          "2023-Q4": 221.51352783575663
+        },
+        "pnl_by_symbol": {
+          "ADAUSDT": -2046.2043002265514,
+          "AVAXUSDT": -347.75811201098105,
+          "BNBUSDT": 253.04510404134757,
+          "BTCUSDT": -120.55630368347337,
+          "DOGEUSDT": -995.9760133400969,
+          "ETHUSDT": -1672.314766361886,
+          "LINKUSDT": -466.99923823240243,
+          "LTCUSDT": -991.7051308900056,
+          "SOLUSDT": -3703.602492010087,
+          "XRPUSDT": -117.71747175753401
+        },
+        "positive_quarters": 4,
+        "profit_factor": 0.8523923833280164,
+        "quarters_observed": 9,
+        "win_rate": 0.5006510416666666
+      },
+      "p95_participation": 0.012931692996396344,
+      "worst_participation": 0.06665621384688257
+    },
+    "funding_zero": {
+      "campaigns_by_side": {
+        "long": 1017,
+        "short": 519
+      },
+      "capacity_breaches": 65,
+      "components": {
+        "execution_cost_attribution": 4614.413737626133,
+        "fees": 8459.043945741849,
+        "funding_pnl": 0.0,
+        "long_net_pnl": 4785.050628926755,
+        "net_pnl": -6302.062075070347,
+        "price_pnl": 2156.981870671502,
+        "short_net_pnl": -11087.112703997103
+      },
+      "diagnostics_by_symbol": {
+        "ADAUSDT": {
+          "capacity_breaches": 8,
+          "overlap_skips": 170,
+          "signals": 326
+        },
+        "AVAXUSDT": {
+          "capacity_breaches": 22,
+          "overlap_skips": 143,
+          "signals": 293
+        },
+        "BNBUSDT": {
+          "capacity_breaches": 2,
+          "overlap_skips": 166,
+          "signals": 313
+        },
+        "BTCUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 206,
+          "signals": 377
+        },
+        "DOGEUSDT": {
+          "capacity_breaches": 7,
+          "overlap_skips": 195,
+          "signals": 362
+        },
+        "ETHUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 189,
+          "signals": 351
+        },
+        "LINKUSDT": {
+          "capacity_breaches": 11,
+          "overlap_skips": 157,
+          "signals": 299
+        },
+        "LTCUSDT": {
+          "capacity_breaches": 14,
+          "overlap_skips": 164,
+          "signals": 311
+        },
+        "SOLUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 165,
+          "signals": 309
+        },
+        "XRPUSDT": {
+          "capacity_breaches": 1,
+          "overlap_skips": 181,
+          "signals": 331
+        }
+      },
+      "metrics": {
+        "campaigns": 1536,
+        "chronological_halves_pnl": [
+          -5406.426462750973,
+          -895.6356123193727
+        ],
+        "expectancy": -4.102904996790589,
+        "expected_shortfall_975_daily_fraction": 0.014598321477609165,
+        "gross_loss": 68201.96690362142,
+        "gross_profit": 61899.90482855107,
+        "leave_best_day_pnl": -8252.90664865111,
+        "leave_best_month_pnl": -8119.494870046294,
+        "leave_best_symbol_pnl": -8101.2161360722985,
+        "leave_best_trade_pnl": -7256.00921770278,
+        "leave_best_week_pnl": -7917.589005585266,
+        "max_drawdown": 14536.444371751108,
+        "max_drawdown_fraction": 0.1453644437175111,
+        "max_single_month_share": null,
+        "max_single_symbol_share": null,
+        "net_pnl": -6302.062075070346,
+        "net_return_fraction": -0.06302062075070346,
+        "pnl_by_quarter": {
+          "2021-Q4": -555.2528636467489,
+          "2022-Q1": -1888.597960976638,
+          "2022-Q2": -1907.6184589603351,
+          "2022-Q3": -443.64610482767534,
+          "2022-Q4": -1655.406042724761,
+          "2023-Q1": -6718.862263488996,
+          "2023-Q2": 3283.83212382562,
+          "2023-Q3": 2255.4934705996984,
+          "2023-Q4": 1327.9960251294888
+        },
+        "pnl_by_symbol": {
+          "ADAUSDT": -2484.894056080723,
+          "AVAXUSDT": 363.28903257803887,
+          "BNBUSDT": -163.2216186124793,
+          "BTCUSDT": 96.27330821152246,
+          "DOGEUSDT": -506.8156275598454,
+          "ETHUSDT": -1233.322140663081,
+          "LINKUSDT": -99.19589750773979,
+          "LTCUSDT": -1003.7456024421991,
+          "SOLUSDT": -3069.583533995795,
+          "XRPUSDT": 1799.1540610019529
+        },
+        "positive_quarters": 3,
+        "profit_factor": 0.9075970626481197,
+        "quarters_observed": 9,
+        "win_rate": 0.501953125
+      },
+      "p95_participation": 0.0138007918134995,
+      "worst_participation": 0.06015622320505856
+    },
+    "oi_shifted_seven_days": {
+      "campaigns_by_side": {
+        "long": 320,
+        "short": 294
+      },
+      "capacity_breaches": 26,
+      "components": {
+        "execution_cost_attribution": 1845.62264152466,
+        "fees": 3381.4679757961226,
+        "funding_pnl": 120.58077716204293,
+        "long_net_pnl": 3305.650896559601,
+        "net_pnl": -1387.7152586919985,
+        "price_pnl": 1873.1719399420815,
+        "short_net_pnl": -4693.3661552516
+      },
+      "diagnostics_by_symbol": {
+        "ADAUSDT": {
+          "capacity_breaches": 6,
+          "overlap_skips": 37,
+          "signals": 103
+        },
+        "AVAXUSDT": {
+          "capacity_breaches": 10,
+          "overlap_skips": 49,
+          "signals": 113
+        },
+        "BNBUSDT": {
+          "capacity_breaches": 1,
+          "overlap_skips": 33,
+          "signals": 87
+        },
+        "BTCUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 53,
+          "signals": 126
+        },
+        "DOGEUSDT": {
+          "capacity_breaches": 3,
+          "overlap_skips": 33,
+          "signals": 87
+        },
+        "ETHUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 45,
+          "signals": 122
+        },
+        "LINKUSDT": {
+          "capacity_breaches": 2,
+          "overlap_skips": 29,
+          "signals": 84
+        },
+        "LTCUSDT": {
+          "capacity_breaches": 4,
+          "overlap_skips": 39,
+          "signals": 98
+        },
+        "SOLUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 37,
+          "signals": 98
+        },
+        "XRPUSDT": {
+          "capacity_breaches": 0,
+          "overlap_skips": 31,
+          "signals": 83
+        }
+      },
+      "metrics": {
+        "campaigns": 614,
+        "chronological_halves_pnl": [
+          346.8914110891193,
+          -1734.6066697811175
+        ],
+        "expectancy": -2.2601225711596062,
+        "expected_shortfall_975_daily_fraction": 0.00704576802219765,
+        "gross_loss": 26313.985165738195,
+        "gross_profit": 24926.269907046197,
+        "leave_best_day_pnl": -2967.2528596646844,
+        "leave_best_month_pnl": -3661.081210969855,
+        "leave_best_symbol_pnl": -4028.636413474334,
+        "leave_best_trade_pnl": -2341.6624013244323,
+        "leave_best_week_pnl": -3865.6147584372156,
+        "max_drawdown": 4398.301966833464,
+        "max_drawdown_fraction": 0.043983019668334636,
+        "max_single_month_share": null,
+        "max_single_symbol_share": null,
+        "net_pnl": -1387.7152586919983,
+        "net_return_fraction": -0.013877152586919983,
+        "pnl_by_quarter": {
+          "2022-Q1": -2374.192677813531,
+          "2022-Q2": -40.02769341808031,
+          "2022-Q3": 1139.5945511215905,
+          "2022-Q4": 1622.2323607262329,
+          "2023-Q1": -1202.3732923301109,
+          "2023-Q2": 675.411614005101,
+          "2023-Q3": -931.1842922744287,
+          "2023-Q4": -277.17582870877163
+        },
+        "pnl_by_symbol": {
+          "ADAUSDT": -607.5385478504628,
+          "AVAXUSDT": -861.3717433473967,
+          "BNBUSDT": 680.9080885481952,
+          "BTCUSDT": -1265.519115315434,
+          "DOGEUSDT": 2640.9211547823356,
+          "ETHUSDT": -137.84232701159735,
+          "LINKUSDT": -743.9910842829032,
+          "LTCUSDT": 520.4158825863425,
+          "SOLUSDT": -2028.008528587049,
+          "XRPUSDT": 414.3109617859718
+        },
+        "positive_quarters": 3,
+        "profit_factor": 0.9472632043397647,
+        "quarters_observed": 8,
+        "win_rate": 0.503257328990228
+      },
+      "p95_participation": 0.014132992195789439,
+      "worst_participation": 0.037256797325272796
+    }
+  },
+  "credentials_used": false,
+  "development_passed": false,
+  "development_period_ms": [
+    1638316800000,
+    1704067200000
+  ],
+  "failed_floors": [
+    "adverse_net_positive",
+    "at_least_five_positive_quarters",
+    "baseline_net_positive",
+    "baseline_profit_factor_at_least_1_15",
+    "both_chronological_halves_positive",
+    "delay_positive_both_halves",
+    "funding_zero_retains_at_least_90pct",
+    "leave_best_trade_day_week_month_symbol_positive",
+    "maximum_drawdown_at_most_15pct",
+    "maximum_month_share_at_most_35pct",
+    "maximum_symbol_share_at_most_35pct",
+    "no_capacity_breaches",
+    "oi_placebo_retains_at_most_50pct",
+    "p95_participation_at_most_1pct",
+    "worst_participation_at_most_2pct"
+  ],
+  "floors": {
+    "adverse_net_positive": false,
+    "at_least_five_positive_quarters": false,
+    "baseline_net_positive": false,
+    "baseline_profit_factor_at_least_1_15": false,
+    "both_chronological_halves_positive": false,
+    "campaigns_at_least_100": true,
+    "delay_positive_both_halves": false,
+    "expected_shortfall_at_most_2_5pct": true,
+    "funding_zero_retains_at_least_90pct": false,
+    "inverted_loses_before_cost": true,
+    "leave_best_trade_day_week_month_symbol_positive": false,
+    "maximum_drawdown_at_most_15pct": false,
+    "maximum_month_share_at_most_35pct": false,
+    "maximum_symbol_share_at_most_35pct": false,
+    "no_capacity_breaches": false,
+    "oi_placebo_retains_at_most_50pct": false,
+    "p95_participation_at_most_1pct": false,
+    "worst_participation_at_most_2pct": false
+  },
+  "independent_cross_agent_reproduction": "PENDING",
+  "lineage_007_selection_2025_used": false,
+  "lineage_id": "M03-LINEAGE-009-OI-LIQUIDATION-REVERSAL",
+  "order_endpoints_used": false,
+  "persistent_process_used": false,
+  "phase": "DEVELOPMENT",
+  "qualification_status": "NO_PASS_LINEAGE_CLOSED",
+  "result_payload_sha256": "6072d49d0e20340889a756fda9c7b3da47506b62309049308987ed6b33165072",
+  "schema_version": "1.0",
+  "source_sha256": {
+    "ADAUSDT": "cd04c8f971b52eafdb632070609dcf29c0b53216789c48be4c10bb1b038056a1",
+    "AVAXUSDT": "552b345086280564cf5a7fee00c0648a6e1fda07e30c73cba44bbfa8b6d2682e",
+    "BNBUSDT": "5a12fd20ab5370a3c55a0a83f1b82788797d5d3f8602ff349086f3336f05e7a6",
+    "BTCUSDT": "f6d3012b96c4ebc7f336cd5dbb1a097ee8a4e2f64564bd19998f864e045e0146",
+    "DOGEUSDT": "cce942b7e30d352ea1a115f9a2c4e481e3ce40836c0470ba1c7cdcd66ce47be4",
+    "ETHUSDT": "e922d33b9ee08522a72c6a006289675fdb7c6f32ed1d70f2470034f24aa65e54",
+    "LINKUSDT": "aa94ae5792497e98156d1fea239d19869cb4fa8c78ee11e3e69837107fc5239d",
+    "LTCUSDT": "045aba563a38a834e7037fc0dd5cbfea747cf65978adf3150ccddcc27f14a1be",
+    "SOLUSDT": "fc34705a65485b668fc80b326a417c0b417358f4b3bca776a0ea8d887ca7e5f9",
+    "XRPUSDT": "b5375dd53f6cced22e8436cdde69d4ae43d8d332e77e8c677bca8d32a88340a2"
+  },
+  "symbols": [
+    "ADAUSDT",
+    "AVAXUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "DOGEUSDT",
+    "ETHUSDT",
+    "LINKUSDT",
+    "LTCUSDT",
+    "SOLUSDT",
+    "XRPUSDT"
+  ],
+  "test_confirmation": "SEALED_UNOPENED"
+}

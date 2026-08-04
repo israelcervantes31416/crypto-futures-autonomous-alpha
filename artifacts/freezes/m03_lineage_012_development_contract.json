@@ -1,0 +1,71 @@
+{
+  "candidate": {
+    "cohort_gross_fraction": 0.125,
+    "cohort_hold_days": 56,
+    "extra_signal_delay_control_days": 7,
+    "high_volatility_fraction": 0.5,
+    "lookback_days": 56,
+    "maximum_symbol_weight": 0.1,
+    "minimum_eligible_symbols": 8,
+    "minimum_symbols_per_side": 2,
+    "ranking_tail_fraction": 0.25,
+    "recent_skip_days": 7,
+    "reference_capital_usd": 100000.0,
+    "rebalance_weekday_utc": "MONDAY"
+  },
+  "costs": {
+    "adverse_all_in_bps_per_delta": 20.0,
+    "baseline_all_in_bps_per_delta": 10.0
+  },
+  "created_before_replay": true,
+  "development": {
+    "cache_path": "data/derived/b24/train_daily.npz",
+    "cache_sha256": "f4df986f0cbe971fe957f884f96631af7330c5b266361fb995d1f6357e127e22",
+    "score_end_execution_open": "2024-12-31T00:30:00Z",
+    "score_start": "2021-01-04",
+    "warmup_start": "2020-01-01"
+  },
+  "execution": {
+    "capacity_prior_median_days": 28,
+    "maximum_participation": 0.0025,
+    "minimum_prior_median_quote_volume_usd": 10000000.0,
+    "no_compounding": true,
+    "no_leverage": true,
+    "target_maximum_gross": 1.0,
+    "target_maximum_absolute_net": 0.01
+  },
+  "floors": {
+    "adverse_annualized_return_minimum": 0.05,
+    "baseline_annualized_return_minimum": 0.08,
+    "baseline_daily_sharpe_minimum": 0.8,
+    "baseline_profit_factor_minimum": 1.1,
+    "both_chronological_halves_positive": true,
+    "capacity_usd_minimum": 500000.0,
+    "extra_signal_delay_adverse_both_halves_positive": true,
+    "full_positive_years_minimum": 3,
+    "leave_best_symbol_positive": true,
+    "leave_best_year_positive": true,
+    "ledger_reconciliation_maximum_usd": 0.01,
+    "maximum_drawdown_fraction": 0.15,
+    "maximum_positive_symbol_pnl_share": 0.35,
+    "minimum_nonzero_cohort_allocations": 500,
+    "positive_quarters_minimum": 10,
+    "signal_inversion_gross_negative": true,
+    "zero_funding_retention_minimum": 0.8
+  },
+  "identity": {
+    "candidate_id": "L012-USD-M-XS-REVERSAL-56D-SKIP7-COHORT8",
+    "lineage_id": "M03-LINEAGE-012-SLOW-CROSS-SECTIONAL-REVERSAL",
+    "mechanism": "DOLLAR_NEUTRAL_EIGHT_WEEK_CROSS_SECTIONAL_REVERSAL"
+  },
+  "parameters_optimized": false,
+  "phase": "DEVELOPMENT_PREDECLARATION",
+  "schema_version": "1.0",
+  "sealed": {
+    "b10_validation": "CONSUMED_PROHIBITED",
+    "b24_validation_2025": "CONSUMED_PROHIBITED",
+    "binance_usdm_2026_selection": "SEALED_UNACQUIRED_REQUIRES_HUMAN_AUTHORIZATION",
+    "confirmation": "SEALED_UNOPENED",
+    "test": "SEALED_UNOPENED"
+  }
+}

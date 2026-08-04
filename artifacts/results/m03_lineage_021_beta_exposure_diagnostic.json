@@ -1,0 +1,60 @@
+{
+  "benchmarks": {
+    "BTCUSDT": {
+      "beta_dollars": 345.1371437003882,
+      "net_long_fraction_of_capital": 0.0034513714370038823,
+      "r_squared": 0.0011309802415736536,
+      "t_stat": 1.3890185073353918
+    },
+    "equal-weighted market": {
+      "beta_dollars": 128.3470663608341,
+      "net_long_fraction_of_capital": 0.0012834706636083411,
+      "r_squared": 0.0002827622596675017,
+      "t_stat": 0.6942356742989797
+    }
+  },
+  "beta_window_days": 90,
+  "by_year": [
+    {
+      "beta_pnl": 122.14917496790801,
+      "market_cumulative_simple_return": 1.1493641035963225,
+      "pnl": 4398.330011352637,
+      "residual_pnl": 4276.1808363847285,
+      "year": 2020
+    },
+    {
+      "beta_pnl": 271.30541798561836,
+      "market_cumulative_simple_return": 3.5392397812843557,
+      "pnl": 3616.724158318687,
+      "residual_pnl": 3345.4187403330684,
+      "year": 2021
+    },
+    {
+      "beta_pnl": -158.94937897739138,
+      "market_cumulative_simple_return": -0.8129737368629478,
+      "pnl": 2015.7766465403215,
+      "residual_pnl": 2174.726025517713,
+      "year": 2022
+    },
+    {
+      "beta_pnl": 125.79349540219522,
+      "market_cumulative_simple_return": 1.2769785107325484,
+      "pnl": 18060.4128381981,
+      "residual_pnl": 17934.619342795904,
+      "year": 2023
+    },
+    {
+      "beta_pnl": 88.49939068019549,
+      "market_cumulative_simple_return": 0.5561019532979239,
+      "pnl": 5904.673186427349,
+      "residual_pnl": 5816.173795747153,
+      "year": 2024
+    }
+  ],
+  "ex_ante_beta_spread_mean": -0.04469098374366891,
+  "ex_ante_beta_spread_median": -0.05563593746331552,
+  "ex_ante_share_positive": 0.4222873900293255,
+  "note": "measurement only; nothing fitted, selected or promoted",
+  "sharpe_market_residual": 1.851411906907086e-16,
+  "sharpe_raw": 1.1532327764394776
+}

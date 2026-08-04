@@ -1,0 +1,175 @@
+{
+  "acceptance_rule": "smallest k retaining >=90% of both return and Sharpe, declared before the sweep ran",
+  "frozen_rule_on_evaluation_window": {
+    "annualized_return": 0.13210185905024624,
+    "daily_profit_factor": 1.3913530233938591,
+    "daily_sharpe": 1.7278707035963186,
+    "max_drawdown_fraction": 0.0699192466602829,
+    "scored_days": 731
+  },
+  "ladder": {
+    "0": {
+      "annualized_return": 0.1642423810262887,
+      "daily_profit_factor": 1.4463755310268605,
+      "daily_sharpe": 1.9832123538333362,
+      "exact_state_agreement": 0.5964432284541724,
+      "flat_decision_agreement": 0.801641586867305,
+      "max_drawdown_fraction": 0.05553185130455757,
+      "opposite_extreme_days": 2,
+      "recent_days": 0,
+      "return_retention_vs_frozen": 1.2433010572835124,
+      "scored_days": 731,
+      "sharpe_retention_vs_frozen": 1.147778216104689,
+      "state_hold_counts": {
+        "0": 1278,
+        "10": 298,
+        "3": 250
+      },
+      "warmup_days_live": 29
+    },
+    "126": {
+      "annualized_return": 0.15896585687776577,
+      "daily_profit_factor": 1.4297062400969156,
+      "daily_sharpe": 1.9371671507979162,
+      "exact_state_agreement": 0.66484268125855,
+      "flat_decision_agreement": 0.8207934336525308,
+      "max_drawdown_fraction": 0.05082077245610334,
+      "opposite_extreme_days": 1,
+      "recent_days": 126,
+      "return_retention_vs_frozen": 1.2033582117667363,
+      "scored_days": 731,
+      "sharpe_retention_vs_frozen": 1.1211296926129812,
+      "state_hold_counts": {
+        "0": 1272,
+        "10": 313,
+        "3": 241
+      },
+      "warmup_days_live": 155
+    },
+    "189": {
+      "annualized_return": 0.1562788712036063,
+      "daily_profit_factor": 1.4215388095597035,
+      "daily_sharpe": 1.8996054911509395,
+      "exact_state_agreement": 0.6839945280437757,
+      "flat_decision_agreement": 0.8331053351573188,
+      "max_drawdown_fraction": 0.05082077245610334,
+      "opposite_extreme_days": 1,
+      "recent_days": 189,
+      "return_retention_vs_frozen": 1.1830179554412183,
+      "scored_days": 731,
+      "sharpe_retention_vs_frozen": 1.0993909944749796,
+      "state_hold_counts": {
+        "0": 1281,
+        "10": 303,
+        "3": 242
+      },
+      "warmup_days_live": 218
+    },
+    "21": {
+      "annualized_return": 0.16176909651227456,
+      "daily_profit_factor": 1.4410482251010155,
+      "daily_sharpe": 1.9714493367237471,
+      "exact_state_agreement": 0.6046511627906976,
+      "flat_decision_agreement": 0.801641586867305,
+      "max_drawdown_fraction": 0.05290851133222357,
+      "opposite_extreme_days": 1,
+      "recent_days": 21,
+      "return_retention_vs_frozen": 1.2245785008274872,
+      "scored_days": 731,
+      "sharpe_retention_vs_frozen": 1.1409704051468978,
+      "state_hold_counts": {
+        "0": 1276,
+        "10": 309,
+        "3": 241
+      },
+      "warmup_days_live": 50
+    },
+    "252": {
+      "annualized_return": 0.1610143030379682,
+      "daily_profit_factor": 1.4373825026090514,
+      "daily_sharpe": 1.9589341047523614,
+      "exact_state_agreement": 0.6826265389876881,
+      "flat_decision_agreement": 0.841313269493844,
+      "max_drawdown_fraction": 0.05082077245610334,
+      "opposite_extreme_days": 1,
+      "recent_days": 252,
+      "return_retention_vs_frozen": 1.2188647774951058,
+      "scored_days": 731,
+      "sharpe_retention_vs_frozen": 1.133727252088433,
+      "state_hold_counts": {
+        "0": 1287,
+        "10": 294,
+        "3": 245
+      },
+      "warmup_days_live": 281
+    },
+    "42": {
+      "annualized_return": 0.1615425057971956,
+      "daily_profit_factor": 1.4379930478566194,
+      "daily_sharpe": 1.9674206741833045,
+      "exact_state_agreement": 0.6169630642954856,
+      "flat_decision_agreement": 0.8057455540355677,
+      "max_drawdown_fraction": 0.05097931952482062,
+      "opposite_extreme_days": 1,
+      "recent_days": 42,
+      "return_retention_vs_frozen": 1.222863228107572,
+      "scored_days": 731,
+      "sharpe_retention_vs_frozen": 1.138638828755182,
+      "state_hold_counts": {
+        "0": 1277,
+        "10": 312,
+        "3": 237
+      },
+      "warmup_days_live": 71
+    },
+    "63": {
+      "annualized_return": 0.16276408602298495,
+      "daily_profit_factor": 1.4436586070714323,
+      "daily_sharpe": 1.9820223072456846,
+      "exact_state_agreement": 0.6320109439124487,
+      "flat_decision_agreement": 0.8125854993160054,
+      "max_drawdown_fraction": 0.05190795312467727,
+      "opposite_extreme_days": 1,
+      "recent_days": 63,
+      "return_retention_vs_frozen": 1.2321104880217926,
+      "scored_days": 731,
+      "sharpe_retention_vs_frozen": 1.147089480202648,
+      "state_hold_counts": {
+        "0": 1278,
+        "10": 309,
+        "3": 239
+      },
+      "warmup_days_live": 92
+    },
+    "90": {
+      "annualized_return": 0.16044996071193512,
+      "daily_profit_factor": 1.4336757622363734,
+      "daily_sharpe": 1.9550675892770268,
+      "exact_state_agreement": 0.6415868673050615,
+      "flat_decision_agreement": 0.811217510259918,
+      "max_drawdown_fraction": 0.04976683651292862,
+      "opposite_extreme_days": 1,
+      "recent_days": 90,
+      "return_retention_vs_frozen": 1.2145927533912024,
+      "scored_days": 731,
+      "sharpe_retention_vs_frozen": 1.1314895178255122,
+      "state_hold_counts": {
+        "0": 1273,
+        "10": 312,
+        "3": 241
+      },
+      "warmup_days_live": 119
+    }
+  },
+  "question": "can the champion operate before 2027-04 using a hybrid reference distribution",
+  "resulting_live_warmup_days": null,
+  "sealed_status": "nothing sealed was read; 2025 and 2026H1 are untouched",
+  "simulation_fidelity": {
+    "evaluation_from": "2023-01-01",
+    "gap_left_unbridged_months": 18,
+    "note": "live, the pool is TRAIN ending 2024-12-31 and the recent days are post-seal starting 2026-07-03, with eighteen months missing because 2025 is consumed and 2026H1 is sealed. The gap is reproduced rather than papered over.",
+    "reference_pool": "days before 2022-07-01"
+  },
+  "smallest_qualifying_recent_days": 0,
+  "why_this_was_not_already_covered": "the two prior substitutions were fixed TRAIN cut points (a pure k=0 case, known to fail) and a shorter trailing window (which discards the older reference entirely). A hybrid keeps the older reference AND accretes recent days, so it is anchored early and adaptive later. Neither prior test measured that."
+}

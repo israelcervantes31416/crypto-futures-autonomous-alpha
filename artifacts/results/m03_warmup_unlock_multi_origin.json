@@ -1,0 +1,272 @@
+{
+  "design": {
+    "eval_days": 365,
+    "gap_days": 180,
+    "origins": [
+      "2021-07-01",
+      "2022-01-01",
+      "2022-07-01",
+      "2023-01-01"
+    ],
+    "recent_ladder": [
+      0,
+      63,
+      189
+    ],
+    "rule": "a variant is usable only if it clears the tolerance in EVERY origin",
+    "tolerance": 0.9
+  },
+  "per_origin": {
+    "2021-07-01": {
+      "eval_from": "2021-12-28",
+      "eval_to": "2022-12-27",
+      "frozen": {
+        "annualized_return": 0.03213780929220538,
+        "daily_profit_factor": 1.187704064625893,
+        "daily_sharpe": 0.8166381022446266,
+        "max_drawdown_fraction": 0.03168696100385829,
+        "scored_days": 365
+      },
+      "pool_days": 426,
+      "variants": {
+        "0": {
+          "annualized_return": -9.91744475053896e-05,
+          "daily_profit_factor": 0.99908036620787,
+          "daily_sharpe": -0.0035920548274908015,
+          "exact_state_agreement": 0.5315068493150685,
+          "live_warmup_days": 29,
+          "max_drawdown_fraction": 0.03240342785172542,
+          "passes_tolerance": false,
+          "recent_days": 0,
+          "return_retention": -0.003085911880416912,
+          "scored_days": 365,
+          "sharpe_retention": -0.0043985883313766684
+        },
+        "189": {
+          "annualized_return": 0.010252452057729039,
+          "daily_profit_factor": 1.063328731500804,
+          "daily_sharpe": 0.30474525574278966,
+          "exact_state_agreement": 0.7013698630136986,
+          "live_warmup_days": 218,
+          "max_drawdown_fraction": 0.03010910242695244,
+          "passes_tolerance": false,
+          "recent_days": 189,
+          "return_retention": 0.31901527464149965,
+          "scored_days": 365,
+          "sharpe_retention": 0.3731705083379788
+        },
+        "63": {
+          "annualized_return": -0.009937014515259225,
+          "daily_profit_factor": 0.9354200570364649,
+          "daily_sharpe": -0.3198906073999368,
+          "exact_state_agreement": 0.5863013698630137,
+          "live_warmup_days": 92,
+          "max_drawdown_fraction": 0.04223453428493597,
+          "passes_tolerance": false,
+          "recent_days": 63,
+          "return_retention": -0.3092001207957047,
+          "scored_days": 365,
+          "sharpe_retention": -0.3917164855774909
+        }
+      }
+    },
+    "2022-01-01": {
+      "eval_from": "2022-06-30",
+      "eval_to": "2023-06-29",
+      "frozen": {
+        "annualized_return": 0.015558081907572815,
+        "daily_profit_factor": 1.0531764162112505,
+        "daily_sharpe": 0.2744560212209638,
+        "max_drawdown_fraction": 0.061322632894286945,
+        "scored_days": 365
+      },
+      "pool_days": 610,
+      "variants": {
+        "0": {
+          "annualized_return": 0.05297771144283891,
+          "daily_profit_factor": 1.3807264233296395,
+          "daily_sharpe": 1.1828834334120646,
+          "exact_state_agreement": 0.27123287671232876,
+          "live_warmup_days": 29,
+          "max_drawdown_fraction": 0.028375724293036923,
+          "passes_tolerance": true,
+          "recent_days": 0,
+          "return_retention": 3.405156995416786,
+          "scored_days": 365,
+          "sharpe_retention": 4.309919775670465
+        },
+        "189": {
+          "annualized_return": 0.0341878033053083,
+          "daily_profit_factor": 1.157520381056184,
+          "daily_sharpe": 0.622913687033404,
+          "exact_state_agreement": 0.3315068493150685,
+          "live_warmup_days": 218,
+          "max_drawdown_fraction": 0.05307720764579103,
+          "passes_tolerance": true,
+          "recent_days": 189,
+          "return_retention": 2.1974304742969353,
+          "scored_days": 365,
+          "sharpe_retention": 2.269630246267754
+        },
+        "63": {
+          "annualized_return": 0.0632744555966803,
+          "daily_profit_factor": 1.3849802503357023,
+          "daily_sharpe": 1.3402858293909439,
+          "exact_state_agreement": 0.27671232876712326,
+          "live_warmup_days": 92,
+          "max_drawdown_fraction": 0.03239055479148294,
+          "passes_tolerance": true,
+          "recent_days": 63,
+          "return_retention": 4.0669830620882506,
+          "scored_days": 365,
+          "sharpe_retention": 4.8834265811639215
+        }
+      }
+    },
+    "2022-07-01": {
+      "eval_from": "2022-12-28",
+      "eval_to": "2023-12-27",
+      "frozen": {
+        "annualized_return": 0.1754799122618836,
+        "daily_profit_factor": 1.3850962715188337,
+        "daily_sharpe": 1.834956824308857,
+        "max_drawdown_fraction": 0.06991924666028289,
+        "scored_days": 365
+      },
+      "pool_days": 791,
+      "variants": {
+        "0": {
+          "annualized_return": 0.23623678429818343,
+          "daily_profit_factor": 1.5589740291350724,
+          "daily_sharpe": 2.3296378674154186,
+          "exact_state_agreement": 0.5643835616438356,
+          "live_warmup_days": 29,
+          "max_drawdown_fraction": 0.05553185130455757,
+          "passes_tolerance": true,
+          "recent_days": 0,
+          "return_retention": 1.3462326328590086,
+          "scored_days": 365,
+          "sharpe_retention": 1.269587293037745
+        },
+        "189": {
+          "annualized_return": 0.233568526323951,
+          "daily_profit_factor": 1.5518556842969233,
+          "daily_sharpe": 2.3321379050951254,
+          "exact_state_agreement": 0.6356164383561644,
+          "live_warmup_days": 218,
+          "max_drawdown_fraction": 0.053563263532153786,
+          "passes_tolerance": true,
+          "recent_days": 189,
+          "return_retention": 1.3310271432970449,
+          "scored_days": 365,
+          "sharpe_retention": 1.2709497434488866
+        },
+        "63": {
+          "annualized_return": 0.23225645548227739,
+          "daily_profit_factor": 1.5503400543320507,
+          "daily_sharpe": 2.315573866268981,
+          "exact_state_agreement": 0.6027397260273972,
+          "live_warmup_days": 92,
+          "max_drawdown_fraction": 0.05190795312467727,
+          "passes_tolerance": true,
+          "recent_days": 63,
+          "return_retention": 1.323550100342319,
+          "scored_days": 365,
+          "sharpe_retention": 1.2619228068982768
+        }
+      }
+    },
+    "2023-01-01": {
+      "eval_from": "2023-06-30",
+      "eval_to": "2024-06-28",
+      "frozen": {
+        "annualized_return": 0.24445635891117656,
+        "daily_profit_factor": 1.6964953362234914,
+        "daily_sharpe": 2.681814347958906,
+        "max_drawdown_fraction": 0.03471397986343732,
+        "scored_days": 365
+      },
+      "pool_days": 975,
+      "variants": {
+        "0": {
+          "annualized_return": 0.2372532145913829,
+          "daily_profit_factor": 1.523593173041001,
+          "daily_sharpe": 2.391624214465629,
+          "exact_state_agreement": 0.5972602739726027,
+          "live_warmup_days": 29,
+          "max_drawdown_fraction": 0.03649171485470953,
+          "passes_tolerance": false,
+          "recent_days": 0,
+          "return_retention": 0.9705340276199936,
+          "scored_days": 365,
+          "sharpe_retention": 0.8917933548554035
+        },
+        "189": {
+          "annualized_return": 0.2326639943983761,
+          "daily_profit_factor": 1.505185129362855,
+          "daily_sharpe": 2.333261333552588,
+          "exact_state_agreement": 0.6219178082191781,
+          "live_warmup_days": 218,
+          "max_drawdown_fraction": 0.03649171485470953,
+          "passes_tolerance": false,
+          "recent_days": 189,
+          "return_retention": 0.9517608600352048,
+          "scored_days": 365,
+          "sharpe_retention": 0.8700308935733762
+        },
+        "63": {
+          "annualized_return": 0.23819608606566361,
+          "daily_profit_factor": 1.5220028768421225,
+          "daily_sharpe": 2.395923762755609,
+          "exact_state_agreement": 0.5917808219178082,
+          "live_warmup_days": 92,
+          "max_drawdown_fraction": 0.03649171485470953,
+          "passes_tolerance": false,
+          "recent_days": 63,
+          "return_retention": 0.9743910411109918,
+          "scored_days": 365,
+          "sharpe_retention": 0.8933965785435952
+        }
+      }
+    }
+  },
+  "question": "does a hybrid reference distribution let the champion operate sooner, robustly across evaluation origins",
+  "robust_variants": [],
+  "sealed_status": "nothing sealed was read; 2025 and 2026H1 untouched",
+  "summary": {
+    "0": {
+      "live_warmup_days": 29,
+      "origins_passed": 2,
+      "origins_total": 4,
+      "return_retention_mean": 1.4297094360038427,
+      "return_retention_min": -0.003085911880416912,
+      "robust_across_all_origins": false,
+      "sharpe_retention_mean": 1.616725458808059,
+      "sharpe_retention_min": -0.0043985883313766684,
+      "state_agreement_mean": 0.4910958904109589
+    },
+    "189": {
+      "live_warmup_days": 218,
+      "origins_passed": 2,
+      "origins_total": 4,
+      "return_retention_mean": 1.1998084380676712,
+      "return_retention_min": 0.31901527464149965,
+      "robust_across_all_origins": false,
+      "sharpe_retention_mean": 1.1959453479069988,
+      "sharpe_retention_min": 0.3731705083379788,
+      "state_agreement_mean": 0.5726027397260274
+    },
+    "63": {
+      "live_warmup_days": 92,
+      "origins_passed": 2,
+      "origins_total": 4,
+      "return_retention_mean": 1.5139310206864642,
+      "return_retention_min": -0.3092001207957047,
+      "robust_across_all_origins": false,
+      "sharpe_retention_mean": 1.6617573702570756,
+      "sharpe_retention_min": -0.3917164855774909,
+      "state_agreement_mean": 0.5143835616438357
+    }
+  },
+  "why_the_single_origin_version_is_not_used": "it evaluated on 2023-2024 only and reported every variant beating the frozen rule by 18-24%. But the prior round had already measured fixed TRAIN cut points at walk-forward Sharpe 0.918 early and 1.999 late against 1.419 and 1.720 -- they lose badly early and win late. Choosing 2023-2024 was therefore not blind. An acceptance rule declared before a sweep is worthless when the evaluation WINDOW was chosen knowing which window favours the treatment, and one window cannot establish robustness."
+}

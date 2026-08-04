@@ -1,4 +1,16 @@
+---
+id: project-decisions
+type: decisions
+status: active
+updated: 2026-08-03
+sources:
+  - PROJECT_STATE.md
+  - artifacts/results
+---
+
 # Decisiones fundacionales
+
+Router: [[index]] · [[PROJECT_STATE]] · [[Splits and Gates]] · [[Lineages]]
 
 ## D-001 — Separación y autoridad
 
@@ -47,3 +59,159 @@ B33-09 y B33-10 conservaron expectativa positiva en SELECTION bajo costos ADVERS
 ## D-012 — Cierre económico de MISSION-01
 
 Las tres familias intradía nuevas agotaron presupuestos fijos de 32, 54 y 16 contratos usando solo DEVELOPMENT. El rank general fue negativo; los filtros extremos y funding produjeron edges pequeños e inestables que fallaron tiempo, concentración o capacidad. Continuar añadiendo parámetros tendría valor esperado negativo. Estado terminal: `NO_PASS`; no se crea misión sucesora.
+
+## D-013 — Cierre administrativo de SELECTION 2025 (`SUPERSEDED`)
+
+El checkpoint M05 interpretó la frase «La SELECTION congelada ya está cerrada» como una declaración humana efectiva y registró un cierre administrativo sin resultado. El usuario aclaró después que la frase provenía de un prompt incorrecto generado por ChatGPT y que nunca ejecutó ni cerró la evaluación. Esta decisión carecía de autoridad y queda sustituida íntegramente por D-015; se conserva para hacer visible el error de procedencia. Véase [[Selection 2025]].
+
+## D-014 — LLM Wiki mínima
+
+La wiki es una capa de síntesis sobre fuentes raw, no una reorganización del repositorio. [[index]] y [[PROJECT_STATE]] enrutan; [[log]] es append-only; hubs y páginas focales usan wikilinks con procedencia. El lint detecta links rotos, basenames ambiguos, huérfanos wiki, frontmatter incompleto, estado obsoleto y `.obsidian` versionado. Véase [[Schema]].
+
+## D-015 — Autoridad y estado de SELECTION 2025
+
+Un prompt, resumen o afirmación administrativa no demuestra autorización, adquisición, apertura, consumo ni cierre de un holdout. La auditoría focal no encontró runner de apertura Lineage-007, archivos del scope COIN-M/spot/funding 2025, resultado, manifest de consumo ni commit de evaluación. Los manifests canónicos terminan en `2025-01-01` exclusivo y declaran `sealed_holdout_acquired=false`. Por tanto [[Selection 2025]] permanece `SEALED_UNACQUIRED_AWAITING_AUTHORIZATION` bajo el freeze vigente `5d591fa4835bdf944ee495b1fea377c3f928dba167b077bd5c8afc0a10406433`. Solo autorización humana explícita y evidencia auditable pueden cambiar ese estado.
+
+## D-016 — Stress de fiabilidad conserva Lineage-007
+
+El stress predeclarado de concentración y receipts pasó 8/8 sin alterar candidato ni freeze. Sobre DEVELOPMENT 2021–2024, excluir 2021 dejó +$14,435, eliminar los cinco mejores días dejó +$31,713, reconocer solo 50% de receipts positivos dejó +$14,971 y el peor outage continuo de 14 días dejó +$29,670. El bootstrap circular 28d produjo q05 anual +$2,561, pero la peor ventana real de 365 días fue -$573; por ello el resultado aumenta confianza sin ser confirmación. Se conserva `AWAITING_SELECTION_AUTHORIZATION`; no se promueve ni retunea. Véase [[Lineage 007 - Funding Hysteresis]].
+
+## D-017 — SELECTION 2025 consume y cierra Lineage-007
+
+El usuario autorizó después, de forma inequívoca, una única apertura exacta de [[Selection 2025]]. Codex verificó el commit limpio `1696c097…`, autorización, freeze canónico `5d591fa4…`, allowlists y ausencia de outputs; adquirió el scope público checksummed y ejecutó una vez el evaluador congelado. Baseline fue +$1,170, 1.17% anualizado, Sharpe 2.47 y DD 0.269%; adverse +$930. Sin embargo falló tres floors inmutables: solo 2/4 trimestres positivos, ETH 42/90 días activos y XRP 71.07%/60% de concentración. Resultado `230ee092…`; consumo `5e7a44ec…`. La evaluación queda `CONSUMED_NO_PASS`, Lineage-007 cerrada y 2025 prohibido para retuning; TEST/CONFIRMATION permanecen sellados. La positividad agregada no concede waiver.
+
+## D-018 — Dos mecanismos no-carry cerrados sin búsqueda post-hoc
+
+Tras el `NO_PASS` de Lineage-007, Codex fijó y ejecutó dos pruebas separadas usando sólo DEVELOPMENT. [[Lineage 008 - Diversified Trend]] ganó +$10,552 agregado, pero falló primera mitad, Sharpe, PF, drawdown, trimestres y leave-best-year; no se buscó otro horizonte. [[Lineage 009 - OI Liquidation Reversal]] perdió $6,907 en reversión y su control de continuación también perdió antes de costes; además incumplió capacidad. Ambas lineages quedan cerradas. Estos resultados reducen el valor esperado de seguir minando señales direccionales en los mismos paneles; no constituyen reproducción entre agentes.
+
+## D-019 — Portfolio Margin account-specific es el siguiente gate
+
+El carry lineal de Lineage-005 sigue siendo el único mecanismo positivo, diversificado y repetido, pero su arquitectura aislada perdió hasta 155% del margen del short. Un buffer fully funded que respete el ceiling 50% reduce el retorno adverse estimado a ~0.94% anual; Portfolio Margin puede ser material, pero elegibilidad, netting, collateral y fees son account-specific. La documentación oficial clasifica `/papi/v1/account` y `/balance` como `USER_DATA`; una consulta sin credencial al endpoint de collateral etiquetado `MARKET_DATA` devolvió `-2014` sin datos. Se fija `AWAITING_READ_ONLY_ACCOUNT_AUTHORIZATION`: sólo una clave sin `TRADE` y endpoints GET allowlisted pueden resolver el gate. No autoriza Lineage-010, Demo, órdenes, capital ni operación.
+
+## D-020 — Demo resuelve integración, no Portfolio Margin; no se pide producción
+
+El usuario autorizó credenciales externas exclusivamente para Binance Demo/Testnet. Codex implementó un preflight fail-closed GET-only: HMAC, reloj, cuenta/config USD-M y comisión funcionaron; Demo reportó tier 0, maker 2 bps, taker 4 bps y Multi-Assets false. Las cuatro rutas `/papi` devolvieron el mismo `ok` no JSON que una ruta imposible y collateral `/sapi` devolvió 404; por tanto Demo no aporta PM, netting ni haircuts. El resultado redactado es `2e1404c6…`; no contiene secretos ni payloads raw. La ambigüedad productiva existe, pero no es decisiva: el carry 7d cae a ~0.94% anual adverse bajo el buffer fully funded ya exigido. Se cierra la vía de rescate Portfolio Margin de Lineage-005, no se crea Lineage-010 y no se solicita acceso productivo. D-020 sustituye el gate operativo de D-019 sin borrar su procedencia. Véase [[Lineage 005 - Linear Carry]].
+
+## D-021 — Broad momentum con control causal llega al gate 2026H1
+
+Las lineages 015–017 cerraron carry parcial, relative trend y basis cross-sectional. Lineage-018 replicó broad momentum en Bybit pero falló capacidad; Lineage-019 confirmó el edge en Binance pero falló single-bar capacity, trimestres y DD. Lineage-020 introdujo account netting y 16 slices, resolvió $1m y breadth, pero quedó `NO_PASS` por PF diario 1.185 y DD 16.97%. Un primer replay 020 abortó sin métricas/output ante un gap live; la política adverse 10% se congeló antes del replay válido y el incidente se conserva.
+
+Lineage-021 aplicó una sola capa risk-off elegida tras cinco diagnósticos TRAIN: volatilidad cross-sectional 28d >60% reduce el target agregado a 25%. Pasó 20/20 floors: 7.12%/6.72% anual baseline/adverse, PF 1.234, DD 8.32%, 5/5 años, 15 trimestres y replays $1m 6.35%/5.97% sin breaches. Esto es el mejor candidato DEVELOPMENT, no confirmación: el overlay se seleccionó sobre TRAIN. Se congela una única SELECTION pública 2026H1 bajo `cb5fe635a970ffcc237a6b64637e1f607d4c947c95f88baee2c34b6ff0081899` y se detiene antes de adquirirla. La siguiente acción requiere autorización humana explícita; 2025, TEST, CONFIRMATION y superficies operativas permanecen prohibidos. Véase [[Lineage 021 - Volatility Managed Momentum]].
+
+## D-022 — MISSION-06 amplía la autoridad sobre Demo y procesos persistentes
+
+Autoridad: usuario, MISSION-06 §7. Estado: `ACTIVE`.
+
+DEVELOPMENT opera como laboratorio cuantitativo agresivo: cientos o miles de experimentos reversibles son legítimos cuando el conocimiento esperado justifica el coste, y el sesgo de selección **se mide y se administra** en vez de convertirse en prohibición de investigar. Binance Demo/Testnet reversible y los procesos persistentes de recolección read-only, replay prospectivo o shadow quedan autorizados **por criterio del agente**, sin volver a preguntar, con alcance estricto: nunca mainnet, sin capital real, sin extenderse a otras credenciales o entornos, secretos sólo en memoria, y todo proceso detenible y reiniciable con seguridad. Esto no autoriza órdenes. Véase [[Missions]].
+
+## D-023 — MISSION-07 abre el frente operativo
+
+Autoridad: usuario, MISSION-07. Estado: `ACTIVE`.
+
+Tres pistas en paralelo —runtime shadow persistente, descubrimiento de alpha y política, y evidencia prospectiva—, la volatilidad tratada como oportunidad condicional en vez de razón automática para desapalancar, y criterios explícitos de retorno de misión. Consecuencia durable: el runtime **comparte el motor del backtest** en vez de reimplementar la ejecución, así que una divergencia modelo/shadow es evidencia sobre el venue y los datos, nunca sobre dos bases de código separándose. Véase [[Prospective Runtime]].
+
+## D-024 — Igualdad jerárquica entre Claude Code y Codex
+
+Autoridad: usuario, MISSION-08 §0. Estado: `ACTIVE`.
+
+Claude Code y Codex son **pares con la misma jerarquía**. Ninguno supervisa, autoriza ni aprueba al otro; ambos tienen autonomía y control intelectual y operativo completos sobre todo trabajo reversible dentro de DEVELOPMENT. Si uno no está disponible, el otro continúa sin bloqueo. El trabajo previo de un agente **no** cuenta como reproducción independiente del otro. Esto sustituye la lectura implícita en D-009 de un `primary_agent` con un segundo verificador subordinado; D-009 conserva su valor sobre el método de reproducción (especificación, contratos, fixtures e inputs congelados, nunca el código económico ajeno) y `independent_cross_agent_reproduction = CORROBORATED_DEVELOPMENT_SCOPE` para Lineage-021 DEVELOPMENT.
+
+## D-025 — El usuario es la única autoridad externa vinculante; ChatGPT es asesor
+
+Autoridad: usuario, MISSION-08 §0. Estado: `ACTIVE`.
+
+Sólo el usuario emite mandatos externos vinculantes. Las ideas, críticas, recomendaciones y prompts de ChatGPT son **asesoría no vinculante**: los agentes pueden aceptarlas, modificarlas o rechazarlas según la evidencia. Un prompt, resumen o afirmación administrativa **nunca** prueba autorización, adquisición, apertura, consumo ni cierre de nada — la lección que D-013 y D-015 pagaron con un cierre administrativo falso.
+
+## D-026 — El sello 2026H1 se conserva; la excepción TradFi queda declinada
+
+Autoridad: usuario, 2026-08-02. Estado: `ACTIVE`.
+
+La SELECTION pública 2026H1 permanece `SEALED_UNACQUIRED` bajo `cb5fe635…`, que nombra los parámetros de Lineage-021 y **no** se redirige a ningún candidato posterior. El usuario también declinó tallar una excepción para adquirir 2026-01..06 sólo para instrumentos `TRADIFI_PERPETUAL`, y esas peticiones **no se re-preguntan**. Consecuencia declarada: la vía cross-asset —151 instrumentos del mismo venue, con momentum cross-asset respaldado por décadas de evidencia publicada— queda **aplazada** por falta de historia fuera del sello hasta ~2027, no refutada. Recomendación del agente registrada y no vinculante: gastar 2026H1 está desaconsejado porque su poder medido es 13.6–13.7%. Véase [[Splits and Gates]].
+
+## D-027 — El PnL de Demo no es evidencia de rentabilidad
+
+Autoridad: agente, sobre MISSION-06 §7. Estado: `ACTIVE`.
+
+Testnet corre su propio libro de órdenes con liquidez sintética y precios que derivan del mainnet. Demo existe para aprender si la ingeniería, los costes y la ejecución **preservan o destruyen** un edge estimado; no puede establecer que el edge existe. Todo criterio de éxito que exija «PnL prospectivo neto positivo con fills en Demo» **conflaciona validación operativa con rentabilidad**, y eso no cambia fondeando la cuenta. La rentabilidad económica se juzga con evidencia prospectiva, no con el PnL de un venue sintético.
+
+## D-028 — L035 es el candidato operativo y L028 el benchmark científico
+
+Autoridad: agente, DEVELOPMENT. Estado: `ACTIVE` mientras `PROJECT_STATE.md` no indique otro.
+
+**Lineage-035** —un solo entero sobre L024, `legs_per_side` 4→8, con el gross que ese cambio permite— es el candidato **operativo**: 7.49% anual a riesgo honesto, Sharpe 1.367 y p95 DD 8.64%, es decir +22% de retorno a *menos* riesgo que L024, con warmup de 49 días. **Lineage-028** es el **benchmark científico** (9.24% a riesgo igualado, Sharpe 1.534) y **no es live-eligible**: exige 281 días de historia post-sello, warmup refutado como reducible por cuatro vías independientes. Las dos etiquetas son distintas y no compiten: el benchmark fija el techo medido, el candidato operativo fija lo que puede correr hoy. La autoridad de cuál es cuál es `PROJECT_STATE.md`, no esta página.
+
+## D-029 — Corrección: `canTrade: false` fue un bug propio, no una restricción del venue
+
+Autoridad: agente, evidencia Demo GET-only. Estado: `ACTIVE`.
+
+`/fapi/v2/account` y `/fapi/v1/accountConfig` devuelven **`canTrade: true`** en los dos hosts Demo con saldo idéntico. Es `/fapi/v3/account` —el endpoint que consultaba el runtime— el que **omite el campo**, y el código lo leía con default `False`. La afirmación «el venue rehúsa» queda **retirada**; los permisos se leen ahora de `accountConfig`. Corrección de seguridad asociada: el guard de mainnet usaba coincidencia por substring, y `fapi.binance.com` es substring de `demo-fapi.binance.com`; se sustituyó por comparación **exacta de hostname parseado** en las dos direcciones. Que la cuenta pueda operar **no** autoriza órdenes.
+
+## D-030 — $80,000 es el requisito del routing completo, no un piso de cualquier validación
+
+Autoridad: usuario (corrección) y agente (medición). Estado: `ACTIVE`.
+
+A $100,000 las 128 órdenes hijas del libro de 16 slices son enviables; al saldo Demo real ninguna lo es, y el routing completo necesita ~$80,000 incluyendo BTCUSDT (~$8,000 sin él). Pero **eso es un requisito del libro completo, no de una validación**: un canary de un símbolo con **una orden consolidada de ~$100** pasa todos los filtros del venue al saldo actual. Presentar los $80,000 como piso general de cualquier prueba fue un error de lectura y queda corregido.
+
+## D-031 — El envío de órdenes es acción humana
+
+Autoridad: límites del agente, invariante. Estado: `ACTIVE`.
+
+Ejecutar una operación financiera —comprar, vender, transferir o convertir cualquier activo— queda **fuera de los límites del agente incluso con autorización explícita del usuario**. El agente construye, cuantiza contra filtros reales, verifica con guards fail-closed y deja el comando exacto preparado; abrir `ORDER_SUBMISSION_ENABLED` y ejecutar es acción de una persona o de un proceso que la persona ejecuta. Esto es independiente de que el gate de Demo esté autorizado por D-022.
+
+## D-032 — La ventaja de composición del universo queda como sesgo abierto (`REVISADA` por D-034)
+
+Autoridad: agente, y mandato explícito del usuario 2026-08-03. Estado: `ACTIVE`.
+
+El panel congelado de 40 símbolos **no se reproduce con ninguna regla causal** de edad de listado más liquidez: la mejor llega al 78% del Sharpe del control (0.998 contra 1.279), ninguna lo bate en más de 2 de 4 orígenes, y 24–38% de las tenencias de cualquier universo por regla caen **fuera** del panel, así que no son versiones ruidosas de él. Un universo por volumen mide mucho peor: **volumen no es calidad**. La edad de listado sí es un factor económico (Sharpe 0.706 → 0.998 exigiendo 200 días).
+
+Que el panel **operase LUNAUSDT durante el colapso de Terra** —273 días de membresía point-in-time, el último 2022-05-31— y SRMUSDT hasta 2021-10-31 **reduce** la hipótesis de cherry-picking directo por rendimiento realizado. **No la elimina, y no elimina sesgos de composición, de selección ni survivorship parcial**: la lista fue fijada conociendo el período, y la explicación más probable —que codifica capitalización— exige un dato que el proyecto no tiene. Por mandato del usuario esto se registra como **riesgo durable y sesgo abierto**, no como sospecha resuelta. Sería incorrecto reportar los números del panel congelado sin este caveat, **y también** cambiar a un universo por regla porque suena más principiado cuando mide peor. Véase [[Universe Composition]] y [[Risks]].
+
+## D-033 — Reconciliación canónica de la memoria (MISSION-08 Fase A)
+
+Autoridad: usuario, MISSION-08. Estado: `ACTIVE`.
+
+Se fija una sola autoridad por tipo de conocimiento y se elimina la deriva observada: los contratos `CLAUDE.md` y `AGENTS.md` quedan permanentes, simétricos y **sin snapshots**; `PROJECT_STATE.md` es la **única** autoridad del estado vigente y se recorta de 293 líneas a un estado accionable, con la versión previa preservada verbatim en `docs/archive/PROJECT_STATE.20260803.superseded.md`; `index.md` vuelve a ser router; `README.md` es portada estable sin estado; `DATA_CATALOG.json` se **convierte en catálogo maestro** conservando el registro B33 como un dataset más, en vez de renombrarse, porque `EXPERIMENT_PROTOCOL.md` y misiones históricas inmutables lo referencian por ese nombre; y el material `.previous` se mueve a `docs/archive/` marcado `status: archived-noncanonical`, `authority: none`, `exclude_from_context: true`, excluido del lint y del router. `tools/wiki_lint.py` gana invariantes deterministas contra la deriva concreta que se observó.
+
+## D-034 — La ventaja de composición es en gran parte un efecto de TAMAÑO; el sesgo se acota, no se cierra
+
+Autoridad: agente, Lineage-039 bajo contrato predeclarado. Estado: `ACTIVE`. Revisa D-032 sin borrarla.
+
+Una regla **causal** —rank promedio del *ticket medio* (volumen entre número de operaciones) y del *inverso de Amihud* (volumen por unidad de movimiento de precio), exigiendo 200 días de historia previa— **reproduce y supera ligeramente** al panel congelado a igual número de legs: Sharpe **1.054×** del control a N=20 con **78.4%** de tenencias dentro de los cuarenta, y **1.097×** a N=30. Eso es lo contrario de hindsight: tamaño es una propiedad medible en el momento, y la explicación que faltaba no era capitalización sino su proxy microestructural. La edad de listado, ya medida por L038, aporta la otra parte.
+
+**Corrección de un número durable.** D-032 registraba que «la mejor regla llega al 78% del Sharpe del control». Ese 78% dividía una regla de **cuatro** legs por un control de **ocho**; como-por-como es **89.2%**. La regla de L038 se reproduce aquí en Sharpe 0.998 **exactamente**, así que la discrepancia es de comparación, no de medición. La conclusión «ninguna regla causal lo reproduce» descansaba en esa comparación cruzada y queda **superada**.
+
+**Lo que sigue abierto, y es lo que impide cerrar el riesgo.** A **ocho** legs —la configuración que opera— toda regla pierde contra el panel congelado (mejor 0.832×), y la dirección se invierte: en el panel congelado más legs ayudan, en toda regla por tamaño más legs dañan. Lineage-036 probó el efecto de legs sobre tres **libros** pero siempre sobre el mismo **universo**; no sobrevive un cambio de universo. Por tanto **la ganancia de +22% de Lineage-035 parece propiedad de la composición congelada y no del mecanismo**, lo que concentra la dependencia en dos lugares en vez de uno: el nivel y la ganancia por legs.
+
+**Qué cambia y qué no.** El sesgo de composición, selección y survivorship parcial queda **reducido y acotado**, no eliminado — la lista sigue habiendo sido fijada con conocimiento del período, y a la configuración operativa la ventaja sigue sin explicarse. **No se cambia de universo:** el criterio C2 de mejora promocionable falló (mejor 2 de 4 orígenes) y una regla mide peor a ocho legs. El mandato del usuario de mantener este sesgo en los libros se cumple: sigue registrado, con severidad revisada y alcance preciso.
+
+## D-035 — Los nombres elegibles por día son el driver de primer orden, y ahora se vigilan
+
+Autoridad: agente, medición. Estado: `ACTIVE`.
+
+La retención de retorno del libro correlaciona **r = +0.919** con los nombres elegibles por día, con un piso mecánico en **2 × legs_per_side**: los estados por encima del piso retienen 0.898, los de debajo 0.323, y pasado el piso el libro deja de operar (30 campañas de 1,558 con 14 nombres eliminados). TRAIN promediaba 18.17 elegibles contra una demanda de 16 — dos nombres de margen. Es la variable dominante de esta arquitectura y no estaba medida ni instrumentada.
+
+Consecuencia aplicada: `runtime/policy.py` registra en cada intent el conteo previo al cap, el piso requerido, la holgura y una bandera de «pegado al piso»; `runtime/supervisor.py` lo publica en cada entrada `HEALTH`, con tests que fijan el comportamiento y uno que confirma que bajo el piso el runtime **rehúsa** en vez de comprometer un libro. Es observabilidad, no un gate nuevo: la bandera nunca suprime un intent por sí sola.
+
+**Dos retractaciones propias quedan asociadas a este hallazgo** y se conservan en [[log]] y en [[Risks]]: que los siete nombres deslistados fueran «picks desproporcionadamente buenos» (refutado: percentil 38 de la atrición aleatoria) y que la economía forward estuviera «más cerca de 5–6% que de 7.49%» (retirado: salió de una configuración más fina que TRAIN y que forward). Lo que sobrevive es concreto y sin cifra agregada: `FTMUSDT` aportaba 24.6% del PnL total y ya no es operable.
+
+## D-036 — La regla de universo del runtime estaba incompleta; recuperada contra ground truth
+
+Autoridad: agente, medición. Estado: `ACTIVE`.
+
+La regla que el runtime ejecutaba reproducía el array congelado en **93.6% de celdas**, y eso se trataba como equivalencia. No lo es: a igual cap e igual número de legs rendía **5.78% contra 7.49%** y Sharpe 1.187 contra 1.367. Un 6.4% de desacuerdo de membresía costaba **23% del retorno del candidato**, y el runtime usaba esa regla tanto en el intent como en el settlement.
+
+Faltaban dos condiciones de la regla congelada: **≥90 días de historia de listado** y haber impreso **todos** los días de la ventana de ranking. Se recuperaron por **ingeniería inversa contra el array congelado como ground truth, sin consultar PnL en ningún momento** — lo que hace legítima la búsqueda aquí donde una búsqueda por retorno no lo sería. Diecisiete candidatos enumerados y todos reportados; el mejor sube el acuerdo a **0.978** y el Jaccard a **0.953**, con 18.20 nombres/día contra los 18.17 congelados, y **cierra 98.1% del hueco económico** (7.45% contra 7.49%).
+
+**Implementación:** la edad de listado se lee del `onboardDate` del venue vía `exchangeInfo` —ya en la allowlist GET— y **no** contando días impresos en el panel, porque un conteo relativo al panel nunca alcanza 90 dentro de una ventana forward de 32 días y **vaciaría el universo**: medido, 0.00 nombres/día. Un test fija esa razón para que nadie la «simplifique» de vuelta. `listing_age_source` se registra en cada entrada `HEALTH`, así que si el venue deja de ser alcanzable y el gate deja de aplicarse en silencio, la cadena lo muestra.
+
+**Valor honesto, sin inflar:** forward es **no-op hoy** —la edad mediana de los supervivientes es 2,504 días y el gate no excluye a nadie—, así que **no** recupera 23% de retorno forward y afirmarlo sería falso. Lo que arregla es la **fidelidad del backtest** y con ella la futura medición de divergencia modelo-contra-shadow, que iba a venir sesgada 23% por una causa ajena al alpha y al venue. Más endurecimiento contingente: si un nombre del pool reaparece tras un hueco largo, el gate muerde correctamente.
+
+**Convergencia que importa:** D-034 explicó la ventaja de composición como efecto de tamaño. Esta decisión aporta la otra mitad — la regla congelada **contenía** el requisito de historia de listado que L038 había medido de forma independiente (Sharpe 0.706 → 0.998). El panel congelado es **majors de alta capitalización con listado establecido**, y ambas mitades están medidas.
+
+## D-037 — El cap de universo y el número de legs quedan validados
+
+Autoridad: agente, Lineage-040 bajo contrato predeclarado. Estado: `ACTIVE`.
+
+`POINT_IN_TIME_SIZE = 20` y `legs_per_side = 8` eran enteros heredados; el segundo lo examinó L035 y el primero **nunca** se había variado, pese a que desde 2021 el pool imprimía 37–40 nombres al día y sólo 20 se usaban. Nueve celdas de cap × legs, cada una en su propio gross honesto por presupuesto de drawdown: **ninguna satisface el criterio predeclarado** (las mejores llegan a 2 de 4 orígenes donde se exigían 3). El par heredado queda validado por un test que podía tumbarlo, y no se buscó un criterio más débil después de verlo.
+
+Diagnóstico predeclarado que **no promueve nada**: dentro de la familia construida por regla, **10 legs es el mejor conteo a todo cap**. Eso no contradice el acantilado de L035 sino que lo explica — L035 probó 10 legs contra 18.17 nombres, ratio de demanda 1.10, infeasible; a N=25 los mismos 10 legs quedan en ratio 0.85. **El invariante es el ratio de demanda, no el entero.** Cualquier explotación de esto exigiría un contrato nuevo y un comparador apples-to-apples, porque el sustrato construido por regla estaba 23% por debajo del array congelado mientras se corrió L040.

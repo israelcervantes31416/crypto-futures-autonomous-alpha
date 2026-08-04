@@ -1,0 +1,254 @@
+{
+  "acceptance_declared_before_measurement": [
+    "state agreement must be high and disagreements must not be between opposite extremes",
+    "common-window economics must be materially the same, not merely directionally similar",
+    "cut points fitted blind on 2020-2022 must agree with full-sample cut points, otherwise the constant is a full-sample fit in disguise"
+  ],
+  "agreement": {
+    "adjacent_or_exact": 0.9955555555555555,
+    "blind_vs_full_cut_state_agreement": 0.9015240328253223,
+    "comparable_days": 1575,
+    "confusion_rank_rows_absolute_cols": [
+      [
+        359,
+        122,
+        2
+      ],
+      [
+        135,
+        253,
+        110
+      ],
+      [
+        5,
+        167,
+        422
+      ]
+    ],
+    "exact_state_agreement": 0.6565079365079365,
+    "flat_decision_agreement": 0.8323809523809523,
+    "opposite_extreme_days": 7
+  },
+  "cache_sha256": "22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350",
+  "cut_points": {
+    "blind_2020_22": [
+      0.270017329199805,
+      0.4053403968424936
+    ],
+    "definition": "terciles of 1 minus mean pairwise 28-day return correlation",
+    "full_sample": [
+      0.2943887633874063,
+      0.41906090418039676
+    ]
+  },
+  "economics_common_window": {
+    "ABSOLUTE_BLIND_2020_22_CUTS": {
+      "annualized_return": 0.10949842367758385,
+      "daily_profit_factor": 1.2817968637986408,
+      "daily_sharpe": 1.3241486618666802,
+      "max_drawdown_fraction": 0.08060905908013032,
+      "own_window_annualized_return": 0.10949842367758385,
+      "own_window_scored_days": 1706,
+      "scored_days": 1706,
+      "state_hold_counts_full_run": {
+        "0": 572,
+        "10": 634,
+        "3": 620
+      },
+      "total_pnl": 51144.232934690765,
+      "walk_forward_sharpe": {
+        "in_2020_22": 0.7382955897977078,
+        "out_2023_24": 1.8886204036614684
+      }
+    },
+    "ABSOLUTE_FULL_SAMPLE_CUTS": {
+      "annualized_return": 0.12242224862171491,
+      "daily_profit_factor": 1.3311570213357644,
+      "daily_sharpe": 1.4668838740641832,
+      "max_drawdown_fraction": 0.06983520703120899,
+      "own_window_annualized_return": 0.12242224862171491,
+      "own_window_scored_days": 1706,
+      "scored_days": 1706,
+      "state_hold_counts_full_run": {
+        "0": 689,
+        "10": 568,
+        "3": 569
+      },
+      "total_pnl": 57180.65876759634,
+      "walk_forward_sharpe": {
+        "in_2020_22": 0.9180071133086632,
+        "out_2023_24": 1.9990184759302556
+      }
+    },
+    "PERCENTILE_L028": {
+      "annualized_return": 0.11537421374666951,
+      "daily_profit_factor": 1.3575209220739213,
+      "daily_sharpe": 1.5321293523129644,
+      "max_drawdown_fraction": 0.08771538026787667,
+      "own_window_annualized_return": 0.11537421374666951,
+      "own_window_scored_days": 1706,
+      "scored_days": 1706,
+      "state_hold_counts_full_run": {
+        "0": 734,
+        "10": 498,
+        "3": 594
+      },
+      "total_pnl": 53888.68135573393,
+      "walk_forward_sharpe": {
+        "in_2020_22": 1.419155187012491,
+        "out_2023_24": 1.7196074122900953
+      }
+    }
+  },
+  "percentile_window_sweep": {
+    "ladder": [
+      21,
+      42,
+      63,
+      126,
+      189,
+      252
+    ],
+    "purpose": "the shortest trailing window that preserves the economics, which sets the minimum post-seal history before the candidate can be operated",
+    "resulting_warmup_days": 281,
+    "rows": {
+      "126": {
+        "annualized_return": 0.08933373451065156,
+        "daily_profit_factor": 1.2270225694857158,
+        "daily_sharpe": 1.0871885761805786,
+        "max_drawdown_fraction": 0.07505456097832314,
+        "passes_declared_tolerance": false,
+        "scored_days": 1706,
+        "state_hold_counts": {
+          "0": 649,
+          "10": 490,
+          "3": 687
+        },
+        "total_pnl": 41725.76347027284,
+        "walk_forward_sharpe": {
+          "in_2020_22": 1.0712694479524727,
+          "out_2023_24": 1.1457979684219688
+        },
+        "warmup_days": 155
+      },
+      "189": {
+        "annualized_return": 0.11125860301264859,
+        "daily_profit_factor": 1.3047961009568745,
+        "daily_sharpe": 1.3865651617434789,
+        "max_drawdown_fraction": 0.07958404073428108,
+        "passes_declared_tolerance": false,
+        "scored_days": 1706,
+        "state_hold_counts": {
+          "0": 642,
+          "10": 505,
+          "3": 679
+        },
+        "total_pnl": 51966.372823977676,
+        "walk_forward_sharpe": {
+          "in_2020_22": 1.2760164022549074,
+          "out_2023_24": 1.5401390929215268
+        },
+        "warmup_days": 218
+      },
+      "21": {
+        "annualized_return": 0.11203467602523852,
+        "daily_profit_factor": 1.2814646884127883,
+        "daily_sharpe": 1.335236799965074,
+        "max_drawdown_fraction": 0.06482386300854058,
+        "passes_declared_tolerance": false,
+        "scored_days": 1706,
+        "state_hold_counts": {
+          "0": 803,
+          "10": 341,
+          "3": 682
+        },
+        "total_pnl": 52328.85894566924,
+        "walk_forward_sharpe": {
+          "in_2020_22": 1.0749705365042124,
+          "out_2023_24": 1.6189639679356063
+        },
+        "warmup_days": 50
+      },
+      "252": {
+        "annualized_return": 0.11537421374666951,
+        "daily_profit_factor": 1.3575209220739213,
+        "daily_sharpe": 1.5321293523129644,
+        "max_drawdown_fraction": 0.08771538026787667,
+        "passes_declared_tolerance": true,
+        "scored_days": 1706,
+        "state_hold_counts": {
+          "0": 734,
+          "10": 498,
+          "3": 594
+        },
+        "total_pnl": 53888.68135573393,
+        "walk_forward_sharpe": {
+          "in_2020_22": 1.419155187012491,
+          "out_2023_24": 1.7196074122900953
+        },
+        "warmup_days": 281
+      },
+      "42": {
+        "annualized_return": 0.09610014523153436,
+        "daily_profit_factor": 1.2447919704315702,
+        "daily_sharpe": 1.1541277126927039,
+        "max_drawdown_fraction": 0.0827822406473475,
+        "passes_declared_tolerance": false,
+        "scored_days": 1706,
+        "state_hold_counts": {
+          "0": 770,
+          "10": 331,
+          "3": 725
+        },
+        "total_pnl": 44886.200620122545,
+        "walk_forward_sharpe": {
+          "in_2020_22": 1.0773839535573555,
+          "out_2023_24": 1.2729159546329567
+        },
+        "warmup_days": 71
+      },
+      "63": {
+        "annualized_return": 0.08151928595290983,
+        "daily_profit_factor": 1.2053101013041774,
+        "daily_sharpe": 0.9802165955704888,
+        "max_drawdown_fraction": 0.09346237080922147,
+        "passes_declared_tolerance": false,
+        "scored_days": 1706,
+        "state_hold_counts": {
+          "0": 722,
+          "10": 411,
+          "3": 693
+        },
+        "total_pnl": 38075.81159087314,
+        "walk_forward_sharpe": {
+          "in_2020_22": 0.9511754959778269,
+          "out_2023_24": 1.0485991667017815
+        },
+        "warmup_days": 92
+      }
+    },
+    "shortest_acceptable_window_days": 252,
+    "thresholds": {
+      "daily_sharpe": 1.455522884697316,
+      "in_2020_22": 1.3481974276618665,
+      "out_2023_24": 1.6336270416755905
+    },
+    "tolerance": "within 5% of the frozen 252-day rule on baseline Sharpe and on BOTH walk-forward window Sharpes, declared before the sweep ran"
+  },
+  "question": "can the standing candidate be operated live without the 281-day percentile warmup",
+  "sealed_data_touched": "none. TRAIN cache only.",
+  "warmup": {
+    "absolute_rule_binding_warmup_days": 29,
+    "absolute_rule_first_decision_day_index": 121,
+    "binding_input": "correlation_window_28d_plus_lag",
+    "other_input_warmups": {
+      "causal_slice_volume_20d": 20,
+      "correlation_window_28d_plus_lag": 29,
+      "liquidity_bound_20d": 20,
+      "market_volatility_28d": 28,
+      "momentum_lookback": 14
+    },
+    "percentile_rule_days": 160,
+    "percentile_rule_first_decision_day_index": 252
+  }
+}

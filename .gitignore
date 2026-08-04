@@ -8,6 +8,14 @@ secrets/
 data/
 datasets/
 runtime/
+# The MISSION-07 prospective runtime is source code and belongs in Git. The blanket
+# runtime/ rule above dates from the foundation commit and was a precaution against
+# committing generated runtime output; its market-data store lives under data/, which
+# stays ignored.
+!runtime/
+!runtime/*.py
 logs/
+artifacts/ledgers/
 __pycache__/
 *.py[cod]
+.pytest_cache/

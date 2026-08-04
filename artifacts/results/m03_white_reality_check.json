@@ -1,0 +1,19 @@
+{
+  "best": {
+    "annualized_pct": 34.56343453310372,
+    "hold": 1,
+    "lookback": 14,
+    "sharpe": 1.0235492736869305
+  },
+  "bootstrap_draws": 2000,
+  "configurations": 144,
+  "cost_bps_per_side": 8.0,
+  "days": 1826,
+  "effective_independent_tries": 34.40041233053119,
+  "expected_block_days": 10,
+  "note": "spread-level series with linear costs; no impact, funding or participation cap",
+  "null_max_sharpe_mean": 0.729256389003568,
+  "null_max_sharpe_p95": 1.2950861219865188,
+  "p_single_configuration": 0.006,
+  "p_white_reality_check": 0.187
+}

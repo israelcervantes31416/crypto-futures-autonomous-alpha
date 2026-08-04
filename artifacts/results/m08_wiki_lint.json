@@ -1,0 +1,15 @@
+{
+  "errors": [],
+  "markdown_files": 128,
+  "noncanonical_excluded": [
+    "docs/archive/AGENTS.20260801-134549.previous.md",
+    "docs/archive/CLAUDE.20260801-134549.previous.md",
+    "docs/archive/PROJECT_STATE.20260803.superseded.md"
+  ],
+  "passed": true,
+  "raw_markdown_without_wikilinks": 81,
+  "schema_version": "2.0",
+  "warnings": [],
+  "wiki_pages": 42,
+  "wikilinks": 497
+}

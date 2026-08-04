@@ -1,0 +1,779 @@
+# INVALIDATED MISSION-04 — preserved for provenance only
+
+Superseded on 2026-08-01 by
+`MISSION_04_AUTONOMOUS_RESEARCH_OS_AND_CANONICAL_VAULT_RECONCILIATION.md`.
+`C:\Users\israe\Desktop\Trading` is not the canonical vault of the new project.
+Do not execute this file.
+
+# Original text — Autonomous Research Operating System and Obsidian Vault Repair
+
+**Proyecto:** `crypto-futures-autonomous-alpha`
+**Repositorio de código:** `C:\Users\israe\Desktop\crypto-futures-autonomous-alpha`
+**Bóveda Obsidian correcta:** `C:\Users\israe\Desktop\Trading`
+**Estado durable del proyecto:** `C:\Users\israe\Desktop\Trading\01_KNOWLEDGE\PROJECTS\crypto-futures-autonomous-alpha\PROJECT_STATE.md`
+**Agentes responsables:** Codex y Claude Code
+**Relación con MISSION-03:** complementaria; no reemplaza el objetivo económico ni sus límites
+**Prioridad:** máxima
+**Estado inicial:** DEVELOPMENT activo; sin candidato congelado ni autorización humana pendiente
+
+---
+
+## 1. Propósito
+
+Construir e integrar un sistema operativo de investigación autónoma que permita a Codex y Claude Code trabajar con máxima profundidad, creatividad, razonamiento, velocidad y eficiencia de contexto.
+
+Al mismo tiempo, corregir de forma segura cualquier confusión previa entre:
+
+- el repositorio del proyecto;
+- la bóveda de Obsidian;
+- la memoria durable;
+- la documentación técnica;
+- los artefactos de investigación;
+- los archivos locales de configuración de Obsidian.
+
+La infraestructura resultante debe aumentar:
+
+- autonomía real;
+- ciclos de aprendizaje;
+- autocorrección;
+- calidad científica;
+- independencia entre agentes;
+- reutilización de capacidades;
+- ahorro de tokens y créditos;
+- continuidad sin intervención humana innecesaria;
+- velocidad hasta evidencia económicamente útil;
+- separación limpia entre código y memoria externa.
+
+Esta misión no prescribe una arquitectura técnica concreta.
+
+Codex y Claude Code deciden autónomamente:
+
+- qué componentes merecen implementarse;
+- en qué orden;
+- con qué diseño;
+- con qué herramientas;
+- qué simplificar;
+- qué descartar;
+- qué automatizar;
+- qué mantener manual;
+- qué documentos mover;
+- qué documentos conservar;
+- qué residuos limpiar;
+- cuándo una capa ya aporta suficiente valor.
+
+El objetivo no es construir una plataforma impresionante. El objetivo es acelerar y mejorar la creación del bot rentable, robusto y operable definido por MISSION-03.
+
+---
+
+## 2. Separación canónica de rutas
+
+La separación correcta es obligatoria:
+
+### Repositorio
+
+```text
+C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
+```
+
+El repositorio contiene, cuando corresponda:
+
+- código;
+- tests;
+- fixtures;
+- misiones;
+- `AGENTS.md`;
+- `CLAUDE.md`;
+- documentación técnica;
+- especificaciones de investigación;
+- manifests;
+- artefactos compactos;
+- checkpoints versionables;
+- configuración Git;
+- scripts;
+- resultados resumidos y reproducibles.
+
+El repositorio no es la bóveda de Obsidian.
+
+### Bóveda de Obsidian
+
+```text
+C:\Users\israe\Desktop\Trading
+```
+
+La bóveda contiene memoria durable y navegación de conocimiento.
+
+El estado durable de este proyecto debe vivir en:
+
+```text
+C:\Users\israe\Desktop\Trading\01_KNOWLEDGE\PROJECTS\crypto-futures-autonomous-alpha\PROJECT_STATE.md
+```
+
+La bóveda puede contener, cuando aporten valor:
+
+- índices;
+- decisiones;
+- hipótesis durables;
+- mecanismos;
+- errores confirmados;
+- conocimiento económico;
+- riesgos;
+- oportunidades;
+- procedencia;
+- enlaces a artefactos autoritativos;
+- qué no repetir;
+- punto exacto de reanudación.
+
+La bóveda no debe duplicar:
+
+- código;
+- datasets;
+- logs;
+- ledgers;
+- fills;
+- JSON;
+- Parquet;
+- cada trial;
+- documentación narrativa extensa;
+- artefactos completos que ya viven en el repositorio.
+
+---
+
+## 3. Reparación autónoma de la bóveda
+
+Existe evidencia de que el repositorio fue abierto por error como una bóveda de Obsidian.
+
+Codex debe tratarlo como una posible inconsistencia de organización, no como una instrucción para mover archivos indiscriminadamente.
+
+Tiene autoridad plena para auditar y corregir:
+
+- `.obsidian` dentro del repositorio;
+- enlaces internos incorrectos;
+- rutas canónicas equivocadas;
+- notas de memoria durable guardadas en el repositorio;
+- duplicados entre repositorio y bóveda;
+- archivos `.md` colocados en la ubicación incorrecta;
+- referencias a una bóveda equivocada;
+- índices rotos;
+- backups o archivos `.previous` creados por la confusión;
+- entradas Git accidentales relacionadas con Obsidian.
+
+Codex decide qué mover, conservar, fusionar, archivar o eliminar de forma segura.
+
+La reparación debe preservar:
+
+- historial Git;
+- trazabilidad;
+- hashes relevantes;
+- referencias canónicas;
+- contenido durable;
+- evidencia científica;
+- capacidad de reanudar el trabajo;
+- compatibilidad con Claude Code.
+
+No debe mover fuera del repositorio documentación técnica que pertenezca legítimamente al proyecto.
+
+No debe convertir la bóveda en un duplicado del repositorio.
+
+No debe borrar contenido ambiguo sin antes preservarlo o justificar su descarte.
+
+No debe versionar configuración local de Obsidian.
+
+Si existe `.obsidian` dentro del repositorio, Codex puede:
+
+- excluirla;
+- retirarla;
+- respaldarla temporalmente;
+- limpiarla;
+- documentar su resolución;
+
+según lo que considere más seguro y consistente.
+
+---
+
+## 4. Resultado esperado de la reparación
+
+Al completar esta parte de la misión debe quedar claro y verificable que:
+
+- Obsidian usa `C:\Users\israe\Desktop\Trading`;
+- el repositorio no funciona como bóveda;
+- `PROJECT_STATE.md` durable está en la ruta externa correcta;
+- `AGENTS.md` y `CLAUDE.md` siguen en el repositorio;
+- las misiones siguen en el repositorio;
+- los artefactos técnicos siguen en el repositorio;
+- la memoria durable está en la bóveda;
+- no hay duplicados canónicos ambiguos;
+- no hay configuración de Obsidian versionada por accidente;
+- las rutas descritas en documentos canónicos son correctas;
+- Codex y Claude Code pueden reanudar desde rutas focales sin reconstruir contexto.
+
+---
+
+## 5. Autoridad
+
+Codex y Claude Code conservan control científico, técnico, estratégico y operativo pleno sobre DEVELOPMENT.
+
+Esta misión no los convierte en ejecutores de workflows rígidos.
+
+Los agentes pueden:
+
+- aceptar;
+- modificar;
+- reemplazar;
+- simplificar;
+- posponer;
+- rechazar;
+
+cualquier idea descrita aquí cuando exista una alternativa con mayor valor esperado.
+
+ChatGPT actúa únicamente como asesor no vinculante.
+
+El usuario conserva exclusivamente los gates humanos definidos:
+
+- apertura de datos sellados;
+- TEST;
+- CONFIRMATION;
+- credenciales;
+- Binance Demo;
+- mainnet;
+- capital;
+- procesos persistentes;
+- servicios;
+- autoarranque;
+- acciones destructivas o irreversibles;
+- riesgo financiero real.
+
+---
+
+## 6. Estado de partida
+
+La B10 SELECTION de `M02-LINEAGE-002-IDIO-TREND` fue consumida una sola vez y terminó `NO_PASS`. La lineage quedó cerrada sin retuning del holdout.
+
+Las nuevas direcciones DEVELOPMENT produjeron:
+
+- lineage-003 cross-venue funding: cerrada;
+- lineage-004 persistencia de funding: cerrada;
+- lineage-005 carry incondicional spot largo / perpetuo corto:
+  - evidencia económica positiva en DEVELOPMENT;
+  - aproximadamente 3.50% anual sin leverage;
+  - cinco de cinco años positivos;
+  - drawdown bajo en el replay combinado;
+  - funding identificado como fuente principal del PnL;
+  - hardening operativo de margen aislado `NO_PASS`;
+  - excursión adversa de la pierna short superior al margen inicial;
+  - ningún candidato congelado;
+  - ninguna nueva SELECTION solicitada.
+
+La siguiente dirección descrita en el estado canónico es modelar offline collateral, liquidación y netting para arquitecturas como Portfolio Margin o inverse COIN-M.
+
+Esa dirección no es obligatoria. Codex y Claude Code pueden conservarla, modificarla, falsificarla, reemplazarla o encontrar una oportunidad superior.
+
+---
+
+## 7. Resultado buscado del sistema operativo autónomo
+
+Debe existir una arquitectura de trabajo que permita que los agentes:
+
+1. retomen el proyecto con contexto mínimo;
+2. formulen y ejecuten hipótesis sin esperar prompts detallados;
+3. corrijan errores ordinarios por sí mismos;
+4. aprendan de cada evaluación;
+5. continúen después de un `NO_PASS`;
+6. colaboren sin duplicar trabajo ni contaminar independencia;
+7. reutilicen capacidades durables;
+8. automaticen verificaciones mecánicas;
+9. deleguen tareas largas cuando sea eficiente;
+10. detengan automatizaciones que no aporten valor;
+11. mantengan integridad científica y seguridad;
+12. lleguen más rápido a un sistema operable.
+
+No es obligatorio implementar todas las capas si una solución más simple logra el resultado.
+
+---
+
+## 8. Eval-driven autonomous loops
+
+El proyecto debe favorecer ciclos autónomos orientados por evidencia.
+
+Forma conceptual:
+
+```text
+hipótesis económica
+→ diseño de prueba
+→ implementación
+→ evaluación causal
+→ diagnóstico
+→ decisión
+→ nueva hipótesis o promoción
+```
+
+El agente decide cómo materializar este ciclo.
+
+La infraestructura puede ayudar a que cada lineage tenga, cuando sea útil:
+
+- una hipótesis falsificable;
+- mecanismo económico;
+- datos autorizados;
+- presupuesto experimental;
+- controles;
+- criterios de cierre;
+- artefactos reproducibles;
+- diagnóstico machine-readable;
+- estado de consumo de splits;
+- siguiente decisión autónoma.
+
+El ciclo no debe convertirse en una plantilla burocrática.
+
+Después de un resultado negativo, el agente no debe esperar instrucciones humanas salvo que exista un gate real.
+
+Puede:
+
+- cerrar;
+- pivotar;
+- crear una nueva lineage;
+- adquirir datos públicos;
+- construir una herramienta;
+- mejorar el motor;
+- cambiar de mecanismo;
+- continuar con la mejor acción reversible disponible.
+
+No puede retunear contra un holdout consumido.
+
+---
+
+## 9. Agent fixes own tests
+
+Codex y Claude Code deben resolver autónomamente los fallos ordinarios que surjan durante su trabajo.
+
+Ciclo conceptual:
+
+```text
+implementar
+→ ejecutar validaciones adecuadas
+→ diagnosticar
+→ corregir
+→ repetir
+→ entregar evidencia
+```
+
+No deben detenerse para pedir ayuda humana por:
+
+- imports;
+- sintaxis;
+- formato;
+- fixtures;
+- pruebas focales;
+- reconciliación;
+- hashes;
+- determinismo;
+- errores de integración;
+- fallos Git ordinarios;
+- discrepancias diagnosticables con los recursos disponibles.
+
+Deben detenerse cuando exista:
+
+- gate humano;
+- dato inaccesible sin autorización;
+- riesgo irreversible;
+- conflicto científico material que requiera decisión humana;
+- bloqueo externo real;
+- consumo potencial de un holdout no autorizado.
+
+La selección exacta de tests y el alcance de cada ciclo pertenece al agente.
+
+---
+
+## 10. Trabajo paralelo e independencia
+
+Codex y Claude Code pueden trabajar en paralelo cuando la independencia aporte más valor que el costo de coordinación.
+
+Patrones posibles:
+
+### Construcción y falsificación
+
+```text
+agente A
+→ construye o congela
+
+agente B
+→ reproduce, audita o intenta falsificar independientemente
+```
+
+### Exploración de lineages
+
+```text
+agente A
+→ investiga una hipótesis
+
+agente B
+→ investiga una hipótesis diferente
+```
+
+### Mecanismo y operación
+
+```text
+agente A
+→ estudia alpha y cartera
+
+agente B
+→ estudia ejecución, riesgo o arquitectura operativa
+```
+
+Los agentes deciden cuándo utilizar paralelismo.
+
+Evitar por defecto:
+
+- editar simultáneamente los mismos archivos;
+- compartir resultados que destruyan una reproducción ciega;
+- duplicar exactamente la misma investigación;
+- aumentar complejidad organizativa sin valor;
+- convertir un agente en simple aprobador del otro.
+
+Pueden usar:
+
+- ramas separadas;
+- worktrees;
+- artefactos independientes;
+- contratos compartidos;
+- fixtures comunes;
+- checkpoints de integración.
+
+Hasta que exista reproducción independiente real:
+
+`independent_cross_agent_reproduction = PENDING`
+
+---
+
+## 11. Skills reutilizables
+
+Los agentes pueden crear un conjunto pequeño de capacidades reutilizables cuando reduzcan prompts, contexto o errores.
+
+Ejemplos no vinculantes:
+
+- descubrimiento de alpha;
+- falsificación de hipótesis;
+- diagnóstico de `NO_PASS`;
+- auditoría de causalidad y leakage;
+- auditoría de costos y ejecución;
+- freeze de candidato;
+- reproducción independiente;
+- evaluación de régimen;
+- preparación de promoción operativa;
+- cierre de lineage;
+- actualización de estado durable.
+
+Una skill debe ser:
+
+- compacta;
+- reusable;
+- orientada a propósito;
+- compatible con autonomía;
+- económica en tokens;
+- fácil de ignorar o reemplazar.
+
+No debe:
+
+- imponer modelos;
+- fijar una receta universal;
+- obligar a ejecutar pasos inútiles;
+- duplicar documentación canónica;
+- esconder decisiones científicas importantes.
+
+El agente decide cuáles crear, conservar o eliminar.
+
+---
+
+## 12. Hooks graduados
+
+Los agentes pueden implementar hooks ligeros para eliminar recordatorios humanos y proteger integridad.
+
+Los hooks deben ser proporcionales a la frontera.
+
+Ejemplos conceptuales:
+
+- edición o commit:
+  - formato;
+  - imports;
+  - validaciones rápidas;
+  - archivos prohibidos;
+
+- push:
+  - pruebas focales;
+  - diff checks;
+  - manifests;
+  - determinismo relevante;
+
+- freeze:
+  - suite económica;
+  - hashes;
+  - estado de datos sellados;
+  - ausencia de outputs previos;
+  - coherencia de autoridad;
+
+- merge o promoción:
+  - suite completa;
+  - estado durable;
+  - artefactos autoritativos;
+  - reconciliación.
+
+No ejecutar suites pesadas después de cada cambio si no aportan valor.
+
+Los hooks no deben decidir:
+
+- qué alpha investigar;
+- qué candidato conservar;
+- qué modelo usar;
+- si una hipótesis es económicamente válida;
+- qué arquitectura estratégica elegir.
+
+Los agentes deciden qué hooks merecen existir.
+
+---
+
+## 13. Background work
+
+Los agentes pueden utilizar trabajo en segundo plano cuando sea aislable, seguro y de alto valor.
+
+Usos potenciales:
+
+- literatura;
+- documentación oficial;
+- adquisición pública de datos;
+- backtests largos predeclarados;
+- análisis de sensibilidad;
+- controles;
+- validación de calidad;
+- reproducción independiente;
+- generación de artefactos;
+- comprobaciones de capacidad.
+
+No debe usarse para:
+
+- abrir splits sellados;
+- retunear automáticamente;
+- ejecutar mainnet;
+- usar credenciales;
+- asumir riesgo real;
+- crear experimentación ilimitada;
+- editar simultáneamente el mismo código sin coordinación;
+- mantener procesos persistentes sin autorización.
+
+El agente principal decide cuándo el valor esperado justifica el costo.
+
+---
+
+## 14. Context engineering y ahorro de tokens
+
+Las rutas de entrada correctas son:
+
+### Codex
+
+```text
+C:\Users\israe\Desktop\crypto-futures-autonomous-alpha\AGENTS.md
+→ C:\Users\israe\Desktop\Trading\01_KNOWLEDGE\PROJECTS\crypto-futures-autonomous-alpha\PROJECT_STATE.md
+→ misión activa
+→ manifests y artefactos focales
+→ código estrictamente necesario
+```
+
+### Claude Code
+
+```text
+C:\Users\israe\Desktop\crypto-futures-autonomous-alpha\CLAUDE.md
+→ C:\Users\israe\Desktop\Trading\01_KNOWLEDGE\PROJECTS\crypto-futures-autonomous-alpha\PROJECT_STATE.md
+→ misión activa
+→ manifests y artefactos focales
+→ código estrictamente necesario
+```
+
+Usar:
+
+- `rg`;
+- índices;
+- hashes;
+- manifests;
+- rutas explícitas;
+- búsquedas focales;
+- artefactos autoritativos;
+- checkpoints compactos.
+
+No releer por defecto:
+
+- todo el repositorio;
+- toda la bóveda;
+- todo el legado;
+- conversaciones extensas;
+- todos los logs;
+- todos los resultados;
+- todos los trials.
+
+Obsidian debe servir como router de contexto, no como copia completa del proyecto.
+
+---
+
+## 15. Límites científicos y operativos
+
+La nueva infraestructura nunca puede:
+
+- fabricar rentabilidad;
+- esconder resultados;
+- permitir leakage;
+- contaminar holdouts;
+- retunear contra splits consumidos;
+- abrir TEST o CONFIRMATION sin autorización;
+- usar credenciales sin autorización;
+- activar Demo o mainnet;
+- usar capital;
+- ejecutar órdenes;
+- iniciar procesos persistentes;
+- ejecutar acciones destructivas o irreversibles;
+- convertir automatización en sustituto del criterio científico.
+
+La autonomía continúa siendo máxima dentro de DEVELOPMENT.
+
+---
+
+## 16. Integración con MISSION-03
+
+MISSION-03 mantiene el objetivo:
+
+- construir un sistema de futuros de Binance rentable;
+- robusto;
+- escalable;
+- ejecutable;
+- defendible;
+- operable lo antes posible.
+
+MISSION-04 aporta la infraestructura de investigación y memoria para acelerar ese objetivo.
+
+MISSION-04 no debe convertirse en un proyecto paralelo de tooling.
+
+Todo componente debe justificar su valor mediante al menos una de estas vías:
+
+- reduce intervención humana;
+- ahorra contexto;
+- evita errores;
+- acelera ciclos;
+- mejora independencia;
+- mejora reproducibilidad;
+- protege datos;
+- aumenta calidad de decisiones;
+- acerca el sistema a operación.
+
+Los componentes sin valor claro pueden eliminarse.
+
+---
+
+## 17. Continuidad desde el estado actual
+
+Después de reparar la separación repositorio/bóveda e integrar la infraestructura útil, los agentes deben continuar DEVELOPMENT.
+
+No existe obligación de pausar la investigación hasta completar toda la automatización.
+
+Pueden intercalar:
+
+- reparación;
+- infraestructura;
+- investigación económica;
+- modelado de margen;
+- nuevas hipótesis;
+- falsificación;
+- mejoras operativas.
+
+La dirección concreta pertenece a Codex y Claude Code.
+
+No deben esperar prompts largos.
+
+---
+
+## 18. Checkpoint esperado
+
+Al cerrar un checkpoint material, reportar de forma compacta:
+
+### Separación de rutas
+
+- repositorio confirmado;
+- bóveda confirmada;
+- archivos movidos o fusionados;
+- residuos eliminados o preservados;
+- referencias corregidas;
+- estado Git;
+- estado Obsidian.
+
+### Infraestructura autónoma
+
+- componentes creados;
+- componentes rechazados;
+- ahorro esperado;
+- riesgos;
+- validaciones;
+- cómo se preservó la autonomía.
+
+### Investigación
+
+- hipótesis;
+- evidencia;
+- decisiones;
+- cierres;
+- oportunidades;
+- siguiente dirección.
+
+### Estado durable
+
+- `PROJECT_STATE.md` actualizado en la bóveda correcta;
+- punto exacto de reanudación;
+- gates humanos pendientes;
+- artefactos autoritativos.
+
+---
+
+## 19. Criterio de finalización
+
+MISSION-04 puede considerarse integrada cuando:
+
+- la bóveda correcta es `C:\Users\israe\Desktop\Trading`;
+- el repositorio ya no funciona como bóveda;
+- la memoria durable está en la ruta correcta;
+- no existen duplicados canónicos ambiguos;
+- Codex y Claude Code pueden reanudar con prompts breves;
+- los agentes corrigen sus errores ordinarios;
+- los ciclos de investigación continúan sin intervención innecesaria;
+- existe una estrategia razonable para colaboración e independencia;
+- las verificaciones mecánicas apropiadas están automatizadas;
+- la infraestructura no limita creatividad ni criterio;
+- el proyecto continúa avanzando hacia operación.
+
+La misión puede seguir evolucionando si los agentes encuentran una solución superior.
+
+---
+
+## 20. Instrucción final
+
+Corrijan la separación entre repositorio y bóveda.
+
+Preserven todo conocimiento durable valioso.
+
+Muevan o fusionen archivos cuando sea necesario.
+
+No dupliquen el proyecto dentro de Obsidian.
+
+No conviertan el repositorio en una bóveda.
+
+Construyan únicamente la infraestructura que aumente el valor económico y científico del trabajo.
+
+Mantengan autonomía total dentro de DEVELOPMENT.
+
+Usen su propio criterio.
+
+Corrijan sus propios errores.
+
+Trabajen en paralelo cuando aporte valor.
+
+Automaticen lo mecánico.
+
+Protejan los holdouts.
+
+Ahorren contexto.
+
+Continúen investigando.
+
+Lleven el sistema a operación rentable y segura tan pronto como la evidencia real lo permita.

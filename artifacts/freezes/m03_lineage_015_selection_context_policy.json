@@ -1,0 +1,24 @@
+{
+  "candidate_id": "L015-BTC-SPOT50-PERP-SHORT25-SMA50-200",
+  "created_before_development_replay": true,
+  "development_contract_sha256": "4e5da0fac4b7feaaa59cb2b90dbd61f408cb2ea73d8fdd053d768e7c4ffcd7ca",
+  "identity": "M03-LINEAGE-015-SELECTION-CONTEXT-POLICY",
+  "purpose": "DEFINE_CAUSAL_SIGNAL_WARMUP_WITHOUT_SCORING_CONSUMED_OBSERVATIONS",
+  "schema_version": "1.0",
+  "selection": {
+    "acquisition_requires_new_explicit_human_authorization": true,
+    "end_exclusive": "2026-07-01T00:00:00Z",
+    "force_flat_utc": "2026-06-30T23:00:00Z",
+    "score_start": "2026-01-01T00:00:00Z",
+    "status": "SEALED_UNACQUIRED"
+  },
+  "warmup": {
+    "allowed_if_selection_is_authorized": true,
+    "end_exclusive": "2026-01-01T00:00:00Z",
+    "economic_metrics_or_pnl_permitted": false,
+    "parameters_or_rules_may_change_after_observation": false,
+    "purpose": "MECHANICAL_TRAILING_200_DAY_SIGNAL_CONTEXT_ONLY",
+    "start": "2025-01-01T00:00:00Z",
+    "status": "CONSUMED_CONTEXT_PROHIBITED_FROM_SCORING"
+  }
+}

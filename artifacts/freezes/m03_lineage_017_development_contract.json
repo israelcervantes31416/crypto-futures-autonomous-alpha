@@ -1,0 +1,65 @@
+{
+  "candidate": {
+    "gross_fraction": 1.0,
+    "long_fraction": 0.5,
+    "minimum_eligible_symbols": 6,
+    "ranking_tail_fraction": 0.3333333333333333,
+    "reference_capital_usd": 100000.0,
+    "short_fraction": 0.5,
+    "signal": "PRIOR_CLOSE_SPOT_MINUS_LINEAR_PERP_DIVIDED_BY_LINEAR_PERP"
+  },
+  "costs": {
+    "adverse_all_in_bps_per_delta": 20.0,
+    "baseline_all_in_bps_per_delta": 10.0
+  },
+  "created_before_replay": true,
+  "development": {
+    "end_flatten_open": "2025-12-07T00:00:00Z",
+    "funding_manifest_sha256": "5164b7b02a07c1e57a1ce81e7ce876e77460d6863c95a1c1b9482b89922435bb",
+    "kline_manifest_sha256": "7cc536b76ad324133ba3d018d3678ad5b7296e17ef5847ac0018b49fbc65bb48",
+    "score_start": "2022-01-01T00:00:00Z",
+    "source": "BYBIT_V5_PUBLIC_MARKET_API",
+    "symbols": ["ADAUSDT", "BCHUSDT", "BNBUSDT", "BTCUSDT", "DOGEUSDT", "ETHUSDT", "LINKUSDT", "LTCUSDT", "SOLUSDT", "XRPUSDT"]
+  },
+  "execution": {
+    "capacity_prior_median_days": 28,
+    "daily_rebalance_utc": "00:00",
+    "funding_events_at_execution_boundary": "EXCLUDED",
+    "maintenance_rate": 0.05,
+    "maximum_participation": 0.0025,
+    "no_compounding": true,
+    "target_maximum_absolute_net": 0.001,
+    "target_maximum_gross": 1.0
+  },
+  "floors": {
+    "adverse_annualized_return_minimum": 0.05,
+    "baseline_annualized_return_minimum": 0.08,
+    "baseline_daily_sharpe_minimum": 0.8,
+    "baseline_profit_factor_minimum": 1.1,
+    "both_chronological_halves_positive": true,
+    "capacity_usd_minimum": 5000000.0,
+    "leave_best_symbol_positive": true,
+    "leave_best_year_positive": true,
+    "maximum_drawdown_fraction": 0.15,
+    "maximum_positive_symbol_share": 0.35,
+    "minimum_margin_buffer": 5.0,
+    "nonzero_allocations_minimum": 500,
+    "positive_quarters_minimum": 10,
+    "positive_years_minimum": 3,
+    "signal_inversion_gross_negative": true,
+    "zero_funding_retention_minimum": 0.8
+  },
+  "identity": {
+    "candidate_id": "L017-BYBIT-DAILY-CROSS-SECTIONAL-BASIS",
+    "lineage_id": "M03-LINEAGE-017-CROSS-SECTIONAL-BASIS-FACTOR",
+    "mechanism": "LONG_HIGH_SPOT_MINUS_PERP_BASIS_SHORT_LOW_BASIS"
+  },
+  "parameters_optimized": false,
+  "phase": "DEVELOPMENT_PREDECLARATION",
+  "schema_version": "1.0",
+  "sealed": {
+    "binance_2026_selection": "SEALED_UNACQUIRED_REQUIRES_HUMAN_AUTHORIZATION",
+    "confirmation": "SEALED_UNOPENED",
+    "test": "SEALED_UNOPENED"
+  }
+}

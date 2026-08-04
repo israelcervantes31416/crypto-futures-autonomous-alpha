@@ -1,0 +1,327 @@
+{
+  "adverse_cost_stress": {
+    "capacity_breaches": 0,
+    "execution_config": {
+      "fee_bps": 7.0,
+      "half_spread_bps": 2.0,
+      "impact_coefficient": 2.0,
+      "latency_bars": 3,
+      "participation_cap": 0.02,
+      "slippage_bps": 3.0
+    },
+    "max_drawdown_fraction": 0.09191341245467931,
+    "net_pnl": 76398.54516644284,
+    "net_return_fraction": 0.7639854516644284
+  },
+  "annualized_turnover_fraction": 22.527120749493317,
+  "block_bootstrap": {
+    "circular_block_days": 14,
+    "draws": 5000,
+    "p05_net_pnl": 39500.09426997647,
+    "p50_net_pnl": 80343.95906133538,
+    "p95_max_drawdown": 18353.34035644675,
+    "probability_drawdown_over_50pct": 0.0,
+    "probability_net_positive": 0.9994,
+    "seed": 20260801
+  },
+  "cache_sha256": "f4df986f0cbe971fe957f884f96631af7330c5b266361fb995d1f6357e127e22",
+  "capacity_breaches": 0,
+  "capacity_curve": {
+    "100000": {
+      "annualized_turnover_fraction": 22.527120749493317,
+      "capacity_breaches": 0,
+      "max_drawdown_fraction": 0.08864159415953865,
+      "net_pnl": 81048.4931102724,
+      "net_return_fraction": 0.8104849311027239
+    },
+    "250000": {
+      "annualized_turnover_fraction": 20.527304974309775,
+      "capacity_breaches": 0,
+      "max_drawdown_fraction": 0.08556967580711833,
+      "net_pnl": 189420.66148555625,
+      "net_return_fraction": 0.757682645942225
+    },
+    "500000": {
+      "annualized_turnover_fraction": 16.694897163117016,
+      "capacity_breaches": 2,
+      "max_drawdown_fraction": 0.07625213127537848,
+      "net_pnl": 301357.4048374109,
+      "net_return_fraction": 0.6027148096748218
+    }
+  },
+  "components": {
+    "cross_sectional_carry": {
+      "candidate_hash": "bd574bdc991331c8efd5e2cac7745a5998fa646e22ce85b9a9841d3500f1bd45",
+      "candidate_id": "MH-bd574bdc9913",
+      "capacity_breaches": 0,
+      "data_invalid_exits": 8,
+      "max_drawdown": 6292.837605985993,
+      "net_pnl": 27812.705690512477,
+      "parameters": {
+        "family": "XS_CARRY",
+        "gross_fraction": 0.5,
+        "hold_days": 14,
+        "legs_per_side": 2,
+        "liquidity_sizing_fraction": 0.0025,
+        "lookback_days": 28,
+        "signal": "CARRY"
+      },
+      "sleeve_reference_capital": 33333.33333333333,
+      "weight": 0.3333333333333333
+    },
+    "cross_sectional_momentum": {
+      "candidate_hash": "cedfd1b275306578d91262d3ce1bc2e743acd047958e47b92665c222ed3f8518",
+      "candidate_id": "MH-cedfd1b27530",
+      "capacity_breaches": 0,
+      "data_invalid_exits": 33,
+      "max_drawdown": 7263.556755448634,
+      "net_pnl": 27681.517369413094,
+      "parameters": {
+        "family": "XS_MOMENTUM",
+        "gross_fraction": 0.5,
+        "hold_days": 14,
+        "legs_per_side": 2,
+        "liquidity_sizing_fraction": 0.0025,
+        "lookback_days": 7,
+        "signal": "MOMENTUM"
+      },
+      "sleeve_reference_capital": 33333.33333333333,
+      "weight": 0.3333333333333333
+    },
+    "cross_sectional_taker_flow": {
+      "candidate_hash": "0751898d20b26e44c21fa51fd6e3d799a63d2a5bd3ef972aa2f2d8c6c794a872",
+      "candidate_id": "MH-0751898d20b2",
+      "capacity_breaches": 0,
+      "data_invalid_exits": 31,
+      "max_drawdown": 6347.537518786787,
+      "net_pnl": 25554.270050346822,
+      "parameters": {
+        "family": "XS_FLOW_SURPRISE",
+        "gross_fraction": 0.5,
+        "hold_days": 14,
+        "legs_per_side": 2,
+        "liquidity_sizing_fraction": 0.0025,
+        "lookback_days": 7,
+        "signal": "FLOW_SURPRISE"
+      },
+      "sleeve_reference_capital": 33333.33333333333,
+      "weight": 0.3333333333333333
+    }
+  },
+  "confirmation_opened": false,
+  "dataset": "b24_multiyear_c5837d35e1ebe8836e05:TRAIN_ONLY",
+  "execution_config": {
+    "fee_bps": 5.5,
+    "half_spread_bps": 1.0,
+    "impact_coefficient": 1.0,
+    "latency_bars": 3,
+    "participation_cap": 0.02,
+    "slippage_bps": 1.5
+  },
+  "gross_fraction": 0.5,
+  "independent_cross_agent_reproduction": "PENDING",
+  "ledger_manifest": {
+    "net_pnl": 81048.4931102724,
+    "path": "artifacts/ledgers/m02_development_portfolio.jsonl.gz",
+    "reconciled": true,
+    "rows": 20284,
+    "sha256": "5e4e8ae23a4c7508e9f801bd4fd59416bf1787b811c04172a34c23df618a91f7",
+    "versioned": false
+  },
+  "leverage": false,
+  "metrics": {
+    "annualized_return_fraction": 0.16203044394377114,
+    "annualized_volatility_fraction": 0.12426939357710111,
+    "chronological_halves_pnl": [
+      38429.98911838027,
+      42618.50399189213
+    ],
+    "daily_profit_factor": 1.301248417410608,
+    "daily_sharpe_zero_rate": 1.3038644454576962,
+    "expected_shortfall_975_daily_fraction": 0.015375738506406016,
+    "fixed_capital_equivalent_cagr": 0.12599851425448483,
+    "leave_best_month_pnl": 64319.13737357657,
+    "leave_best_symbol_pnl": 63170.37131302121,
+    "max_drawdown": 8864.159415953865,
+    "max_drawdown_fraction": 0.08864159415953865,
+    "max_single_symbol_share": 0.22058549284718582,
+    "net_pnl": 81048.4931102724,
+    "net_return_fraction": 0.8104849311027239,
+    "pnl_by_symbol": {
+      "AAVEUSDT": 1171.1897249151368,
+      "ADAUSDT": 2585.695278635172,
+      "ALGOUSDT": -1775.0546852266762,
+      "ATOMUSDT": 887.2541332385726,
+      "AVAXUSDT": -5900.711470493616,
+      "BCHUSDT": 280.5342851520452,
+      "BNBUSDT": 17878.12179725118,
+      "BTCUSDT": -117.86737888435427,
+      "COMPUSDT": 4599.486397948179,
+      "CRVUSDT": 5103.9927202020535,
+      "DOGEUSDT": 8120.3053907411195,
+      "DOTUSDT": 595.3475862549856,
+      "EGLDUSDT": -3615.4670155951953,
+      "EOSUSDT": -1174.1362619251158,
+      "ETCUSDT": -6724.45359147268,
+      "ETHUSDT": -3111.361421173979,
+      "FILUSDT": 1892.0402534522618,
+      "FTMUSDT": 5072.979668553151,
+      "IOTAUSDT": 62.8739344592239,
+      "KAVAUSDT": 239.43222669888053,
+      "LINKUSDT": -3793.5768313292087,
+      "LTCUSDT": -3646.28849443302,
+      "LUNAUSDT": -3528.133894709469,
+      "MKRUSDT": 1388.2401193108824,
+      "NEARUSDT": 2045.9748759171541,
+      "RUNEUSDT": 17642.66730230249,
+      "SNXUSDT": 1864.7767532539183,
+      "SOLUSDT": 10018.479347461402,
+      "SRMUSDT": 94.10459821407176,
+      "SUSHIUSDT": 3292.448261445753,
+      "THETAUSDT": 6093.217671610171,
+      "TRBUSDT": 8279.723005133932,
+      "TRXUSDT": 12339.660263684316,
+      "UNIUSDT": 2085.1128617352742,
+      "WAVESUSDT": -3524.0473086176453,
+      "XLMUSDT": 353.81588293057234,
+      "XRPUSDT": 2053.3975364430357,
+      "YFIUSDT": 820.2432340257242,
+      "ZECUSDT": 1098.4763531627088
+    },
+    "pnl_by_year": {
+      "2020": 3822.9173237887035,
+      "2021": 30024.005967617646,
+      "2022": 6655.802918925108,
+      "2023": 11362.992268484426,
+      "2024": 29182.774631456556
+    },
+    "positive_chronological_halves": 2,
+    "positive_quarters": 14,
+    "positive_quarters_fraction": 0.7,
+    "positive_years": 5,
+    "quarters_observed": 20,
+    "worst_month_pnl": -3247.9088220295826,
+    "years_observed": 5
+  },
+  "negative_controls": {
+    "equal_weight_inverted_portfolio": {
+      "daily_sharpe_zero_rate": -1.6582485850164173,
+      "max_drawdown_fraction": 1.0355668013523092,
+      "net_pnl": -102987.60707771691,
+      "net_return_fraction": -1.029876070777169,
+      "positive_years": 0
+    },
+    "inverted_sleeves": {
+      "carry_inverted": {
+        "candidate_hash": "58998ba3d7a8931109838fe41ead044d67157e1a927e14c09d7be28aea8ded08",
+        "chronological_halves_pnl": [
+          -13198.124382644564,
+          -21031.514519284316
+        ],
+        "net_pnl": -34229.638901928876,
+        "net_return_on_sleeve_fraction": -1.0268891670578661,
+        "positive_years": 1,
+        "profit_factor": 0.5415078084675942
+      },
+      "momentum_inverted": {
+        "candidate_hash": "fcbef689c2358a85dabb2c7386e2202c2bdb35108b4410c7ef36d0cff52b7007",
+        "chronological_halves_pnl": [
+          -14306.86482468748,
+          -21170.86478841965
+        ],
+        "net_pnl": -35477.72961310713,
+        "net_return_on_sleeve_fraction": -1.0643318883932138,
+        "positive_years": 0,
+        "profit_factor": 0.5943857340981207
+      },
+      "taker_flow_inverted": {
+        "candidate_hash": "f0070c13283dbeb5f6f76e0a24a43e67e20fa2baceae412dbfdfe63e682e2807",
+        "chronological_halves_pnl": [
+          -22165.132770416807,
+          -11115.105792264092
+        ],
+        "net_pnl": -33280.2385626809,
+        "net_return_on_sleeve_fraction": -0.9984071568804268,
+        "positive_years": 1,
+        "profit_factor": 0.5530087851734151
+      }
+    },
+    "seed": 20260803,
+    "time_permuted_taker_flow": {
+      "candidate_hash": "0751898d20b26e44c21fa51fd6e3d799a63d2a5bd3ef972aa2f2d8c6c794a872",
+      "net_pnl": -9812.91034121613,
+      "net_return_on_sleeve_fraction": -0.29438731023648385,
+      "positive_years": 2,
+      "profit_factor": 0.8311953484408705
+    }
+  },
+  "phase": "DEVELOPMENT",
+  "portfolio_id": "M02-MH-PORTFOLIO-001",
+  "reference_capital": 100000.0,
+  "research_budget": {
+    "candidate_configurations": 228,
+    "families": 8,
+    "weights_optimized": false
+  },
+  "sealed_files_opened": 0,
+  "selection_floors_frozen_before_open": {
+    "adverse_cost_net_pnl": {
+      "op": ">",
+      "value": 0.0
+    },
+    "annualized_return_fraction": {
+      "op": ">=",
+      "value": 0.05
+    },
+    "capacity_breaches": {
+      "op": "==",
+      "value": 0
+    },
+    "daily_profit_factor": {
+      "op": ">=",
+      "value": 1.05
+    },
+    "daily_sharpe_zero_rate": {
+      "op": ">=",
+      "value": 0.7
+    },
+    "leave_best_month_pnl": {
+      "op": ">",
+      "value": 0.0
+    },
+    "leave_best_symbol_pnl": {
+      "op": ">",
+      "value": 0.0
+    },
+    "max_drawdown_fraction": {
+      "op": "<=",
+      "value": 0.15
+    },
+    "net_return_fraction": {
+      "op": ">=",
+      "value": 0.05
+    },
+    "positive_chronological_halves": {
+      "op": "==",
+      "value": 2
+    },
+    "positive_quarters_fraction": {
+      "op": ">=",
+      "value": 0.75
+    },
+    "unauthorized_sealed_files_opened": {
+      "op": "==",
+      "value": 0
+    }
+  },
+  "weights": {
+    "cross_sectional_carry": 0.3333333333333333,
+    "cross_sectional_momentum": 0.3333333333333333,
+    "cross_sectional_taker_flow": 0.3333333333333333
+  },
+  "zero_cost_counterfactual": {
+    "baseline_cost_drag_pnl": 9157.238329718442,
+    "net_pnl": 90205.73143999084,
+    "net_return_fraction": 0.9020573143999083
+  }
+}

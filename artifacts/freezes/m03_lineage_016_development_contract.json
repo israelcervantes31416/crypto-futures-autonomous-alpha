@@ -1,0 +1,62 @@
+{
+  "candidate": {
+    "fast_sma_days": 50,
+    "gross_fraction": 1.0,
+    "leg_fraction": 0.5,
+    "reference_capital_usd": 100000.0,
+    "signal_delay_control_days": 7,
+    "slow_sma_days": 200,
+    "state_space": ["LONG_ETH_SHORT_BTC", "LONG_BTC_SHORT_ETH", "FLAT"]
+  },
+  "costs": {
+    "adverse_all_in_bps_per_delta": 20.0,
+    "baseline_all_in_bps_per_delta": 10.0
+  },
+  "created_before_replay": true,
+  "development": {
+    "cache_path": "data/derived/b24/train_daily.npz",
+    "cache_sha256": "f4df986f0cbe971fe957f884f96631af7330c5b266361fb995d1f6357e127e22",
+    "score_end_execution_open": "2024-12-31T00:30:00Z",
+    "score_start": "2021-01-04T00:30:00Z",
+    "symbols": ["BTCUSDT", "ETHUSDT"],
+    "warmup_start": "2020-01-01T00:00:00Z"
+  },
+  "execution": {
+    "capacity_prior_median_days": 28,
+    "frozen_quantity_between_state_changes": true,
+    "maximum_participation": 0.0025,
+    "no_compounding": true,
+    "rebalance_weekday_utc": "MONDAY",
+    "target_maximum_absolute_net": 0.001,
+    "target_maximum_gross": 1.0
+  },
+  "floors": {
+    "adverse_annualized_return_minimum": 0.06,
+    "baseline_annualized_return_minimum": 0.08,
+    "baseline_daily_sharpe_minimum": 0.8,
+    "baseline_profit_factor_minimum": 1.1,
+    "both_chronological_halves_positive": true,
+    "capacity_usd_minimum": 5000000.0,
+    "full_positive_years_minimum": 3,
+    "leave_best_year_positive": true,
+    "maximum_drawdown_fraction": 0.15,
+    "minimum_margin_buffer": 5.0,
+    "positive_quarters_minimum": 10,
+    "signal_inversion_gross_negative": true,
+    "zero_funding_pnl_positive": true
+  },
+  "identity": {
+    "candidate_id": "L016-BTC-ETH-RELATIVE-TREND-SMA50-200",
+    "lineage_id": "M03-LINEAGE-016-BTC-ETH-RELATIVE-TREND",
+    "mechanism": "DOLLAR_NEUTRAL_DUAL_CONFIRMATION_ETH_BTC_RATIO_TREND"
+  },
+  "parameters_optimized": false,
+  "phase": "DEVELOPMENT_PREDECLARATION",
+  "schema_version": "1.0",
+  "sealed": {
+    "all_2025": "CONSUMED_PROHIBITED",
+    "all_2026": "SEALED_UNACQUIRED_REQUIRES_HUMAN_AUTHORIZATION",
+    "confirmation": "SEALED_UNOPENED",
+    "test": "SEALED_UNOPENED"
+  }
+}

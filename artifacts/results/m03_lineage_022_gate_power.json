@@ -1,0 +1,105 @@
+{
+  "blocking_share_of_failures": {
+    "adverse_annualized_return_minimum": 0.6147479307750188,
+    "baseline_annualized_return_minimum": 0.7215951843491347,
+    "baseline_daily_profit_factor_minimum": 0.6598946576373212,
+    "baseline_daily_sharpe_minimum": 0.617757712565839,
+    "both_chronological_halves_positive": 0.7246049661399548,
+    "delayed_adverse_both_halves_positive": 0.7396538750940557,
+    "half_volume_positive_without_capacity_breach": 0.3694507148231753,
+    "leave_best_month_positive": 0.7050413844996237,
+    "leave_best_symbol_positive": 0.6320541760722348,
+    "maximum_positive_symbol_share": 0.9729119638826185,
+    "one_million_adverse_annualized_return_minimum": 0.6418359668924003,
+    "one_million_baseline_annualized_return_minimum": 0.7291196388261851,
+    "positive_months_minimum": 0.6147479307750188,
+    "positive_quarters_minimum": 0.43867569601203915,
+    "signal_inversion_gross_negative": 0.27765237020316025,
+    "zero_funding_retention_minimum": 0.43792325056433407
+  },
+  "joint_pass_aligned": 0.125,
+  "joint_pass_all": 0.1442369607211848,
+  "length_sweep": {
+    "122": {
+      "power": 0.08264984227129338,
+      "size": 0.019558359621451103
+    },
+    "154": {
+      "power": 0.1442369607211848,
+      "size": 0.0592401802962009
+    },
+    "183": {
+      "power": 0.15091863517060367,
+      "size": 0.0636482939632546
+    },
+    "274": {
+      "power": 0.1332868108862526,
+      "size": 0.08025122121423586
+    },
+    "365": {
+      "power": 0.1780923994038748,
+      "size": 0.03204172876304024
+    },
+    "548": {
+      "power": 0.30457290767903367,
+      "size": 0.0008628127696289905
+    },
+    "730": {
+      "power": 0.39508700102354144,
+      "size": 0.0
+    },
+    "91": {
+      "power": 0.0,
+      "size": 0.0
+    }
+  },
+  "marginal_pass_aligned": {
+    "adverse_annualized_return_minimum": 0.4959677419354839,
+    "baseline_annualized_return_minimum": 0.3870967741935484,
+    "baseline_daily_profit_factor_minimum": 0.4596774193548387,
+    "baseline_daily_sharpe_minimum": 0.4959677419354839,
+    "both_chronological_halves_positive": 0.39919354838709675,
+    "decision_campaigns_minimum": 1.0,
+    "delayed_adverse_both_halves_positive": 0.36693548387096775,
+    "half_volume_positive_without_capacity_breach": 0.7338709677419355,
+    "leave_best_month_positive": 0.42338709677419356,
+    "leave_best_symbol_positive": 0.4637096774193548,
+    "maximum_drawdown_fraction": 1.0,
+    "maximum_positive_symbol_share": 0.1532258064516129,
+    "minimum_adverse_margin_buffer": 1.0,
+    "one_million_adverse_annualized_return_minimum": 0.4838709677419355,
+    "one_million_baseline_annualized_return_minimum": 0.39919354838709675,
+    "one_million_zero_capacity_breaches": 1.0,
+    "positive_months_minimum": 0.5120967741935484,
+    "positive_quarters_minimum": 0.6532258064516129,
+    "signal_inversion_gross_negative": 0.7661290322580645,
+    "zero_funding_retention_minimum": 0.6532258064516129
+  },
+  "marginal_pass_all": {
+    "adverse_annualized_return_minimum": 0.4739214423696072,
+    "baseline_annualized_return_minimum": 0.3824855119124276,
+    "baseline_daily_profit_factor_minimum": 0.4352865421764327,
+    "baseline_daily_sharpe_minimum": 0.4713457823567289,
+    "both_chronological_halves_positive": 0.37990985189954923,
+    "decision_campaigns_minimum": 1.0,
+    "delayed_adverse_both_halves_positive": 0.36703155183515773,
+    "half_volume_positive_without_capacity_breach": 0.6838377334191886,
+    "leave_best_month_positive": 0.3966516419832582,
+    "leave_best_symbol_positive": 0.459111397295557,
+    "maximum_drawdown_fraction": 1.0,
+    "maximum_positive_symbol_share": 0.16741790083708952,
+    "minimum_adverse_margin_buffer": 1.0,
+    "one_million_adverse_annualized_return_minimum": 0.4507405022537025,
+    "one_million_baseline_annualized_return_minimum": 0.3760463618802318,
+    "one_million_zero_capacity_breaches": 1.0,
+    "positive_months_minimum": 0.4739214423696072,
+    "positive_quarters_minimum": 0.6245975531229878,
+    "signal_inversion_gross_negative": 0.7623953638119768,
+    "zero_funding_retention_minimum": 0.6252414681262073
+  },
+  "note": "windows are in-sample for the overlay choice; rates are upper bounds on true power",
+  "null_false_positive_rate_154d": 0.0592401802962009,
+  "window_days": 154,
+  "windows_aligned": 248,
+  "windows_all": 1553
+}
