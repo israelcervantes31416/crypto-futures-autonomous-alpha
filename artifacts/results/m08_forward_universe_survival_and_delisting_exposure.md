@@ -1,5 +1,27 @@
 # The universe the bot is about to trade: survival, and what the missing names were worth
 
+> ## `CORRECTIONS` — read before the body
+>
+> This artifact is left as written and corrected here rather than rewritten, because it is
+> evidence. Three of its claims did not survive later measurement:
+>
+> 1. **"The design margin got *better* forward" (§1) is wrong.** It compared forward against
+>    the all-TRAIN average of 18.17 effective names. That average is dragged by 2020 alone: the
+>    pool printed 22.37 names/day in 2020 but **39.76 in 2021** and 37–40 after, and the
+>    effective count was **exactly 20.00 every year from 2021** because the top-20 cap binds. So
+>    the post-2020 demand ratio was already 0.800 — **identical** to forward, not worse. The
+>    margin is *equal*, not better. What genuinely protects forward is the pool: 33 printing
+>    against a cap of 20 allows 13 delistings before the cap stops binding.
+> 2. **"The seven were disproportionately good picks" (§3) is refuted.** A random-attrition
+>    curve places the observed loss at **percentile 38** of matched random seven-name draws,
+>    *above* the random mean of 67.8%.
+> 3. **"Forward economics sit nearer 5–6% than 7.49%" (§6) is retracted.** Retention correlates
+>    **r = +0.919** with eligible names per day and the restricted run held 16.32 while forward
+>    holds 20.00, so it was never a valid forward estimate.
+>
+> The measurements in §1–§5 are reported accurately; the inferences named above are not.
+> Full accounting in `m08_universe_composition_explained_and_a_retraction.md`.
+
 MISSION-08 Phase B. Two measurements, run because the operating candidate starts settling
 forward in weeks and nobody had checked whether the hand-fixed list it trades still exists.
 

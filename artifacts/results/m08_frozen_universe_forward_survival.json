@@ -46,12 +46,16 @@
   },
   "design_margin": {
     "demand_ratio_forward": 0.8,
-    "demand_ratio_on_train": 0.8805723720418271,
+    "demand_ratio_on_train_all_train_misleading": 0.8805723720418271,
+    "demand_ratio_on_train_post_2020": 0.8,
     "legs_per_side": 8,
+    "margin_equals_post_2020_regime": true,
     "margin_preserved": true,
     "max_legs_per_side_at_the_train_demand_ratio": 8,
     "names_demanded_per_day": 16,
-    "train_live_names_reference": 18.17
+    "train_live_names_reference_all_train": 18.17,
+    "train_live_names_reference_post_2020": 20.0,
+    "why_two_numbers": "the all-TRAIN average is dragged by 2020, when the pool printed 22.37 names and the effective count was 10.87. From 2021 the cap bound every day at exactly 20.00. Comparing forward against the all-TRAIN average flatters forward; the post-2020 comparison is the honest one and it shows the margin is EQUAL, not better."
   },
   "effective_universe_per_day_after_top_n": {
     "max": 20,

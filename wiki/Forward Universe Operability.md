@@ -31,13 +31,31 @@ settling in weeks and nobody had checked whether the list it trades still exists
 SRMUSDT, WAVESUSDT and XEMUSDT. Three are not listed at all; four are listed and print no
 volume.
 
-**The design margin improved, and that was not obvious.** TRAIN averaged 18.17 live names per
-day because most of the forty had not listed yet in 2020–21. Forward, all **33 survivors are
-live simultaneously**, so the top-20 rule is saturated every day: eight legs per side demands
-16 of 20 names, a ratio of **0.800** against TRAIN's **0.881**. The leg cliff L035 located at
-ten legs is *further away* forward than it was in sample. That is evidence for the current
-choice and **not** a licence to raise it — nine legs would demand 18 of 20 and ten the whole
-universe, which is the L022 failure region.
+**`CORRECTED` — the design margin does not improve forward; it *equals* the regime that
+matters.** I first wrote that it improved, from TRAIN's 0.881 to a forward 0.800, on the reading
+that "most of the forty had not listed yet in 2020–21". The panel says otherwise:
+
+| year | pool printing/day | effective after the top-20 cap |
+|---|---|---|
+| 2020 | 22.37 | **10.87** |
+| 2021 | **39.76** | **20.00** |
+| 2022 | 39.00 | 20.00 |
+| 2023 | 38.00 | 20.00 |
+| 2024 | 37.39 | 20.00 |
+
+Only **2020** was thin. From 2021 the pool printed 37–40 and the effective universe was
+**exactly 20.00 every year**, because the cap binds. The 18.17 average is dragged by 2020 alone,
+so comparing forward against it flatters forward. Post-2020 the eight-leg demand ratio was
+already **16/20 = 0.800** — identical to forward.
+
+What genuinely protects forward is the **pool**, not the effective count: 33 names printing
+against a cap of 20 means 13 could delist before the cap stops binding. And L035's cliff is
+better stated without reference to listing dates at all — **ten legs fails because it demands the
+entire capped universe, 20 of 20**, which is the L022 whole-universe failure mode.
+
+That correction is what motivated [[Universe Composition]]'s Lineage-040: if the cap binds every
+day and 17–20 majors from the same size-selected pool are discarded daily, the cap is an
+unexamined integer with forward consequence.
 
 **`RETRACTED` — what I first concluded from the restricted re-run.** The table and mechanism
 below are reported accurately, but the two conclusions I drew from them are both wrong and are

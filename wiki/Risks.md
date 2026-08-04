@@ -112,11 +112,14 @@ libro simplemente deja de operar: con 14 nombres eliminados corre 30 campañas d
 promediaba **18.17** elegibles contra una demanda de 16 —apenas dos nombres de margen— y ésa es la
 razón real por la que la atrición parece catastrófica en muestra.
 
-**Contrapeso, medido:** forward el margen **mejora**. Los 33 supervivientes están vivos
-**simultáneamente** y dan **20 efectivos/día**, así que 8 legs demandan 16 de 20 (ratio **0.800**
-contra 0.881). Hacen falta 13 delistings más antes de que el cap empiece a morder. La continuidad
-también es fuerte: el top-20 forward acumula 1,258 de 1,827 días de membresía TRAIN. Y **los dos
-nombres donde el modelo de costes subcobra (FTMUSDT, TRBUSDT) quedan fuera del libro forward**.
+**Contrapeso, medido — `CORREGIDO`.** Escribí que forward el margen «mejora» (0.800 contra 0.881).
+No mejora: **iguala** al régimen que importa. El pool imprimió 22.37 nombres/día en 2020 pero
+**39.76 en 2021** y 37–40 después, y el universo efectivo fue **exactamente 20.00 todos los años
+desde 2021** porque el cap muerde, así que el ratio de 8 legs ya era 0.800 post-2020. El 18.17
+promedio lo arrastra 2020 solo. Lo que sí protege forward es el **pool**: 33 imprimiendo contra un
+cap de 20 admite 13 delistings más antes de que el cap deje de morder. La continuidad también es
+fuerte: el top-20 forward acumula 1,258 de 1,827 días de membresía TRAIN. Y **los dos nombres donde
+el modelo de costes subcobra (FTMUSDT, TRBUSDT) quedan fuera del libro forward**.
 
 **`RETRACTADO` (a):** dije que los siete eran «picks desproporcionadamente buenos». La curva de
 atrición aleatoria lo refuta — la pérdida observada (77.3%) cae en el **percentil 38** y es *mejor*

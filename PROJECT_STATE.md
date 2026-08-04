@@ -86,10 +86,13 @@ esa corrección sobreestiman 30–37%.
 cotizan** post-sello (EOS, FTM, LUNA, MKR, SRM, WAVES, XEM). Tres cosas medidas, en orden de
 importancia:
 
-1. **El margen de diseño MEJORA forward.** TRAIN promediaba 18.17 nombres elegibles/día porque
-   la mayoría no había listado aún; forward los 33 supervivientes están vivos **simultáneamente**
-   y dan **20 efectivos/día**, así que 8 legs demandan 16 de 20 — ratio **0.800** contra 0.881 en
-   TRAIN. Hacen falta 13 delistings más antes de que el cap de top-20 empiece a morder.
+1. **El margen de diseño forward IGUALA al del régimen que importa** — `CORREGIDO`, antes dije
+   que «mejora». El pool congelado imprimió 22.37 nombres/día en 2020 pero **39.76 en 2021** y
+   37–40 después, y el universo efectivo fue **exactamente 20.00 todos los años desde 2021**
+   porque el cap de top-20 muerde. El 18.17 promedio lo arrastra 2020 solo. Post-2020 el ratio de
+   demanda de 8 legs ya era **16/20 = 0.800**, idéntico a forward. Lo que sí protege forward es el
+   **pool**: 33 imprimiendo contra un cap de 20, así que caben 13 delistings más antes de que el
+   cap deje de morder.
 2. **La continuidad con el backtest es fuerte.** El top-20 forward acumula 1,258 de 1,827 días de
    membresía TRAIN (69%) contra 358 de los 13 restantes; sólo ZECUSDT tiene historia fina.
 3. **El optimismo de costes se va con los delistings.** Los dos nombres donde el modelo subcobra

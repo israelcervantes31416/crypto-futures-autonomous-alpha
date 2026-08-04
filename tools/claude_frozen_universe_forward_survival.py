@@ -40,9 +40,18 @@ OUT = REPO / "artifacts" / "results" / "m08_frozen_universe_forward_survival.jso
 TOP_N = 20
 LEGS_PER_SIDE = 8
 # Lineage-035's mechanical finding: legs consume 2 * legs_per_side names out of the live set.
-# It failed at 10 legs against ~18.17 live names, i.e. a demand ratio above ~1.10 is broken
-# and 8 legs against 18.17 (ratio 0.88) passed.
-L035_LIVE_NAMES_ON_TRAIN = 18.17
+#
+# CORRECTED. The 18.17 figure is the average effective universe over ALL of TRAIN, and it is
+# dragged almost entirely by 2020, when the pool printed 22.37 names a day and the effective
+# count was 10.87. From 2021 onward the pool printed 37 to 40 and the effective count was
+# exactly 20.00 every year, because the top-20 cap binds. Comparing forward against 18.17
+# therefore flatters forward: the honest comparison is against the post-2020 regime, where the
+# effective count was already 20.00 and the eight-leg demand ratio was already 0.800.
+# The first version of this tool reported "margin improved forward" on the 18.17 basis. It does
+# not improve; it EQUALS the regime that matters. Both numbers are reported so the difference
+# is visible rather than hidden behind an average.
+L035_LIVE_NAMES_ON_TRAIN_ALL = 18.17
+L035_LIVE_NAMES_ON_TRAIN_POST_2020 = 20.00
 
 
 def main() -> None:
@@ -90,7 +99,8 @@ def main() -> None:
     mean_effective = float(effective_per_day.mean())
     demand = 2 * LEGS_PER_SIDE
     ratio_forward = demand / mean_effective if mean_effective else float("inf")
-    ratio_train = demand / L035_LIVE_NAMES_ON_TRAIN
+    ratio_train_all = demand / L035_LIVE_NAMES_ON_TRAIN_ALL
+    ratio_train = demand / L035_LIVE_NAMES_ON_TRAIN_POST_2020   # the regime that matters
 
     # How many legs the forward universe can carry at the same demand ratio that passed.
     max_legs_at_train_ratio = int(np.floor(mean_effective * ratio_train / 2))
@@ -164,11 +174,19 @@ def main() -> None:
         "design_margin": {
             "legs_per_side": LEGS_PER_SIDE,
             "names_demanded_per_day": demand,
-            "train_live_names_reference": L035_LIVE_NAMES_ON_TRAIN,
-            "demand_ratio_on_train": ratio_train,
+            "train_live_names_reference_post_2020": L035_LIVE_NAMES_ON_TRAIN_POST_2020,
+            "train_live_names_reference_all_train": L035_LIVE_NAMES_ON_TRAIN_ALL,
+            "demand_ratio_on_train_post_2020": ratio_train,
+            "demand_ratio_on_train_all_train_misleading": ratio_train_all,
+            "why_two_numbers": "the all-TRAIN average is dragged by 2020, when the pool printed "
+                               "22.37 names and the effective count was 10.87. From 2021 the cap "
+                               "bound every day at exactly 20.00. Comparing forward against the "
+                               "all-TRAIN average flatters forward; the post-2020 comparison is "
+                               "the honest one and it shows the margin is EQUAL, not better.",
             "demand_ratio_forward": ratio_forward,
             "max_legs_per_side_at_the_train_demand_ratio": max_legs_at_train_ratio,
             "margin_preserved": bool(ratio_forward <= ratio_train + 1e-9),
+            "margin_equals_post_2020_regime": bool(abs(ratio_forward - ratio_train) < 1e-9),
         },
         "continuity_with_the_backtest": continuity,
         "cost_model_optimism_forward": cost_model_optimism,
@@ -184,7 +202,10 @@ def main() -> None:
           f"(min {live_per_day.min()}, max {live_per_day.max()})")
     print(f"effective universe after top-{TOP_N}: mean {mean_effective:.2f}")
     print(f"\n{LEGS_PER_SIDE} legs per side demands {demand} names/day")
-    print(f"  demand ratio on TRAIN   : {ratio_train:.3f}  ({demand}/{L035_LIVE_NAMES_ON_TRAIN})")
+    print(f"  demand ratio TRAIN 2021+: {ratio_train:.3f}  ({demand}/{L035_LIVE_NAMES_ON_TRAIN_POST_2020})"
+          f"   <- the regime that matters")
+    print(f"  demand ratio all TRAIN  : {ratio_train_all:.3f}  ({demand}/{L035_LIVE_NAMES_ON_TRAIN_ALL})"
+          f"   <- dragged by 2020, do not compare forward against this")
     print(f"  demand ratio forward    : {ratio_forward:.3f}  ({demand}/{mean_effective:.2f})")
     print(f"  margin preserved        : {payload['design_margin']['margin_preserved']}")
     print(f"  max legs at TRAIN ratio : {max_legs_at_train_ratio}")
