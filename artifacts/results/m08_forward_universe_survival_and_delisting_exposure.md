@@ -117,7 +117,30 @@ held include instruments that no longer exist, and no measurement on TRAIN can s
 names that replaced them carry the same edge. **The forward record decides, and it starts in
 weeks.**
 
-## 5. What follows
+## 5. Two things that cut the other way, and both are measured
+
+**Continuity is strong.** A worry worth checking: the forward book could be drawn from names
+that were *in* the frozen list but rarely eligible in it, in which case the backtest would say
+little about them. It is not. Of 1,827 TRAIN days, the forward top-20 by liquidity carries a
+mean **1,258 days of TRAIN membership (69%)**, against **358 days** for the 13 survivors below
+the cut. Exactly **one** of the twenty has thin history — `ZECUSDT`, 244 days. The forward book
+trades the names the backtest actually traded.
+
+**The cost-model optimism leaves with them.** The microstructure validation against real quoted
+books found the flat spread charge undercharges in exactly two names, and flagged that both had
+been large PnL contributors. Forward:
+
+| Name | Forward status |
+|---|---|
+| FTMUSDT | **absent post-seal, not traded** |
+| TRBUSDT | **surviving but rank 26, below the top-20 cut, not traded** |
+
+So the two names where reported economics were measurably *optimistic* are both out of the
+forward book. That does not recover the lost PnL — it means the part of it that was mispriced
+was never collectible anyway. The delisting haircut and the cost-model optimism are **the same
+names**, which is why they partially offset instead of stacking.
+
+## 6. What follows
 
 Do not restrict the universe and do not raise the leg count. Both would be fitting to a
 property of the live window. What is warranted is a haircut on expectation, stated rather than

@@ -95,6 +95,49 @@ def main() -> None:
     # How many legs the forward universe can carry at the same demand ratio that passed.
     max_legs_at_train_ratio = int(np.floor(mean_effective * ratio_train / 2))
 
+    # Continuity: is the forward top-N made of names the backtest actually traded, or of
+    # names that were in the list but rarely eligible? A forward book drawn from names with
+    # little TRAIN membership would be largely untested even inside the frozen list.
+    forward_top = present[:TOP_N]
+    forward_tail = present[TOP_N:]
+    thin = [r for r in forward_top if r["train_membership_days"] < 400]
+    continuity = {
+        "forward_top_n": TOP_N,
+        "forward_top_n_symbols": [r["symbol"] for r in forward_top],
+        "mean_train_membership_days_in_forward_top_n":
+            float(np.mean([r["train_membership_days"] for r in forward_top])),
+        "mean_train_membership_days_outside": (
+            float(np.mean([r["train_membership_days"] for r in forward_tail]))
+            if forward_tail else None
+        ),
+        "train_days_available": int(train_membership.shape[0]),
+        "forward_top_n_with_thin_train_history": [
+            {"symbol": r["symbol"], "train_membership_days": r["train_membership_days"]}
+            for r in thin
+        ],
+    }
+
+    # The two names the microstructure validation measured as UNDERCHARGED by the flat
+    # spread model. Whether the forward book will actually hold them changes whether that
+    # optimism is still live.
+    undercharged = ["FTMUSDT", "TRBUSDT"]
+    top_names = {r["symbol"] for r in forward_top}
+    cost_model_optimism = {
+        "undercharged_names": undercharged,
+        "status_forward": {
+            name: (
+                "in the forward top-N and will be traded" if name in top_names
+                else "surviving but below the top-N cut, so not traded"
+                if any(r["symbol"] == name for r in present)
+                else "absent post-seal, so not traded"
+            )
+            for name in undercharged
+        },
+        "reading": "the flat spread charge was measured against real quoted books to undercharge "
+                   "exactly these two names, and both have been large PnL contributors. If "
+                   "neither enters the forward book, that specific optimism is not live forward.",
+    }
+
     payload = {
         "test": "m08_frozen_universe_forward_survival",
         "question": "how much of the hand-fixed forty is still listed and liquid on post-seal "
@@ -127,6 +170,8 @@ def main() -> None:
             "max_legs_per_side_at_the_train_demand_ratio": max_legs_at_train_ratio,
             "margin_preserved": bool(ratio_forward <= ratio_train + 1e-9),
         },
+        "continuity_with_the_backtest": continuity,
+        "cost_model_optimism_forward": cost_model_optimism,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2, sort_keys=True, default=float), encoding="utf-8")
@@ -143,6 +188,20 @@ def main() -> None:
     print(f"  demand ratio forward    : {ratio_forward:.3f}  ({demand}/{mean_effective:.2f})")
     print(f"  margin preserved        : {payload['design_margin']['margin_preserved']}")
     print(f"  max legs at TRAIN ratio : {max_legs_at_train_ratio}")
+
+    print(f"\ncontinuity with the backtest (of {continuity['train_days_available']} TRAIN days):")
+    print(f"  mean TRAIN membership inside forward top-{TOP_N} : "
+          f"{continuity['mean_train_membership_days_in_forward_top_n']:.1f} days")
+    print(f"  mean TRAIN membership outside                  : "
+          f"{continuity['mean_train_membership_days_outside']:.1f} days")
+    print(f"  forward top-{TOP_N} members with thin (<400d) history: "
+          f"{len(continuity['forward_top_n_with_thin_train_history'])}")
+    for row in continuity["forward_top_n_with_thin_train_history"]:
+        print(f"     {row['symbol']:12s} {row['train_membership_days']} days")
+
+    print("\ncost-model optimism, forward:")
+    for name, status in cost_model_optimism["status_forward"].items():
+        print(f"  {name:12s} {status}")
     print(f"\nwrote {OUT.relative_to(REPO)}")
 
 

@@ -1,4 +1,49 @@
 {
+  "continuity_with_the_backtest": {
+    "forward_top_n": 20,
+    "forward_top_n_symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT",
+      "ZECUSDT",
+      "XRPUSDT",
+      "DOGEUSDT",
+      "BNBUSDT",
+      "ADAUSDT",
+      "NEARUSDT",
+      "AAVEUSDT",
+      "LINKUSDT",
+      "UNIUSDT",
+      "AVAXUSDT",
+      "BCHUSDT",
+      "XLMUSDT",
+      "LTCUSDT",
+      "FILUSDT",
+      "DOTUSDT",
+      "TRXUSDT",
+      "ETCUSDT"
+    ],
+    "forward_top_n_with_thin_train_history": [
+      {
+        "symbol": "ZECUSDT",
+        "train_membership_days": 244
+      }
+    ],
+    "mean_train_membership_days_in_forward_top_n": 1258.0,
+    "mean_train_membership_days_outside": 358.38461538461536,
+    "train_days_available": 1827
+  },
+  "cost_model_optimism_forward": {
+    "reading": "the flat spread charge was measured against real quoted books to undercharge exactly these two names, and both have been large PnL contributors. If neither enters the forward book, that specific optimism is not live forward.",
+    "status_forward": {
+      "FTMUSDT": "absent post-seal, so not traded",
+      "TRBUSDT": "surviving but below the top-N cut, so not traded"
+    },
+    "undercharged_names": [
+      "FTMUSDT",
+      "TRBUSDT"
+    ]
+  },
   "design_margin": {
     "demand_ratio_forward": 0.8,
     "demand_ratio_on_train": 0.8805723720418271,

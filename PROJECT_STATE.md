@@ -94,7 +94,12 @@ sesgada en ambas direcciones y así se declara; ver
 **Lo que no cambia:** nada mejor es live-eligible, y restringir el universo o subir legs sería
 ajustar a una propiedad de la ventana viva. El margen de diseño de hecho **mejora** forward: 33
 nombres vivos simultáneos dan 20 efectivos/día, así que 8 legs demandan 16 de 20 (ratio 0.800
-contra 0.881 en TRAIN).
+contra 0.881 en TRAIN). **Dos hallazgos compensan en parte:** la continuidad es fuerte —el top-20
+forward acumula 1,258 de 1,827 días de membresía TRAIN (69%) contra 358 de los 13 restantes, y
+sólo ZECUSDT tiene historia fina— y **los dos nombres donde el modelo de costes subcobra
+(FTMUSDT, TRBUSDT) quedan fuera del libro forward**, así que esa optimismo concreto no está vivo
+hacia adelante. El haircut de delisting y el optimismo de costes caen sobre **los mismos
+nombres**.
 
 ## 6. Benchmark científico actual
 

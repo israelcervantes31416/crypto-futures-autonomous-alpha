@@ -160,6 +160,20 @@ genuinely paid. It is not a better backtest and no such claim is made. It is an 
 forward-available economics, and the reasonable reading is that if replacement names behave like
 the survivors rather than like the departed, forward economics sit nearer **5–6%** than 7.49%.
 
+### Two measured findings that cut the other way
+
+**Continuity is strong.** The forward book is not drawn from names that were in the list but
+rarely eligible in it: of 1,827 TRAIN days, the forward top-20 carries a mean **1,258 days of
+TRAIN membership (69%)** against **358** for the 13 survivors below the cut, and exactly one
+member — `ZECUSDT`, 244 days — has thin history. The forward book trades what the backtest traded.
+
+**The cost-model optimism leaves with the delistings.** The two names the microstructure
+validation measured as **undercharged** by the flat spread model are `FTMUSDT` and `TRBUSDT`.
+FTMUSDT is absent post-seal; TRBUSDT survives but ranks 26th, below the top-20 cut. **Neither
+enters the forward book.** That does not recover the lost PnL — it means the mispriced part of it
+was never collectible. The delisting haircut and the cost-model optimism land on the *same names*,
+which is why they partially offset rather than stack.
+
 **The instrument that settles it already exists.** [[Prospective Runtime]] uses the frozen
 forty. If the advantage is real it persists forward; if it was an artifact of composition or
 selection, forward performance will disappoint. That needs no new work, only time.
