@@ -1,0 +1,114 @@
+---
+id: universe-composition
+type: mechanism
+status: open-question-with-material-risk
+updated: 2026-08-03
+sources:
+  - artifacts/results/m03_lineage_036_legs_generality.json
+  - artifacts/results/m03_lineage_037_universe_scaling.json
+  - artifacts/results/m03_lineage_038_universe_by_rule.json
+  - data/derived/intraday/train_15m_panel_extended.manifest.json
+---
+
+# Universe composition — Lineages 036 to 038
+
+[[Lineage 035 - Leg Concentration]] raised risk-honest return 22% by holding eight legs per
+side instead of four, and left one question open: **why**. If the answer is diversification,
+a larger universe should help too. Three tests answer it, and the third found something more
+important than the question.
+
+## L036 — the leg effect is real but bounded
+
+| book | legs 4 | best legs | improvement | 4/4 origins |
+|---|---|---|---|---|
+| [[Lineage 024 - Horizon Ridge]] | 6.13% (S 1.222) | 9 → 7.92% | **+29.2%** | yes |
+| [[Lineage 026 - Idiosyncratic Gate]] | 7.08% (S 1.245) | 8 → **9.20%** (S 1.451) | **+30.0%** | yes |
+| [[Lineage 028 - State Dependent Hold]] | **9.24%** (S 1.534) | **4** | 0% | — |
+
+It **generalises to the two books without a state-dependent hold and reverses on the one that
+has it.** L026 with eight legs reaches **9.20% at Sharpe 1.451**, walk-forward 1.409/1.579,
+20/20 floors — nearly tying L028's 9.24% with a simpler mechanism.
+
+Offered as a reading, not a result: L028 is already diversified across *time* through
+overlapping vintages of different holds, and it deliberately concentrates when dispersion is
+high — exactly when cross-sectional bets are most differentiated. More legs dilute the
+concentration the design exists to exploit.
+
+**This raises confidence in L035**, which was a single-book finding and now reproduces on an
+independent book with a larger effect, while the one failure has a structural reason.
+
+## L037 — universe scaling refuted
+
+The panel was extended to **80 symbols** (1827 × 80 × 96, 65.2 with bars per day) by adding the
+40 most liquid USDT perpetuals with ≥900 live TRAIN days.
+
+| legs 8, zero funding | annual | Sharpe |
+|---|---|---|
+| frozen control | 6.97% | **1.279** |
+| extended N=20 | 2.41% | 0.771 |
+| extended N=30 | 2.97% | 0.903 |
+| extended N=40 | 2.17% | 0.747 |
+| extended N=50 | 1.79% | 0.591 |
+
+**Every cell is far below the control.** Sharpe peaks mildly at N=30 then decays — echoing the
+earlier 396-symbol breadth test's peak near 40–60 — but at absolute levels 30–50% lower. The
+best extended configuration wins only 3 of 4 origins on return, 2 of 4 on Sharpe, fails to
+improve both walk-forward halves, and misses 7 of 20 floors.
+
+**Size is second order; composition dominates.** Ranking a wider pool by dollar volume pulled
+in MATICUSDT, 1000SHIBUSDT, OPUSDT, APEUSDT and GALAUSDT — heavily traded but later-listed and
+cycle-specific. **Volume is not quality**, now measured rather than assumed.
+
+## L038 — the material risk, and its counter-evidence
+
+If a volume-ranked universe is much worse than the frozen forty, is the frozen forty genuinely
+better or hindsight-selected? A causal age-plus-liquidity rule discriminates — and **no rule
+reproduces it**:
+
+| rule (legs 4) | Sharpe |
+|---|---|
+| frozen control | **1.119** (1.279 at legs 8) |
+| age 0 days | 0.706 |
+| **age 200 days** | **0.998** |
+| age 400 days | 0.641 |
+| age 600 days | 0.668 |
+
+Best rule reaches **78% of the control's Sharpe** and no rule beat it in more than 2 of 4
+origins. And 24–38% of every rule-based universe's holdings fall *outside* the frozen forty, so
+these are not noisy versions of it.
+
+**Listing age is a real economic factor, and this is new.** Requiring 200 days of prior history
+lifts Sharpe from 0.706 to 0.998 — a 41% improvement — while shrinking the universe from 19.4
+to 17.3 names a day. Cross-sectional momentum works better on established assets. Beyond 200
+days more age hurts again, because the universe shrinks below what eight legs and the campaign
+floor need.
+
+### The counter-evidence is close to decisive
+
+The frozen forty does not merely *contain* failed assets — **it traded them into failure.**
+`LUNAUSDT` was a live point-in-time member for **273 days, last on 2022-05-31**, straight
+through the Terra collapse. `SRMUSDT` was a member for 31 days ending 2021-10-31, before FTX
+took Serum with it. And `XEMUSDT`, though in the name list, **never once** entered the top-20
+by liquidity.
+
+A universe selected on realised performance would never hold a token that went to zero while it
+was being traded. **The simple survivorship charge is close to refuted.**
+
+### What remains, stated plainly
+
+The composition advantage is **unexplained by any rule I can currently write**. The most likely
+reason: the frozen forty are large-capitalisation majors, while volume rank pulls in
+high-turnover mid caps where momentum is weaker. Listing age captures part of that and
+measurably helps; it does not capture capitalisation, and this project has no market-cap data.
+
+**Severity, revised:** from *possible hindsight inflation* down to *unexplained composition
+advantage*. Still material — an unreproducible universe is one whose forward behaviour cannot
+be vouched for — but no longer a suspicion of bad practice. See [[Risks]].
+
+**The instrument that settles it already exists.** [[Prospective Runtime]] uses the frozen
+forty. If the advantage is real it persists forward; if it was an artifact, forward performance
+will disappoint. That needs no new work, only time.
+
+What would be wrong: quietly reporting frozen-panel numbers without this caveat, or switching
+to a rule-based universe because it is more principled when it measurably performs worse. Both
+are dishonest, in opposite directions.

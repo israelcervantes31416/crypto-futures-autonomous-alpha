@@ -54,9 +54,16 @@ WALK_FORWARD_SPLIT = np.datetime64("2023-01-01")
 # Declared before running. N is the point-in-time universe; legs are a fraction of it so
 # selectivity is held constant while breadth varies.
 UNIVERSE_SIZES = [20, 30, 40, 50]
-LEG_FRACTIONS = [0.20, 0.30, 0.40]
-GROSS_LADDER = [0.30, 0.40, 0.50, 0.60, 0.75, 1.00]
-BASELINE = (20, 0.40)          # N=20, legs=8: Lineage-035 under this construction
+# Legs per SIDE, explicit. The first version expressed these as a fraction of N and the
+# mapping put 0.40 at four legs per side, so the grid never reached Lineage-035's eight --
+# it tested only configurations NARROWER than the incumbent. Explicit counts remove the
+# ambiguity, and 12 is included so a larger universe gets a genuine chance to use it.
+LEG_COUNTS = [4, 8, 12]
+# Extended DOWN after a diagnostic showed the extended construction carries far higher
+# drawdown than the frozen cache, so a 0.30 floor left every configuration outside the
+# budget and the primary metric undefined. Applies to every cell symmetrically.
+GROSS_LADDER = [0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60]
+BASELINE = (20, 8)             # Lineage-035's configuration under this construction
 
 
 def build_panel(intraday: dict, agg: dict, universe_size: int) -> dict:
@@ -134,11 +141,13 @@ def main() -> None:
     print("\nrisk-honest operating points (largest gross with bootstrap p95 drawdown <= 10%):")
     grid, runs = {}, {}
     for N in UNIVERSE_SIZES:
-        for frac in LEG_FRACTIONS:
-            legs = max(2, int(round(N * frac / 2)))    # legs per SIDE, so N*frac names total
+        for legs in LEG_COUNTS:
+            if 2 * legs > N:
+                continue
             key = f"N{N}_legs{legs}"
             best, ladder, r = operating_point(panels[N], legs)
-            grid[key] = {"universe_size": N, "leg_fraction": frac, "legs_per_side": legs,
+            grid[key] = {"universe_size": N, "legs_per_side": legs,
+                         "names_held_fraction_of_N": 2 * legs / N,
                          "ladder": ladder, "operating_point": best}
             if best is None:
                 print(f"  {key:14s} no gross fits the budget")
@@ -148,7 +157,7 @@ def main() -> None:
                   f"sharpe {best['daily_sharpe']:5.3f}  p95DD {best['boot_p95']*100:5.2f}%  "
                   f"campaigns {best['campaigns']:4d}")
 
-    base_key = f"N{BASELINE[0]}_legs{max(2, int(round(BASELINE[0]*BASELINE[1]/2)))}"
+    base_key = f"N{BASELINE[0]}_legs{BASELINE[1]}"
     base = grid.get(base_key, {}).get("operating_point")
     if base is None:
         raise SystemExit(f"baseline {base_key} has no operating point; cannot compare")
@@ -227,7 +236,7 @@ def main() -> None:
         "funding": "zeroed UNIFORMLY; the frozen cache carries funding for the original forty "
                    "only, so including it would advantage the baseline. Baseline re-run under the "
                    "same construction rather than compared against the published 7.49%.",
-        "universe_sizes": UNIVERSE_SIZES, "leg_fractions": LEG_FRACTIONS,
+        "universe_sizes": UNIVERSE_SIZES, "leg_counts": LEG_COUNTS,
         "baseline_key": base_key, "baseline": base,
         "grid": grid, "best_key": best_key,
         "improvement_over_baseline_pct": (

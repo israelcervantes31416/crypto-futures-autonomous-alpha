@@ -776,3 +776,27 @@ No reescribir entradas históricas; añadir correcciones como nuevas entradas.
   comparación exacta de hostname en ambos sitios.
 - **Canary mínimo listo para el usuario:** un símbolo, una orden de ~$100, cap duro de $200,
   `reduceOnly` al cierre, todo al ledger. `python tools/claude_canary_execute.py --i-authorize-demo-orders`
+
+## 2026-08-03 — MISSION-07 septima ronda: el mecanismo de L035, y un riesgo de universo
+
+- **`L036`: el efecto de legs es real pero acotado.** Generaliza a L024 (**+29.2%**) y a L026
+  (**+30.0%, es decir 9.20% con Sharpe 1.451**, 20/20 floors, 4/4 origenes) y **se invierte en
+  L028**, donde 4 legs es lo mejor. L028 es el unico con hold dependiente del estado: ya
+  diversifica en el **tiempo** y concentra donde la dispersion es alta. Sube la confianza en
+  L035, que ahora reproduce en un libro independiente. Pagina: [[Universe Composition]].
+- **`L037`: escalado de universo REFUTADO.** Panel extendido a 80 simbolos (1796 objetos
+  verificados, 65.2 con barras/dia). A 8 legs: control **6.97% con Sharpe 1.279**; extendido
+  **2.41% y 0.771** a N=20 y peor arriba. La mejor celda gana 3/4 origenes y falla 7 de 20
+  floors. **El tamano es de segundo orden; la composicion domina.** Volumen no es calidad.
+- **`L038`: RIESGO MATERIAL.** Ninguna regla causal de edad mas liquidez reproduce el panel
+  congelado: la mejor llega al **78% del Sharpe del control** y ninguna lo bate en mas de 2/4
+  origenes. **La edad de listado si importa** (Sharpe 0.706 a 0.998 con 200 dias), hallazgo
+  nuevo y forward-aplicable.
+- **Contra-evidencia casi decisiva:** el panel **operaba `LUNAUSDT` hasta 2022-05-31**,
+  atravesando el colapso de Terra, y `SRMUSDT` hasta 2021-10-31. Un universo elegido por
+  rendimiento jamas sostendria un token que fue a cero mientras se operaba. **Severidad
+  revisada** de «posible hindsight» a «ventaja de composicion sin explicar», probablemente
+  capitalizacion, dato que no tenemos. El runtime lo resolvera con tiempo.
+- **Documentacion corregida:** el indice y la pagina del runtime aun decian `canTrade: false` y
+  que hacian falta $80,000 para cualquier validacion, y aun contradecian la retractacion del
+  colapso 2023-24. Corregido en su sitio.

@@ -53,3 +53,32 @@ prueban lo que declaran**. Véase
 
 Los riesgos operativos no demostrados impiden convertir un backtest en operación,
 aunque el mecanismo sea positivo.
+
+## Composicion del universo no reproducible por regla (2026-08-03)
+
+**Riesgo material nuevo.** El panel congelado de 40 simbolos **no puede reproducirse con una
+regla causal** de edad de listado mas liquidez: la mejor regla llega al **78% del Sharpe del
+control** (0.998 contra 1.279) y ninguna lo bate en mas de 2 de 4 origenes. Ademas 24-38% de
+las tenencias de cualquier universo por regla caen **fuera** del panel congelado, asi que no
+son versiones ruidosas de el. Detalle en [[Universe Composition]].
+
+**Contra-evidencia casi decisiva contra la lectura de survivorship:** el panel no solo *contiene*
+activos que fracasaron, los **operaba hasta el fracaso**. `LUNAUSDT` fue miembro point-in-time
+**273 dias, el ultimo 2022-05-31**, atravesando el colapso de Terra; `SRMUSDT` 31 dias hasta
+2021-10-31; y `XEMUSDT`, aunque esta en la lista de 40, **nunca** entro en el top-20 por
+liquidez. Un universo elegido por rendimiento realizado jamas sostendria un token que fue a cero
+mientras se operaba.
+
+**Lo que queda:** la ventaja de composicion esta **sin explicar** por ninguna regla que pueda
+escribir hoy. La razon mas probable es que el panel codifica **capitalizacion** —son majors,
+mientras el ranking por volumen mete mid caps de alta rotacion— y este proyecto no tiene datos
+de capitalizacion. La edad de listado captura parte y ayuda de forma medible, pero no la
+capitalizacion.
+
+**Severidad revisada:** de «posible inflacion por hindsight» a «ventaja de composicion sin
+explicar». Sigue siendo material, porque un universo irreproducible es uno cuyo comportamiento
+forward no puede garantizarse, pero ya no es una sospecha de mala practica.
+
+**El instrumento que lo resuelve ya existe:** [[Prospective Runtime]] usa el panel congelado. Si
+la ventaja es real, persiste hacia adelante; si fue artefacto, el rendimiento forward
+decepcionara. No requiere trabajo nuevo, solo tiempo.
