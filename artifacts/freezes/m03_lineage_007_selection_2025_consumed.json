@@ -1,0 +1,16 @@
+{
+  "authorization_record_sha256": "5501acbcd9d4da3f3c41807767f32d3378b7833434ad30befb3090ceef5c86ea",
+  "candidate_parameters_changed": false,
+  "freeze_sha256": "5d591fa4835bdf944ee495b1fea377c3f928dba167b077bd5c8afc0a10406433",
+  "independent_cross_agent_reproduction": "PENDING",
+  "opening_git_commit": "1696c097d9d4518ed13fd645f90aafb10e775591",
+  "record_id": "M03-LINEAGE-007-SELECTION-2025-CONSUMED-001",
+  "retuning_against_consumed_holdout": false,
+  "schema_version": "1.0",
+  "selection_data_manifest_sha256": "78ce7b428bfceced4c34f22375c04f5108c760eaa9ad6701f9357e1dad92ebda",
+  "selection_passed": false,
+  "selection_result_path": "artifacts/results/m03_lineage_007_selection_2025.json",
+  "selection_result_sha256": "230ee092da8b72ec31b81e9126ce1f954856594cca87fb2274873779bfabc1ff",
+  "status": "CONSUMED_NO_PASS_LINEAGE_CLOSED",
+  "test_confirmation": "SEALED_UNOPENED"
+}

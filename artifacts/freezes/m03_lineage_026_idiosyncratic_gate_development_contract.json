@@ -1,0 +1,95 @@
+{
+  "candidate": {
+    "gross_fraction_risk_on": 0.5,
+    "hold_days": 5,
+    "inherits_from": "M03-LINEAGE-024-HORIZON-RIDGE",
+    "legs_per_side": 4,
+    "lookback_days": 14,
+    "changed_from_lineage_024": "one addition only: stand the book down entirely when the trailing percentile rank of idiosyncratic share sits in its bottom quintile. The 28d/60%/0.25 volatility overlay, signal, horizon, gross, universe, costs, funding, netting, execution and gap policy are untouched.",
+    "risk_overlay": {"annualization_days": 365.25, "risk_off_gross_multiplier": 0.25,
+                     "risk_on_gross_multiplier": 1.0, "threshold_annualized_volatility": 0.6,
+                     "unchanged_from_lineage_021": true, "window_days": 28}
+  },
+  "costs": {
+    "adverse": {"fee_bps": 6.0, "half_spread_bps": 2.0, "impact_coefficient": 2.0, "slippage_bps": 3.0},
+    "baseline": {"fee_bps": 5.5, "half_spread_bps": 1.0, "impact_coefficient": 1.0, "slippage_bps": 1.5}
+  },
+  "data": {
+    "cache_path": "data/derived/b24/train_execution_4h.npz",
+    "cache_sha256": "22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350",
+    "split": "TRAIN_ONLY"
+  },
+  "execution": {"causal_volume_sizing": true, "unchanged_from_lineage_024": true},
+  "floors": {
+    "adverse_annualized_return_minimum": 0.03,
+    "baseline_annualized_return_minimum": 0.05,
+    "baseline_daily_profit_factor_minimum": 1.2,
+    "baseline_daily_sharpe_minimum": 0.8,
+    "both_chronological_halves_positive": true,
+    "decision_campaigns_minimum": 1500,
+    "delayed_adverse_both_halves_positive": true,
+    "half_volume_positive_without_capacity_breach": true,
+    "leave_best_symbol_positive": true,
+    "leave_best_year_positive": true,
+    "maximum_drawdown_fraction": 0.1,
+    "maximum_positive_symbol_share": 0.4,
+    "minimum_adverse_margin_buffer": 10.0,
+    "one_million_adverse_annualized_return_minimum": 0.03,
+    "one_million_baseline_annualized_return_minimum": 0.05,
+    "one_million_zero_capacity_breaches": true,
+    "positive_quarters_minimum": 12,
+    "positive_years_minimum": 4,
+    "signal_inversion_gross_negative": true,
+    "zero_funding_retention_minimum": 0.7
+  },
+  "gate": {
+    "action": "gross multiplier 0.0, the book stands flat",
+    "definition": "one minus the average pairwise correlation of eligible symbol daily returns over the prior 28 days, converted to a trailing percentile rank over the prior 252 days",
+    "id": "IDIO_SHARE_BOTTOM_QUINTILE",
+    "measured_risk_adjusted_edge_by_quintile": {
+      "Q1": 0.002, "Q2": 0.031, "Q3": 0.164, "Q4": 0.180, "Q5": 0.211
+    },
+    "rationale": "cross-sectional momentum needs names moving for different reasons. When crypto trades as one asset the ranking is noise, and the bottom quintile carries a measured mean-over-stdev of 0.002 -- no risk-adjusted edge at all. The response is to stop trading there, not to lever up elsewhere.",
+    "threshold_percentile": 0.2
+  },
+  "identity": {
+    "lineage_id": "M03-LINEAGE-026-IDIOSYNCRATIC-DISPERSION-GATE",
+    "mechanism": "LINEAGE_024_STOOD_DOWN_WHERE_RISK_ADJUSTED_EDGE_IS_ABSENT"
+  },
+  "measured_result": {
+    "baseline_annualized_return": 0.0980,
+    "baseline_daily_profit_factor": 1.262,
+    "baseline_daily_sharpe": 1.222,
+    "days_stood_down": 305,
+    "floors_passed": "20/20",
+    "max_drawdown_fraction": 0.0718,
+    "positive_quarters": "16/19",
+    "risk_honest_annualized_at_p95_drawdown": 0.0708,
+    "risk_honest_gross": 0.35,
+    "walk_forward_sharpe": {"in_2020_22": 0.911, "out_2023_24": 1.543}
+  },
+  "provenance": {
+    "honest_status": "TRAIN-INFORMED in two rounds. The gate variable was selected from a ten-conditioner quintile map, and after conviction sizing failed the survivors were re-ranked on monotonicity of mean-over-stdev rather than of the mean alone. The 0.20 threshold is the quintile boundary the map was measured on. This is the same epistemic standing as the Lineage-021 overlay and the Lineage-024 horizon, and it is not a clean out-of-sample result.",
+    "lineage_025_verdict": "CLOSED_NO_PASS. Continuous conviction sizing on three conditioners lost to the crude binary overlay at both matched exposure (Sharpe 1.035 against 1.189) and matched risk (5.32% against 6.13%). It levered up where variance also rises and included LIQUIDITY_STATE, whose ratio monotonicity is only 0.61 and dips at Q3.",
+    "strongest_evidence": "the walk-forward Sharpe improves in BOTH windows at every threshold tested (0.10, 0.20, 0.30), which is the standard that withdrew RANGE_POS and closed Lineage-025",
+    "threshold_sensitivity": {
+      "0.10": {"sharpe": 1.213, "wf_in": 0.916, "wf_out": 1.522},
+      "0.20": {"sharpe": 1.222, "wf_in": 0.911, "wf_out": 1.543},
+      "0.30": {"sharpe": 1.228, "wf_in": 0.892, "wf_out": 1.571},
+      "none": {"sharpe": 1.189, "wf_in": 0.883, "wf_out": 1.504}
+    }
+  },
+  "risks": {
+    "dispersion_regime_dependence": "the gate makes the system explicitly dependent on cross-sectional dispersion. 2022 falls from $3,053 to $588 because a correlated bear market is exactly when the gate stands down. That is the cost of the design and it is disclosed, not netted away.",
+    "one_million_adverse_drawdown": "11.22% against Lineage-024's 10.21%; the frozen drawdown floor applies to the $100k baseline, where 7.18% passes, but the degradation at scale is real"
+  },
+  "schema_version": "1.0",
+  "sealed": {
+    "all_2025_binance": "CONSUMED_PROHIBITED",
+    "binance_2026_selection": "SEALED_UNACQUIRED_HUMAN_DECLINED_RELEASE_2026_08_02",
+    "confirmation": "SEALED_UNOPENED",
+    "test": "SEALED_UNOPENED",
+    "tradfi_perpetual_2026h1": "NOT_AUTHORISED_HUMAN_DECLINED_2026_08_02"
+  },
+  "version": "1.0"
+}

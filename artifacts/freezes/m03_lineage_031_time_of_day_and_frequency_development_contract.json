@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "version": "1.0",
+  "identity": {
+    "lineage_id": "M03-LINEAGE-031-EXECUTION-TIME-OF-DAY-AND-OPPORTUNITY-FREQUENCY",
+    "mechanism": "IS_THE_00_30_UTC_REBALANCE_TIME_ARBITRARY_AND_CAN_THE_BOOK_RUN_MORE_THAN_ONCE_A_DAY",
+    "predeclared_before_any_measurement": true,
+    "committed_before_running": true
+  },
+  "why": {
+    "never_examined": "every candidate from Lineage-018 to Lineage-030 rebalances once a day inside a single four-hour window starting at 00:30 UTC. That window was fixed by the shape of the only execution cache that existed and has never been examined. If the edge is materially stronger at another hour, that is return the project has been discarding for thirteen lineages. If it is uniform, the mechanism is genuinely a daily-horizon mechanism and the honest answer to a request for higher frequency is that this mechanism does not supply it.",
+    "the_frequency_question_directly": "the operator asked for a radical increase in the frequency of high-quality opportunities. Frequency can only rise if separate entry times carry edge that is not the same bet twice. That is a measurable question -- the correlation of daily PnL across windows -- and it has never been measured.",
+    "now_possible": "the newly acquired 15-minute panel carries all 96 bars a day with quote volume, so an execution panel can be built for any four-hour window. Before it, only 00:30-04:30 existed."
+  },
+  "design": {
+    "what_moves": "the execution window start, and nothing else.",
+    "what_is_held_fixed": "signal, lookback 14, state-dependent hold {low 0, mid 10, high 3}, dispersion terciles, gross, legs, liquidity bound, participation cap, sixteen slices, costs, gap policy and the 28d/60%/0.25 overlay. Zero new strategy parameters are introduced.",
+    "windows": ["00:30", "04:30", "08:30", "12:30", "16:30"],
+    "why_not_later": "the engine marks positions to the 23:45 close of the same UTC day, so a window must finish before it. A 20:30 start would end after the mark and the accounting would be wrong.",
+    "funding": "zeroed UNIFORMLY across every window. Realised funding cash is only available in the existing cache on the 00:30 grid, so including it would advantage the incumbent window. The comparison is therefore of price alpha only, and Lineage-028's zero-funding retention is 92.5%, so this removes little.",
+    "validation_before_any_result": "the daily close, high, low and quote volume derived from the intraday panel must reconcile against the frozen b24 execution cache on the 00:30 window. If they do not reconcile, the construction is wrong and no result from it may be read. The reconciliation is reported whether or not it passes."
+  },
+  "decision_rule_declared_before_measurement": {
+    "control": "the 00:30 window, which is the incumbent, run through this same zero-funding construction so the comparison is like for like.",
+    "primary_time_of_day": "a window other than 00:30 is only interesting if it beats the incumbent on annualised return AND does so in BOTH walk-forward halves 2020-2022 and 2023-2024. A win in one half is predeclared as noise, because five windows over five years is exactly the situation where one will look good by chance.",
+    "primary_frequency": "running more than one window a day is only justified if the daily PnL correlation between the chosen windows is materially below 1 -- declared threshold 0.6 -- AND each window independently shows positive return in both halves. Otherwise combining windows is the same bet placed twice, which adds cost and no diversification.",
+    "capacity_note_declared_ex_ante": "adding a second daily rebalance roughly doubles turnover. Lineage-027 died precisely of turnover at $1m scale, so any multi-window proposal must be replayed at $1m adverse before it can be taken seriously, and that replay is part of this contract rather than a follow-up.",
+    "selection_accounting": "five windows, one structural parameter, zero strategy parameters. The spread of outcomes across windows under a no-effect null is reported, so a best-of-five result is not read as if it were a single test."
+  },
+  "data": {
+    "intraday_panel": "data/derived/intraday/train_15m_panel.npz",
+    "reference_execution_cache": "data/derived/b24/train_execution_4h.npz, sha256 22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350",
+    "window": "2020-01-01..2024-12-31, TRAIN, already spent"
+  },
+  "sealed": {
+    "all_2025_binance": "CONSUMED_PROHIBITED",
+    "binance_2026_selection": "SEALED_UNACQUIRED_HUMAN_DECLINED_RELEASE_2026_08_02",
+    "test": "SEALED_UNOPENED",
+    "confirmation": "SEALED_UNOPENED",
+    "nothing_sealed_is_read_by_this_lineage": true,
+    "mainnet": "NOT_USED",
+    "real_capital": "NONE"
+  },
+  "declared_risks_before_running": {
+    "most_likely_outcome": "the windows are economically indistinguishable, because a 14-day signal held for 3 to 10 days should not care which hour it is executed in. That is a clean negative and it closes the frequency question for this mechanism honestly.",
+    "second_possibility": "one window wins in one half only, which the decision rule is written to reject.",
+    "real_risk_if_a_window_wins": "a genuine time-of-day effect in crypto perpetuals is most likely a liquidity or funding-settlement artefact -- funding settles at 00:00, 08:00 and 16:00 UTC -- and an artefact that pays in backtest can be crowded or arbitraged away, so it would need microstructure corroboration before promotion.",
+    "reconciliation_risk": "if the intraday-derived daily bars do not match the frozen cache, every number here is void. That is checked first and reported."
+  }
+}

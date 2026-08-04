@@ -1,0 +1,182 @@
+{
+  "answers": [
+    {
+      "answered": true,
+      "question": "objetivo economico",
+      "supplied_by": [
+        "CLAUDE.md",
+        "PROJECT_STATE.md",
+        "docs/missions/MISSION_08_CANONICAL_WIKI_RECONCILIATION_AND_PROFIT_ACCELERATION.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "autoridad y jerarquia",
+      "supplied_by": [
+        "CLAUDE.md",
+        "docs/missions/MISSION_08_CANONICAL_WIKI_RECONCILIATION_AND_PROFIT_ACCELERATION.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "candidato operativo",
+      "supplied_by": [
+        "PROJECT_STATE.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "benchmark cientifico",
+      "supplied_by": [
+        "PROJECT_STATE.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "que esta demostrado y que no",
+      "supplied_by": [
+        "PROJECT_STATE.md",
+        "wiki/Lineage 035 - Leg Concentration.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "estado del runtime",
+      "supplied_by": [
+        "PROJECT_STATE.md",
+        "wiki/Prospective Runtime.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "estado del canary",
+      "supplied_by": [
+        "PROJECT_STATE.md",
+        "wiki/Prospective Runtime.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "splits consumidos",
+      "supplied_by": [
+        "PROJECT_STATE.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "splits sellados",
+      "supplied_by": [
+        "PROJECT_STATE.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "que puede hacer autonomamente",
+      "supplied_by": [
+        "CLAUDE.md",
+        "wiki/Prospective Runtime.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "que exige gate humano",
+      "supplied_by": [
+        "CLAUDE.md",
+        "PROJECT_STATE.md",
+        "docs/missions/MISSION_08_CANONICAL_WIKI_RECONCILIATION_AND_PROFIT_ACCELERATION.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "rama autoritativa",
+      "supplied_by": [
+        "PROJECT_STATE.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "PR autoritativo",
+      "supplied_by": [
+        "PROJECT_STATE.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "main esta por detras",
+      "supplied_by": [
+        "PROJECT_STATE.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "siguiente accion exacta",
+      "supplied_by": [
+        "PROJECT_STATE.md",
+        "wiki/Prospective Runtime.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "ubicacion de la evidencia primaria",
+      "supplied_by": [
+        "PROJECT_STATE.md",
+        "wiki/Prospective Runtime.md",
+        "wiki/Lineage 035 - Leg Concentration.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "riesgo de composicion del universo declarado",
+      "supplied_by": [
+        "PROJECT_STATE.md",
+        "index.md"
+      ]
+    },
+    {
+      "answered": true,
+      "question": "Demo no demuestra rentabilidad",
+      "supplied_by": [
+        "CLAUDE.md",
+        "wiki/Prospective Runtime.md"
+      ]
+    }
+  ],
+  "baseline_ref": "6a1d5f5",
+  "budget_bytes": {
+    "CLAUDE.md": 11067,
+    "PROJECT_STATE.md": 19133,
+    "docs/missions/MISSION_08_CANONICAL_WIKI_RECONCILIATION_AND_PROFIT_ACCELERATION.md": 19237,
+    "index.md": 3802,
+    "wiki/Lineage 035 - Leg Concentration.md": 5977,
+    "wiki/Prospective Runtime.md": 10712
+  },
+  "budget_bytes_total": 69928,
+  "budget_files": [
+    "CLAUDE.md",
+    "PROJECT_STATE.md",
+    "index.md",
+    "docs/missions/MISSION_08_CANONICAL_WIKI_RECONCILIATION_AND_PROFIT_ACCELERATION.md",
+    "wiki/Prospective Runtime.md",
+    "wiki/Lineage 035 - Leg Concentration.md"
+  ],
+  "budget_files_missing": [],
+  "core_context_bytes_after": {
+    "CLAUDE.md": 11067,
+    "PROJECT_STATE.md": 19133,
+    "index.md": 3802
+  },
+  "core_context_bytes_after_total": 34002,
+  "core_context_bytes_before": {
+    "CLAUDE.md": 10037,
+    "PROJECT_STATE.md": 125458,
+    "index.md": 11529
+  },
+  "core_context_bytes_before_total": 147024,
+  "core_context_reduction_fraction": 0.7687,
+  "passed": true,
+  "questions_answered": 18,
+  "questions_total": 18,
+  "scope": "verifies that each required answer is FINDABLE inside the allowed budget and reports which file supplies it. It does not and cannot verify that a model reasons correctly from those files.",
+  "test": "m08_cold_start_resumption",
+  "unanswered": []
+}

@@ -1,0 +1,88 @@
+{
+  "b10_test_confirmation": "SEALED_UNOPENED",
+  "b10_validation_policy": "CONSUMED_PROHIBITED_NOT_READ",
+  "binance_endpoints_called": 0,
+  "capacity": {
+    "by_symbol": [
+      {
+        "observations": 1616,
+        "p95_entry_capacity_at_one_percent_usd": 153818.1548467841,
+        "p95_entry_participation": 0.0021670610576843908,
+        "p99_funding_sweep_participation": 2.480952033791463e-06,
+        "passed": false,
+        "symbol": "BTCUSD",
+        "worst_entry_participation": 0.2560924643162878,
+        "worst_funding_sweep_participation": 0.0001313809338731076
+      },
+      {
+        "observations": 1616,
+        "p95_entry_capacity_at_one_percent_usd": 107761.57993811219,
+        "p95_entry_participation": 0.0030932483870853393,
+        "p99_funding_sweep_participation": 6.659413875098171e-06,
+        "passed": false,
+        "symbol": "ETHUSD",
+        "worst_entry_participation": 0.9327546393524794,
+        "worst_funding_sweep_participation": 0.000266808144238293
+      },
+      {
+        "observations": 1601,
+        "p95_entry_capacity_at_one_percent_usd": 50032.32744348763,
+        "p95_entry_participation": 0.006662359125903928,
+        "p99_funding_sweep_participation": 1.2925601682490495e-05,
+        "passed": false,
+        "symbol": "XRPUSD",
+        "worst_entry_participation": 0.254967369813044,
+        "worst_funding_sweep_participation": 3.838304872295486e-05
+      }
+    ],
+    "capacity_screen_passed": false,
+    "conservative_total_capacity_at_p95_one_percent_usd": 150096.9823304629,
+    "floors": {
+      "maximum_p95_entry_participation": 0.01,
+      "maximum_p99_funding_sweep_participation": 0.001,
+      "maximum_worst_entry_participation": 0.05,
+      "maximum_worst_funding_sweep_participation": 0.01
+    },
+    "reference_capital": 100000.0,
+    "slot_capital": 33333.333333333336
+  },
+  "independent_cross_agent_reproduction": "PENDING",
+  "lineage_id": "M03-LINEAGE-006-INVERSE-COIN-COLLATERAL-CARRY",
+  "liquidity_units": {
+    "inverse_volume": "QUOTE_USD_PER_UTC_DAY",
+    "spot_turnover": "QUOTE_USDT_PER_UTC_DAY"
+  },
+  "metadata": {
+    "coverage": {
+      "BTCUSD": {
+        "common_days": 1617,
+        "first_day_ms": 1625443200000,
+        "last_day_ms": 1765065600000,
+        "spot_symbol": "BTCUSDT"
+      },
+      "ETHUSD": {
+        "common_days": 1617,
+        "first_day_ms": 1625443200000,
+        "last_day_ms": 1765065600000,
+        "spot_symbol": "ETHUSDT"
+      },
+      "XRPUSD": {
+        "common_days": 1602,
+        "first_day_ms": 1626739200000,
+        "last_day_ms": 1765065600000,
+        "spot_symbol": "XRPUSDT"
+      }
+    },
+    "funding_manifest_sha256": "d35ff86bffac89fd2933cb212bbdc8ba854b7a5c27c0df8cbc9d5328fd209ac3",
+    "inverse_kline_manifest_sha256": "24ae7c10af1b8aa82cd06282953b53f382453fb89c576a848afc3fa8706976a1",
+    "period_ms": [
+      1609459200000,
+      1765152000000
+    ],
+    "spot_kline_manifest_sha256": "7cc536b76ad324133ba3d018d3678ad5b7296e17ef5847ac0018b49fbc65bb48"
+  },
+  "phase": "DEVELOPMENT_CAPACITY_SCREEN",
+  "qualification_status": "BYBIT_DEVELOPMENT_ONLY_NOT_BINANCE_CAPACITY",
+  "schema_version": "1.0",
+  "sealed_files_opened": 0
+}

@@ -1,0 +1,126 @@
+{
+  "account_endpoints_used": false,
+  "candidate_parameters_changed": false,
+  "contract": {
+    "bootstrap_block_days": 28,
+    "bootstrap_draws": 20000,
+    "bootstrap_positive_probability_floor": 0.8,
+    "bootstrap_q05_floor": -2000.0,
+    "bootstrap_seed": 20260801,
+    "positive_funding_receipt_fraction": 0.5,
+    "receipt_outage_days": 14,
+    "reference_capital": 100000.0,
+    "rolling_days": 365,
+    "rolling_pnl_floor": -2000.0,
+    "rolling_positive_fraction_floor": 0.75,
+    "top_days_removed": 5
+  },
+  "credentials_used": false,
+  "diagnostic_id": "M03-LINEAGE-007-RELIABILITY-STRESS",
+  "evaluation": {
+    "checks": {
+      "bootstrap_probability_positive_365d": {
+        "floor": 0.8,
+        "passed": true,
+        "value": 0.99835
+      },
+      "bootstrap_q05_365d_net_pnl": {
+        "floor": -2000.0,
+        "passed": true,
+        "value": 2561.3559241260027
+      },
+      "half_positive_funding_receipts_net_pnl_positive": {
+        "floor": 0.0,
+        "passed": true,
+        "value": 14971.148466742141
+      },
+      "leave_best_five_days_net_pnl_positive": {
+        "floor": 0.0,
+        "passed": true,
+        "value": 31712.6318698279
+      },
+      "minimum_rolling_365d_net_pnl": {
+        "floor": -2000.0,
+        "passed": true,
+        "value": -573.1116507597028
+      },
+      "positive_rolling_365d_fraction": {
+        "floor": 0.75,
+        "passed": true,
+        "value": 0.8404740200546946
+      },
+      "post_2021_net_pnl_positive": {
+        "floor": 0.0,
+        "passed": true,
+        "value": 14435.175182571249
+      },
+      "worst_fourteen_day_receipt_outage_net_pnl_positive": {
+        "floor": 0.0,
+        "passed": true,
+        "value": 29669.790227782054
+      }
+    },
+    "diagnostics": {
+      "baseline_net_pnl": 33888.289161220484,
+      "best_five_days_pnl": [
+        500.6407786514889,
+        439.3992646678772,
+        433.3813873398373,
+        428.1296330246395,
+        374.10622770874176
+      ],
+      "circular_block_bootstrap": {
+        "block_days": 28,
+        "draws": 20000,
+        "horizon_days": 365,
+        "probability_positive": 0.99835,
+        "quantiles": {
+          "q05": 2561.3559241260027,
+          "q50": 7986.745561181948,
+          "q95": 16005.355519334327
+        },
+        "seed": 20260801
+      },
+      "half_positive_funding_receipts_net_pnl": 14971.148466742141,
+      "leave_best_five_days_net_pnl": 31712.6318698279,
+      "post_2021_net_pnl": 14435.175182571249,
+      "rolling_365d": {
+        "minimum_net_pnl": -573.1116507597028,
+        "positive_fraction": 0.8404740200546946,
+        "windows": 1097,
+        "worst_end_day_ms": 1686355200000,
+        "worst_start_day_ms": 1654905600000
+      },
+      "worst_fourteen_day_receipt_outage": {
+        "end_day_ms": 1613865600000,
+        "removed_positive_funding_receipts": 4218.49893343843,
+        "start_day_ms": 1612742400000,
+        "stressed_net_pnl": 29669.790227782054
+      }
+    },
+    "passed": true
+  },
+  "independent_cross_agent_reproduction": "PENDING",
+  "lineage_id": "M03-LINEAGE-007-CAUSAL-FUNDING-HYSTERESIS",
+  "mainnet_execution_used": false,
+  "metadata": {
+    "candidate_result": "C:\\Users\\israe\\Desktop\\crypto-futures-autonomous-alpha\\artifacts\\results\\m03_lineage_007_funding_hysteresis.json",
+    "candidate_result_sha256": "7310617854ffd01e2ca91ae7ab6d417544ac7d317a5eb9f90f4e670dba86bcaf",
+    "development_period_ms": [
+      1609459200000,
+      1735689600000
+    ],
+    "freeze": "C:\\Users\\israe\\Desktop\\crypto-futures-autonomous-alpha\\artifacts\\freezes\\m03_lineage_007_selection_2025_freeze.json",
+    "freeze_sha256": "5d591fa4835bdf944ee495b1fea377c3f928dba167b077bd5c8afc0a10406433",
+    "ledger": "C:\\Users\\israe\\TradingData\\crypto-futures-autonomous-alpha\\lineage_007_funding_hysteresis_ledger.npz",
+    "ledger_sha256": "1aa4e13700abb8f541c86c4d9c30986329168bf0bd980c77d13e706b43d327df"
+  },
+  "order_endpoints_used": false,
+  "persistent_process_used": false,
+  "phase": "DEVELOPMENT_DIAGNOSTIC",
+  "qualification_status": "PASS_RETAIN_AWAITING_SELECTION_AUTHORIZATION",
+  "reliability_screen_passed": true,
+  "scenario_selection_allowed": false,
+  "schema_version": "1.0",
+  "sealed_files_opened": false
+}

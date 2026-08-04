@@ -1,0 +1,82 @@
+{
+  "buckets2_fit504_refit21": {
+    "config": {
+      "fit_window": 504,
+      "n_buckets": 2,
+      "rank_window": 252,
+      "refit_every": 21
+    },
+    "hold_distribution": {
+      "0": 730,
+      "10": 306,
+      "2": 101,
+      "21": 205,
+      "3": 343,
+      "5": 142
+    }
+  },
+  "buckets2_fitexpanding_refit21": {
+    "config": {
+      "fit_window": null,
+      "n_buckets": 2,
+      "rank_window": 252,
+      "refit_every": 21
+    },
+    "hold_distribution": {
+      "0": 481,
+      "10": 267,
+      "2": 343,
+      "21": 163,
+      "3": 541,
+      "5": 32
+    }
+  },
+  "buckets3_fit504_refit21": {
+    "config": {
+      "fit_window": 504,
+      "n_buckets": 3,
+      "rank_window": 252,
+      "refit_every": 21
+    },
+    "hold_distribution": {
+      "0": 972,
+      "10": 211,
+      "2": 146,
+      "21": 194,
+      "3": 227,
+      "5": 77
+    }
+  },
+  "buckets3_fitexpanding_refit21": {
+    "config": {
+      "fit_window": null,
+      "n_buckets": 3,
+      "rank_window": 252,
+      "refit_every": 21
+    },
+    "hold_distribution": {
+      "0": 857,
+      "10": 145,
+      "2": 143,
+      "21": 245,
+      "3": 327,
+      "5": 110
+    }
+  },
+  "buckets3_fitexpanding_refit63": {
+    "config": {
+      "fit_window": null,
+      "n_buckets": 3,
+      "rank_window": 252,
+      "refit_every": 63
+    },
+    "hold_distribution": {
+      "0": 930,
+      "10": 138,
+      "2": 119,
+      "21": 166,
+      "3": 332,
+      "5": 142
+    }
+  }
+}

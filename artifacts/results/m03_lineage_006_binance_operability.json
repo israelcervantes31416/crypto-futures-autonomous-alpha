@@ -1,0 +1,161 @@
+{
+  "account_endpoints_used": false,
+  "b10_test_confirmation": "SEALED_UNOPENED",
+  "credentials_used": false,
+  "immutable_economic_result_sha256": "1ca77f0bc19ab8ebc5aac120c20236283a85cacaddba869abd1e8b688606a095",
+  "immutable_economic_status": "NO_PASS_THREE_POSITIVE_YEARS_FLOOR",
+  "independent_cross_agent_reproduction": "PENDING",
+  "lineage_id": "M03-LINEAGE-006-INVERSE-COIN-COLLATERAL-CARRY",
+  "mainnet_execution_used": false,
+  "metadata": {
+    "coverage": {
+      "BTCUSD_PERP": {
+        "api_funding_events_in_replay": 2745,
+        "days": 915,
+        "first_day_ms": 1656633600000,
+        "last_day_ms": 1735603200000,
+        "static_api_exact_matches": 2667
+      },
+      "ETHUSD_PERP": {
+        "api_funding_events_in_replay": 2745,
+        "days": 915,
+        "first_day_ms": 1656633600000,
+        "last_day_ms": 1735603200000,
+        "static_api_exact_matches": 2667
+      },
+      "XRPUSD_PERP": {
+        "api_funding_events_in_replay": 2745,
+        "days": 915,
+        "first_day_ms": 1656633600000,
+        "last_day_ms": 1735603200000,
+        "static_api_exact_matches": 2667
+      }
+    },
+    "public_funding_manifest_sha256": "d598009aa0a060865be7d0b9a31b01a9e1888ab87051dc9ae0cdf25a75b83a6b",
+    "public_get_request_pages": 18,
+    "replay_period_ms": [
+      1656633600000,
+      1735689600000
+    ],
+    "static_api_exact_matches": 8001,
+    "static_manifest_sha256": "e1c278a559dfbe9769af988dcec20ebaebbcbfd90927ad35439ddb315760345f"
+  },
+  "operability": {
+    "capacity": {
+      "by_symbol": [
+        {
+          "observations": 914,
+          "p95_entry_capacity_at_one_percent_usd": 4348558.233873803,
+          "p95_entry_participation": 7.66537586496552e-05,
+          "p99_funding_sweep_participation": 2.931194682648148e-08,
+          "passed": true,
+          "symbol": "BTCUSD_PERP",
+          "worst_entry_participation": 0.00027078088648037287,
+          "worst_funding_sweep_participation": 4.0731373833050576e-08
+        },
+        {
+          "observations": 914,
+          "p95_entry_capacity_at_one_percent_usd": 2455393.2915335232,
+          "p95_entry_participation": 0.00013575557711373768,
+          "p99_funding_sweep_participation": 5.3172413314381755e-08,
+          "passed": true,
+          "symbol": "ETHUSD_PERP",
+          "worst_entry_participation": 0.00044081957250099936,
+          "worst_funding_sweep_participation": 1.3109691882862297e-07
+        },
+        {
+          "observations": 914,
+          "p95_entry_capacity_at_one_percent_usd": 188112.5115559471,
+          "p95_entry_participation": 0.0017719891706097163,
+          "p99_funding_sweep_participation": 3.434408293119333e-07,
+          "passed": true,
+          "symbol": "XRPUSD_PERP",
+          "worst_entry_participation": 0.004906129361941938,
+          "worst_funding_sweep_participation": 7.004197143677964e-07
+        }
+      ],
+      "capacity_screen_passed": true,
+      "conservative_total_capacity_at_p95_one_percent_usd": 564337.5346678413,
+      "floors": {
+        "maximum_p95_entry_participation": 0.01,
+        "maximum_p99_funding_sweep_participation": 0.001,
+        "maximum_worst_entry_participation": 0.05,
+        "maximum_worst_funding_sweep_participation": 0.01
+      },
+      "reference_capital": 100000.0,
+      "slot_capital": 33333.333333333336
+    },
+    "capacity_screen_passed": true,
+    "face_value_screen_passed": true,
+    "face_value_validation": [
+      {
+        "contract_face_usd": 100.0,
+        "implied_vwap_to_open_median": 1.0000163337551031,
+        "implied_vwap_to_open_p01": 0.9540609342215857,
+        "implied_vwap_to_open_p99": 1.0445152717138524,
+        "passed": true,
+        "symbol": "BTCUSD_PERP"
+      },
+      {
+        "contract_face_usd": 10.0,
+        "implied_vwap_to_open_median": 1.0004207527781137,
+        "implied_vwap_to_open_p01": 0.9462664514290231,
+        "implied_vwap_to_open_p99": 1.0578296934794205,
+        "passed": true,
+        "symbol": "ETHUSD_PERP"
+      },
+      {
+        "contract_face_usd": 10.0,
+        "implied_vwap_to_open_median": 0.9987339984748754,
+        "implied_vwap_to_open_p01": 0.9295037938242068,
+        "implied_vwap_to_open_p99": 1.0947488474120073,
+        "passed": true,
+        "symbol": "XRPUSD_PERP"
+      }
+    ],
+    "liquidation_by_symbol": [
+      {
+        "liquidation_price_on_minimum_day": 953406.7319262978,
+        "maintenance_rate": 0.05,
+        "minimum_day_ms": 1734393600000,
+        "minimum_liquidation_to_observed_high": 8.78740988845117,
+        "minimum_observed_high_coin_equity": 0.27360873440503597,
+        "passed": true,
+        "symbol": "BTCUSD_PERP"
+      },
+      {
+        "liquidation_price_on_minimum_day": 30006.70723344656,
+        "maintenance_rate": 0.05,
+        "minimum_day_ms": 1734307200000,
+        "minimum_liquidation_to_observed_high": 7.298060909000524,
+        "minimum_observed_high_coin_equity": 7.043659977442051,
+        "passed": true,
+        "symbol": "ETHUSD_PERP"
+      },
+      {
+        "liquidation_price_on_minimum_day": 15.435591613505853,
+        "maintenance_rate": 0.05,
+        "minimum_day_ms": 1733184000000,
+        "minimum_liquidation_to_observed_high": 5.296137112199641,
+        "minimum_observed_high_coin_equity": 9371.397036239738,
+        "passed": true,
+        "symbol": "XRPUSD_PERP"
+      }
+    ],
+    "liquidation_contract": {
+      "entry_transition_cost_bps": 18.0,
+      "maintenance_rate": 0.05,
+      "minimum_liquidation_to_observed_high": 2.0,
+      "negative_funding_debits_accumulated": true,
+      "positive_funding_excluded": true
+    },
+    "liquidation_screen_passed": true,
+    "operability_screen_passed": true,
+    "reference_capital": 100000.0
+  },
+  "order_endpoints_used": false,
+  "phase": "DEVELOPMENT_TARGET_VENUE_OPERABILITY",
+  "qualification_status": "NOT_QUALIFIED_ECONOMIC_FLOOR_FAILED",
+  "schema_version": "1.0",
+  "sealed_files_opened": 0
+}

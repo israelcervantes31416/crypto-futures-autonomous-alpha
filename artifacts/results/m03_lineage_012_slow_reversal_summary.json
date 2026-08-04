@@ -1,0 +1,13 @@
+{
+  "cache_sha256": "f4df986f0cbe971fe957f884f96631af7330c5b266361fb995d1f6357e127e22",
+  "candidate_id": "L012-USD-M-XS-REVERSAL-56D-SKIP7-COHORT8",
+  "contract_sha256": "b3290e7e7d4271f0ee528e4be0ca6717b55e55cd9136421df9be482e64b432c6",
+  "engine_sha256": "8110867e63bd491375eb240c125d8704495b1b29b44f92c6c8f9de3bb281ee27",
+  "external_result_sha256": "20579c797bbb2626627e3015e43f51d401bc86a128070b5dceac8c7b82d5312a",
+  "failure": "missing next execution price after 2022-02-25T00:00:00.000: ['FILUSDT', 'FTMUSDT', 'LUNAUSDT', 'NEARUSDT', 'SOLUSDT', 'SUSHIUSDT']",
+  "floor_evaluation_aborted": true,
+  "parameters_optimized": false,
+  "selection_2026_acquired": false,
+  "test_confirmation_opened": false,
+  "verdict": "DEVELOPMENT_FAIL_CLOSED_DATA_INVALID"
+}

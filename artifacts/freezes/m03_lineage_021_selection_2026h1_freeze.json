@@ -1,0 +1,166 @@
+{
+  "candidate": {
+    "alpha_candidate_hash": "a8b70571daec40237ffe27e6c5c5be88b47780020d5faf6f4d561df6a3bebe5e",
+    "alpha_candidate_id": "MH-a8b70571daec",
+    "gross_fraction_risk_on": 0.5,
+    "hold_days": 14,
+    "legs_per_side": 4,
+    "liquidity_sizing_fraction": 0.0025,
+    "lookback_days": 7,
+    "risk_off_gross_multiplier": 0.25,
+    "risk_window_days": 28,
+    "risk_threshold_annualized_volatility": 0.6,
+    "signal": "CROSS_SECTIONAL_MOMENTUM"
+  },
+  "costs": {
+    "adverse": {
+      "fee_bps": 6.0,
+      "half_spread_bps": 2.0,
+      "impact_coefficient": 2.0,
+      "slippage_bps": 3.0
+    },
+    "baseline": {
+      "fee_bps": 5.5,
+      "half_spread_bps": 1.0,
+      "impact_coefficient": 1.0,
+      "slippage_bps": 1.5
+    }
+  },
+  "data_contract": {
+    "acquire_only_after_explicit_human_authorization": true,
+    "allowed_public_sources": [
+      "https://data.binance.vision/data/futures/um/monthly/klines",
+      "https://data.binance.vision/data/futures/um/monthly/markPriceKlines",
+      "https://data.binance.vision/data/futures/um/monthly/fundingRate"
+    ],
+    "allowed_series": [
+      "USD_M_PERPETUAL_15M_KLINES",
+      "USD_M_PERPETUAL_15M_MARK_PRICE_KLINES",
+      "USD_M_PERPETUAL_FUNDING_RATE"
+    ],
+    "archive_checksum_verification": "REQUIRED_WHEN_OFFICIAL_CHECKSUM_EXISTS",
+    "b24_b10_existing_sealed_files_may_be_opened": false,
+    "credentials_or_account_data": false,
+    "end_utc_exclusive": "2026-07-01T00:00:00Z",
+    "existing_2025_files_may_be_opened": false,
+    "official_public_read_only_only": true,
+    "start_utc": "2026-01-01T00:00:00Z",
+    "unavailable_archive_policy": "FAIL_CLOSED_NO_ALTERNATE_PERIOD"
+  },
+  "development_evidence": {
+    "development_contract_sha256": "2abc5d7652f351cdd94f858119eef884e08759c5ef8a96ad36c4bf50d0d9ba28",
+    "development_engine_sha256": "d588dd5c47855bcceba08970d86db2af784eabe86e9cc1eb28f8ece36bbc1eaa",
+    "development_ledger_sha256": "60abf806262065fe772c9120cb90070085e689bf464701824e405d42e6bb8873",
+    "development_result_sha256": "311d1f5114862380b3fed5012527139d6a24f02b8d5653f40b975ec35027238b",
+    "verdict": "DEVELOPMENT_PASS_20_OF_20_FLOORS"
+  },
+  "execution": {
+    "account_level_netting": true,
+    "execution_bars": "00:30_THROUGH_04:15_UTC_16X15M_OPEN",
+    "fail_closed_gap_exit": "LAST_CAUSAL_FINITE_CLOSE_WITH_10PCT_ADVERSE_PENALTY_PLUS_SCENARIO_TAKER_COSTS",
+    "hard_realized_participation_per_slice": 0.02,
+    "maintenance_rate": 0.05,
+    "no_compounding": true,
+    "partial_fill_policy": "CAUSAL_REMAINING_QUANTITY_DIVIDED_BY_REMAINING_SLICES",
+    "sizing_history_execution_windows": 20,
+    "sizing_history_quantile": 0.1
+  },
+  "floors": {
+    "adverse_annualized_return_minimum": 0.03,
+    "baseline_annualized_return_minimum": 0.05,
+    "baseline_daily_profit_factor_minimum": 1.2,
+    "baseline_daily_sharpe_minimum": 0.8,
+    "both_chronological_halves_positive": true,
+    "decision_campaigns_minimum": 120,
+    "delayed_adverse_both_halves_positive": true,
+    "half_volume_positive_without_capacity_breach": true,
+    "leave_best_month_positive": true,
+    "leave_best_symbol_positive": true,
+    "maximum_drawdown_fraction": 0.1,
+    "maximum_positive_symbol_share": 0.4,
+    "minimum_adverse_margin_buffer": 10.0,
+    "one_million_adverse_annualized_return_minimum": 0.03,
+    "one_million_baseline_annualized_return_minimum": 0.05,
+    "one_million_zero_capacity_breaches": true,
+    "positive_months_minimum": 4,
+    "positive_quarters_minimum": 2,
+    "signal_inversion_gross_negative": true,
+    "zero_funding_retention_minimum": 0.7
+  },
+  "freeze_id": "M03-LINEAGE-021-SELECTION-2026H1",
+  "phase": "AWAITING_HUMAN_SELECTION_AUTHORIZATION",
+  "scoring": {
+    "economic_end_utc_exclusive": "2026-07-01T00:00:00Z",
+    "first_possible_entry_utc": "2026-01-28T00:30:00Z",
+    "last_new_vintage_entry_utc": "2026-06-16T00:30:00Z",
+    "score_start_state": "FLAT",
+    "warmup_start_utc": "2026-01-01T00:00:00Z"
+  },
+  "selection_runner_contract": {
+    "data_manifest_and_cache_hash_must_be_frozen_after_acquisition_before_replay": true,
+    "economic_code_may_not_change_after_data_manifest_freeze": true,
+    "evaluation_count": 1,
+    "outputs_must_not_preexist": true,
+    "runner_must_reconstruct_the_development_engine_without_parameter_changes": true
+  },
+  "selection_scenarios": [
+    "BASELINE_100K",
+    "ADVERSE_100K",
+    "ZERO_FUNDING_100K",
+    "INVERTED_ZERO_COST_100K",
+    "DELAYED_SIGNAL_ONE_DAY_ADVERSE_100K",
+    "HALF_EXECUTION_VOLUME_BASELINE_100K",
+    "BASELINE_1M",
+    "ADVERSE_1M"
+  ],
+  "split_state": {
+    "binance_2026_selection": "SEALED_UNACQUIRED_AWAITING_HUMAN_AUTHORIZATION",
+    "b24_b10_2025": "CONSUMED_PROHIBITED",
+    "confirmation": "SEALED_UNOPENED",
+    "test": "SEALED_UNOPENED"
+  },
+  "symbols": [
+    "AAVEUSDT",
+    "ADAUSDT",
+    "ALGOUSDT",
+    "ATOMUSDT",
+    "AVAXUSDT",
+    "BCHUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "COMPUSDT",
+    "CRVUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "EGLDUSDT",
+    "EOSUSDT",
+    "ETCUSDT",
+    "ETHUSDT",
+    "FILUSDT",
+    "FTMUSDT",
+    "IOTAUSDT",
+    "KAVAUSDT",
+    "LINKUSDT",
+    "LTCUSDT",
+    "LUNAUSDT",
+    "MKRUSDT",
+    "NEARUSDT",
+    "RUNEUSDT",
+    "SNXUSDT",
+    "SOLUSDT",
+    "SRMUSDT",
+    "SUSHIUSDT",
+    "THETAUSDT",
+    "TRBUSDT",
+    "TRXUSDT",
+    "UNIUSDT",
+    "WAVESUSDT",
+    "XEMUSDT",
+    "XLMUSDT",
+    "XRPUSDT",
+    "YFIUSDT",
+    "ZECUSDT"
+  ],
+  "symbols_canonical_sha256": "d1953382b25e0bc83b4d9eae9f013bd3722d474f7e065f87b3e3ab1ce14a3e2a",
+  "version": "1.0"
+}

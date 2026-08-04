@@ -1,0 +1,813 @@
+{
+  "best_by_proxy": {
+    "DEPTH": {
+      "annualized_return": 0.061587868068893645,
+      "best_cell": "DEPTH_N30_legs4",
+      "daily_sharpe": 1.158502084061543,
+      "share_of_holdings_inside_the_frozen_forty": 0.6480806394940267,
+      "sharpe_fraction_of_control": 1.0356166395907145
+    },
+    "LIQ": {
+      "annualized_return": 0.05037553616465765,
+      "best_cell": "LIQ_N20_legs4",
+      "daily_sharpe": 0.9975300486054043,
+      "share_of_holdings_inside_the_frozen_forty": 0.752432569490666,
+      "sharpe_fraction_of_control": 0.8917193426236527
+    },
+    "SIZE": {
+      "annualized_return": 0.06519521230821844,
+      "best_cell": "SIZE_N30_legs4",
+      "daily_sharpe": 1.2268393891879616,
+      "share_of_holdings_inside_the_frozen_forty": 0.6427238191440304,
+      "sharpe_fraction_of_control": 1.0967052222245868
+    },
+    "TICKET": {
+      "annualized_return": 0.05634559858482374,
+      "best_cell": "TICKET_N30_legs4",
+      "daily_sharpe": 1.1399095704437485,
+      "share_of_holdings_inside_the_frozen_forty": 0.6202106649111258,
+      "sharpe_fraction_of_control": 1.0189962840995093
+    }
+  },
+  "best_cell_overall": "SIZE_N30_legs4",
+  "contract": "artifacts/freezes/m03_lineage_039_universe_size_proxy_development_contract.json",
+  "control": {
+    "4": {
+      "operating_point": {
+        "annualized_return": 0.05566783966635981,
+        "boot_p50": 0.05361977074162048,
+        "boot_p95": 0.09044483570492176,
+        "boot_p99": 0.11450623527517763,
+        "daily_profit_factor": 1.2160029430677088,
+        "daily_sharpe": 1.1186592024239723,
+        "gross": 0.3,
+        "max_drawdown_fraction": 0.04419422100634238,
+        "prob_breach_budget": 0.0265,
+        "scored_days": 1706,
+        "within_budget_at_p95": true
+      },
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.038197564627687496,
+          "daily_profit_factor": 1.169458555539491,
+          "daily_sharpe": 0.9483178503086631,
+          "max_drawdown_fraction": 0.042921369565997555,
+          "scored_days": 975
+        },
+        "out_2023_24": {
+          "annualized_return": 0.07896950609960948,
+          "daily_profit_factor": 1.2625222751278538,
+          "daily_sharpe": 1.3131517473264918,
+          "max_drawdown_fraction": 0.04419422100634234,
+          "scored_days": 731
+        }
+      }
+    },
+    "8": {
+      "operating_point": {
+        "annualized_return": 0.06970871126787578,
+        "boot_p50": 0.05166628361831313,
+        "boot_p95": 0.08718777469287929,
+        "boot_p99": 0.11024068918989299,
+        "daily_profit_factor": 1.2547918535061016,
+        "daily_sharpe": 1.279420753282412,
+        "gross": 0.5,
+        "max_drawdown_fraction": 0.047090021030395,
+        "prob_breach_budget": 0.02155,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.04869903957503523,
+          "daily_profit_factor": 1.2187263009486131,
+          "daily_sharpe": 1.2394651929032685,
+          "max_drawdown_fraction": 0.034701928167182323,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.09419604407539996,
+          "daily_profit_factor": 1.2829001632013328,
+          "daily_sharpe": 1.3842496766256092,
+          "max_drawdown_fraction": 0.047090021030394995,
+          "scored_days": 731
+        }
+      }
+    }
+  },
+  "criteria": {
+    "C1_EXPLANATION": {
+      "cells_satisfying": [
+        "SIZE_N20_legs4"
+      ],
+      "min_overlap_threshold": 0.75,
+      "satisfied": true,
+      "sharpe_fraction_threshold": 0.95
+    },
+    "C2_IMPROVEMENT": {
+      "cells_satisfying": [],
+      "satisfied": false
+    },
+    "C3_NULL_composition_remains_unexplained": false
+  },
+  "declared_limitations": [
+    "the 80-symbol pool is the frozen forty plus the 40 most liquid USDT perps with at least 900 live TRAIN days, so the alternatives are themselves volume-screened and age-screened. A negative result therefore bounds 'no size proxy within this pool reproduces the panel', NOT 'no rule over all listed perpetuals'.",
+    "the full 396-symbol universe cannot be used: it has daily bars only, and the promotable engine needs intraday execution bars. Substituting a daily fill model would change the engine under test.",
+    "market capitalisation itself is not available to this project. Every proxy here is a microstructure stand-in for it, and a stand-in failing does not prove capitalisation would fail.",
+    "TRAIN is already spent, so nothing here can be clean out-of-sample evidence. Walk-forward across the two halves is the strongest available standard and it is the one applied."
+  ],
+  "declared_prediction_before_running": "I expect TICKET and DEPTH to beat plain LIQ and to close part of the gap L038 left at 78 percent of control Sharpe, because 'volume is not quality' points directly at turnover-versus-size. I do NOT expect any of them to reach the 95 percent threshold of C1, because the panel probably encodes information no microstructure proxy carries. Recorded before computing anything so that being wrong in either direction is informative.",
+  "grid": {
+    "DEPTH_N20_legs4": {
+      "legs_per_side": 4,
+      "min_history_days": 200,
+      "names_per_day": 17.284072249589492,
+      "operating_point": {
+        "annualized_return": 0.04317353419209159,
+        "boot_p50": 0.05264943792381922,
+        "boot_p95": 0.0922330787333887,
+        "boot_p99": 0.11715736723537257,
+        "daily_profit_factor": 1.1613747457082724,
+        "daily_sharpe": 0.8915293359148251,
+        "gross": 0.3,
+        "max_drawdown_fraction": 0.04623439544214243,
+        "prob_breach_budget": 0.03175,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 1,
+      "origins_beating_control_sharpe": 0,
+      "origins_total": 4,
+      "proxy": "DEPTH",
+      "share_of_holdings_in_the_frozen_name_list": 0.820222940021534,
+      "share_of_holdings_inside_the_frozen_forty": 0.7853568940401545,
+      "sharpe_fraction_of_control": 0.7969624117720663,
+      "universe_size": 20,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.04159920586916452,
+          "daily_profit_factor": 1.201909003547563,
+          "daily_sharpe": 1.1369577280716237,
+          "max_drawdown_fraction": 0.03469644951410079,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.04500845584890948,
+          "daily_profit_factor": 1.1326809361401946,
+          "daily_sharpe": 0.7584508234726044,
+          "max_drawdown_fraction": 0.04623439544214269,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "DEPTH_N20_legs8": {
+      "legs_per_side": 8,
+      "min_history_days": 200,
+      "names_per_day": 17.284072249589492,
+      "operating_point": {
+        "annualized_return": 0.02820508432777637,
+        "boot_p50": 0.05141416793292629,
+        "boot_p95": 0.09389750081629684,
+        "boot_p99": 0.12265598140983154,
+        "daily_profit_factor": 1.1197699014924303,
+        "daily_sharpe": 0.659517867870132,
+        "gross": 0.4,
+        "max_drawdown_fraction": 0.04588698438035116,
+        "prob_breach_budget": 0.0356,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 1,
+      "origins_beating_control_sharpe": 1,
+      "origins_total": 4,
+      "proxy": "DEPTH",
+      "share_of_holdings_in_the_frozen_name_list": 0.820222940021534,
+      "share_of_holdings_inside_the_frozen_forty": 0.7853568940401545,
+      "sharpe_fraction_of_control": 0.5154816085155013,
+      "universe_size": 20,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.0316714498656663,
+          "daily_profit_factor": 1.176930218618037,
+          "daily_sharpe": 0.9713813633057747,
+          "max_drawdown_fraction": 0.02860591224879456,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.024164942825338348,
+          "daily_profit_factor": 1.080193507829493,
+          "daily_sharpe": 0.4629831459379074,
+          "max_drawdown_fraction": 0.04588698438035116,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "DEPTH_N30_legs4": {
+      "legs_per_side": 4,
+      "min_history_days": 200,
+      "names_per_day": 24.92391899288451,
+      "operating_point": {
+        "annualized_return": 0.061587868068893645,
+        "boot_p50": 0.05118455036986262,
+        "boot_p95": 0.08577726906591174,
+        "boot_p99": 0.10740403422650037,
+        "daily_profit_factor": 1.2184233844492571,
+        "daily_sharpe": 1.158502084061543,
+        "gross": 0.3,
+        "max_drawdown_fraction": 0.04106330922971587,
+        "prob_breach_budget": 0.01665,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 1,
+      "origins_beating_control_sharpe": 2,
+      "origins_total": 4,
+      "proxy": "DEPTH",
+      "share_of_holdings_in_the_frozen_name_list": 0.7575544624033732,
+      "share_of_holdings_inside_the_frozen_forty": 0.6480806394940267,
+      "sharpe_fraction_of_control": 1.0356166395907145,
+      "universe_size": 30,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.04108821256014305,
+          "daily_profit_factor": 1.1816140600168072,
+          "daily_sharpe": 1.0411228561092059,
+          "max_drawdown_fraction": 0.04106330922971587,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.08548076340877807,
+          "daily_profit_factor": 1.2464018155446337,
+          "daily_sharpe": 1.302652238142852,
+          "max_drawdown_fraction": 0.03598293583264756,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "DEPTH_N30_legs8": {
+      "legs_per_side": 8,
+      "min_history_days": 200,
+      "names_per_day": 24.92391899288451,
+      "operating_point": {
+        "annualized_return": 0.0514533469792921,
+        "boot_p50": 0.04712970010226327,
+        "boot_p95": 0.08123162338127696,
+        "boot_p99": 0.10233493930068131,
+        "daily_profit_factor": 1.1956218043154547,
+        "daily_sharpe": 1.0650808857276326,
+        "gross": 0.4,
+        "max_drawdown_fraction": 0.03920687787390847,
+        "prob_breach_budget": 0.01185,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 1,
+      "origins_beating_control_sharpe": 1,
+      "origins_total": 4,
+      "proxy": "DEPTH",
+      "share_of_holdings_in_the_frozen_name_list": 0.7575544624033732,
+      "share_of_holdings_inside_the_frozen_forty": 0.6480806394940267,
+      "sharpe_fraction_of_control": 0.8324711655607581,
+      "universe_size": 30,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.023740743826955783,
+          "daily_profit_factor": 1.1114370695510043,
+          "daily_sharpe": 0.653306124770845,
+          "max_drawdown_fraction": 0.03920687787390847,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.08375312520882777,
+          "daily_profit_factor": 1.2606849670201048,
+          "daily_sharpe": 1.413091916301328,
+          "max_drawdown_fraction": 0.034005942777871,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "LIQ_N20_legs4": {
+      "legs_per_side": 4,
+      "min_history_days": 200,
+      "names_per_day": 17.26929392446634,
+      "operating_point": {
+        "annualized_return": 0.05037553616465765,
+        "boot_p50": 0.054469357244395215,
+        "boot_p95": 0.09514220047696537,
+        "boot_p99": 0.1201788787282492,
+        "daily_profit_factor": 1.1821373695523127,
+        "daily_sharpe": 0.9975300486054043,
+        "gross": 0.3,
+        "max_drawdown_fraction": 0.05989336939035642,
+        "prob_breach_budget": 0.0365,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 2,
+      "origins_beating_control_sharpe": 2,
+      "origins_total": 4,
+      "proxy": "LIQ",
+      "share_of_holdings_in_the_frozen_name_list": 0.7734778612405312,
+      "share_of_holdings_inside_the_frozen_forty": 0.752432569490666,
+      "sharpe_fraction_of_control": 0.8917193426236527,
+      "universe_size": 20,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.03967960789704849,
+          "daily_profit_factor": 1.179971969939869,
+          "daily_sharpe": 1.049325141266809,
+          "max_drawdown_fraction": 0.036904544943841495,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.06284192588285602,
+          "daily_profit_factor": 1.1837645473774003,
+          "daily_sharpe": 1.0116039056604524,
+          "max_drawdown_fraction": 0.05989336939035629,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "LIQ_N20_legs8": {
+      "legs_per_side": 8,
+      "min_history_days": 200,
+      "names_per_day": 17.26929392446634,
+      "operating_point": {
+        "annualized_return": 0.04206740225184383,
+        "boot_p50": 0.04881559766398305,
+        "boot_p95": 0.08623865549656073,
+        "boot_p99": 0.110920127936536,
+        "daily_profit_factor": 1.1749329424911186,
+        "daily_sharpe": 0.9415077216948107,
+        "gross": 0.4,
+        "max_drawdown_fraction": 0.045006036396350264,
+        "prob_breach_budget": 0.0199,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 2,
+      "origins_beating_control_sharpe": 2,
+      "origins_total": 4,
+      "proxy": "LIQ",
+      "share_of_holdings_in_the_frozen_name_list": 0.7734778612405312,
+      "share_of_holdings_inside_the_frozen_forty": 0.752432569490666,
+      "sharpe_fraction_of_control": 0.735885922812593,
+      "universe_size": 20,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.030688762842287626,
+          "daily_profit_factor": 1.1625024362049117,
+          "daily_sharpe": 0.9158776236577332,
+          "max_drawdown_fraction": 0.02758391358050405,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.055329510017838195,
+          "daily_profit_factor": 1.1840335573879215,
+          "daily_sharpe": 1.0073811312117171,
+          "max_drawdown_fraction": 0.04500603639635031,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "LIQ_N30_legs4": {
+      "legs_per_side": 4,
+      "min_history_days": 200,
+      "names_per_day": 24.93486590038314,
+      "operating_point": {
+        "annualized_return": 0.03819350799877373,
+        "boot_p50": 0.054060250041497365,
+        "boot_p95": 0.09610441819098335,
+        "boot_p99": 0.12305436115037045,
+        "daily_profit_factor": 1.1560730917202828,
+        "daily_sharpe": 0.8441923373122023,
+        "gross": 0.25,
+        "max_drawdown_fraction": 0.06307499662912602,
+        "prob_breach_budget": 0.03885,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 1,
+      "origins_beating_control_sharpe": 1,
+      "origins_total": 4,
+      "proxy": "LIQ",
+      "share_of_holdings_in_the_frozen_name_list": 0.7352050223900255,
+      "share_of_holdings_inside_the_frozen_forty": 0.6511985248924401,
+      "sharpe_fraction_of_control": 0.7546465764398665,
+      "universe_size": 30,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.030504966720625082,
+          "daily_profit_factor": 1.1570666216017949,
+          "daily_sharpe": 0.9275987320291949,
+          "max_drawdown_fraction": 0.03689985497525221,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.04715470795634233,
+          "daily_profit_factor": 1.1553322483930801,
+          "daily_sharpe": 0.8368968038249693,
+          "max_drawdown_fraction": 0.06307499662912584,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "LIQ_N30_legs8": {
+      "legs_per_side": 8,
+      "min_history_days": 200,
+      "names_per_day": 24.93486590038314,
+      "operating_point": {
+        "annualized_return": 0.0298484915995493,
+        "boot_p50": 0.04368252114146601,
+        "boot_p95": 0.07869607685290046,
+        "boot_p99": 0.10248580735582771,
+        "daily_profit_factor": 1.1476447903032219,
+        "daily_sharpe": 0.8166527216525872,
+        "gross": 0.3,
+        "max_drawdown_fraction": 0.04021069724318013,
+        "prob_breach_budget": 0.012,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 1,
+      "origins_beating_control_sharpe": 1,
+      "origins_total": 4,
+      "proxy": "LIQ",
+      "share_of_holdings_in_the_frozen_name_list": 0.7352050223900255,
+      "share_of_holdings_inside_the_frozen_forty": 0.6511985248924401,
+      "sharpe_fraction_of_control": 0.6382987922912987,
+      "universe_size": 30,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.013312091891746036,
+          "daily_profit_factor": 1.08083531428439,
+          "daily_sharpe": 0.4922552591627485,
+          "max_drawdown_fraction": 0.03508850023858636,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.049122106580463655,
+          "daily_profit_factor": 1.199804268495749,
+          "daily_sharpe": 1.0874235171023552,
+          "max_drawdown_fraction": 0.04021069724318014,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "SIZE_N20_legs4": {
+      "legs_per_side": 4,
+      "min_history_days": 200,
+      "names_per_day": 17.249589490968802,
+      "operating_point": {
+        "annualized_return": 0.056039800642789316,
+        "boot_p50": 0.04831096292087304,
+        "boot_p95": 0.08146879710841627,
+        "boot_p99": 0.10436544371457825,
+        "daily_profit_factor": 1.221272493370761,
+        "daily_sharpe": 1.1787053476887592,
+        "gross": 0.3,
+        "max_drawdown_fraction": 0.038486914638770596,
+        "prob_breach_budget": 0.01395,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 1,
+      "origins_beating_control_sharpe": 2,
+      "origins_total": 4,
+      "proxy": "SIZE",
+      "share_of_holdings_in_the_frozen_name_list": 0.8256703157226717,
+      "share_of_holdings_inside_the_frozen_forty": 0.784007615421228,
+      "sharpe_fraction_of_control": 1.053676888488179,
+      "universe_size": 20,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.04288674044916786,
+          "daily_profit_factor": 1.19871046480486,
+          "daily_sharpe": 1.1113387930841443,
+          "max_drawdown_fraction": 0.037723017807431286,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.0713700431666819,
+          "daily_profit_factor": 1.2403886539046283,
+          "daily_sharpe": 1.2693553942226616,
+          "max_drawdown_fraction": 0.03848691463877062,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "SIZE_N20_legs8": {
+      "legs_per_side": 8,
+      "min_history_days": 200,
+      "names_per_day": 17.249589490968802,
+      "operating_point": {
+        "annualized_return": 0.036351252980183664,
+        "boot_p50": 0.05301143501322395,
+        "boot_p95": 0.09509104375683776,
+        "boot_p99": 0.12221636446203012,
+        "daily_profit_factor": 1.1590976199757894,
+        "daily_sharpe": 0.8513827513532619,
+        "gross": 0.4,
+        "max_drawdown_fraction": 0.057018785924268775,
+        "prob_breach_budget": 0.03605,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 0,
+      "origins_beating_control_sharpe": 0,
+      "origins_total": 4,
+      "proxy": "SIZE",
+      "share_of_holdings_in_the_frozen_name_list": 0.8256703157226717,
+      "share_of_holdings_inside_the_frozen_forty": 0.784007615421228,
+      "sharpe_fraction_of_control": 0.6654439121524337,
+      "universe_size": 20,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.031238480228334222,
+          "daily_profit_factor": 1.1657599871615667,
+          "daily_sharpe": 0.8981227140761365,
+          "max_drawdown_fraction": 0.02963533949859961,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.04231032600969901,
+          "daily_profit_factor": 1.1537788499587667,
+          "daily_sharpe": 0.8394848151210553,
+          "max_drawdown_fraction": 0.057018785924269066,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "SIZE_N30_legs4": {
+      "legs_per_side": 4,
+      "min_history_days": 200,
+      "names_per_day": 24.925561029009305,
+      "operating_point": {
+        "annualized_return": 0.06519521230821844,
+        "boot_p50": 0.049854215208674904,
+        "boot_p95": 0.08385390922309394,
+        "boot_p99": 0.10664919477541683,
+        "daily_profit_factor": 1.2351268108870066,
+        "daily_sharpe": 1.2268393891879616,
+        "gross": 0.3,
+        "max_drawdown_fraction": 0.04097137745804354,
+        "prob_breach_budget": 0.0159,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 2,
+      "origins_beating_control_sharpe": 2,
+      "origins_total": 4,
+      "proxy": "SIZE",
+      "share_of_holdings_in_the_frozen_name_list": 0.7550231669557961,
+      "share_of_holdings_inside_the_frozen_forty": 0.6427238191440304,
+      "sharpe_fraction_of_control": 1.0967052222245868,
+      "universe_size": 30,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.032544430231835376,
+          "daily_profit_factor": 1.14247411064743,
+          "daily_sharpe": 0.8353317039628985,
+          "max_drawdown_fraction": 0.04097137745804354,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.10325056980353768,
+          "daily_profit_factor": 1.308933017760371,
+          "daily_sharpe": 1.5667438361497819,
+          "max_drawdown_fraction": 0.039287671357407454,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "SIZE_N30_legs8": {
+      "legs_per_side": 8,
+      "min_history_days": 200,
+      "names_per_day": 24.925561029009305,
+      "operating_point": {
+        "annualized_return": 0.04820435101054481,
+        "boot_p50": 0.04756593388009221,
+        "boot_p95": 0.08225710283739052,
+        "boot_p99": 0.10581541303804598,
+        "daily_profit_factor": 1.1882923044624287,
+        "daily_sharpe": 1.0293169997381177,
+        "gross": 0.4,
+        "max_drawdown_fraction": 0.039867895898321175,
+        "prob_breach_budget": 0.01535,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 1,
+      "origins_beating_control_sharpe": 1,
+      "origins_total": 4,
+      "proxy": "SIZE",
+      "share_of_holdings_in_the_frozen_name_list": 0.7550231669557961,
+      "share_of_holdings_inside_the_frozen_forty": 0.6427238191440304,
+      "sharpe_fraction_of_control": 0.8045179797946518,
+      "universe_size": 30,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.020058268714416,
+          "daily_profit_factor": 1.0933068148299228,
+          "daily_sharpe": 0.5550156719549829,
+          "max_drawdown_fraction": 0.039867895898321175,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.08100936074556776,
+          "daily_profit_factor": 1.266620442797766,
+          "daily_sharpe": 1.4265355049565862,
+          "max_drawdown_fraction": 0.03475485819074842,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "TICKET_N20_legs4": {
+      "legs_per_side": 4,
+      "min_history_days": 200,
+      "names_per_day": 17.250684181718665,
+      "operating_point": {
+        "annualized_return": 0.04440617528653326,
+        "boot_p50": 0.04848444050543771,
+        "boot_p95": 0.08435923303383384,
+        "boot_p99": 0.10735696280607042,
+        "daily_profit_factor": 1.1847074871321648,
+        "daily_sharpe": 1.007984995519172,
+        "gross": 0.3,
+        "max_drawdown_fraction": 0.049572976058129305,
+        "prob_breach_budget": 0.0169,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 1,
+      "origins_beating_control_sharpe": 1,
+      "origins_total": 4,
+      "proxy": "TICKET",
+      "share_of_holdings_in_the_frozen_name_list": 0.8207951264396992,
+      "share_of_holdings_inside_the_frozen_forty": 0.7489926071643874,
+      "sharpe_fraction_of_control": 0.90106530508578,
+      "universe_size": 20,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.0298257560232811,
+          "daily_profit_factor": 1.1454758152735065,
+          "daily_sharpe": 0.8335158929254451,
+          "max_drawdown_fraction": 0.03998964169037196,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.061400042882006366,
+          "daily_profit_factor": 1.2179910386316153,
+          "daily_sharpe": 1.1790712600696045,
+          "max_drawdown_fraction": 0.04957297605812928,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "TICKET_N20_legs8": {
+      "legs_per_side": 8,
+      "min_history_days": 200,
+      "names_per_day": 17.250684181718665,
+      "operating_point": {
+        "annualized_return": 0.031041869891511777,
+        "boot_p50": 0.0468632243943245,
+        "boot_p95": 0.08420757939765923,
+        "boot_p99": 0.10696658149532616,
+        "daily_profit_factor": 1.1438522052938684,
+        "daily_sharpe": 0.7933276831354905,
+        "gross": 0.4,
+        "max_drawdown_fraction": 0.052418153835359034,
+        "prob_breach_budget": 0.01635,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 0,
+      "origins_beating_control_sharpe": 0,
+      "origins_total": 4,
+      "proxy": "TICKET",
+      "share_of_holdings_in_the_frozen_name_list": 0.8207951264396992,
+      "share_of_holdings_inside_the_frozen_forty": 0.7489926071643874,
+      "sharpe_fraction_of_control": 0.6200678557856533,
+      "universe_size": 20,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.02030905298057702,
+          "daily_profit_factor": 1.1104127205119658,
+          "daily_sharpe": 0.6273181086293445,
+          "max_drawdown_fraction": 0.03457773638677979,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.04355125430753971,
+          "daily_profit_factor": 1.1721973089577524,
+          "daily_sharpe": 0.9514186525660409,
+          "max_drawdown_fraction": 0.052418153835359055,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "TICKET_N30_legs4": {
+      "legs_per_side": 4,
+      "min_history_days": 200,
+      "names_per_day": 24.942528735632184,
+      "operating_point": {
+        "annualized_return": 0.05634559858482374,
+        "boot_p50": 0.0476213743512845,
+        "boot_p95": 0.08014303881261607,
+        "boot_p99": 0.10138073338741362,
+        "daily_profit_factor": 1.2104916407413993,
+        "daily_sharpe": 1.1399095704437485,
+        "gross": 0.3,
+        "max_drawdown_fraction": 0.04356752446574924,
+        "prob_breach_budget": 0.01125,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 2,
+      "origins_beating_control_sharpe": 2,
+      "origins_total": 4,
+      "proxy": "TICKET",
+      "share_of_holdings_in_the_frozen_name_list": 0.7464121132323898,
+      "share_of_holdings_inside_the_frozen_forty": 0.6202106649111258,
+      "sharpe_fraction_of_control": 1.0189962840995093,
+      "universe_size": 30,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.04116242506318159,
+          "daily_profit_factor": 1.18110750876985,
+          "daily_sharpe": 1.031574060630439,
+          "max_drawdown_fraction": 0.04356752446574924,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.07404199234739435,
+          "daily_profit_factor": 1.235220027215719,
+          "daily_sharpe": 1.2629124128656841,
+          "max_drawdown_fraction": 0.024920198986147262,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    },
+    "TICKET_N30_legs8": {
+      "legs_per_side": 8,
+      "min_history_days": 200,
+      "names_per_day": 24.942528735632184,
+      "operating_point": {
+        "annualized_return": 0.0400460851186855,
+        "boot_p50": 0.048478609601412676,
+        "boot_p95": 0.0853290367730814,
+        "boot_p99": 0.10860734977537612,
+        "daily_profit_factor": 1.1594724613000351,
+        "daily_sharpe": 0.8945350174495111,
+        "gross": 0.4,
+        "max_drawdown_fraction": 0.04030141818731697,
+        "prob_breach_budget": 0.01865,
+        "scored_days": 1583,
+        "within_budget_at_p95": true
+      },
+      "origins_beating_control_return": 1,
+      "origins_beating_control_sharpe": 1,
+      "origins_total": 4,
+      "proxy": "TICKET",
+      "share_of_holdings_in_the_frozen_name_list": 0.7464121132323898,
+      "share_of_holdings_inside_the_frozen_forty": 0.6202106649111258,
+      "sharpe_fraction_of_control": 0.6991718831780248,
+      "universe_size": 30,
+      "walk_forward": {
+        "in_2020_22": {
+          "annualized_return": 0.02947567143661489,
+          "daily_profit_factor": 1.1377099570130027,
+          "daily_sharpe": 0.8002938444465743,
+          "max_drawdown_fraction": 0.04030141818731697,
+          "scored_days": 852
+        },
+        "out_2023_24": {
+          "annualized_return": 0.0523661842392384,
+          "daily_profit_factor": 1.1779183348695064,
+          "daily_sharpe": 0.9965849824825884,
+          "max_drawdown_fraction": 0.034838511476082704,
+          "scored_days": 731
+        }
+      },
+      "walk_forward_improves_both_halves": false
+    }
+  },
+  "lineage": "M03-LINEAGE-039-UNIVERSE-SIZE-PROXY",
+  "question": "Lineage-038 asked whether a causal rule can reproduce the frozen forty and answered no, reaching 78 percent of control Sharpe. But its rule ranked by TURNOVER (trailing median quote volume) plus listing age. Lineage-037 had already measured that volume is not quality. So the discriminator L038 was missing is SIZE, measured independently of turnover. This tests it.",
+  "verdict": "PASS_EXPLANATION_ONLY"
+}

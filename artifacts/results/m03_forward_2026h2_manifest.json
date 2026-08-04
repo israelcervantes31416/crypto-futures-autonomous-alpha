@@ -1,0 +1,19 @@
+{
+  "access": "public, read-only, unauthenticated; no credentials, account, orders or mainnet",
+  "days": 31,
+  "interval": "1d",
+  "panel_sha256": "6179a7471836c49a508b10bb0b4ba9498837132e875f62f0c0dfe934c4494ecd",
+  "probe_status": {
+    "MATCH": 801,
+    "MISMATCH": 0,
+    "absent": 0,
+    "unchecked": 0
+  },
+  "purpose": "point-in-time universe far wider than the 40-symbol panel, to test whether breadth from NEW symbols raises the information ratio",
+  "source": "https://data.binance.vision/data/futures/um/monthly/klines/{symbol}/1d",
+  "symbols": 801,
+  "window": {
+    "end": "2026-08",
+    "start": "2026-07"
+  }
+}

@@ -1,0 +1,1091 @@
+{
+  "bar_is_lineage_024_not_028": "L028 cannot operate for eight months, so it is not the bar. L024 at its risk-honest gross gives 6.13% and IS live-eligible, so it is.",
+  "cache_sha256": "22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350",
+  "common_gross": 0.3,
+  "configurations": {
+    "BREADTH_20@q0.20": {
+      "direction": "trade_when_low",
+      "full_sample": {
+        "annualized_return": 0.03637576137690671,
+        "best_symbol": "RUNEUSDT",
+        "by_year": {
+          "2020": 6254.42,
+          "2021": -591.09,
+          "2022": 2310.07,
+          "2023": 9107.29,
+          "2024": -90.4
+        },
+        "campaigns": 1706,
+        "cancelled_remainders": 3,
+        "capacity_breaches": 0,
+        "capital": 100000.0,
+        "conviction_days": 0,
+        "cost_pnl": 6672.7862740411865,
+        "daily_profit_factor": 1.1902600105705416,
+        "daily_sharpe": 0.8996471326000853,
+        "emergency_exit_pnl": -368.7204173953954,
+        "first_half_pnl": 6157.572953068449,
+        "funding_pnl": 1144.7072871340256,
+        "gap_exits": 6,
+        "gross_shortfall_notional": 0.0,
+        "gross_traded_notional": 6808076.035939839,
+        "idio_gated_days": 335,
+        "leave_best_symbol_pnl": 11591.614962826236,
+        "leave_best_year_pnl": 7883.0004935466095,
+        "liquidity_capped_symbol_days": 0,
+        "max_drawdown_fraction": 0.04253543714651096,
+        "max_positive_symbol_share": 0.16805737298308507,
+        "max_realized_participation": 0.020000000000000004,
+        "mean_conviction_multiplier": 0.0,
+        "min_margin_buffer": 57.55794681741006,
+        "partial_slices": 38,
+        "positive_months": 32,
+        "positive_quarters": 12,
+        "positive_years": 3,
+        "price_pnl": 22518.373007168033,
+        "risk_off_days": 1050,
+        "scenario": "BASELINE_100K",
+        "scored_days": 1706,
+        "second_half_pnl": 10832.72106719242,
+        "state_hold_counts": {},
+        "total_months": 56,
+        "total_pnl": 16990.294020260873,
+        "total_quarters": 19,
+        "total_years": 5,
+        "weighting": "TOP_K",
+        "years": 4.670773442847365
+      },
+      "gate": "BREADTH_20",
+      "gated_days": 335,
+      "origins_beaten": 1,
+      "origins_total": 4,
+      "per_origin": {
+        "2021-07-01": {
+          "baseline": {
+            "annualized_return": 0.01469712167115501,
+            "daily_profit_factor": 1.074993591261917,
+            "daily_sharpe": 0.46172607062972826,
+            "max_drawdown_fraction": 0.01789723940754478,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": 0.012051090644778061,
+            "daily_profit_factor": 1.0744683453304007,
+            "daily_sharpe": 0.42653002180384625,
+            "max_drawdown_fraction": 0.017897239407544795,
+            "scored_days": 365
+          }
+        },
+        "2022-01-01": {
+          "baseline": {
+            "annualized_return": 0.018628111020775575,
+            "daily_profit_factor": 1.1053138082792573,
+            "daily_sharpe": 0.6010982561445786,
+            "max_drawdown_fraction": 0.01943125022750152,
+            "scored_days": 365
+          },
+          "beats_baseline": true,
+          "gated": {
+            "annualized_return": 0.023116509995919226,
+            "daily_profit_factor": 1.161409712808016,
+            "daily_sharpe": 0.8406736984612967,
+            "max_drawdown_fraction": 0.018676842578648992,
+            "scored_days": 365
+          }
+        },
+        "2022-07-01": {
+          "baseline": {
+            "annualized_return": 0.02767177520366728,
+            "daily_profit_factor": 1.1285567701200625,
+            "daily_sharpe": 0.654766396187876,
+            "max_drawdown_fraction": 0.03412416503403982,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": 0.007878974471772753,
+            "daily_profit_factor": 1.0519259287488436,
+            "daily_sharpe": 0.2603622779940711,
+            "max_drawdown_fraction": 0.031792768978861914,
+            "scored_days": 365
+          }
+        },
+        "2023-01-01": {
+          "baseline": {
+            "annualized_return": 0.14903761408490745,
+            "daily_profit_factor": 1.4338356794057654,
+            "daily_sharpe": 1.9975879408187003,
+            "max_drawdown_fraction": 0.04214320882630506,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": 0.09113531398992832,
+            "daily_profit_factor": 1.3455239366073537,
+            "daily_sharpe": 1.4767762170723662,
+            "max_drawdown_fraction": 0.03920301704162525,
+            "scored_days": 365
+          }
+        }
+      },
+      "quantile": 0.2,
+      "robust_across_all_origins": false,
+      "threshold": -0.9,
+      "warmup_days": 22
+    },
+    "BREADTH_20@q0.33": {
+      "direction": "trade_when_low",
+      "full_sample": {
+        "annualized_return": 0.01696249823123515,
+        "best_symbol": "RUNEUSDT",
+        "by_year": {
+          "2020": 6135.41,
+          "2021": -579.29,
+          "2022": 2980.36,
+          "2023": 650.3,
+          "2024": -1263.99
+        },
+        "campaigns": 1706,
+        "cancelled_remainders": 3,
+        "capacity_breaches": 0,
+        "capital": 100000.0,
+        "conviction_days": 0,
+        "cost_pnl": 6586.00206604919,
+        "daily_profit_factor": 1.1082919671146207,
+        "daily_sharpe": 0.5106736798216226,
+        "emergency_exit_pnl": -368.7204173953953,
+        "first_half_pnl": 6800.581744079543,
+        "funding_pnl": 762.5141565923201,
+        "gap_exits": 6,
+        "gross_shortfall_notional": 0.0,
+        "gross_traded_notional": 6469459.111284349,
+        "idio_gated_days": 534,
+        "leave_best_symbol_pnl": 3508.1608565291817,
+        "leave_best_year_pnl": 1787.3927272445135,
+        "liquidity_capped_symbol_days": 0,
+        "max_drawdown_fraction": 0.053777006492370286,
+        "max_positive_symbol_share": 0.18551033443464043,
+        "max_realized_participation": 0.020000000000000004,
+        "mean_conviction_multiplier": 0.0,
+        "min_margin_buffer": 57.55794681741005,
+        "partial_slices": 40,
+        "positive_months": 32,
+        "positive_quarters": 13,
+        "positive_years": 3,
+        "price_pnl": 13746.286535736719,
+        "risk_off_days": 1050,
+        "scenario": "BASELINE_100K",
+        "scored_days": 1706,
+        "second_half_pnl": 1122.2168822003093,
+        "state_hold_counts": {},
+        "total_months": 56,
+        "total_pnl": 7922.798626279853,
+        "total_quarters": 19,
+        "total_years": 5,
+        "weighting": "TOP_K",
+        "years": 4.670773442847365
+      },
+      "gate": "BREADTH_20",
+      "gated_days": 534,
+      "origins_beaten": 1,
+      "origins_total": 4,
+      "per_origin": {
+        "2021-07-01": {
+          "baseline": {
+            "annualized_return": 0.01469712167115501,
+            "daily_profit_factor": 1.074993591261917,
+            "daily_sharpe": 0.46172607062972826,
+            "max_drawdown_fraction": 0.01789723940754478,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": 0.007801180918639391,
+            "daily_profit_factor": 1.055309593535227,
+            "daily_sharpe": 0.32294860540484027,
+            "max_drawdown_fraction": 0.017897239407544785,
+            "scored_days": 365
+          }
+        },
+        "2022-01-01": {
+          "baseline": {
+            "annualized_return": 0.018628111020775575,
+            "daily_profit_factor": 1.1053138082792573,
+            "daily_sharpe": 0.6010982561445786,
+            "max_drawdown_fraction": 0.01943125022750152,
+            "scored_days": 365
+          },
+          "beats_baseline": true,
+          "gated": {
+            "annualized_return": 0.02982403610289342,
+            "daily_profit_factor": 1.2494951940426267,
+            "daily_sharpe": 1.3034473564291362,
+            "max_drawdown_fraction": 0.018676842578648992,
+            "scored_days": 365
+          }
+        },
+        "2022-07-01": {
+          "baseline": {
+            "annualized_return": 0.02767177520366728,
+            "daily_profit_factor": 1.1285567701200625,
+            "daily_sharpe": 0.654766396187876,
+            "max_drawdown_fraction": 0.03412416503403982,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": -0.0005542386838496997,
+            "daily_profit_factor": 0.9958316602432755,
+            "daily_sharpe": -0.020889202142830375,
+            "max_drawdown_fraction": 0.03925121077240813,
+            "scored_days": 365
+          }
+        },
+        "2023-01-01": {
+          "baseline": {
+            "annualized_return": 0.14903761408490745,
+            "daily_profit_factor": 1.4338356794057654,
+            "daily_sharpe": 1.9975879408187003,
+            "max_drawdown_fraction": 0.04214320882630506,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": 0.0065074933329653814,
+            "daily_profit_factor": 1.0295465634522663,
+            "daily_sharpe": 0.1350839334702308,
+            "max_drawdown_fraction": 0.05044458638748461,
+            "scored_days": 365
+          }
+        }
+      },
+      "quantile": 0.3333,
+      "robust_across_all_origins": false,
+      "threshold": -0.75,
+      "warmup_days": 22
+    },
+    "IDIO_RAW_28@q0.20": {
+      "direction": "trade_when_high",
+      "full_sample": {
+        "annualized_return": 0.05722802856426321,
+        "best_symbol": "FTMUSDT",
+        "by_year": {
+          "2020": 3476.56,
+          "2021": 2380.0,
+          "2022": 948.79,
+          "2023": 15961.39,
+          "2024": 3963.19
+        },
+        "campaigns": 1706,
+        "cancelled_remainders": 2,
+        "capacity_breaches": 0,
+        "capital": 100000.0,
+        "conviction_days": 0,
+        "cost_pnl": 5724.467213763241,
+        "daily_profit_factor": 1.2547855937796766,
+        "daily_sharpe": 1.1771604800453703,
+        "emergency_exit_pnl": 0.0,
+        "first_half_pnl": 5181.015804361587,
+        "funding_pnl": 2854.0203837674,
+        "gap_exits": 0,
+        "gross_shortfall_notional": 0.0,
+        "gross_traded_notional": 6202079.998336678,
+        "idio_gated_days": 341,
+        "leave_best_symbol_pnl": 20946.20107776784,
+        "leave_best_year_pnl": 10768.525114832484,
+        "liquidity_capped_symbol_days": 0,
+        "max_drawdown_fraction": 0.04329830702207297,
+        "max_positive_symbol_share": 0.12742239905847505,
+        "max_realized_participation": 0.020000000000000004,
+        "mean_conviction_multiplier": 0.0,
+        "min_margin_buffer": 56.8293251370331,
+        "partial_slices": 10,
+        "positive_months": 31,
+        "positive_quarters": 14,
+        "positive_years": 5,
+        "price_pnl": 29600.36243044294,
+        "risk_off_days": 1050,
+        "scenario": "BASELINE_100K",
+        "scored_days": 1706,
+        "second_half_pnl": 21548.899796085512,
+        "state_hold_counts": {},
+        "total_months": 56,
+        "total_pnl": 26729.9156004471,
+        "total_quarters": 19,
+        "total_years": 5,
+        "weighting": "TOP_K",
+        "years": 4.670773442847365
+      },
+      "gate": "IDIO_RAW_28",
+      "gated_days": 341,
+      "origins_beaten": 3,
+      "origins_total": 4,
+      "per_origin": {
+        "2021-07-01": {
+          "baseline": {
+            "annualized_return": 0.01469712167115501,
+            "daily_profit_factor": 1.074993591261917,
+            "daily_sharpe": 0.46172607062972826,
+            "max_drawdown_fraction": 0.01789723940754478,
+            "scored_days": 365
+          },
+          "beats_baseline": true,
+          "gated": {
+            "annualized_return": 0.015293956597728298,
+            "daily_profit_factor": 1.1097030223669635,
+            "daily_sharpe": 0.5565294596100905,
+            "max_drawdown_fraction": 0.018161808663146154,
+            "scored_days": 365
+          }
+        },
+        "2022-01-01": {
+          "baseline": {
+            "annualized_return": 0.018628111020775575,
+            "daily_profit_factor": 1.1053138082792573,
+            "daily_sharpe": 0.6010982561445786,
+            "max_drawdown_fraction": 0.01943125022750152,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": 0.009494353562787008,
+            "daily_profit_factor": 1.084658022049503,
+            "daily_sharpe": 0.368964493754653,
+            "max_drawdown_fraction": 0.019898787367007946,
+            "scored_days": 365
+          }
+        },
+        "2022-07-01": {
+          "baseline": {
+            "annualized_return": 0.02767177520366728,
+            "daily_profit_factor": 1.1285567701200625,
+            "daily_sharpe": 0.654766396187876,
+            "max_drawdown_fraction": 0.03412416503403982,
+            "scored_days": 365
+          },
+          "beats_baseline": true,
+          "gated": {
+            "annualized_return": 0.030920021968224156,
+            "daily_profit_factor": 1.1724215558166695,
+            "daily_sharpe": 0.7648161678123312,
+            "max_drawdown_fraction": 0.036531765882113834,
+            "scored_days": 365
+          }
+        },
+        "2023-01-01": {
+          "baseline": {
+            "annualized_return": 0.14903761408490745,
+            "daily_profit_factor": 1.4338356794057654,
+            "daily_sharpe": 1.9975879408187003,
+            "max_drawdown_fraction": 0.04214320882630506,
+            "scored_days": 365
+          },
+          "beats_baseline": true,
+          "gated": {
+            "annualized_return": 0.15972322944851342,
+            "daily_profit_factor": 1.4929955730661189,
+            "daily_sharpe": 2.1610582082364824,
+            "max_drawdown_fraction": 0.04076452821402365,
+            "scored_days": 365
+          }
+        }
+      },
+      "quantile": 0.2,
+      "robust_across_all_origins": false,
+      "threshold": 0.2547762420129721,
+      "warmup_days": 29
+    },
+    "IDIO_RAW_28@q0.33": {
+      "direction": "trade_when_high",
+      "full_sample": {
+        "annualized_return": 0.05899557120483103,
+        "best_symbol": "RUNEUSDT",
+        "by_year": {
+          "2020": 3830.43,
+          "2021": 2655.36,
+          "2022": 374.46,
+          "2023": 16673.95,
+          "2024": 4021.29
+        },
+        "campaigns": 1706,
+        "cancelled_remainders": 0,
+        "capacity_breaches": 0,
+        "capital": 100000.0,
+        "conviction_days": 0,
+        "cost_pnl": 4857.672313065144,
+        "daily_profit_factor": 1.2897113415322443,
+        "daily_sharpe": 1.2327963886352316,
+        "emergency_exit_pnl": 0.0,
+        "first_half_pnl": 5751.621093165801,
+        "funding_pnl": 2949.4488471245154,
+        "gap_exits": 0,
+        "gross_shortfall_notional": 0.0,
+        "gross_traded_notional": 5370018.181287029,
+        "idio_gated_days": 569,
+        "leave_best_symbol_pnl": 21957.577571132017,
+        "leave_best_year_pnl": 10881.542776139646,
+        "liquidity_capped_symbol_days": 0,
+        "max_drawdown_fraction": 0.04335408574137806,
+        "max_positive_symbol_share": 0.11727937856090284,
+        "max_realized_participation": 0.02,
+        "mean_conviction_multiplier": 0.0,
+        "min_margin_buffer": 56.8293251370331,
+        "partial_slices": 2,
+        "positive_months": 34,
+        "positive_quarters": 15,
+        "positive_years": 5,
+        "price_pnl": 29463.71818885418,
+        "risk_off_days": 1050,
+        "scenario": "BASELINE_100K",
+        "scored_days": 1706,
+        "second_half_pnl": 21803.87362974775,
+        "state_hold_counts": {},
+        "total_months": 56,
+        "total_pnl": 27555.49472291355,
+        "total_quarters": 19,
+        "total_years": 5,
+        "weighting": "TOP_K",
+        "years": 4.670773442847365
+      },
+      "gate": "IDIO_RAW_28",
+      "gated_days": 569,
+      "origins_beaten": 2,
+      "origins_total": 4,
+      "per_origin": {
+        "2021-07-01": {
+          "baseline": {
+            "annualized_return": 0.01469712167115501,
+            "daily_profit_factor": 1.074993591261917,
+            "daily_sharpe": 0.46172607062972826,
+            "max_drawdown_fraction": 0.01789723940754478,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": 0.011409927202434651,
+            "daily_profit_factor": 1.090374562022758,
+            "daily_sharpe": 0.4263810223806367,
+            "max_drawdown_fraction": 0.019996485781886165,
+            "scored_days": 365
+          }
+        },
+        "2022-01-01": {
+          "baseline": {
+            "annualized_return": 0.018628111020775575,
+            "daily_profit_factor": 1.1053138082792573,
+            "daily_sharpe": 0.6010982561445786,
+            "max_drawdown_fraction": 0.01943125022750152,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": 0.003747190231079814,
+            "daily_profit_factor": 1.0441183237945755,
+            "daily_sharpe": 0.1541315277313212,
+            "max_drawdown_fraction": 0.021460769779182584,
+            "scored_days": 365
+          }
+        },
+        "2022-07-01": {
+          "baseline": {
+            "annualized_return": 0.02767177520366728,
+            "daily_profit_factor": 1.1285567701200625,
+            "daily_sharpe": 0.654766396187876,
+            "max_drawdown_fraction": 0.03412416503403982,
+            "scored_days": 365
+          },
+          "beats_baseline": true,
+          "gated": {
+            "annualized_return": 0.03208706200833177,
+            "daily_profit_factor": 1.2669843269727918,
+            "daily_sharpe": 0.8602111209276349,
+            "max_drawdown_fraction": 0.03554469988662067,
+            "scored_days": 365
+          }
+        },
+        "2023-01-01": {
+          "baseline": {
+            "annualized_return": 0.14903761408490745,
+            "daily_profit_factor": 1.4338356794057654,
+            "daily_sharpe": 1.9975879408187003,
+            "max_drawdown_fraction": 0.04214320882630506,
+            "scored_days": 365
+          },
+          "beats_baseline": true,
+          "gated": {
+            "annualized_return": 0.1668537246180595,
+            "daily_profit_factor": 1.5963238626158534,
+            "daily_sharpe": 2.3001806804618044,
+            "max_drawdown_fraction": 0.04335408574137808,
+            "scored_days": 365
+          }
+        }
+      },
+      "quantile": 0.3333,
+      "robust_across_all_origins": false,
+      "threshold": 0.2943785282266556,
+      "warmup_days": 29
+    },
+    "VOL_RATIO_5_20@q0.20": {
+      "direction": "trade_when_low",
+      "full_sample": {
+        "annualized_return": 0.03229512884438279,
+        "best_symbol": "RUNEUSDT",
+        "by_year": {
+          "2020": 4921.59,
+          "2021": -852.89,
+          "2022": 625.65,
+          "2023": 11964.03,
+          "2024": -1574.05
+        },
+        "campaigns": 1706,
+        "cancelled_remainders": 5,
+        "capacity_breaches": 0,
+        "capital": 100000.0,
+        "conviction_days": 0,
+        "cost_pnl": 7466.278203019616,
+        "daily_profit_factor": 1.1495621004992838,
+        "daily_sharpe": 0.7291300167184318,
+        "emergency_exit_pnl": -368.56626862138035,
+        "first_half_pnl": 3360.2506093847187,
+        "funding_pnl": 2091.0592795888397,
+        "gap_exits": 5,
+        "gross_shortfall_notional": 0.0,
+        "gross_traded_notional": 7527902.589826663,
+        "idio_gated_days": 339,
+        "leave_best_symbol_pnl": 9019.063775481387,
+        "leave_best_year_pnl": 3120.29598239555,
+        "liquidity_capped_symbol_days": 0,
+        "max_drawdown_fraction": 0.05595220574833339,
+        "max_positive_symbol_share": 0.16512880119899115,
+        "max_realized_participation": 0.020000000000000004,
+        "mean_conviction_multiplier": 0.0,
+        "min_margin_buffer": 56.8293251370331,
+        "partial_slices": 53,
+        "positive_months": 28,
+        "positive_quarters": 11,
+        "positive_years": 3,
+        "price_pnl": 20459.541937398484,
+        "risk_off_days": 1050,
+        "scenario": "BASELINE_100K",
+        "scored_days": 1706,
+        "second_half_pnl": 11724.072404582987,
+        "state_hold_counts": {},
+        "total_months": 56,
+        "total_pnl": 15084.323013967705,
+        "total_quarters": 19,
+        "total_years": 5,
+        "weighting": "TOP_K",
+        "years": 4.670773442847365
+      },
+      "gate": "VOL_RATIO_5_20",
+      "gated_days": 339,
+      "origins_beaten": 0,
+      "origins_total": 4,
+      "per_origin": {
+        "2021-07-01": {
+          "baseline": {
+            "annualized_return": 0.01469712167115501,
+            "daily_profit_factor": 1.074993591261917,
+            "daily_sharpe": 0.46172607062972826,
+            "max_drawdown_fraction": 0.01789723940754478,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": -0.007520914463466511,
+            "daily_profit_factor": 0.955873394332968,
+            "daily_sharpe": -0.2647335826580212,
+            "max_drawdown_fraction": 0.023845446578194516,
+            "scored_days": 365
+          }
+        },
+        "2022-01-01": {
+          "baseline": {
+            "annualized_return": 0.018628111020775575,
+            "daily_profit_factor": 1.1053138082792573,
+            "daily_sharpe": 0.6010982561445786,
+            "max_drawdown_fraction": 0.01943125022750152,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": 0.006260779846374423,
+            "daily_profit_factor": 1.0418335292298664,
+            "daily_sharpe": 0.22485314070405038,
+            "max_drawdown_fraction": 0.02462504974929872,
+            "scored_days": 365
+          }
+        },
+        "2022-07-01": {
+          "baseline": {
+            "annualized_return": 0.02767177520366728,
+            "daily_profit_factor": 1.1285567701200625,
+            "daily_sharpe": 0.654766396187876,
+            "max_drawdown_fraction": 0.03412416503403982,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": 0.0032570946180239787,
+            "daily_profit_factor": 1.0178313167419497,
+            "daily_sharpe": 0.09262666018169813,
+            "max_drawdown_fraction": 0.04225954186993414,
+            "scored_days": 365
+          }
+        },
+        "2023-01-01": {
+          "baseline": {
+            "annualized_return": 0.14903761408490745,
+            "daily_profit_factor": 1.4338356794057654,
+            "daily_sharpe": 1.9975879408187003,
+            "max_drawdown_fraction": 0.04214320882630506,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": 0.11972221570634875,
+            "daily_profit_factor": 1.4314328126235305,
+            "daily_sharpe": 1.8193818784762157,
+            "max_drawdown_fraction": 0.04249023653528679,
+            "scored_days": 365
+          }
+        }
+      },
+      "quantile": 0.2,
+      "robust_across_all_origins": false,
+      "threshold": -1.278978190762544,
+      "warmup_days": 21
+    },
+    "VOL_RATIO_5_20@q0.33": {
+      "direction": "trade_when_low",
+      "full_sample": {
+        "annualized_return": 0.020473609393248632,
+        "best_symbol": "FTMUSDT",
+        "by_year": {
+          "2020": 5271.08,
+          "2021": -2566.2,
+          "2022": -849.7,
+          "2023": 8275.62,
+          "2024": -568.04
+        },
+        "campaigns": 1706,
+        "cancelled_remainders": 5,
+        "capacity_breaches": 0,
+        "capital": 100000.0,
+        "conviction_days": 0,
+        "cost_pnl": 7312.983745510548,
+        "daily_profit_factor": 1.1121907830558042,
+        "daily_sharpe": 0.5121573884962258,
+        "emergency_exit_pnl": -368.5662686213803,
+        "first_half_pnl": 1689.5440299568854,
+        "funding_pnl": 1751.704053468327,
+        "gap_exits": 5,
+        "gross_shortfall_notional": 0.0,
+        "gross_traded_notional": 7224800.387219614,
+        "idio_gated_days": 565,
+        "leave_best_symbol_pnl": 6262.992674860498,
+        "leave_best_year_pnl": 1287.1371978668558,
+        "liquidity_capped_symbol_days": 0,
+        "max_drawdown_fraction": 0.07392500670899507,
+        "max_positive_symbol_share": 0.1128574837205961,
+        "max_realized_participation": 0.020000000000000004,
+        "mean_conviction_multiplier": 0.0,
+        "min_margin_buffer": 57.55794681741005,
+        "partial_slices": 55,
+        "positive_months": 27,
+        "positive_quarters": 8,
+        "positive_years": 2,
+        "price_pnl": 15124.038795363822,
+        "risk_off_days": 1050,
+        "scenario": "BASELINE_100K",
+        "scored_days": 1706,
+        "second_half_pnl": 7873.215073364718,
+        "state_hold_counts": {},
+        "total_months": 56,
+        "total_pnl": 9562.759103321605,
+        "total_quarters": 19,
+        "total_years": 5,
+        "weighting": "TOP_K",
+        "years": 4.670773442847365
+      },
+      "gate": "VOL_RATIO_5_20",
+      "gated_days": 565,
+      "origins_beaten": 0,
+      "origins_total": 4,
+      "per_origin": {
+        "2021-07-01": {
+          "baseline": {
+            "annualized_return": 0.01469712167115501,
+            "daily_profit_factor": 1.074993591261917,
+            "daily_sharpe": 0.46172607062972826,
+            "max_drawdown_fraction": 0.01789723940754478,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": -0.017020584806301465,
+            "daily_profit_factor": 0.883381589853624,
+            "daily_sharpe": -0.6637333748830871,
+            "max_drawdown_fraction": 0.020291815878056448,
+            "scored_days": 365
+          }
+        },
+        "2022-01-01": {
+          "baseline": {
+            "annualized_return": 0.018628111020775575,
+            "daily_profit_factor": 1.1053138082792573,
+            "daily_sharpe": 0.6010982561445786,
+            "max_drawdown_fraction": 0.01943125022750152,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": -0.008502802256110675,
+            "daily_profit_factor": 0.9331289520463578,
+            "daily_sharpe": -0.3501082186677659,
+            "max_drawdown_fraction": 0.021696043564988814,
+            "scored_days": 365
+          }
+        },
+        "2022-07-01": {
+          "baseline": {
+            "annualized_return": 0.02767177520366728,
+            "daily_profit_factor": 1.1285567701200625,
+            "daily_sharpe": 0.654766396187876,
+            "max_drawdown_fraction": 0.03412416503403982,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": -0.005056609573129423,
+            "daily_profit_factor": 0.9633783600894523,
+            "daily_sharpe": -0.18071437062702567,
+            "max_drawdown_fraction": 0.031523281753561366,
+            "scored_days": 365
+          }
+        },
+        "2023-01-01": {
+          "baseline": {
+            "annualized_return": 0.14903761408490745,
+            "daily_profit_factor": 1.4338356794057654,
+            "daily_sharpe": 1.9975879408187003,
+            "max_drawdown_fraction": 0.04214320882630506,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": 0.0828129013963657,
+            "daily_profit_factor": 1.362154435758477,
+            "daily_sharpe": 1.4273814388646735,
+            "max_drawdown_fraction": 0.0355061555749294,
+            "scored_days": 365
+          }
+        }
+      },
+      "quantile": 0.3333,
+      "robust_across_all_origins": false,
+      "threshold": -1.0899266382779682,
+      "warmup_days": 21
+    },
+    "XS_DISP_20@q0.20": {
+      "direction": "trade_when_high",
+      "full_sample": {
+        "annualized_return": 0.04448818755758981,
+        "best_symbol": "FTMUSDT",
+        "by_year": {
+          "2020": 3420.53,
+          "2021": 1136.01,
+          "2022": -305.15,
+          "2023": 14544.92,
+          "2024": 1983.11
+        },
+        "campaigns": 1706,
+        "cancelled_remainders": 1,
+        "capacity_breaches": 0,
+        "capital": 100000.0,
+        "conviction_days": 0,
+        "cost_pnl": 4510.775223693192,
+        "daily_profit_factor": 1.2130444918708956,
+        "daily_sharpe": 0.9611122079410217,
+        "emergency_exit_pnl": -368.7204173953953,
+        "first_half_pnl": 4657.242248822833,
+        "funding_pnl": 2590.705733920228,
+        "gap_exits": 6,
+        "gross_shortfall_notional": 0.0,
+        "gross_traded_notional": 4928812.439413427,
+        "idio_gated_days": 339,
+        "leave_best_symbol_pnl": 15057.451501673306,
+        "leave_best_year_pnl": 6234.50440174486,
+        "liquidity_capped_symbol_days": 0,
+        "max_drawdown_fraction": 0.04329830702207297,
+        "max_positive_symbol_share": 0.14181981548027686,
+        "max_realized_participation": 0.02,
+        "mean_conviction_multiplier": 0.0,
+        "min_margin_buffer": 56.82932513703306,
+        "partial_slices": 1,
+        "positive_months": 28,
+        "positive_quarters": 11,
+        "positive_years": 4,
+        "price_pnl": 22699.493986213263,
+        "risk_off_days": 1050,
+        "scenario": "BASELINE_100K",
+        "scored_days": 1706,
+        "second_half_pnl": 16122.18224761747,
+        "state_hold_counts": {},
+        "total_months": 56,
+        "total_pnl": 20779.424496440304,
+        "total_quarters": 19,
+        "total_years": 5,
+        "weighting": "TOP_K",
+        "years": 4.670773442847365
+      },
+      "gate": "XS_DISP_20",
+      "gated_days": 339,
+      "origins_beaten": 0,
+      "origins_total": 4,
+      "per_origin": {
+        "2021-07-01": {
+          "baseline": {
+            "annualized_return": 0.01469712167115501,
+            "daily_profit_factor": 1.074993591261917,
+            "daily_sharpe": 0.46172607062972826,
+            "max_drawdown_fraction": 0.01789723940754478,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": 0.01469712167115501,
+            "daily_profit_factor": 1.074993591261917,
+            "daily_sharpe": 0.46172607062972826,
+            "max_drawdown_fraction": 0.01789723940754478,
+            "scored_days": 365
+          }
+        },
+        "2022-01-01": {
+          "baseline": {
+            "annualized_return": 0.018628111020775575,
+            "daily_profit_factor": 1.1053138082792573,
+            "daily_sharpe": 0.6010982561445786,
+            "max_drawdown_fraction": 0.01943125022750152,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": -0.0030535595246403667,
+            "daily_profit_factor": 0.9806976514462848,
+            "daily_sharpe": -0.11051754019863398,
+            "max_drawdown_fraction": 0.02146939953202527,
+            "scored_days": 365
+          }
+        },
+        "2022-07-01": {
+          "baseline": {
+            "annualized_return": 0.02767177520366728,
+            "daily_profit_factor": 1.1285567701200625,
+            "daily_sharpe": 0.654766396187876,
+            "max_drawdown_fraction": 0.03412416503403982,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": 0.025146016441073567,
+            "daily_profit_factor": 1.2239745301564966,
+            "daily_sharpe": 0.7538886323767854,
+            "max_drawdown_fraction": 0.02130766361033092,
+            "scored_days": 365
+          }
+        },
+        "2023-01-01": {
+          "baseline": {
+            "annualized_return": 0.14903761408490745,
+            "daily_profit_factor": 1.4338356794057654,
+            "daily_sharpe": 1.9975879408187003,
+            "max_drawdown_fraction": 0.04214320882630506,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": 0.1455488236873291,
+            "daily_profit_factor": 1.6815028885848486,
+            "daily_sharpe": 2.1298957681786916,
+            "max_drawdown_fraction": 0.03713190889471644,
+            "scored_days": 365
+          }
+        }
+      },
+      "quantile": 0.2,
+      "robust_across_all_origins": false,
+      "threshold": 0.021582962075132182,
+      "warmup_days": 21
+    },
+    "XS_DISP_20@q0.33": {
+      "direction": "trade_when_high",
+      "full_sample": {
+        "annualized_return": 0.03783827195342042,
+        "best_symbol": "FTMUSDT",
+        "by_year": {
+          "2020": -214.29,
+          "2021": 1233.78,
+          "2022": -872.05,
+          "2023": 13349.55,
+          "2024": 4176.4
+        },
+        "campaigns": 1706,
+        "cancelled_remainders": 1,
+        "capacity_breaches": 0,
+        "capital": 100000.0,
+        "conviction_days": 0,
+        "cost_pnl": 3737.09164015776,
+        "daily_profit_factor": 1.222047818420546,
+        "daily_sharpe": 0.8998931603215421,
+        "emergency_exit_pnl": -0.15414877401494514,
+        "first_half_pnl": 1049.5514588908625,
+        "funding_pnl": 2471.101473482859,
+        "gap_exits": 1,
+        "gross_shortfall_notional": 0.0,
+        "gross_traded_notional": 3998616.4473639354,
+        "idio_gated_days": 565,
+        "leave_best_symbol_pnl": 12312.088765577038,
+        "leave_best_year_pnl": 4323.849195937006,
+        "liquidity_capped_symbol_days": 0,
+        "max_drawdown_fraction": 0.04749976338942788,
+        "max_positive_symbol_share": 0.14814822180804874,
+        "max_realized_participation": 0.020000000000000004,
+        "mean_conviction_multiplier": 0.0,
+        "min_margin_buffer": 57.55794681741005,
+        "partial_slices": 2,
+        "positive_months": 27,
+        "positive_quarters": 10,
+        "positive_years": 3,
+        "price_pnl": 18939.389743002142,
+        "risk_off_days": 1050,
+        "scenario": "BASELINE_100K",
+        "scored_days": 1706,
+        "second_half_pnl": 16623.848117436373,
+        "state_hold_counts": {},
+        "total_months": 56,
+        "total_pnl": 17673.399576327236,
+        "total_quarters": 19,
+        "total_years": 5,
+        "weighting": "TOP_K",
+        "years": 4.670773442847365
+      },
+      "gate": "XS_DISP_20",
+      "gated_days": 565,
+      "origins_beaten": 1,
+      "origins_total": 4,
+      "per_origin": {
+        "2021-07-01": {
+          "baseline": {
+            "annualized_return": 0.01469712167115501,
+            "daily_profit_factor": 1.074993591261917,
+            "daily_sharpe": 0.46172607062972826,
+            "max_drawdown_fraction": 0.01789723940754478,
+            "scored_days": 365
+          },
+          "beats_baseline": true,
+          "gated": {
+            "annualized_return": 0.01738417390518697,
+            "daily_profit_factor": 1.0930340942628922,
+            "daily_sharpe": 0.5566451810418217,
+            "max_drawdown_fraction": 0.017897239407544785,
+            "scored_days": 365
+          }
+        },
+        "2022-01-01": {
+          "baseline": {
+            "annualized_return": 0.018628111020775575,
+            "daily_profit_factor": 1.1053138082792573,
+            "daily_sharpe": 0.6010982561445786,
+            "max_drawdown_fraction": 0.01943125022750152,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": -0.00872642642127792,
+            "daily_profit_factor": 0.9362346865709381,
+            "daily_sharpe": -0.34785552878211173,
+            "max_drawdown_fraction": 0.030685045267850937,
+            "scored_days": 365
+          }
+        },
+        "2022-07-01": {
+          "baseline": {
+            "annualized_return": 0.02767177520366728,
+            "daily_profit_factor": 1.1285567701200625,
+            "daily_sharpe": 0.654766396187876,
+            "max_drawdown_fraction": 0.03412416503403982,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": -0.002715099066148528,
+            "daily_profit_factor": 0.9690614425199346,
+            "daily_sharpe": -0.11078338689829194,
+            "max_drawdown_fraction": 0.020008414770442663,
+            "scored_days": 365
+          }
+        },
+        "2023-01-01": {
+          "baseline": {
+            "annualized_return": 0.14903761408490745,
+            "daily_profit_factor": 1.4338356794057654,
+            "daily_sharpe": 1.9975879408187003,
+            "max_drawdown_fraction": 0.04214320882630506,
+            "scored_days": 365
+          },
+          "beats_baseline": false,
+          "gated": {
+            "annualized_return": 0.1335869390804803,
+            "daily_profit_factor": 1.7625814905731616,
+            "daily_sharpe": 2.097339684835714,
+            "max_drawdown_fraction": 0.040453508290800154,
+            "scored_days": 365
+          }
+        }
+      },
+      "quantile": 0.3333,
+      "robust_across_all_origins": false,
+      "threshold": 0.024150853634100314,
+      "warmup_days": 21
+    }
+  },
+  "eval_days": 365,
+  "gate_directions_declared_from_prior_evidence": {
+    "BREADTH_20": "trade_when_low",
+    "IDIO_RAW_28": "trade_when_high",
+    "VOL_RATIO_5_20": "trade_when_low",
+    "XS_DISP_20": "trade_when_high"
+  },
+  "lineage": "M03-LINEAGE-034-SHORT-WARMUP-REGIME-GATE",
+  "mechanism_thesis": "keep the regime avoidance that survived four rounds, drop the 252-day percentile representation that costs 281 days of warmup",
+  "origins": [
+    "2021-07-01",
+    "2022-01-01",
+    "2022-07-01",
+    "2023-01-01"
+  ],
+  "promoted": {},
+  "robust_configurations": [],
+  "selection_accounting": "8 configurations searched (4 variables x 2 quantiles), each direction declared from prior measured evidence rather than searched. Robustness required in every one of 4 origins, which is far stricter than a full-sample comparison.",
+  "thresholds_fitted_once_on_train": {
+    "BREADTH_20": {
+      "0.2": -0.9,
+      "0.3333": -0.75
+    },
+    "IDIO_RAW_28": {
+      "0.2": 0.2547762420129721,
+      "0.3333": 0.2943785282266556
+    },
+    "VOL_RATIO_5_20": {
+      "0.2": -1.278978190762544,
+      "0.3333": -1.0899266382779682
+    },
+    "XS_DISP_20": {
+      "0.2": 0.021582962075132182,
+      "0.3333": 0.024150853634100314
+    }
+  }
+}

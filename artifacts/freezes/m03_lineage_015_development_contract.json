@@ -1,0 +1,81 @@
+{
+  "benchmark": {
+    "candidate_drawdown_maximum_fraction_of_spot_only": 0.75,
+    "candidate_sharpe_minimum_improvement": 0.1,
+    "spot_only_notional_usd": 50000.0
+  },
+  "candidate": {
+    "fast_sma_days": 50,
+    "futures_short_notional_maximum_usd": 25000.0,
+    "reference_capital_usd": 100000.0,
+    "slow_sma_days": 200,
+    "spot_long_purchase_usd": 50000.0,
+    "state_space": ["ACTIVE", "FLAT"]
+  },
+  "costs": {
+    "adverse": {
+      "futures_fee_bps_per_delta": 5.0,
+      "futures_slippage_bps_per_delta": 5.0,
+      "spot_fee_bps_per_delta": 10.0,
+      "spot_slippage_bps_per_delta": 10.0
+    },
+    "baseline": {
+      "futures_fee_bps_per_delta": 4.0,
+      "futures_slippage_bps_per_delta": 1.0,
+      "spot_fee_bps_per_delta": 10.0,
+      "spot_slippage_bps_per_delta": 2.0
+    }
+  },
+  "created_before_price_or_rate_acquisition": true,
+  "development": {
+    "end_exclusive": "2025-01-01T00:00:00Z",
+    "funding_symbol": "BTCUSDT",
+    "interval": "1h",
+    "score_start": "2021-01-01T00:00:00Z",
+    "source": "BINANCE_OFFICIAL_CHECKSUMMED_STATIC_ARCHIVE",
+    "spot_symbol": "BTCUSDT",
+    "start": "2020-01-01T00:00:00Z"
+  },
+  "execution": {
+    "decision_fill_hour_utc": 1,
+    "force_flat_utc": "2024-12-31T23:00:00Z",
+    "futures_episode_collateral_usd": 50000.0,
+    "maintenance_rate": 0.05,
+    "maximum_participation": 0.0025,
+    "no_compounding": true,
+    "no_leverage": true,
+    "quantity_step": 0.001,
+    "signal_delay_control_days": 7
+  },
+  "floors": {
+    "adverse_annualized_return_minimum": 0.06,
+    "baseline_annualized_return_minimum": 0.08,
+    "baseline_daily_sharpe_minimum": 0.8,
+    "baseline_profit_factor_minimum": 1.15,
+    "both_chronological_halves_positive": true,
+    "capacity_usd_minimum": 5000000.0,
+    "completed_episodes_minimum": 3,
+    "delayed_adverse_both_halves_positive": true,
+    "funding_positive": true,
+    "leave_best_year_positive": true,
+    "maximum_drawdown_fraction": 0.2,
+    "minimum_maintenance_buffer": 10.0,
+    "positive_quarters_minimum": 9,
+    "positive_years_minimum": 3,
+    "zero_funding_positive": true
+  },
+  "identity": {
+    "candidate_id": "L015-BTC-SPOT50-PERP-SHORT25-SMA50-200",
+    "lineage_id": "M03-LINEAGE-015-CONDITIONAL-PARTIAL-CASH-AND-CARRY",
+    "mechanism": "TREND_CONDITIONAL_PARTIALLY_HEDGED_SPOT_PLUS_FUNDING_CARRY"
+  },
+  "parameters_optimized": false,
+  "phase": "DEVELOPMENT_PREDECLARATION",
+  "schema_version": "1.0",
+  "sealed": {
+    "all_2025_btcusdt": "CONSUMED_PROHIBITED",
+    "all_2026_btcusdt": "SEALED_UNACQUIRED_REQUIRES_HUMAN_AUTHORIZATION",
+    "confirmation": "SEALED_UNOPENED",
+    "test": "SEALED_UNOPENED"
+  }
+}

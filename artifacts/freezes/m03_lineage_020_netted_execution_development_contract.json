@@ -1,0 +1,119 @@
+{
+  "candidate": {
+    "candidate_hash": "a8b70571daec40237ffe27e6c5c5be88b47780020d5faf6f4d561df6a3bebe5e",
+    "candidate_id": "MH-a8b70571daec",
+    "gross_fraction": 0.5,
+    "hold_days": 14,
+    "legs_per_side": 4,
+    "liquidity_sizing_fraction": 0.0025,
+    "lookback_days": 7,
+    "signal": "CROSS_SECTIONAL_MOMENTUM"
+  },
+  "costs": {
+    "adverse": {
+      "fee_bps": 6.0,
+      "half_spread_bps": 2.0,
+      "impact_coefficient": 2.0,
+      "slippage_bps": 3.0
+    },
+    "baseline": {
+      "fee_bps": 5.5,
+      "half_spread_bps": 1.0,
+      "impact_coefficient": 1.0,
+      "slippage_bps": 1.5
+    }
+  },
+  "created_before_successful_economic_replay": true,
+  "data": {
+    "cache_path": "data/derived/b24/train_execution_4h.npz",
+    "cache_sha256": "22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350",
+    "daily_cache_sha256": "f4df986f0cbe971fe957f884f96631af7330c5b266361fb995d1f6357e127e22",
+    "dataset_id": "b24_multiyear_c5837d35e1ebe8836e05",
+    "manifest_sha256": "4d93e958c87da057b83f4d500de9fa41399c6260da55be8cfbfb586a01250aa2",
+    "score_end": "2024-12-31T00:00:00Z",
+    "score_start_after_warmup": "2020-01-01T00:00:00Z",
+    "split": "TRAIN_ONLY"
+  },
+  "execution": {
+    "account_level_netting": true,
+    "decision_information_cutoff": "PRIOR_UTC_DAY_CLOSE",
+    "execution_bars": "00:30_THROUGH_04:15_UTC_16X15M_OPEN",
+    "hard_realized_participation_per_slice": 0.02,
+    "maintenance_rate": 0.05,
+    "no_compounding": true,
+    "partial_fill_policy": "CAUSAL_REMAINING_QUANTITY_DIVIDED_BY_REMAINING_SLICES_WITH_UNFILLED_REMAINDER_CANCELLED",
+    "quantity_reference": "FIRST_EXECUTION_SLICE_OPEN",
+    "sizing_history_execution_windows": 20,
+    "sizing_history_quantile": 0.1,
+    "vintage_quantity_frozen_until_14D_EXPIRY": true
+  },
+  "fail_closed_data_policy": {
+    "activation": "LIVE_OR_DESIRED_SYMBOL_HAS_NO_FINITE_CURRENT_OR_PRIOR_DAILY_CLOSE",
+    "cancel_future_vintage_quantities_for_symbol": true,
+    "economic_output_from_aborted_attempt": false,
+    "exit": "FLATTEN_ACTUAL_POSITION_AT_LAST_FINITE_CAUSAL_CLOSE_WITH_10PCT_ADVERSE_PRICE_PENALTY_PLUS_SCENARIO_TAKER_COSTS",
+    "first_attempt_status": "ABORTED_BEFORE_METRICS_OR_OUTPUT_DUE_UNDECLARED_LIVE_CLOSE_GAP",
+    "funding_on_unknown_gap_interval": "ZERO",
+    "previous_contract_sha256": "de143b5a063126e314fe29b21a93d2df00c46adc89327f85741e4ca74e7a0d47",
+    "reentry": "ONLY_AFTER_NORMAL_SIGNAL_AND_ELIGIBILITY_RECOVER_CAUSALLY"
+  },
+  "floors": {
+    "adverse_annualized_return_minimum": 0.03,
+    "baseline_annualized_return_minimum": 0.05,
+    "baseline_daily_profit_factor_minimum": 1.2,
+    "baseline_daily_sharpe_minimum": 0.8,
+    "both_chronological_halves_positive": true,
+    "decision_campaigns_minimum": 1500,
+    "delayed_adverse_both_halves_positive": true,
+    "half_volume_positive_without_capacity_breach": true,
+    "leave_best_symbol_positive": true,
+    "leave_best_year_positive": true,
+    "maximum_drawdown_fraction": 0.1,
+    "maximum_positive_symbol_share": 0.4,
+    "minimum_adverse_margin_buffer": 10.0,
+    "one_million_adverse_annualized_return_minimum": 0.03,
+    "one_million_baseline_annualized_return_minimum": 0.05,
+    "one_million_zero_capacity_breaches": true,
+    "positive_quarters_minimum": 12,
+    "positive_years_minimum": 4,
+    "reconciliation_tolerance_usd": 0.01,
+    "signal_inversion_gross_negative": true,
+    "zero_funding_retention_minimum": 0.7
+  },
+  "identity": {
+    "lineage_id": "M03-LINEAGE-020-BINANCE-NETTED-SLICED-MOMENTUM-EXECUTION",
+    "mechanism": "UNCHANGED_MOMENTUM_WITH_ACCOUNT_NETTING_AND_CAUSAL_MULTI_BAR_EXECUTION"
+  },
+  "metric_definitions": {
+    "capacity": "FULL_REPLAY_AT_1000000_USD_REFERENCE_CAPITAL_WITH_IDENTICAL_WEIGHTS_COSTS_AND_LIQUIDITY_RULES",
+    "campaign": "ONE_CAUSAL_DAILY_VINTAGE_DECISION_WITH_AT_LEAST_ONE_SELECTED_LEG",
+    "profit_factor": "SUM_POSITIVE_DAILY_ACCOUNT_PNL_DIVIDED_BY_ABSOLUTE_SUM_NEGATIVE_DAILY_ACCOUNT_PNL"
+  },
+  "parameters_changed_after_lineage_019": {
+    "alpha_or_portfolio": false,
+    "execution_architecture": true
+  },
+  "phase": "DEVELOPMENT_OPERATIONAL_ARCHITECTURE_PREDECLARATION",
+  "provenance": {
+    "lineage_018_result_sha256": "2d1db85f5b49d9bc6e37f4e29eb0a2eda125506c1cbeed1542d650795d2b7484",
+    "lineage_019_result_sha256": "1fa98328346854a26ef1c70861584536192ef472c2d5c254d08c1cb57a4dcf7",
+    "reason_for_new_lineage": "TARGET_VENUE_REPLAY_PASSED_RETURN_BREADTH_AND_DIRECTION_CONTROLS_BUT_FAILED_DRAWDOWN_QUARTERS_AND_SINGLE_BAR_CAPACITY"
+  },
+  "scenarios": [
+    "BASELINE_100K",
+    "ADVERSE_100K",
+    "ZERO_FUNDING_100K",
+    "INVERTED_ZERO_COST_100K",
+    "DELAYED_SIGNAL_ONE_DAY_ADVERSE_100K",
+    "HALF_EXECUTION_VOLUME_BASELINE_100K",
+    "BASELINE_1M",
+    "ADVERSE_1M"
+  ],
+  "schema_version": "1.0",
+  "sealed": {
+    "all_2025_binance": "CONSUMED_PROHIBITED",
+    "binance_2026_selection": "SEALED_UNACQUIRED_REQUIRES_HUMAN_AUTHORIZATION",
+    "confirmation": "SEALED_UNOPENED",
+    "test": "SEALED_UNOPENED"
+  }
+}

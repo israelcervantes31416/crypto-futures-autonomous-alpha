@@ -1,0 +1,1779 @@
+{
+  "books": {
+    "L024_HORIZON_RIDGE": {
+      "best_viable_legs": 9,
+      "by_legs": {
+        "4": {
+          "ladder": [
+            {
+              "annualized_return": 0.05172241805672587,
+              "boot_p50": 0.043631145428300946,
+              "boot_p95": 0.07394154543396328,
+              "boot_p99": 0.0928697922537627,
+              "daily_profit_factor": 1.2425151987867242,
+              "daily_sharpe": 1.2339739260879365,
+              "gross": 0.25,
+              "max_drawdown_fraction": 0.03608252616776788,
+              "prob_breach_budget": 0.0059,
+              "scored_days": 1706,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.061306328713151635,
+              "boot_p50": 0.05205500827895236,
+              "boot_p95": 0.08892515169323305,
+              "boot_p99": 0.1122661906624873,
+              "daily_profit_factor": 1.2399652302801165,
+              "daily_sharpe": 1.2221014287208156,
+              "gross": 0.3,
+              "max_drawdown_fraction": 0.04329830702207297,
+              "prob_breach_budget": 0.02305,
+              "scored_days": 1706,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.07053885327931074,
+              "boot_p50": 0.06080107532462621,
+              "boot_p95": 0.10324402036665224,
+              "boot_p99": 0.1300394705476629,
+              "daily_profit_factor": 1.2374336348402226,
+              "daily_sharpe": 1.210292196297783,
+              "gross": 0.35,
+              "max_drawdown_fraction": 0.04959295902205758,
+              "prob_breach_budget": 0.0617,
+              "scored_days": 1706,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.07969589251852564,
+              "boot_p50": 0.06926026205895375,
+              "boot_p95": 0.11700267270946776,
+              "boot_p99": 0.147763091628047,
+              "daily_profit_factor": 1.2357608038123256,
+              "daily_sharpe": 1.20233942763644,
+              "gross": 0.4,
+              "max_drawdown_fraction": 0.056418258082105585,
+              "prob_breach_budget": 0.12215,
+              "scored_days": 1706,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.09786602125410843,
+              "boot_p50": 0.08659022008671825,
+              "boot_p95": 0.1460041251713568,
+              "boot_p99": 0.18617004722924596,
+              "daily_profit_factor": 1.2332901683356012,
+              "daily_sharpe": 1.1889311327911896,
+              "gross": 0.5,
+              "max_drawdown_fraction": 0.07080696382808889,
+              "prob_breach_budget": 0.31775,
+              "scored_days": 1706,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.11556464234946248,
+              "boot_p50": 0.10364815560118477,
+              "boot_p95": 0.17772148389009948,
+              "boot_p99": 0.2273563878663117,
+              "daily_profit_factor": 1.230909724023107,
+              "daily_sharpe": 1.1757454500501585,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.08530932606425504,
+              "prob_breach_budget": 0.5477,
+              "scored_days": 1706,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.11556464234946248,
+              "boot_p50": 0.10354896547190567,
+              "boot_p95": 0.17693350681189624,
+              "boot_p99": 0.2257544728795743,
+              "daily_profit_factor": 1.230909724023107,
+              "daily_sharpe": 1.1757454500501585,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.08530932606425504,
+              "prob_breach_budget": 0.54505,
+              "scored_days": 1706,
+              "within_budget_at_p95": false
+            }
+          ],
+          "legs": 4,
+          "operating_point": {
+            "annualized_return": 0.061306328713151635,
+            "boot_p50": 0.05205500827895236,
+            "boot_p95": 0.08892515169323305,
+            "boot_p99": 0.1122661906624873,
+            "campaigns": 1706,
+            "daily_profit_factor": 1.2399652302801165,
+            "daily_sharpe": 1.2221014287208156,
+            "floors_failed": [
+              "one_million_baseline_annualized_return_minimum"
+            ],
+            "floors_passed": false,
+            "gross": 0.3,
+            "max_drawdown_fraction": 0.04329830702207297,
+            "one_million_adverse": 0.03498504691030401,
+            "one_million_baseline": 0.04459347462362343,
+            "prob_breach_budget": 0.02305,
+            "scored_days": 1706,
+            "walk_forward": {
+              "in_2020_22": {
+                "annualized_return": 0.03805716901496522,
+                "daily_profit_factor": 1.1688323121111337,
+                "daily_sharpe": 0.9448174066422524,
+                "max_drawdown_fraction": 0.04329830702207297,
+                "scored_days": 975
+              },
+              "out_2023_24": {
+                "annualized_return": 0.09231580984274367,
+                "daily_profit_factor": 1.3123189855874133,
+                "daily_sharpe": 1.515988270037174,
+                "max_drawdown_fraction": 0.04214320882630506,
+                "scored_days": 731
+              }
+            },
+            "within_budget_at_p95": true
+          }
+        },
+        "6": {
+          "ladder": [
+            {
+              "annualized_return": 0.0431993143550756,
+              "boot_p50": 0.03455718941135749,
+              "boot_p95": 0.05897945853892596,
+              "boot_p99": 0.0737112684298318,
+              "daily_profit_factor": 1.2504828805811896,
+              "daily_sharpe": 1.2830454462912544,
+              "gross": 0.25,
+              "max_drawdown_fraction": 0.029693483647445926,
+              "prob_breach_budget": 0.0009,
+              "scored_days": 1675,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.05166949461348094,
+              "boot_p50": 0.04157031662965442,
+              "boot_p95": 0.07069173492717963,
+              "boot_p99": 0.089115988715855,
+              "daily_profit_factor": 1.250204305662479,
+              "daily_sharpe": 1.2816395208680929,
+              "gross": 0.3,
+              "max_drawdown_fraction": 0.03571413127087615,
+              "prob_breach_budget": 0.00395,
+              "scored_days": 1675,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.0591274486279946,
+              "boot_p50": 0.048626989647988006,
+              "boot_p95": 0.08274789921711422,
+              "boot_p99": 0.10433803395298592,
+              "daily_profit_factor": 1.2461890753150704,
+              "daily_sharpe": 1.2628285055468293,
+              "gross": 0.35,
+              "max_drawdown_fraction": 0.04176209585895336,
+              "prob_breach_budget": 0.014,
+              "scored_days": 1675,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.0664704677163229,
+              "boot_p50": 0.05547008697738505,
+              "boot_p95": 0.09508208683763576,
+              "boot_p99": 0.12042807460213956,
+              "daily_profit_factor": 1.2429798060106974,
+              "daily_sharpe": 1.2469136252102246,
+              "gross": 0.4,
+              "max_drawdown_fraction": 0.04783737741167743,
+              "prob_breach_budget": 0.03635,
+              "scored_days": 1675,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.08139776572012097,
+              "boot_p50": 0.06894000447058289,
+              "boot_p95": 0.11824897097475635,
+              "boot_p99": 0.14957691617293223,
+              "daily_profit_factor": 1.2401117072281012,
+              "daily_sharpe": 1.2308165183127682,
+              "gross": 0.5,
+              "max_drawdown_fraction": 0.060069891411067035,
+              "prob_breach_budget": 0.12035,
+              "scored_days": 1675,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.0971023203282636,
+              "boot_p50": 0.08117351754425028,
+              "boot_p95": 0.13946667886140585,
+              "boot_p99": 0.17691018517887164,
+              "daily_profit_factor": 1.2413193967632425,
+              "daily_sharpe": 1.2334946130834068,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.07241167326904431,
+              "prob_breach_budget": 0.25405,
+              "scored_days": 1675,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.0971023203282636,
+              "boot_p50": 0.08136123910422637,
+              "boot_p95": 0.14010790916483193,
+              "boot_p99": 0.17628445848191315,
+              "daily_profit_factor": 1.2413193967632425,
+              "daily_sharpe": 1.2334946130834068,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.07241167326904431,
+              "prob_breach_budget": 0.2529,
+              "scored_days": 1675,
+              "within_budget_at_p95": false
+            }
+          ],
+          "legs": 6,
+          "operating_point": {
+            "annualized_return": 0.0664704677163229,
+            "boot_p50": 0.05547008697738505,
+            "boot_p95": 0.09508208683763576,
+            "boot_p99": 0.12042807460213956,
+            "campaigns": 1675,
+            "daily_profit_factor": 1.2429798060106974,
+            "daily_sharpe": 1.2469136252102246,
+            "floors_failed": [
+              "one_million_baseline_annualized_return_minimum"
+            ],
+            "floors_passed": false,
+            "gross": 0.4,
+            "max_drawdown_fraction": 0.04783737741167743,
+            "one_million_adverse": 0.03728462750232264,
+            "one_million_baseline": 0.048305540959071885,
+            "prob_breach_budget": 0.03635,
+            "scored_days": 1675,
+            "walk_forward": {
+              "in_2020_22": {
+                "annualized_return": 0.043984255807342526,
+                "daily_profit_factor": 1.187463070655741,
+                "daily_sharpe": 1.064401898447205,
+                "max_drawdown_fraction": 0.04273622856245588,
+                "scored_days": 944
+              },
+              "out_2023_24": {
+                "annualized_return": 0.09550874957962999,
+                "daily_profit_factor": 1.29492254875083,
+                "daily_sharpe": 1.4553762820896678,
+                "max_drawdown_fraction": 0.04783737741167753,
+                "scored_days": 731
+              }
+            },
+            "within_budget_at_p95": true
+          }
+        },
+        "8": {
+          "ladder": [
+            {
+              "annualized_return": 0.03776325660204695,
+              "boot_p50": 0.025289017145297008,
+              "boot_p95": 0.04271194159853698,
+              "boot_p99": 0.05343108675404951,
+              "daily_profit_factor": 1.2763363803208152,
+              "daily_sharpe": 1.3711088511601288,
+              "gross": 0.25,
+              "max_drawdown_fraction": 0.02263755040675448,
+              "prob_breach_budget": 0.0,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.04517649262661613,
+              "boot_p50": 0.0304351263767447,
+              "boot_p95": 0.05185202092569076,
+              "boot_p99": 0.06584851414293671,
+              "daily_profit_factor": 1.2756015062974382,
+              "daily_sharpe": 1.3680375575303183,
+              "gross": 0.3,
+              "max_drawdown_fraction": 0.027228580184970777,
+              "prob_breach_budget": 0.00015,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.052592204189749754,
+              "boot_p50": 0.035655082731719426,
+              "boot_p95": 0.06039442423990772,
+              "boot_p99": 0.07754562576820566,
+              "daily_profit_factor": 1.2752052647310657,
+              "daily_sharpe": 1.3663798141538963,
+              "gross": 0.35,
+              "max_drawdown_fraction": 0.03184078319547564,
+              "prob_breach_budget": 0.00135,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.06008325712172167,
+              "boot_p50": 0.04060518415540386,
+              "boot_p95": 0.0691042637686517,
+              "boot_p99": 0.08689019057625536,
+              "daily_profit_factor": 1.2754959645348078,
+              "daily_sharpe": 1.367570540678518,
+              "gross": 0.4,
+              "max_drawdown_fraction": 0.036474159438268906,
+              "prob_breach_budget": 0.002,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.07485529530061812,
+              "boot_p50": 0.05070725225778304,
+              "boot_p95": 0.08661408747238511,
+              "boot_p99": 0.10945400369307291,
+              "daily_profit_factor": 1.275699469401754,
+              "daily_sharpe": 1.367264227626066,
+              "gross": 0.5,
+              "max_drawdown_fraction": 0.04580443162072086,
+              "prob_breach_budget": 0.01945,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.08912330294498061,
+              "boot_p50": 0.061002483154871355,
+              "boot_p95": 0.10425411568742719,
+              "boot_p99": 0.13127166730687168,
+              "daily_profit_factor": 1.2748387095347888,
+              "daily_sharpe": 1.360510307222095,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.055219396732326495,
+              "prob_breach_budget": 0.0639,
+              "scored_days": 1583,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.08912330294498061,
+              "boot_p50": 0.06100655142708715,
+              "boot_p95": 0.10461976323808966,
+              "boot_p99": 0.13041106172863826,
+              "daily_profit_factor": 1.2748387095347888,
+              "daily_sharpe": 1.360510307222095,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.055219396732326495,
+              "prob_breach_budget": 0.06505,
+              "scored_days": 1583,
+              "within_budget_at_p95": false
+            }
+          ],
+          "legs": 8,
+          "operating_point": {
+            "annualized_return": 0.07485529530061812,
+            "boot_p50": 0.05070725225778304,
+            "boot_p95": 0.08661408747238511,
+            "boot_p99": 0.10945400369307291,
+            "campaigns": 1558,
+            "daily_profit_factor": 1.275699469401754,
+            "daily_sharpe": 1.367264227626066,
+            "floors_failed": [],
+            "floors_passed": true,
+            "gross": 0.5,
+            "max_drawdown_fraction": 0.04580443162072086,
+            "one_million_adverse": 0.043382568757063214,
+            "one_million_baseline": 0.0565188079689996,
+            "prob_breach_budget": 0.01945,
+            "scored_days": 1583,
+            "walk_forward": {
+              "in_2020_22": {
+                "annualized_return": 0.04832656376612927,
+                "daily_profit_factor": 1.2166501840347423,
+                "daily_sharpe": 1.2307500591880352,
+                "max_drawdown_fraction": 0.034631006403540894,
+                "scored_days": 852
+              },
+              "out_2023_24": {
+                "annualized_return": 0.1057752395788459,
+                "daily_profit_factor": 1.3225073927776783,
+                "daily_sharpe": 1.543971283680077,
+                "max_drawdown_fraction": 0.04580443162072081,
+                "scored_days": 731
+              }
+            },
+            "within_budget_at_p95": true
+          }
+        },
+        "9": {
+          "ladder": [
+            {
+              "annualized_return": 0.033612039857919995,
+              "boot_p50": 0.024034942465809922,
+              "boot_p95": 0.04115121897495776,
+              "boot_p99": 0.05254450531035826,
+              "daily_profit_factor": 1.2631065730617246,
+              "daily_sharpe": 1.296228829735987,
+              "gross": 0.25,
+              "max_drawdown_fraction": 0.020927693818908792,
+              "prob_breach_budget": 0.0,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.04024163304048404,
+              "boot_p50": 0.02895395484193287,
+              "boot_p95": 0.049526465048725564,
+              "boot_p99": 0.06338842463356807,
+              "daily_profit_factor": 1.2624779129704728,
+              "daily_sharpe": 1.2934955054815456,
+              "gross": 0.3,
+              "max_drawdown_fraction": 0.025171810649448744,
+              "prob_breach_budget": 0.0001,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.046790748141252544,
+              "boot_p50": 0.03369653433847797,
+              "boot_p95": 0.05750280100281625,
+              "boot_p99": 0.07235455214919864,
+              "daily_profit_factor": 1.261695185156955,
+              "daily_sharpe": 1.2900893876388633,
+              "gross": 0.35,
+              "max_drawdown_fraction": 0.02943545350224156,
+              "prob_breach_budget": 0.0002,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.05336702290589138,
+              "boot_p50": 0.03872966144390434,
+              "boot_p95": 0.06662896792795416,
+              "boot_p99": 0.08542914392546233,
+              "daily_profit_factor": 1.261355662624274,
+              "daily_sharpe": 1.288545111694362,
+              "gross": 0.4,
+              "max_drawdown_fraction": 0.033718622377286914,
+              "prob_breach_budget": 0.0026,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.06647933519512034,
+              "boot_p50": 0.04824919834374573,
+              "boot_p95": 0.0828420396532645,
+              "boot_p99": 0.1053078784176882,
+              "daily_profit_factor": 1.2611864159971542,
+              "daily_sharpe": 1.2871235811762998,
+              "gross": 0.5,
+              "max_drawdown_fraction": 0.04234353819413589,
+              "prob_breach_budget": 0.01515,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.0791772388145973,
+              "boot_p50": 0.05787135791798581,
+              "boot_p95": 0.10017030652721362,
+              "boot_p99": 0.12718053277228633,
+              "daily_profit_factor": 1.2603025396277354,
+              "daily_sharpe": 1.2812106371484089,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.05104655809999596,
+              "prob_breach_budget": 0.05065,
+              "scored_days": 1553,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.0791772388145973,
+              "boot_p50": 0.05803793206864542,
+              "boot_p95": 0.09931065804601909,
+              "boot_p99": 0.12554743665227636,
+              "daily_profit_factor": 1.2603025396277354,
+              "daily_sharpe": 1.2812106371484089,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.05104655809999596,
+              "prob_breach_budget": 0.0477,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            }
+          ],
+          "legs": 9,
+          "operating_point": {
+            "annualized_return": 0.0791772388145973,
+            "boot_p50": 0.05803793206864542,
+            "boot_p95": 0.09931065804601909,
+            "boot_p99": 0.12554743665227636,
+            "campaigns": 1528,
+            "daily_profit_factor": 1.2603025396277354,
+            "daily_sharpe": 1.2812106371484089,
+            "floors_failed": [],
+            "floors_passed": true,
+            "gross": 0.6,
+            "max_drawdown_fraction": 0.05104655809999596,
+            "one_million_adverse": 0.040113780697354724,
+            "one_million_baseline": 0.056597635786997134,
+            "prob_breach_budget": 0.0477,
+            "scored_days": 1553,
+            "walk_forward": {
+              "in_2020_22": {
+                "annualized_return": 0.050834383523242266,
+                "daily_profit_factor": 1.205623109610514,
+                "daily_sharpe": 1.1630735132209173,
+                "max_drawdown_fraction": 0.03619699287797601,
+                "scored_days": 822
+              },
+              "out_2023_24": {
+                "annualized_return": 0.11104841124892538,
+                "daily_profit_factor": 1.3015845454675883,
+                "daily_sharpe": 1.4377329008895618,
+                "max_drawdown_fraction": 0.05104655809999596,
+                "scored_days": 731
+              }
+            },
+            "within_budget_at_p95": true
+          }
+        }
+      },
+      "improvement_over_four_pct": 29.15018804186189,
+      "origin_check": {
+        "2021-07-01": {
+          "best": {
+            "annualized_return": 0.01848932136883371,
+            "daily_profit_factor": 1.084838485294524,
+            "daily_sharpe": 0.4932191737547136,
+            "max_drawdown_fraction": 0.017864804226273796,
+            "scored_days": 365
+          },
+          "best_wins": true,
+          "four": {
+            "annualized_return": 0.01469712167115501,
+            "daily_profit_factor": 1.074993591261917,
+            "daily_sharpe": 0.46172607062972826,
+            "max_drawdown_fraction": 0.01789723940754478,
+            "scored_days": 365
+          }
+        },
+        "2022-01-01": {
+          "best": {
+            "annualized_return": 0.02688933250926086,
+            "daily_profit_factor": 1.1328763896535363,
+            "daily_sharpe": 0.768393224602632,
+            "max_drawdown_fraction": 0.021403342612889297,
+            "scored_days": 365
+          },
+          "best_wins": true,
+          "four": {
+            "annualized_return": 0.018628111020775575,
+            "daily_profit_factor": 1.1053138082792573,
+            "daily_sharpe": 0.6010982561445786,
+            "max_drawdown_fraction": 0.01943125022750152,
+            "scored_days": 365
+          }
+        },
+        "2022-07-01": {
+          "best": {
+            "annualized_return": 0.045041413046655446,
+            "daily_profit_factor": 1.1627258351143088,
+            "daily_sharpe": 0.8486836348820492,
+            "max_drawdown_fraction": 0.04241885222810537,
+            "scored_days": 365
+          },
+          "best_wins": true,
+          "four": {
+            "annualized_return": 0.02767177520366728,
+            "daily_profit_factor": 1.1285567701200625,
+            "daily_sharpe": 0.654766396187876,
+            "max_drawdown_fraction": 0.03412416503403982,
+            "scored_days": 365
+          }
+        },
+        "2023-01-01": {
+          "best": {
+            "annualized_return": 0.19542101677520587,
+            "daily_profit_factor": 1.4810552406144515,
+            "daily_sharpe": 2.150472957083196,
+            "max_drawdown_fraction": 0.05104655809999596,
+            "scored_days": 365
+          },
+          "best_wins": true,
+          "four": {
+            "annualized_return": 0.14903761408490745,
+            "daily_profit_factor": 1.4338356794057654,
+            "daily_sharpe": 1.9975879408187003,
+            "max_drawdown_fraction": 0.04214320882630506,
+            "scored_days": 365
+          }
+        },
+        "all_origins": true,
+        "origins_won": 4
+      },
+      "published_at_4_legs": 0.0613,
+      "warmup_days": 49
+    },
+    "L026_DISPERSION_GATE": {
+      "best_viable_legs": 8,
+      "by_legs": {
+        "4": {
+          "ladder": [
+            {
+              "annualized_return": 0.05193465032905893,
+              "boot_p50": 0.0417590296601315,
+              "boot_p95": 0.07015838605610103,
+              "boot_p99": 0.0876625192456218,
+              "daily_profit_factor": 1.2725227941545945,
+              "daily_sharpe": 1.270296089369781,
+              "gross": 0.25,
+              "max_drawdown_fraction": 0.03608252616776788,
+              "prob_breach_budget": 0.00315,
+              "scored_days": 1706,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.061530531566116,
+              "boot_p50": 0.04986689799382113,
+              "boot_p95": 0.08464851073140961,
+              "boot_p99": 0.10860065589463716,
+              "daily_profit_factor": 1.2695725175090167,
+              "daily_sharpe": 1.2576775329878718,
+              "gross": 0.3,
+              "max_drawdown_fraction": 0.04329830702207297,
+              "prob_breach_budget": 0.01795,
+              "scored_days": 1706,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.07076453254944376,
+              "boot_p50": 0.05817326537674011,
+              "boot_p95": 0.09982730124513922,
+              "boot_p99": 0.12553686297235908,
+              "daily_profit_factor": 1.26668924228859,
+              "daily_sharpe": 1.2452140049845506,
+              "gross": 0.35,
+              "max_drawdown_fraction": 0.049910196939944196,
+              "prob_breach_budget": 0.0495,
+              "scored_days": 1706,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.0799137472845246,
+              "boot_p50": 0.06594953865354222,
+              "boot_p95": 0.11165585734086768,
+              "boot_p99": 0.14115061899473072,
+              "daily_profit_factor": 1.2648064405971833,
+              "daily_sharpe": 1.2367631478710328,
+              "gross": 0.4,
+              "max_drawdown_fraction": 0.05717471162496855,
+              "prob_breach_budget": 0.09245,
+              "scored_days": 1706,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.09803652018348019,
+              "boot_p50": 0.08193210735839565,
+              "boot_p95": 0.1396371529786575,
+              "boot_p99": 0.17462660592255266,
+              "daily_profit_factor": 1.26195798504889,
+              "daily_sharpe": 1.2221640618102028,
+              "gross": 0.5,
+              "max_drawdown_fraction": 0.07180460590807726,
+              "prob_breach_budget": 0.2536,
+              "scored_days": 1706,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.11564733756936732,
+              "boot_p50": 0.0985182957214513,
+              "boot_p95": 0.1679898520952931,
+              "boot_p99": 0.21356916039507817,
+              "daily_profit_factor": 1.2591603969425917,
+              "daily_sharpe": 1.2076692026708822,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.08656898674193239,
+              "prob_breach_budget": 0.47905,
+              "scored_days": 1706,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.11564733756936732,
+              "boot_p50": 0.09830390401967257,
+              "boot_p95": 0.16812486617787636,
+              "boot_p99": 0.2109408395034227,
+              "daily_profit_factor": 1.2591603969425917,
+              "daily_sharpe": 1.2076692026708822,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.08656898674193239,
+              "prob_breach_budget": 0.4766,
+              "scored_days": 1706,
+              "within_budget_at_p95": false
+            }
+          ],
+          "legs": 4,
+          "operating_point": {
+            "annualized_return": 0.07076453254944376,
+            "boot_p50": 0.05817326537674011,
+            "boot_p95": 0.09982730124513922,
+            "boot_p99": 0.12553686297235908,
+            "campaigns": 1706,
+            "daily_profit_factor": 1.26668924228859,
+            "daily_sharpe": 1.2452140049845506,
+            "floors_failed": [
+              "one_million_baseline_annualized_return_minimum"
+            ],
+            "floors_passed": false,
+            "gross": 0.35,
+            "max_drawdown_fraction": 0.049910196939944196,
+            "one_million_adverse": 0.03499606831336563,
+            "one_million_baseline": 0.04915069628978364,
+            "prob_breach_budget": 0.0495,
+            "scored_days": 1706,
+            "walk_forward": {
+              "in_2020_22": {
+                "annualized_return": 0.04259498274816928,
+                "daily_profit_factor": 1.1869660317688027,
+                "daily_sharpe": 0.9491038160876919,
+                "max_drawdown_fraction": 0.04959295902205758,
+                "scored_days": 975
+              },
+              "out_2023_24": {
+                "annualized_return": 0.10833677749642409,
+                "daily_profit_factor": 1.3434992103345322,
+                "daily_sharpe": 1.5558047658975591,
+                "max_drawdown_fraction": 0.049910196939944244,
+                "scored_days": 731
+              }
+            },
+            "within_budget_at_p95": true
+          }
+        },
+        "6": {
+          "ladder": [
+            {
+              "annualized_return": 0.04363436893742387,
+              "boot_p50": 0.032985864577716593,
+              "boot_p95": 0.05596857725099678,
+              "boot_p99": 0.07078593948987613,
+              "daily_profit_factor": 1.2848110229368483,
+              "daily_sharpe": 1.3321869159085378,
+              "gross": 0.25,
+              "max_drawdown_fraction": 0.02988620621353155,
+              "prob_breach_budget": 0.00015,
+              "scored_days": 1675,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.05217105808625857,
+              "boot_p50": 0.03954771262335814,
+              "boot_p95": 0.06695453019229047,
+              "boot_p99": 0.08522412422469863,
+              "daily_profit_factor": 1.2844487412834542,
+              "daily_sharpe": 1.3304025767571668,
+              "gross": 0.3,
+              "max_drawdown_fraction": 0.035980788454565885,
+              "prob_breach_budget": 0.00235,
+              "scored_days": 1675,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.05968844760573198,
+              "boot_p50": 0.04601189892123217,
+              "boot_p95": 0.0783808526283342,
+              "boot_p99": 0.09749448683179342,
+              "daily_profit_factor": 1.2799134756130315,
+              "daily_sharpe": 1.3109196981885034,
+              "gross": 0.35,
+              "max_drawdown_fraction": 0.042114484361709545,
+              "prob_breach_budget": 0.00795,
+              "scored_days": 1675,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.06708389390918361,
+              "boot_p50": 0.05268748068651302,
+              "boot_p95": 0.08964064253574851,
+              "boot_p99": 0.11439375645430408,
+              "daily_profit_factor": 1.2762900372795962,
+              "daily_sharpe": 1.2943372260851633,
+              "gross": 0.4,
+              "max_drawdown_fraction": 0.0482872939349624,
+              "prob_breach_budget": 0.02575,
+              "scored_days": 1675,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.08209487347910194,
+              "boot_p50": 0.06554873675937611,
+              "boot_p95": 0.11140091579423983,
+              "boot_p99": 0.14153687827381745,
+              "daily_profit_factor": 1.2731091674722679,
+              "daily_sharpe": 1.2773271604885452,
+              "gross": 0.5,
+              "max_drawdown_fraction": 0.060750254079796485,
+              "prob_breach_budget": 0.0931,
+              "scored_days": 1675,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.09785632524958843,
+              "boot_p50": 0.07708865435872256,
+              "boot_p95": 0.13232804566033346,
+              "boot_p99": 0.1664892412795858,
+              "daily_profit_factor": 1.2746092641091504,
+              "daily_sharpe": 1.2796823834617226,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.0733696688890677,
+              "prob_breach_budget": 0.2008,
+              "scored_days": 1675,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.09785632524958843,
+              "boot_p50": 0.07680817703803598,
+              "boot_p95": 0.13126401604799798,
+              "boot_p99": 0.166769276238513,
+              "daily_profit_factor": 1.2746092641091504,
+              "daily_sharpe": 1.2796823834617226,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.0733696688890677,
+              "prob_breach_budget": 0.19895,
+              "scored_days": 1675,
+              "within_budget_at_p95": false
+            }
+          ],
+          "legs": 6,
+          "operating_point": {
+            "annualized_return": 0.06708389390918361,
+            "boot_p50": 0.05268748068651302,
+            "boot_p95": 0.08964064253574851,
+            "boot_p99": 0.11439375645430408,
+            "campaigns": 1675,
+            "daily_profit_factor": 1.2762900372795962,
+            "daily_sharpe": 1.2943372260851633,
+            "floors_failed": [
+              "one_million_baseline_annualized_return_minimum"
+            ],
+            "floors_passed": false,
+            "gross": 0.4,
+            "max_drawdown_fraction": 0.0482872939349624,
+            "one_million_adverse": 0.03368121224931975,
+            "one_million_baseline": 0.04696171654518836,
+            "prob_breach_budget": 0.02575,
+            "scored_days": 1675,
+            "walk_forward": {
+              "in_2020_22": {
+                "annualized_return": 0.044763804102707284,
+                "daily_profit_factor": 1.221281000585667,
+                "daily_sharpe": 1.1233486766686742,
+                "max_drawdown_fraction": 0.04273622856245588,
+                "scored_days": 944
+              },
+              "out_2023_24": {
+                "annualized_return": 0.09590764873451008,
+                "daily_profit_factor": 1.3249846770799887,
+                "daily_sharpe": 1.4969790070475615,
+                "max_drawdown_fraction": 0.04828729393496246,
+                "scored_days": 731
+              }
+            },
+            "within_budget_at_p95": true
+          }
+        },
+        "8": {
+          "ladder": [
+            {
+              "annualized_return": 0.03903933838023665,
+              "boot_p50": 0.023195431435430028,
+              "boot_p95": 0.03895729828653543,
+              "boot_p99": 0.04985965195005216,
+              "daily_profit_factor": 1.3291610645218421,
+              "daily_sharpe": 1.464041486262867,
+              "gross": 0.25,
+              "max_drawdown_fraction": 0.023018338846310164,
+              "prob_breach_budget": 0.0,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.04669163597860812,
+              "boot_p50": 0.02787435042250827,
+              "boot_p95": 0.04665248639380745,
+              "boot_p99": 0.05916388282925814,
+              "daily_profit_factor": 1.3282006379213247,
+              "daily_sharpe": 1.4604715160926458,
+              "gross": 0.3,
+              "max_drawdown_fraction": 0.02771292773403683,
+              "prob_breach_budget": 0.0,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.05434102418826547,
+              "boot_p50": 0.03242602499365205,
+              "boot_p95": 0.054410489913944475,
+              "boot_p99": 0.06801820757722439,
+              "daily_profit_factor": 1.3276485791849857,
+              "daily_sharpe": 1.4583764525386926,
+              "gross": 0.35,
+              "max_drawdown_fraction": 0.03243782366125175,
+              "prob_breach_budget": 0.0003,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.06206031179706475,
+              "boot_p50": 0.03707293759981691,
+              "boot_p95": 0.06248225757859769,
+              "boot_p99": 0.07834756751344958,
+              "daily_profit_factor": 1.3279300205039177,
+              "daily_sharpe": 1.4592641447695696,
+              "gross": 0.4,
+              "max_drawdown_fraction": 0.03719302662795475,
+              "prob_breach_budget": 0.0011,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.07727283567503376,
+              "boot_p50": 0.04647474655867056,
+              "boot_p95": 0.07775917720156053,
+              "boot_p99": 0.09826268895815021,
+              "daily_profit_factor": 1.32813061687697,
+              "daily_sharpe": 1.4583516691666942,
+              "gross": 0.5,
+              "max_drawdown_fraction": 0.04679435367982546,
+              "prob_breach_budget": 0.0087,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.09195973226693682,
+              "boot_p50": 0.05574066732843032,
+              "boot_p95": 0.0936202611347631,
+              "boot_p99": 0.1178730314626385,
+              "daily_profit_factor": 1.3271428824738858,
+              "daily_sharpe": 1.450741281585882,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.056516908889648804,
+              "prob_breach_budget": 0.0333,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.09195973226693682,
+              "boot_p50": 0.05596603925646497,
+              "boot_p95": 0.09503707975958929,
+              "boot_p99": 0.12037873321028246,
+              "daily_profit_factor": 1.3271428824738858,
+              "daily_sharpe": 1.450741281585882,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.056516908889648804,
+              "prob_breach_budget": 0.0382,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            }
+          ],
+          "legs": 8,
+          "operating_point": {
+            "annualized_return": 0.09195973226693682,
+            "boot_p50": 0.05574066732843032,
+            "boot_p95": 0.0936202611347631,
+            "boot_p99": 0.1178730314626385,
+            "campaigns": 1558,
+            "daily_profit_factor": 1.3271428824738858,
+            "daily_sharpe": 1.450741281585882,
+            "floors_failed": [],
+            "floors_passed": true,
+            "gross": 0.6,
+            "max_drawdown_fraction": 0.056516908889648804,
+            "one_million_adverse": 0.04166527887305024,
+            "one_million_baseline": 0.06295472774667123,
+            "prob_breach_budget": 0.0333,
+            "scored_days": 1583,
+            "walk_forward": {
+              "in_2020_22": {
+                "annualized_return": 0.06234384641858732,
+                "daily_profit_factor": 1.2886687068975222,
+                "daily_sharpe": 1.4092331871739354,
+                "max_drawdown_fraction": 0.02792016815685429,
+                "scored_days": 852
+              },
+              "out_2023_24": {
+                "annualized_return": 0.12647783725023887,
+                "daily_profit_factor": 1.3542701166626068,
+                "daily_sharpe": 1.5785081693470155,
+                "max_drawdown_fraction": 0.05651690888964893,
+                "scored_days": 731
+              }
+            },
+            "within_budget_at_p95": true
+          }
+        },
+        "9": {
+          "ladder": [
+            {
+              "annualized_return": 0.034586896075457764,
+              "boot_p50": 0.02212140016926534,
+              "boot_p95": 0.03761018194990505,
+              "boot_p99": 0.047404230487188816,
+              "daily_profit_factor": 1.3128960958020504,
+              "daily_sharpe": 1.3795672330812392,
+              "gross": 0.25,
+              "max_drawdown_fraction": 0.021244653065073317,
+              "prob_breach_budget": 0.0,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.041398138488468475,
+              "boot_p50": 0.0266962674514429,
+              "boot_p95": 0.045317284469794335,
+              "boot_p99": 0.05696126352562146,
+              "daily_profit_factor": 1.312042259338013,
+              "daily_sharpe": 1.3763120542235634,
+              "gross": 0.3,
+              "max_drawdown_fraction": 0.02557361638747511,
+              "prob_breach_budget": 0.0,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.04812446214866337,
+              "boot_p50": 0.03107301106435567,
+              "boot_p95": 0.052475941046913784,
+              "boot_p99": 0.06619488856447348,
+              "daily_profit_factor": 1.3110372166723048,
+              "daily_sharpe": 1.3724324672891273,
+              "gross": 0.35,
+              "max_drawdown_fraction": 0.02992925727967254,
+              "prob_breach_budget": 0.0004,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.05487340888793825,
+              "boot_p50": 0.03548469930607766,
+              "boot_p95": 0.05984054044006438,
+              "boot_p99": 0.07631556855262128,
+              "daily_profit_factor": 1.3105617378142342,
+              "daily_sharpe": 1.370488569812575,
+              "gross": 0.4,
+              "max_drawdown_fraction": 0.034311575741665594,
+              "prob_breach_budget": 0.00075,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.06831803085468857,
+              "boot_p50": 0.04444651344126763,
+              "boot_p95": 0.07515684196381633,
+              "boot_p99": 0.09516874113701368,
+              "daily_profit_factor": 1.310277380612974,
+              "daily_sharpe": 1.368420984666831,
+              "gross": 0.5,
+              "max_drawdown_fraction": 0.04315624537503902,
+              "prob_breach_budget": 0.007,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.08133038555383566,
+              "boot_p50": 0.05331592091426949,
+              "boot_p95": 0.0901595537792978,
+              "boot_p99": 0.11361757309216626,
+              "daily_profit_factor": 1.309240609217453,
+              "daily_sharpe": 1.3617754798971493,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.05210762528759518,
+              "prob_breach_budget": 0.02585,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.08133038555383566,
+              "boot_p50": 0.05351107660953908,
+              "boot_p95": 0.08989359825531383,
+              "boot_p99": 0.1142885113135688,
+              "daily_profit_factor": 1.309240609217453,
+              "daily_sharpe": 1.3617754798971493,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.05210762528759518,
+              "prob_breach_budget": 0.0259,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            }
+          ],
+          "legs": 9,
+          "operating_point": {
+            "annualized_return": 0.08133038555383566,
+            "boot_p50": 0.05331592091426949,
+            "boot_p95": 0.0901595537792978,
+            "boot_p99": 0.11361757309216626,
+            "campaigns": 1528,
+            "daily_profit_factor": 1.309240609217453,
+            "daily_sharpe": 1.3617754798971493,
+            "floors_failed": [],
+            "floors_passed": true,
+            "gross": 0.6,
+            "max_drawdown_fraction": 0.05210762528759518,
+            "one_million_adverse": 0.036122052874427955,
+            "one_million_baseline": 0.055919708189879055,
+            "prob_breach_budget": 0.02585,
+            "scored_days": 1553,
+            "walk_forward": {
+              "in_2020_22": {
+                "annualized_return": 0.05528703406379509,
+                "daily_profit_factor": 1.2755161215576747,
+                "daily_sharpe": 1.3343224530197775,
+                "max_drawdown_fraction": 0.02559023029125492,
+                "scored_days": 822
+              },
+              "out_2023_24": {
+                "annualized_return": 0.11061579584769794,
+                "daily_profit_factor": 1.33208661601637,
+                "daily_sharpe": 1.4718563337908885,
+                "max_drawdown_fraction": 0.052107625287595244,
+                "scored_days": 731
+              }
+            },
+            "within_budget_at_p95": true
+          }
+        }
+      },
+      "improvement_over_four_pct": 29.95172716315735,
+      "origin_check": {
+        "2021-07-01": {
+          "best": {
+            "annualized_return": 0.01773900245690226,
+            "daily_profit_factor": 1.1007014408812568,
+            "daily_sharpe": 0.4822783661190959,
+            "max_drawdown_fraction": 0.023728028801779773,
+            "scored_days": 365
+          },
+          "best_wins": true,
+          "four": {
+            "annualized_return": 0.003353832728318067,
+            "daily_profit_factor": 1.0191282998175981,
+            "daily_sharpe": 0.10179945843936497,
+            "max_drawdown_fraction": 0.029870236088135608,
+            "scored_days": 365
+          }
+        },
+        "2022-01-01": {
+          "best": {
+            "annualized_return": 0.021960928508479607,
+            "daily_profit_factor": 1.1417187324548277,
+            "daily_sharpe": 0.6451963019464679,
+            "max_drawdown_fraction": 0.027920168156854393,
+            "scored_days": 365
+          },
+          "best_wins": true,
+          "four": {
+            "annualized_return": 0.004380911890566246,
+            "daily_profit_factor": 1.0292721883637115,
+            "daily_sharpe": 0.1389410873114344,
+            "max_drawdown_fraction": 0.03190517646505518,
+            "scored_days": 365
+          }
+        },
+        "2022-07-01": {
+          "best": {
+            "annualized_return": 0.0572537567245775,
+            "daily_profit_factor": 1.2017772043716468,
+            "daily_sharpe": 0.9783669226783007,
+            "max_drawdown_fraction": 0.047986397166903255,
+            "scored_days": 365
+          },
+          "best_wins": true,
+          "four": {
+            "annualized_return": 0.02889229912695791,
+            "daily_profit_factor": 1.1202915685820414,
+            "daily_sharpe": 0.5903622630496285,
+            "max_drawdown_fraction": 0.04113343324750293,
+            "scored_days": 365
+          }
+        },
+        "2023-01-01": {
+          "best": {
+            "annualized_return": 0.2188973764043723,
+            "daily_profit_factor": 1.5031064063397996,
+            "daily_sharpe": 2.2208433256284197,
+            "max_drawdown_fraction": 0.05651690888964893,
+            "scored_days": 365
+          },
+          "best_wins": true,
+          "four": {
+            "annualized_return": 0.17351751079512304,
+            "daily_profit_factor": 1.4350254340919149,
+            "daily_sharpe": 1.9942683237277026,
+            "max_drawdown_fraction": 0.049910196939944244,
+            "scored_days": 365
+          }
+        },
+        "all_origins": true,
+        "origins_won": 4
+      },
+      "published_at_4_legs": 0.0708,
+      "warmup_days": 281
+    },
+    "L028_STATE_HOLD": {
+      "best_viable_legs": 4,
+      "by_legs": {
+        "4": {
+          "ladder": [
+            {
+              "annualized_return": 0.05791482581285185,
+              "boot_p50": 0.033718736868562416,
+              "boot_p95": 0.05596852656247488,
+              "boot_p99": 0.07078597850751751,
+              "daily_profit_factor": 1.359451290661693,
+              "daily_sharpe": 1.53839285866135,
+              "gross": 0.25,
+              "max_drawdown_fraction": 0.04346228770578451,
+              "prob_breach_budget": 0.0003,
+              "scored_days": 1706,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.06941611903281701,
+              "boot_p50": 0.040454897166495696,
+              "boot_p95": 0.06746990884400388,
+              "boot_p99": 0.08483906288044293,
+              "daily_profit_factor": 1.3589198870220556,
+              "daily_sharpe": 1.536592920733013,
+              "gross": 0.3,
+              "max_drawdown_fraction": 0.05224964182969838,
+              "prob_breach_budget": 0.00255,
+              "scored_days": 1706,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.08091685672588614,
+              "boot_p50": 0.047296742747196495,
+              "boot_p95": 0.07919563395012422,
+              "boot_p99": 0.09876237227638916,
+              "daily_profit_factor": 1.358486820035725,
+              "daily_sharpe": 1.5352447857559406,
+              "gross": 0.35,
+              "max_drawdown_fraction": 0.06106862814786462,
+              "prob_breach_budget": 0.00935,
+              "scored_days": 1706,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.09243048708480754,
+              "boot_p50": 0.054305385962352265,
+              "boot_p95": 0.09022224667759174,
+              "boot_p99": 0.11346414193284587,
+              "daily_profit_factor": 1.3582182538643313,
+              "daily_sharpe": 1.5344291685549072,
+              "gross": 0.4,
+              "max_drawdown_fraction": 0.06991924666028285,
+              "prob_breach_budget": 0.02665,
+              "scored_days": 1706,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.11537421374666951,
+              "boot_p50": 0.0675620023141011,
+              "boot_p95": 0.11205327600061891,
+              "boot_p99": 0.14201692932485135,
+              "daily_profit_factor": 1.3575209220739213,
+              "daily_sharpe": 1.5321293523129644,
+              "gross": 0.5,
+              "max_drawdown_fraction": 0.08771538026787667,
+              "prob_breach_budget": 0.10125,
+              "scored_days": 1706,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.1381398633383743,
+              "boot_p50": 0.08201387699543927,
+              "boot_p95": 0.13631955305658977,
+              "boot_p99": 0.16860505834670106,
+              "daily_profit_factor": 1.3564842792898302,
+              "daily_sharpe": 1.5285974236110977,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.10563804265247916,
+              "prob_breach_budget": 0.2491,
+              "scored_days": 1706,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.1381398633383743,
+              "boot_p50": 0.08096498316924555,
+              "boot_p95": 0.13629810633894188,
+              "boot_p99": 0.17391383168669883,
+              "daily_profit_factor": 1.3564842792898302,
+              "daily_sharpe": 1.5285974236110977,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.10563804265247916,
+              "prob_breach_budget": 0.24065,
+              "scored_days": 1706,
+              "within_budget_at_p95": false
+            }
+          ],
+          "legs": 4,
+          "operating_point": {
+            "annualized_return": 0.09243048708480754,
+            "boot_p50": 0.054305385962352265,
+            "boot_p95": 0.09022224667759174,
+            "boot_p99": 0.11346414193284587,
+            "campaigns": 1706,
+            "daily_profit_factor": 1.3582182538643313,
+            "daily_sharpe": 1.5344291685549072,
+            "floors_failed": [],
+            "floors_passed": true,
+            "gross": 0.4,
+            "max_drawdown_fraction": 0.06991924666028285,
+            "one_million_adverse": 0.052448837378559224,
+            "one_million_baseline": 0.07642710232282894,
+            "prob_breach_budget": 0.02665,
+            "scored_days": 1706,
+            "walk_forward": {
+              "in_2020_22": {
+                "annualized_return": 0.06268713025738634,
+                "daily_profit_factor": 1.3159532090775643,
+                "daily_sharpe": 1.4140252407398408,
+                "max_drawdown_fraction": 0.031686961003858344,
+                "scored_days": 975
+              },
+              "out_2023_24": {
+                "annualized_return": 0.13210185905024624,
+                "daily_profit_factor": 1.3913530233938591,
+                "daily_sharpe": 1.7278707035963186,
+                "max_drawdown_fraction": 0.0699192466602829,
+                "scored_days": 731
+              }
+            },
+            "within_budget_at_p95": true
+          }
+        },
+        "6": {
+          "ladder": [
+            {
+              "annualized_return": 0.04445088025791467,
+              "boot_p50": 0.029549160577542293,
+              "boot_p95": 0.04970804467420685,
+              "boot_p99": 0.06291352217783527,
+              "daily_profit_factor": 1.321889639876655,
+              "daily_sharpe": 1.4290597493351036,
+              "gross": 0.25,
+              "max_drawdown_fraction": 0.03326147578788503,
+              "prob_breach_budget": 0.0001,
+              "scored_days": 1675,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.0532265239395047,
+              "boot_p50": 0.03548850257418132,
+              "boot_p95": 0.059291002270446716,
+              "boot_p99": 0.07525019683592189,
+              "daily_profit_factor": 1.3210685476633919,
+              "daily_sharpe": 1.4258862488835176,
+              "gross": 0.3,
+              "max_drawdown_fraction": 0.03998239087012593,
+              "prob_breach_budget": 0.0009,
+              "scored_days": 1675,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.061941578578340775,
+              "boot_p50": 0.04133285802244085,
+              "boot_p95": 0.06945938561698872,
+              "boot_p99": 0.08816562616769727,
+              "daily_profit_factor": 1.320059432626256,
+              "daily_sharpe": 1.4220583099547386,
+              "gross": 0.35,
+              "max_drawdown_fraction": 0.046726179260588266,
+              "prob_breach_budget": 0.0037,
+              "scored_days": 1675,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.07061041832398518,
+              "boot_p50": 0.04740472558155241,
+              "boot_p95": 0.0796931686306862,
+              "boot_p99": 0.1010481313187415,
+              "daily_profit_factor": 1.3190728114419539,
+              "daily_sharpe": 1.4182145997925832,
+              "gross": 0.4,
+              "max_drawdown_fraction": 0.0534928409592718,
+              "prob_breach_budget": 0.0109,
+              "scored_days": 1675,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.087863512587608,
+              "boot_p50": 0.05958801341671669,
+              "boot_p95": 0.10028803910018833,
+              "boot_p99": 0.12675267444771632,
+              "daily_profit_factor": 1.3174087588962236,
+              "daily_sharpe": 1.411384634912794,
+              "gross": 0.5,
+              "max_drawdown_fraction": 0.06709478428130272,
+              "prob_breach_budget": 0.0512,
+              "scored_days": 1675,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.10514312805318232,
+              "boot_p50": 0.07168549486521834,
+              "boot_p95": 0.12054977751898022,
+              "boot_p99": 0.15101608063142244,
+              "daily_profit_factor": 1.316424459413588,
+              "daily_sharpe": 1.4073089915156498,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.08078822083621899,
+              "prob_breach_budget": 0.1382,
+              "scored_days": 1675,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.10514312805318232,
+              "boot_p50": 0.07154835515662641,
+              "boot_p95": 0.12081423919020186,
+              "boot_p99": 0.15101616685196578,
+              "daily_profit_factor": 1.316424459413588,
+              "daily_sharpe": 1.4073089915156498,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.08078822083621899,
+              "prob_breach_budget": 0.1377,
+              "scored_days": 1675,
+              "within_budget_at_p95": false
+            }
+          ],
+          "legs": 6,
+          "operating_point": {
+            "annualized_return": 0.07061041832398518,
+            "boot_p50": 0.04740472558155241,
+            "boot_p95": 0.0796931686306862,
+            "boot_p99": 0.1010481313187415,
+            "campaigns": 1675,
+            "daily_profit_factor": 1.3190728114419539,
+            "daily_sharpe": 1.4182145997925832,
+            "floors_failed": [],
+            "floors_passed": true,
+            "gross": 0.4,
+            "max_drawdown_fraction": 0.0534928409592718,
+            "one_million_adverse": 0.04042121228376094,
+            "one_million_baseline": 0.05873704846853972,
+            "prob_breach_budget": 0.0109,
+            "scored_days": 1675,
+            "walk_forward": {
+              "in_2020_22": {
+                "annualized_return": 0.05255694341210378,
+                "daily_profit_factor": 1.3113450975787038,
+                "daily_sharpe": 1.4527172592209596,
+                "max_drawdown_fraction": 0.03536178321815789,
+                "scored_days": 944
+              },
+              "out_2023_24": {
+                "annualized_return": 0.09392434488597703,
+                "daily_profit_factor": 1.3249000844861043,
+                "daily_sharpe": 1.4867481512473222,
+                "max_drawdown_fraction": 0.053492840959271815,
+                "scored_days": 731
+              }
+            },
+            "within_budget_at_p95": true
+          }
+        },
+        "8": {
+          "ladder": [
+            {
+              "annualized_return": 0.04125449232347094,
+              "boot_p50": 0.027111871379944346,
+              "boot_p95": 0.04619838969997113,
+              "boot_p99": 0.05844904287500248,
+              "daily_profit_factor": 1.3203411794498956,
+              "daily_sharpe": 1.4512842636706618,
+              "gross": 0.25,
+              "max_drawdown_fraction": 0.028439031146664455,
+              "prob_breach_budget": 5e-05,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.04933526732157468,
+              "boot_p50": 0.03244052931189596,
+              "boot_p95": 0.055938614461200215,
+              "boot_p99": 0.07004399340910324,
+              "daily_profit_factor": 1.3190853819597848,
+              "daily_sharpe": 1.4462545835937652,
+              "gross": 0.3,
+              "max_drawdown_fraction": 0.034190475477306415,
+              "prob_breach_budget": 0.0003,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.057360262051633706,
+              "boot_p50": 0.03807343707146924,
+              "boot_p95": 0.06532200745183324,
+              "boot_p99": 0.08234706971812647,
+              "daily_profit_factor": 1.3178439721253254,
+              "daily_sharpe": 1.4412804400509707,
+              "gross": 0.35,
+              "max_drawdown_fraction": 0.0399631325083843,
+              "prob_breach_budget": 0.0019,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.06532239873161941,
+              "boot_p50": 0.04359742302872287,
+              "boot_p95": 0.07564497663378518,
+              "boot_p99": 0.0965999876985741,
+              "daily_profit_factor": 1.316567184952937,
+              "daily_sharpe": 1.4361638181445928,
+              "gross": 0.4,
+              "max_drawdown_fraction": 0.04580070365107889,
+              "prob_breach_budget": 0.0081,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.08110379256526065,
+              "boot_p50": 0.05465620788556559,
+              "boot_p95": 0.09492700828751403,
+              "boot_p99": 0.11929653688231008,
+              "daily_profit_factor": 1.3142033431748676,
+              "daily_sharpe": 1.426472486405274,
+              "gross": 0.5,
+              "max_drawdown_fraction": 0.05761720803388038,
+              "prob_breach_budget": 0.0369,
+              "scored_days": 1583,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.09650441317625313,
+              "boot_p50": 0.06581322877615545,
+              "boot_p95": 0.11364914854170755,
+              "boot_p99": 0.1446024611995999,
+              "daily_profit_factor": 1.3113216755996964,
+              "daily_sharpe": 1.4142724216639915,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.06958024380469448,
+              "prob_breach_budget": 0.10105,
+              "scored_days": 1583,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.09650441317625313,
+              "boot_p50": 0.0661346527104128,
+              "boot_p95": 0.11360849325090863,
+              "boot_p99": 0.14597999942308035,
+              "daily_profit_factor": 1.3113216755996964,
+              "daily_sharpe": 1.4142724216639915,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.06958024380469448,
+              "prob_breach_budget": 0.10315,
+              "scored_days": 1583,
+              "within_budget_at_p95": false
+            }
+          ],
+          "legs": 8,
+          "operating_point": {
+            "annualized_return": 0.08110379256526065,
+            "boot_p50": 0.05465620788556559,
+            "boot_p95": 0.09492700828751403,
+            "boot_p99": 0.11929653688231008,
+            "campaigns": 1558,
+            "daily_profit_factor": 1.3142033431748676,
+            "daily_sharpe": 1.426472486405274,
+            "floors_failed": [],
+            "floors_passed": true,
+            "gross": 0.5,
+            "max_drawdown_fraction": 0.05761720803388038,
+            "one_million_adverse": 0.0358910536161857,
+            "one_million_baseline": 0.06195990208604011,
+            "prob_breach_budget": 0.0369,
+            "scored_days": 1583,
+            "walk_forward": {
+              "in_2020_22": {
+                "annualized_return": 0.062045076140475545,
+                "daily_profit_factor": 1.2969216917293818,
+                "daily_sharpe": 1.4673537847428397,
+                "max_drawdown_fraction": 0.04596954418776106,
+                "scored_days": 852
+              },
+              "out_2023_24": {
+                "annualized_return": 0.10331723496459985,
+                "daily_profit_factor": 1.3275469629110135,
+                "daily_sharpe": 1.4731480097376117,
+                "max_drawdown_fraction": 0.05761720803388029,
+                "scored_days": 731
+              }
+            },
+            "within_budget_at_p95": true
+          }
+        },
+        "9": {
+          "ladder": [
+            {
+              "annualized_return": 0.036851470136115595,
+              "boot_p50": 0.027429809632852062,
+              "boot_p95": 0.04732522826745456,
+              "boot_p99": 0.060674100362245215,
+              "daily_profit_factor": 1.2872273700784087,
+              "daily_sharpe": 1.3118515311619832,
+              "gross": 0.25,
+              "max_drawdown_fraction": 0.030266219242178795,
+              "prob_breach_budget": 0.0,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.0440687644523174,
+              "boot_p50": 0.03287369015821616,
+              "boot_p95": 0.057003499253008724,
+              "boot_p99": 0.07281822953229027,
+              "daily_profit_factor": 1.2861066121935942,
+              "daily_sharpe": 1.3073268080524147,
+              "gross": 0.3,
+              "max_drawdown_fraction": 0.03644032977278158,
+              "prob_breach_budget": 0.00085,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.05123162067248496,
+              "boot_p50": 0.038455391026738325,
+              "boot_p95": 0.06670741145243154,
+              "boot_p99": 0.08473389951456749,
+              "daily_profit_factor": 1.284968333730897,
+              "daily_sharpe": 1.3027169483543883,
+              "gross": 0.35,
+              "max_drawdown_fraction": 0.04265472919744008,
+              "prob_breach_budget": 0.0029,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.0583352181671253,
+              "boot_p50": 0.04408455510316471,
+              "boot_p95": 0.07577087776263046,
+              "boot_p99": 0.09711184021863614,
+              "daily_profit_factor": 1.2837922318260004,
+              "daily_sharpe": 1.2979598814391036,
+              "gross": 0.4,
+              "max_drawdown_fraction": 0.0489094175161543,
+              "prob_breach_budget": 0.0083,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.07235184783984071,
+              "boot_p50": 0.05563381671971717,
+              "boot_p95": 0.0958698498814013,
+              "boot_p99": 0.12215736191621039,
+              "daily_profit_factor": 1.2812886467873463,
+              "daily_sharpe": 1.287903712006023,
+              "gross": 0.5,
+              "max_drawdown_fraction": 0.061539660835749674,
+              "prob_breach_budget": 0.03945,
+              "scored_days": 1553,
+              "within_budget_at_p95": true
+            },
+            {
+              "annualized_return": 0.08606400026878532,
+              "boot_p50": 0.06702762177503142,
+              "boot_p95": 0.11536803051362467,
+              "boot_p99": 0.14798987836275979,
+              "daily_profit_factor": 1.278551478918692,
+              "daily_sharpe": 1.2766939863695854,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.07433105973156783,
+              "prob_breach_budget": 0.1066,
+              "scored_days": 1553,
+              "within_budget_at_p95": false
+            },
+            {
+              "annualized_return": 0.08606400026878532,
+              "boot_p50": 0.06668886479339134,
+              "boot_p95": 0.11602656504437654,
+              "boot_p99": 0.14918792839075487,
+              "daily_profit_factor": 1.278551478918692,
+              "daily_sharpe": 1.2766939863695854,
+              "gross": 0.6,
+              "max_drawdown_fraction": 0.07433105973156783,
+              "prob_breach_budget": 0.1106,
+              "scored_days": 1553,
+              "within_budget_at_p95": false
+            }
+          ],
+          "legs": 9,
+          "operating_point": {
+            "annualized_return": 0.07235184783984071,
+            "boot_p50": 0.05563381671971717,
+            "boot_p95": 0.0958698498814013,
+            "boot_p99": 0.12215736191621039,
+            "campaigns": 1528,
+            "daily_profit_factor": 1.2812886467873463,
+            "daily_sharpe": 1.287903712006023,
+            "floors_failed": [
+              "one_million_adverse_annualized_return_minimum"
+            ],
+            "floors_passed": false,
+            "gross": 0.5,
+            "max_drawdown_fraction": 0.061539660835749674,
+            "one_million_adverse": 0.02605415337987057,
+            "one_million_baseline": 0.052999376220553056,
+            "prob_breach_budget": 0.03945,
+            "scored_days": 1553,
+            "walk_forward": {
+              "in_2020_22": {
+                "annualized_return": 0.05682198075115023,
+                "daily_profit_factor": 1.2771862168200658,
+                "daily_sharpe": 1.3936508725594936,
+                "max_drawdown_fraction": 0.043015565591616595,
+                "scored_days": 822
+              },
+              "out_2023_24": {
+                "annualized_return": 0.08981498155653504,
+                "daily_profit_factor": 1.2842818813406618,
+                "daily_sharpe": 1.2911985430953947,
+                "max_drawdown_fraction": 0.06153966083574971,
+                "scored_days": 731
+              }
+            },
+            "within_budget_at_p95": true
+          }
+        }
+      },
+      "improvement_over_four_pct": 0.0,
+      "origin_check": {},
+      "published_at_4_legs": 0.0924,
+      "warmup_days": 281
+    }
+  },
+  "cache_sha256": "22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350",
+  "effect_generalises_across_all_books": false,
+  "leg_ladder": [
+    4,
+    6,
+    8,
+    9
+  ],
+  "note_on_live_eligibility": "L026 and L028 need 281 days of post-seal history and are NOT live-eligible. Nothing here changes what the runtime operates today; it changes the ceiling and it tests the mechanism.",
+  "question": "is the Lineage-035 leg effect general across books, or specific to L024",
+  "verdict": {
+    "answer": "the leg effect is REAL but BOUNDED. It generalises to the books without a state-dependent hold and reverses on the one that has it.",
+    "best_non_live_eligible_book_is_now_close_to_a_tie": "L026 with eight legs reaches 9.20% at Sharpe 1.451 against L028 with four legs at 9.24% and Sharpe 1.534. L028 still edges it on Sharpe and on the late walk-forward window (1.728 against 1.579). Neither is live-eligible -- both need 281 days -- so this changes the ceiling and not the operation.",
+    "per_book": {
+      "L024_HORIZON_RIDGE": {
+        "all_four_origins": true,
+        "best_legs": 9,
+        "improvement_over_four_pct": 29.2,
+        "note": "legs 8 gives 7.49% at Sharpe 1.367 and p95 drawdown 8.66%; legs 9 gives 7.92% but at Sharpe 1.281 and p95 9.93%, which is 99% of the budget. Lineage-035 chose 8 for the headroom and this run reproduces both figures exactly."
+      },
+      "L026_DISPERSION_GATE": {
+        "all_four_origins": true,
+        "best_legs": 8,
+        "improvement_over_four_pct": 30.0,
+        "note": "7.08% -> 9.20% at Sharpe 1.245 -> 1.451, p95 9.36%, walk-forward 1.409/1.579, 20/20 floors. The largest single improvement the leg change produces anywhere."
+      },
+      "L028_STATE_HOLD": {
+        "all_four_origins": null,
+        "best_legs": 4,
+        "improvement_over_four_pct": 0.0,
+        "note": "four legs is BEST: 9.24% at Sharpe 1.534 against 8.11% at 1.426 for eight and 7.06% for six. The effect does not just fail here, it reverses."
+      }
+    },
+    "what_this_does_to_confidence_in_lineage_035": "it raises it. L035 was a single-book finding; it now reproduces on a second, independent book (L026) with a larger effect and 4-of-4 origin robustness. And the one place it fails has a structural reason rather than being random.",
+    "why_the_reversal_is_informative": "L028 is the only one of the three with a state-dependent HOLD -- flat in the bottom dispersion tercile, ten days in the middle, three in the top. It is already diversified across TIME through overlapping vintages of different holds, and it deliberately concentrates when dispersion is high, which is exactly when cross-sectional bets are most differentiated. Adding legs dilutes the concentration the design exists to exploit. That is a mechanism rather than a measurement, so it is offered as a reading and not a result."
+  }
+}

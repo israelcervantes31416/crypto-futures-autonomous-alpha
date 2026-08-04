@@ -1,0 +1,36 @@
+{
+  "api_endpoints_used": false,
+  "b10_test_confirmation": "SEALED_UNOPENED",
+  "b10_validation_policy": "CONSUMED_PROHIBITED_NOT_READ",
+  "binance_static_archive_manifest_sha256": "07cae17cc3b2ece355eaa9e4fd0768b61a3c32a320ae75a14369dc66deeef836",
+  "binance_static_kline_repaired_manifest_sha256": "e1c278a559dfbe9769af988dcec20ebaebbcbfd90927ad35439ddb315760345f",
+  "credentials_used": false,
+  "data_quality": {
+    "archive_files_checksum_verified": 378,
+    "funding_archive_first_month": "2022-07",
+    "funding_incomplete_month_end_days_2024": 12,
+    "funding_missing_full_month_end_days_2022_2023": 18,
+    "inverse_kline_gap_days_repaired_from_daily_checksums": [
+      "2023-08-28",
+      "2023-08-29",
+      "2023-08-30",
+      "2023-08-31"
+    ],
+    "inverse_klines_contiguous_after_repair": true,
+    "spot_klines_contiguous": true
+  },
+  "independent_cross_agent_reproduction": "PENDING",
+  "lineage_id": "M03-LINEAGE-006-INVERSE-COIN-COLLATERAL-CARRY",
+  "mainnet_execution_used": false,
+  "next_human_gate": {
+    "purpose": "complete fixed 2021-2024 target-venue DEVELOPMENT funding history without imputation",
+    "requested_scope": "read-only public GET /dapi/v1/fundingRate for BTCUSD_PERP, ETHUSD_PERP and XRPUSD_PERP in [2021-01-01, 2025-01-01)",
+    "selection_or_2025_included": false
+  },
+  "order_endpoints_used": false,
+  "phase": "DEVELOPMENT_TARGET_VENUE_DATA_QUALITY",
+  "replay_executed": false,
+  "schema_version": "1.0",
+  "sealed_files_opened": 0,
+  "status": "BLOCKED_BY_DATA"
+}

@@ -1,0 +1,116 @@
+{
+  "annualization_days": 365.25,
+  "by_year": [
+    {
+      "days": 245,
+      "label": "2020",
+      "mean_breadth": 16.240816326530613,
+      "mean_dispersion": 0.08885729737023407,
+      "mean_ic": 0.05417977854162855,
+      "mean_tail_spread": 0.02850038826830216,
+      "share_positive_ic": 0.5795918367346938,
+      "share_positive_tail": 0.6,
+      "t_stat": 0.7100875456409493,
+      "tail_t_stat": 0.8020851445113485
+    },
+    {
+      "days": 365,
+      "label": "2021",
+      "mean_breadth": 20.0,
+      "mean_dispersion": 0.1402931886635673,
+      "mean_ic": -0.02486764857348851,
+      "mean_tail_spread": 0.01731919157370805,
+      "share_positive_ic": 0.4602739726027397,
+      "share_positive_tail": 0.5013698630136987,
+      "t_stat": -0.4453177164183075,
+      "tail_t_stat": 0.40621125866074465
+    },
+    {
+      "days": 365,
+      "label": "2022",
+      "mean_breadth": 19.71780821917808,
+      "mean_dispersion": 0.08226300344253502,
+      "mean_ic": 0.02866618601297765,
+      "mean_tail_spread": 0.012879385217856545,
+      "share_positive_ic": 0.5424657534246575,
+      "share_positive_tail": 0.5287671232876713,
+      "t_stat": 0.49731274070850634,
+      "tail_t_stat": 0.7123989521033408
+    },
+    {
+      "days": 365,
+      "label": "2023",
+      "mean_breadth": 20.0,
+      "mean_dispersion": 0.07099238484792258,
+      "mean_ic": 0.020554125038623954,
+      "mean_tail_spread": 0.018498568402179588,
+      "share_positive_ic": 0.5178082191780822,
+      "share_positive_tail": 0.5260273972602739,
+      "t_stat": 0.3564490514125237,
+      "tail_t_stat": 0.7813690466512607
+    },
+    {
+      "days": 352,
+      "label": "2024",
+      "mean_breadth": 20.0,
+      "mean_dispersion": 0.08177770563221778,
+      "mean_ic": 0.009975222146274778,
+      "mean_tail_spread": 0.028903522848160123,
+      "share_positive_ic": 0.5340909090909091,
+      "share_positive_tail": 0.5482954545454546,
+      "t_stat": 0.1651106976400499,
+      "tail_t_stat": 1.1592840321301392
+    }
+  ],
+  "ex_2023": {
+    "days": 1327,
+    "label": "ex-2023",
+    "mean_breadth": 19.22833458929917,
+    "mean_dispersion": 0.09931333862620599,
+    "mean_ic": 0.013693888548305385,
+    "mean_tail_spread": 0.02123520399186697,
+    "share_positive_ic": 0.5244913338357197,
+    "share_positive_tail": 0.5395629238884703,
+    "t_stat": 0.4446139902553029,
+    "tail_t_stat": 1.3457496170250476
+  },
+  "hold_days": 14,
+  "lookback_days": 7,
+  "note": "signal-quality measurement on TRAIN; nothing fitted, selected or promoted",
+  "overall": {
+    "days": 1692,
+    "label": "2020-2024",
+    "mean_breadth": 19.39479905437352,
+    "mean_dispersion": 0.09320391301800655,
+    "mean_ic": 0.015173785899940303,
+    "mean_tail_spread": 0.020644854115841032,
+    "share_positive_ic": 0.5230496453900709,
+    "share_positive_tail": 0.5366430260047281,
+    "t_stat": 0.55860908989369,
+    "tail_t_stat": 1.5423582877355595
+  },
+  "risk_off": {
+    "days": 1036,
+    "label": "risk-off days",
+    "mean_breadth": 19.651544401544403,
+    "mean_dispersion": 0.10654393736637371,
+    "mean_ic": -0.005372474119709854,
+    "mean_tail_spread": 0.01439661761490957,
+    "share_positive_ic": 0.49613899613899615,
+    "share_positive_tail": 0.5048262548262549,
+    "t_stat": -0.15436933280417287,
+    "tail_t_stat": 0.771959183781322
+  },
+  "risk_on": {
+    "days": 656,
+    "label": "risk-on days",
+    "mean_breadth": 18.989329268292682,
+    "mean_dispersion": 0.0721364355410121,
+    "mean_ic": 0.047621842882192685,
+    "mean_tail_spread": 0.0305124959069462,
+    "share_positive_ic": 0.5655487804878049,
+    "share_positive_tail": 0.586890243902439,
+    "t_stat": 1.1060169118604122,
+    "tail_t_stat": 1.7011943198584212
+  }
+}

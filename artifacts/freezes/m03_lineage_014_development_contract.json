@@ -1,0 +1,67 @@
+{
+  "benchmark": {
+    "always_long_notional_usd": 50000.0,
+    "candidate_drawdown_maximum_fraction_of_benchmark": 0.6,
+    "candidate_sharpe_minimum_improvement": 0.3
+  },
+  "candidate": {
+    "fast_sma_days": 50,
+    "long_notional_usd": 50000.0,
+    "rebalance_weekday_utc": "MONDAY",
+    "reference_capital_usd": 100000.0,
+    "slow_sma_days": 200,
+    "state_space": ["LONG", "FLAT"]
+  },
+  "costs": {
+    "adverse_all_in_bps_per_delta": 20.0,
+    "baseline_all_in_bps_per_delta": 10.0
+  },
+  "created_before_replay": true,
+  "development": {
+    "cache_path": "data/derived/b24/train_daily.npz",
+    "cache_sha256": "f4df986f0cbe971fe957f884f96631af7330c5b266361fb995d1f6357e127e22",
+    "score_end_execution_open": "2024-12-31T00:30:00Z",
+    "score_start": "2021-01-04",
+    "symbol": "BTCUSDT",
+    "warmup_start": "2020-01-01"
+  },
+  "execution": {
+    "capacity_prior_median_days": 28,
+    "maintenance_rate": 0.05,
+    "maximum_participation": 0.0025,
+    "no_compounding": true,
+    "no_leverage": true,
+    "signal_delay_control_days": 7
+  },
+  "floors": {
+    "adverse_annualized_return_minimum": 0.04,
+    "baseline_annualized_return_minimum": 0.06,
+    "baseline_daily_sharpe_minimum": 0.8,
+    "baseline_profit_factor_minimum": 1.15,
+    "both_chronological_halves_positive": true,
+    "capacity_usd_minimum": 5000000.0,
+    "completed_long_episodes_minimum": 3,
+    "delayed_adverse_both_halves_positive": true,
+    "leave_best_year_positive": true,
+    "maximum_drawdown_fraction": 0.12,
+    "minimum_maintenance_buffer": 10.0,
+    "positive_quarters_minimum": 9,
+    "positive_years_minimum": 3,
+    "short_flat_inversion_gross_negative": true,
+    "zero_funding_positive": true
+  },
+  "identity": {
+    "candidate_id": "L014-BTCUSDT-LONG-FLAT-SMA50-200-WEEKLY-50PCT",
+    "lineage_id": "M03-LINEAGE-014-BTC-LONG-FLAT-TREND-RISK-PREMIUM",
+    "mechanism": "CONDITIONAL_BTC_DIRECTIONAL_RISK_PREMIUM"
+  },
+  "parameters_optimized": false,
+  "phase": "DEVELOPMENT_PREDECLARATION",
+  "schema_version": "1.0",
+  "sealed": {
+    "all_2026_btcusdt_history": "SEALED_UNACQUIRED_REQUIRES_HUMAN_AUTHORIZATION",
+    "consumed_splits": "PROHIBITED",
+    "confirmation": "SEALED_UNOPENED",
+    "test": "SEALED_UNOPENED"
+  }
+}

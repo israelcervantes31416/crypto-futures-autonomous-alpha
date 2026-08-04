@@ -1,0 +1,50 @@
+{
+  "early_only_table": {
+    "idio high": 3,
+    "idio low": 0,
+    "idio mid": 5
+  },
+  "engine": {
+    "table fit on 2020-22": {
+      "ann": 0.10883585289994775,
+      "mapping": {
+        "high": 3,
+        "low": 0,
+        "mid": 5,
+        "terciles": [
+          0.3333333333333333,
+          0.6666666666666666
+        ]
+      },
+      "sharpe_2020_22": 1.3637060818733255,
+      "sharpe_2023_24": 1.569242982675022,
+      "sharpe_full": 1.4248602370214043
+    },
+    "table fit on full sample": {
+      "ann": 0.10883585289994775,
+      "mapping": {
+        "high": 3,
+        "low": 0,
+        "mid": 5,
+        "terciles": [
+          0.3333333333333333,
+          0.6666666666666666
+        ]
+      },
+      "sharpe_2020_22": 1.3637060818733255,
+      "sharpe_2023_24": 1.569242982675022,
+      "sharpe_full": 1.4248602370214043
+    }
+  },
+  "full_sample_table": {
+    "idio high": 3,
+    "idio low": 0,
+    "idio mid": 5
+  },
+  "late_only_table": {
+    "idio high": 3,
+    "idio low": 0,
+    "idio mid": 0
+  },
+  "tables_identical": true
+}

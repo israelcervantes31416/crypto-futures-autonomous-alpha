@@ -1,0 +1,173 @@
+{
+  "blockers": [
+    "the Demo account reports canTrade false, so the venue itself refuses trading regardless of any authorisation",
+    "at the Demo balance of $4,996.30 a leg is $49.96 and a child order is $3.12, which the venue rejects on 37 of 37 symbols. The sixteen-slice routing every capacity claim in this project rests on is not executable at this size.",
+    "order submission is gated off in code and opening it is a human decision"
+  ],
+  "decision_for_order_sending_canary": "NO_GO",
+  "decision_for_shadow_runtime": "GO_LIMITED_ALREADY_RUNNING",
+  "decisive_finding": "the blocker is not authorisation and not statistical confidence. It is size. The Demo account holds $4,996.30; the candidate is specified at $100,000. At the Demo balance a child order is $3.12 against a venue minimum notional of $5.00 on the cheapest symbol and $50.00 on BTCUSDT, so the execution model collapses before any question about alpha arises.",
+  "honest_reading": "the shadow runtime is the right instrument for now and it is running. It answers the questions a backtest cannot -- data path, scheduling, lag, venue filters, fee reality, reconciliation -- and it has already produced four such answers. It cannot answer whether real fills match modelled fills, and nothing short of sending orders can.",
+  "measured_inputs": {
+    "demo_account": {
+      "available_balance": 4996.30112853,
+      "can_trade": false,
+      "note": "canTrade being true is a venue capability flag and is NOT an authorisation to send orders",
+      "total_maintenance_margin": 0.0,
+      "total_wallet_balance": 4996.30112853
+    },
+    "engine_fee_conservatism_pp_per_year": 0.23517900815435977,
+    "engine_taker_fee_bps": 5.5,
+    "feasibility_by_size": {
+      "L024_at_demo_balance": {
+        "candidate": "L024_HORIZON_RIDGE",
+        "capital": 4996.30112853,
+        "child_notional": 2.342016153998437,
+        "leg_notional": 37.472258463974995,
+        "median_leg_notional_error_fraction": 0.002141810162100536,
+        "slices": 16,
+        "symbols_priced": 37,
+        "symbols_supporting_full_16_slice_routing": 0,
+        "symbols_undeliverable_at_leg_level": [
+          "BTCUSDT"
+        ],
+        "symbols_with_child_orders_rejected": [
+          "AAVEUSDT",
+          "ADAUSDT",
+          "ALGOUSDT",
+          "ATOMUSDT",
+          "AVAXUSDT",
+          "BCHUSDT",
+          "BNBUSDT",
+          "BTCUSDT",
+          "COMPUSDT",
+          "CRVUSDT",
+          "DOGEUSDT",
+          "DOTUSDT",
+          "EGLDUSDT",
+          "ETCUSDT",
+          "ETHUSDT",
+          "FILUSDT",
+          "FTMUSDT",
+          "IOTAUSDT",
+          "KAVAUSDT",
+          "LINKUSDT",
+          "LTCUSDT",
+          "MKRUSDT",
+          "NEARUSDT",
+          "RUNEUSDT",
+          "SNXUSDT",
+          "SOLUSDT",
+          "SUSHIUSDT",
+          "THETAUSDT",
+          "TRBUSDT",
+          "TRXUSDT",
+          "UNIUSDT",
+          "WAVESUSDT",
+          "XEMUSDT",
+          "XLMUSDT",
+          "XRPUSDT",
+          "YFIUSDT",
+          "ZECUSDT"
+        ],
+        "worst_leg_notional_error_fraction": 1.0
+      },
+      "L024_at_specified_100k": {
+        "candidate": "L024_HORIZON_RIDGE",
+        "capital": 100000.0,
+        "child_notional": 46.875,
+        "leg_notional": 750.0,
+        "median_leg_notional_error_fraction": 0.00014430666666673158,
+        "slices": 16,
+        "symbols_priced": 37,
+        "symbols_supporting_full_16_slice_routing": 36,
+        "symbols_undeliverable_at_leg_level": [],
+        "symbols_with_child_orders_rejected": [
+          "BTCUSDT"
+        ],
+        "worst_leg_notional_error_fraction": 0.005428000000000035
+      },
+      "L028_at_demo_balance": {
+        "candidate": "L028_STATE_HOLD",
+        "capital": 4996.30112853,
+        "child_notional": 3.12268820533125,
+        "leg_notional": 49.9630112853,
+        "median_leg_notional_error_fraction": 0.0019296532138438004,
+        "slices": 16,
+        "symbols_priced": 37,
+        "symbols_supporting_full_16_slice_routing": 0,
+        "symbols_undeliverable_at_leg_level": [
+          "BTCUSDT"
+        ],
+        "symbols_with_child_orders_rejected": [
+          "AAVEUSDT",
+          "ADAUSDT",
+          "ALGOUSDT",
+          "ATOMUSDT",
+          "AVAXUSDT",
+          "BCHUSDT",
+          "BNBUSDT",
+          "BTCUSDT",
+          "COMPUSDT",
+          "CRVUSDT",
+          "DOGEUSDT",
+          "DOTUSDT",
+          "EGLDUSDT",
+          "ETCUSDT",
+          "ETHUSDT",
+          "FILUSDT",
+          "FTMUSDT",
+          "IOTAUSDT",
+          "KAVAUSDT",
+          "LINKUSDT",
+          "LTCUSDT",
+          "MKRUSDT",
+          "NEARUSDT",
+          "RUNEUSDT",
+          "SNXUSDT",
+          "SOLUSDT",
+          "SUSHIUSDT",
+          "THETAUSDT",
+          "TRBUSDT",
+          "TRXUSDT",
+          "UNIUSDT",
+          "WAVESUSDT",
+          "XEMUSDT",
+          "XLMUSDT",
+          "XRPUSDT",
+          "YFIUSDT",
+          "ZECUSDT"
+        ],
+        "worst_leg_notional_error_fraction": 1.0
+      }
+    },
+    "live_eligible_candidate_today": "L024_HORIZON_RIDGE",
+    "minimum_capital_for_full_16_slice_routing_excluding_btc": 8000.0,
+    "minimum_capital_for_full_16_slice_routing_including_btc": 80000.0,
+    "standing_benchmark_live_eligible_from": "roughly 2027-04, when 281 days of post-seal history exist. Measured, not assumed: absolute TRAIN cut points agree with the percentile rule on only 65.7% of days and no shorter percentile window survives.",
+    "structural_lag_cost_pp_per_year": 1.03,
+    "structural_lag_note": "the public archive publishes a day's bars after that day closes, so a tick can only act on the close from two days back. That is exactly the frozen DELAYED_SIGNAL_ONE_DAY scenario: adverse annualised falls 8.55% to 7.52% and Sharpe 1.419 to 1.244. The candidate passes that floor, so the lag is priced and survivable, not disqualifying.",
+    "structural_signal_lag_days": 2,
+    "venue_taker_fee_bps": 4.0
+  },
+  "question": "should a micro-canary that actually sends orders start now",
+  "sealed_and_credential_status": {
+    "credentials": {
+      "credentials": "LOADED_IN_MEMORY_ONLY",
+      "environment": "BINANCE_DEMO_TESTNET_ONLY",
+      "mainnet_reached": false,
+      "orders_sent": 0,
+      "values_exposed": "none"
+    },
+    "mainnet_reached": false,
+    "orders_sent": 0,
+    "real_capital_used": 0,
+    "sealed_scopes_touched": "none"
+  },
+  "what_would_NOT_change_the_decision": "more backtesting. The statistical question is untouched by any of this: the reality check on the horizon search gives p=0.030, the forward record is two days long, and reaching conventional significance on this Sharpe needs about six years of clean out-of-sample data. A canary is an operational test, and it should be argued for on operational grounds or not at all.",
+  "what_would_change_the_decision": [
+    "the Demo account being funded to at least $80,000 so all sixteen children clear every symbol's minimum notional, or to $8,000 if BTCUSDT is excluded from the panel",
+    "the venue reporting canTrade true",
+    "explicit human authorisation to open the order-submission gate"
+  ]
+}

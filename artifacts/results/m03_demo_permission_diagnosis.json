@@ -1,0 +1,302 @@
+{
+  "credentials": {
+    "credentials": "LOADED_IN_MEMORY_ONLY",
+    "environment": "BINANCE_DEMO_TESTNET_ONLY",
+    "mainnet_reached": false,
+    "orders_sent": 0,
+    "values_exposed": "none"
+  },
+  "findings": [
+    "demo_fapi: canTrade=None, availableBalance=4996.30112853, feeTier=None",
+    "demo_fapi: apiTradingStatus fields {\"updateTime\": 1785792477160}",
+    "futures_testnet: canTrade=None, availableBalance=4996.30112853, feeTier=None",
+    "futures_testnet: apiTradingStatus fields {\"updateTime\": 1785792485391}"
+  ],
+  "forbidden_hosts_excluded": [
+    "fapi.binance.com",
+    "api.binance.com",
+    "dapi.binance.com"
+  ],
+  "host_reporting_can_trade": null,
+  "hosts": {
+    "demo_fapi": {
+      "base": "https://demo-fapi.binance.com",
+      "public": {
+        "/fapi/v1/ping": {
+          "fields": {},
+          "ok": true,
+          "path": "/fapi/v1/ping",
+          "payload_kind": "dict"
+        },
+        "/fapi/v1/time": {
+          "fields": {},
+          "ok": true,
+          "path": "/fapi/v1/time",
+          "payload_kind": "dict"
+        }
+      },
+      "reachable": true,
+      "signed": {
+        "/fapi/v1/accountConfig": {
+          "fields": {
+            "canDeposit": true,
+            "canTrade": true,
+            "canWithdraw": true,
+            "dualSidePosition": false,
+            "feeTier": 0,
+            "multiAssetsMargin": false,
+            "tradeGroupId": -1,
+            "updateTime": 1785135072944
+          },
+          "ok": true,
+          "path": "/fapi/v1/accountConfig",
+          "payload_kind": "dict"
+        },
+        "/fapi/v1/apiTradingStatus": {
+          "fields": {
+            "updateTime": 1785792477160
+          },
+          "ok": true,
+          "path": "/fapi/v1/apiTradingStatus",
+          "payload_kind": "dict"
+        },
+        "/fapi/v1/commissionRate": {
+          "fields": {},
+          "ok": true,
+          "path": "/fapi/v1/commissionRate",
+          "payload_kind": "dict"
+        },
+        "/fapi/v1/multiAssetsMargin": {
+          "fields": {
+            "multiAssetsMargin": false
+          },
+          "ok": true,
+          "path": "/fapi/v1/multiAssetsMargin",
+          "payload_kind": "dict"
+        },
+        "/fapi/v1/positionSide/dual": {
+          "fields": {
+            "dualSidePosition": false
+          },
+          "ok": true,
+          "path": "/fapi/v1/positionSide/dual",
+          "payload_kind": "dict"
+        },
+        "/fapi/v2/account": {
+          "fields": {
+            "availableBalance": "4996.30112853",
+            "canDeposit": true,
+            "canTrade": true,
+            "canWithdraw": true,
+            "feeTier": 0,
+            "maxWithdrawAmount": "4996.30112853",
+            "multiAssetsMargin": false,
+            "totalInitialMargin": "0.00000000",
+            "totalMaintMargin": "0.00000000",
+            "totalMarginBalance": "4996.30112853",
+            "totalWalletBalance": "4996.30112853",
+            "tradeGroupId": -1,
+            "updateTime": 0
+          },
+          "ok": true,
+          "open_position_count": 0,
+          "path": "/fapi/v2/account",
+          "payload_kind": "dict",
+          "usdt_asset": {
+            "asset": "USDT",
+            "availableBalance": "4996.30112853",
+            "marginBalance": "4996.30112853",
+            "maxWithdrawAmount": "4996.30112853",
+            "walletBalance": "4996.30112853"
+          }
+        },
+        "/fapi/v2/balance": {
+          "list_length": 8,
+          "ok": true,
+          "path": "/fapi/v2/balance",
+          "payload_kind": "list",
+          "usdt_entry": {
+            "asset": "USDT",
+            "availableBalance": "4996.30112853",
+            "balance": "4996.30112853",
+            "crossWalletBalance": "4996.30112853"
+          }
+        },
+        "/fapi/v3/account": {
+          "fields": {
+            "availableBalance": "4996.30112853",
+            "maxWithdrawAmount": "4996.30112853",
+            "totalInitialMargin": "0.00000000",
+            "totalMaintMargin": "0.00000000",
+            "totalMarginBalance": "4996.30112853",
+            "totalWalletBalance": "4996.30112853"
+          },
+          "ok": true,
+          "open_position_count": 0,
+          "path": "/fapi/v3/account",
+          "payload_kind": "dict",
+          "usdt_asset": {
+            "asset": "USDT",
+            "availableBalance": "4996.30112853",
+            "marginBalance": "4996.30112853",
+            "maxWithdrawAmount": "4996.30112853",
+            "walletBalance": "4996.30112853"
+          }
+        },
+        "/fapi/v3/balance": {
+          "list_length": 8,
+          "ok": true,
+          "path": "/fapi/v3/balance",
+          "payload_kind": "list",
+          "usdt_entry": {
+            "asset": "USDT",
+            "availableBalance": "4996.30112853",
+            "balance": "4996.30112853",
+            "crossWalletBalance": "4996.30112853"
+          }
+        }
+      }
+    },
+    "futures_testnet": {
+      "base": "https://testnet.binancefuture.com",
+      "public": {
+        "/fapi/v1/ping": {
+          "fields": {},
+          "ok": true,
+          "path": "/fapi/v1/ping",
+          "payload_kind": "dict"
+        },
+        "/fapi/v1/time": {
+          "fields": {},
+          "ok": true,
+          "path": "/fapi/v1/time",
+          "payload_kind": "dict"
+        }
+      },
+      "reachable": true,
+      "signed": {
+        "/fapi/v1/accountConfig": {
+          "fields": {
+            "canDeposit": true,
+            "canTrade": true,
+            "canWithdraw": true,
+            "dualSidePosition": false,
+            "feeTier": 0,
+            "multiAssetsMargin": false,
+            "tradeGroupId": -1,
+            "updateTime": 1785135072944
+          },
+          "ok": true,
+          "path": "/fapi/v1/accountConfig",
+          "payload_kind": "dict"
+        },
+        "/fapi/v1/apiTradingStatus": {
+          "fields": {
+            "updateTime": 1785792485391
+          },
+          "ok": true,
+          "path": "/fapi/v1/apiTradingStatus",
+          "payload_kind": "dict"
+        },
+        "/fapi/v1/commissionRate": {
+          "fields": {},
+          "ok": true,
+          "path": "/fapi/v1/commissionRate",
+          "payload_kind": "dict"
+        },
+        "/fapi/v1/multiAssetsMargin": {
+          "fields": {
+            "multiAssetsMargin": false
+          },
+          "ok": true,
+          "path": "/fapi/v1/multiAssetsMargin",
+          "payload_kind": "dict"
+        },
+        "/fapi/v1/positionSide/dual": {
+          "fields": {
+            "dualSidePosition": false
+          },
+          "ok": true,
+          "path": "/fapi/v1/positionSide/dual",
+          "payload_kind": "dict"
+        },
+        "/fapi/v2/account": {
+          "fields": {
+            "availableBalance": "4996.30112853",
+            "canDeposit": true,
+            "canTrade": true,
+            "canWithdraw": true,
+            "feeTier": 0,
+            "maxWithdrawAmount": "4996.30112853",
+            "multiAssetsMargin": false,
+            "totalInitialMargin": "0.00000000",
+            "totalMaintMargin": "0.00000000",
+            "totalMarginBalance": "4996.30112853",
+            "totalWalletBalance": "4996.30112853",
+            "tradeGroupId": -1,
+            "updateTime": 0
+          },
+          "ok": true,
+          "open_position_count": 0,
+          "path": "/fapi/v2/account",
+          "payload_kind": "dict",
+          "usdt_asset": {
+            "asset": "USDT",
+            "availableBalance": "4996.30112853",
+            "marginBalance": "4996.30112853",
+            "maxWithdrawAmount": "4996.30112853",
+            "walletBalance": "4996.30112853"
+          }
+        },
+        "/fapi/v2/balance": {
+          "list_length": 8,
+          "ok": true,
+          "path": "/fapi/v2/balance",
+          "payload_kind": "list",
+          "usdt_entry": {
+            "asset": "USDT",
+            "availableBalance": "4996.30112853",
+            "balance": "4996.30112853",
+            "crossWalletBalance": "4996.30112853"
+          }
+        },
+        "/fapi/v3/account": {
+          "fields": {
+            "availableBalance": "4996.30112853",
+            "maxWithdrawAmount": "4996.30112853",
+            "totalInitialMargin": "0.00000000",
+            "totalMaintMargin": "0.00000000",
+            "totalMarginBalance": "4996.30112853",
+            "totalWalletBalance": "4996.30112853"
+          },
+          "ok": true,
+          "open_position_count": 0,
+          "path": "/fapi/v3/account",
+          "payload_kind": "dict",
+          "usdt_asset": {
+            "asset": "USDT",
+            "availableBalance": "4996.30112853",
+            "marginBalance": "4996.30112853",
+            "maxWithdrawAmount": "4996.30112853",
+            "walletBalance": "4996.30112853"
+          }
+        },
+        "/fapi/v3/balance": {
+          "list_length": 8,
+          "ok": true,
+          "path": "/fapi/v3/balance",
+          "payload_kind": "list",
+          "usdt_entry": {
+            "asset": "USDT",
+            "availableBalance": "4996.30112853",
+            "balance": "4996.30112853",
+            "crossWalletBalance": "4996.30112853"
+          }
+        }
+      }
+    }
+  },
+  "interpretation": "if one host reports canTrade true and the other false, the credentials belong to that host and the runtime was querying the wrong surface -- a configuration error, fixable without any human decision. If BOTH report false while the interface shows a balance, the API key lacks the futures trading permission, which only the account owner can change in the Binance key settings, and that IS a genuine human gate.",
+  "mainnet_reached": false,
+  "orders_sent": 0
+}

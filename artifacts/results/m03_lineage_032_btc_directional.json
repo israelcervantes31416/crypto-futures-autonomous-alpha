@@ -1,0 +1,1382 @@
+{
+  "benchmarks": {
+    "BUY_AND_HOLD_PERP": {
+      "is_benchmark": true,
+      "ladder": [
+        {
+          "annualized_return": 0.005791848146963608,
+          "boot_p50": 0.01780929463551853,
+          "boot_p95": 0.035013267986296316,
+          "boot_p99": 0.04547797645585269,
+          "daily_profit_factor": 1.0776018088314783,
+          "daily_sharpe": 0.4934190859481626,
+          "funding_pnl": -635.3156204276638,
+          "max_drawdown_fraction": 0.02590180162173365,
+          "prob_breach_budget": 0.0,
+          "realised_mean_abs_exposure": 0.020017360027899972,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.02,
+          "total_pnl": 2097.9096778734715,
+          "trades": 1826,
+          "turnover": 85660.53826856553,
+          "within_budget_at_p95": true
+        },
+        {
+          "annualized_return": 0.011583679465316557,
+          "boot_p50": 0.03542563667101446,
+          "boot_p95": 0.07037325694575397,
+          "boot_p99": 0.09084734471877967,
+          "daily_profit_factor": 1.0776016917672395,
+          "daily_sharpe": 0.49341836964013497,
+          "funding_pnl": -1270.6312408553276,
+          "max_drawdown_fraction": 0.0518036266040116,
+          "prob_breach_budget": 0.00495,
+          "realised_mean_abs_exposure": 0.040034720055799944,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.04,
+          "total_pnl": 4195.813260126984,
+          "trades": 1826,
+          "turnover": 171321.07653713107,
+          "within_budget_at_p95": true
+        },
+        {
+          "annualized_return": 0.017375493955058847,
+          "boot_p50": 0.05341896844280927,
+          "boot_p95": 0.1057787486554272,
+          "boot_p99": 0.1363290161017882,
+          "daily_profit_factor": 1.0776015747030137,
+          "daily_sharpe": 0.49341765333210286,
+          "funding_pnl": -1905.946861282991,
+          "max_drawdown_fraction": 0.07770547494683387,
+          "prob_breach_budget": 0.06515,
+          "realised_mean_abs_exposure": 0.060052080083699916,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.06,
+          "total_pnl": 6293.710746760535,
+          "trades": 1826,
+          "turnover": 256981.6148056988,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.02316729161619045,
+          "boot_p50": 0.07108289254545369,
+          "boot_p95": 0.14014979977717337,
+          "boot_p99": 0.18379177862007584,
+          "daily_profit_factor": 1.0776014576388002,
+          "daily_sharpe": 0.49341693702406614,
+          "funding_pnl": -2541.2624817106553,
+          "max_drawdown_fraction": 0.10360734665020052,
+          "prob_breach_budget": 0.2018,
+          "realised_mean_abs_exposure": 0.08006944011159989,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.08,
+          "total_pnl": 8391.602137774118,
+          "trades": 1826,
+          "turnover": 342642.15307426214,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.028959072448711414,
+          "boot_p50": 0.08905353702809118,
+          "boot_p95": 0.17387947034294451,
+          "boot_p99": 0.2242485096993146,
+          "daily_profit_factor": 1.0776013405746003,
+          "daily_sharpe": 0.4934162207160259,
+          "funding_pnl": -3176.578102138319,
+          "max_drawdown_fraction": 0.12950924171411152,
+          "prob_breach_budget": 0.3883,
+          "realised_mean_abs_exposure": 0.10008680013949986,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.1,
+          "total_pnl": 10489.48743316775,
+          "trades": 1826,
+          "turnover": 428302.6913428312,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.04343845090484215,
+          "boot_p50": 0.13402467147808683,
+          "boot_p95": 0.26484437790918824,
+          "boot_p99": 0.3456224329245008,
+          "daily_profit_factor": 1.077601047914158,
+          "daily_sharpe": 0.49341442994590606,
+          "funding_pnl": -4764.867153207479,
+          "max_drawdown_fraction": 0.19426408157627023,
+          "prob_breach_budget": 0.78115,
+          "realised_mean_abs_exposure": 0.1501302002092498,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.15,
+          "total_pnl": 15734.174003314489,
+          "trades": 1826,
+          "turnover": 642454.0370142416,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.05791772418215623,
+          "boot_p50": 0.17881167631311498,
+          "boot_p95": 0.3513632517773974,
+          "boot_p99": 0.45337497061070386,
+          "daily_profit_factor": 1.077600755253797,
+          "daily_sharpe": 0.49341263917575967,
+          "funding_pnl": -6353.156204276638,
+          "max_drawdown_fraction": 0.2590190674418311,
+          "prob_breach_budget": 0.95015,
+          "realised_mean_abs_exposure": 0.20017360027899972,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.2,
+          "total_pnl": 20978.822475836467,
+          "trades": 1826,
+          "turnover": 856605.3826856624,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.08687595520033439,
+          "boot_p50": 0.2685730443454587,
+          "boot_p95": 0.5327163159059671,
+          "boot_p99": 0.6884532757204357,
+          "daily_profit_factor": 1.0776001699333193,
+          "daily_sharpe": 0.4934090576353872,
+          "funding_pnl": -9529.734306414957,
+          "max_drawdown_fraction": 0.38852947718315894,
+          "prob_breach_budget": 0.9989,
+          "realised_mean_abs_exposure": 0.3002604004184996,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.3,
+          "total_pnl": 31468.00512800613,
+          "trades": 1826,
+          "turnover": 1284908.0740284831,
+          "within_budget_at_p95": false
+        }
+      ],
+      "operating_point": {
+        "annualized_return": 0.011583679465316557,
+        "beta_alpha": {
+          "alpha_annualized_fraction": -0.0039222682511636416,
+          "alpha_dollars_per_day": -1.0738585218791628,
+          "alpha_t_stat": -18.06152384532745,
+          "beta_t_stat": 2066.1960605912077,
+          "beta_to_btc": 0.039910610591777,
+          "n": 1323,
+          "r_squared": 0.9996906676099802
+        },
+        "boot_p50": 0.03542563667101446,
+        "boot_p95": 0.07037325694575397,
+        "boot_p99": 0.09084734471877967,
+        "daily_profit_factor": 1.0776016917672395,
+        "daily_sharpe": 0.49341836964013497,
+        "flat_days": 0,
+        "funding_pnl": -1270.6312408553276,
+        "long_days": 1323,
+        "long_pnl": 4195.813260126984,
+        "max_drawdown_fraction": 0.0518036266040116,
+        "prob_breach_budget": 0.00495,
+        "realised_mean_abs_exposure": 0.040034720055799944,
+        "scored_days": 1323,
+        "short_days": 0,
+        "short_pnl": 0.0,
+        "target_mean_abs_exposure": 0.04,
+        "total_pnl": 4195.813260126984,
+        "trades": 1826,
+        "turnover": 171321.07653713107,
+        "windows": {
+          "in_2020_22": {
+            "annualized_return": -0.01766847353579878,
+            "daily_profit_factor": 0.9093769402482212,
+            "daily_sharpe": -0.6418754037384709,
+            "max_drawdown_fraction": 0.0518036266040116,
+            "scored_days": 592,
+            "total_pnl": -2863.719735302636
+          },
+          "out_2023_24": {
+            "annualized_return": 0.03527352156745101,
+            "daily_profit_factor": 1.31420057332079,
+            "daily_sharpe": 1.8065722102669832,
+            "max_drawdown_fraction": 0.011593152283721566,
+            "scored_days": 731,
+            "total_pnl": 7059.53299542962
+          }
+        },
+        "within_budget_at_p95": true
+      }
+    },
+    "TREND_LONG_FLAT": {
+      "is_benchmark": true,
+      "ladder": [
+        {
+          "annualized_return": 0.00590744689310133,
+          "boot_p50": 0.010320249111676658,
+          "boot_p95": 0.019170881134488737,
+          "boot_p99": 0.024474863634646973,
+          "daily_profit_factor": 1.1671437727294525,
+          "daily_sharpe": 0.7647939106052674,
+          "funding_pnl": -506.3385258240702,
+          "max_drawdown_fraction": 0.009312855290448795,
+          "prob_breach_budget": 0.0,
+          "realised_mean_abs_exposure": 0.010600025269484677,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.02,
+          "total_pnl": 2139.781585098716,
+          "trades": 1101,
+          "turnover": 172579.65563804662,
+          "within_budget_at_p95": true
+        },
+        {
+          "annualized_return": 0.011813999193512087,
+          "boot_p50": 0.020729645623478038,
+          "boot_p95": 0.038224982455037984,
+          "boot_p99": 0.04928215595211097,
+          "daily_profit_factor": 1.1671303467571859,
+          "daily_sharpe": 0.7647364185630247,
+          "funding_pnl": -1012.6770516481404,
+          "max_drawdown_fraction": 0.018626452726701475,
+          "prob_breach_budget": 0.0,
+          "realised_mean_abs_exposure": 0.021200050538969353,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.04,
+          "total_pnl": 4279.23913292717,
+          "trades": 1101,
+          "turnover": 345159.31127609324,
+          "within_budget_at_p95": true
+        },
+        {
+          "annualized_return": 0.01771965690123227,
+          "boot_p50": 0.031000916719451967,
+          "boot_p95": 0.05844638520639628,
+          "boot_p99": 0.0737825257877274,
+          "daily_profit_factor": 1.1671169209086754,
+          "daily_sharpe": 0.764678926226472,
+          "funding_pnl": -1519.0155774722105,
+          "max_drawdown_fraction": 0.02794079230875803,
+          "prob_breach_budget": 0.00045,
+          "realised_mean_abs_exposure": 0.03180007580845403,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.06,
+          "total_pnl": 6418.372643485364,
+          "trades": 1101,
+          "turnover": 517738.9669141409,
+          "within_budget_at_p95": true
+        },
+        {
+          "annualized_return": 0.023624420016261864,
+          "boot_p50": 0.041384475856496905,
+          "boot_p95": 0.077059154860658,
+          "boot_p99": 0.09893710561164286,
+          "daily_profit_factor": 1.1671034951839199,
+          "daily_sharpe": 0.7646214335956607,
+          "funding_pnl": -2025.3541032962808,
+          "max_drawdown_fraction": 0.037255874036618467,
+          "prob_breach_budget": 0.0093,
+          "realised_mean_abs_exposure": 0.04240010107793871,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.08,
+          "total_pnl": 8557.182116773292,
+          "trades": 1101,
+          "turnover": 690318.6225521865,
+          "within_budget_at_p95": true
+        },
+        {
+          "annualized_return": 0.02952828853860091,
+          "boot_p50": 0.05153028249616102,
+          "boot_p95": 0.09650557775153763,
+          "boot_p99": 0.12373002203616064,
+          "daily_profit_factor": 1.1670900695829172,
+          "daily_sharpe": 0.7645639406706427,
+          "funding_pnl": -2531.692629120351,
+          "max_drawdown_fraction": 0.04657169791028278,
+          "prob_breach_budget": 0.041,
+          "realised_mean_abs_exposure": 0.05300012634742339,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.1,
+          "total_pnl": 10695.667552790967,
+          "trades": 1101,
+          "turnover": 862898.2781902365,
+          "within_budget_at_p95": true
+        },
+        {
+          "annualized_return": 0.0442840460014272,
+          "boot_p50": 0.07751924621355841,
+          "boot_p95": 0.1440226804599713,
+          "boot_p99": 0.18672256983926305,
+          "daily_profit_factor": 1.1670565061218194,
+          "daily_sharpe": 0.764420207071278,
+          "funding_pnl": -3797.5389436805262,
+          "max_drawdown_fraction": 0.06986450448233557,
+          "prob_breach_budget": 0.24525,
+          "realised_mean_abs_exposure": 0.07950018952113506,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.15,
+          "total_pnl": 16040.46347977774,
+          "trades": 1101,
+          "turnover": 1294347.4172853532,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.05903421225993742,
+          "boot_p50": 0.10351304883035323,
+          "boot_p95": 0.19345433278746135,
+          "boot_p99": 0.2486326244133651,
+          "daily_profit_factor": 1.167022943434141,
+          "daily_sharpe": 0.764276471634244,
+          "funding_pnl": -5063.385258240702,
+          "max_drawdown_fraction": 0.09316194946566264,
+          "prob_breach_budget": 0.542,
+          "realised_mean_abs_exposure": 0.10600025269484678,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.2,
+          "total_pnl": 21383.23417382538,
+          "trades": 1101,
+          "turnover": 1725796.556380473,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.08851777116400954,
+          "boot_p50": 0.1552120221491153,
+          "boot_p95": 0.2890034768852618,
+          "boot_p99": 0.36720831667390863,
+          "daily_profit_factor": 1.1669558203789352,
+          "daily_sharpe": 0.7639889952503811,
+          "funding_pnl": -7595.0778873610525,
+          "max_drawdown_fraction": 0.1397707546661395,
+          "prob_breach_budget": 0.9185,
+          "realised_mean_abs_exposure": 0.15900037904227013,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.3,
+          "total_pnl": 32062.699863103247,
+          "trades": 1101,
+          "turnover": 2588694.8345707064,
+          "within_budget_at_p95": false
+        }
+      ],
+      "operating_point": {
+        "annualized_return": 0.02952828853860091,
+        "beta_alpha": {
+          "alpha_annualized_fraction": 0.01263228054878461,
+          "alpha_dollars_per_day": 3.458529924376348,
+          "alpha_t_stat": 0.8299943068702884,
+          "beta_t_stat": 32.12429275237248,
+          "beta_to_btc": 0.043488473440447095,
+          "n": 1323,
+          "r_squared": 0.43858192147481345
+        },
+        "boot_p50": 0.05153028249616102,
+        "boot_p95": 0.09650557775153763,
+        "boot_p99": 0.12373002203616064,
+        "daily_profit_factor": 1.1670900695829172,
+        "daily_sharpe": 0.7645639406706427,
+        "flat_days": 623,
+        "funding_pnl": -2531.692629120351,
+        "long_days": 700,
+        "long_pnl": 10255.500040923089,
+        "max_drawdown_fraction": 0.04657169791028278,
+        "prob_breach_budget": 0.041,
+        "realised_mean_abs_exposure": 0.05300012634742339,
+        "scored_days": 1323,
+        "short_days": 0,
+        "short_pnl": 0.0,
+        "target_mean_abs_exposure": 0.1,
+        "total_pnl": 10695.667552790967,
+        "trades": 1101,
+        "turnover": 862898.2781902365,
+        "windows": {
+          "in_2020_22": {
+            "annualized_return": -0.003450305831695626,
+            "daily_profit_factor": 0.9713880686533272,
+            "daily_sharpe": -0.10622737927279595,
+            "max_drawdown_fraction": 0.04657169791028278,
+            "scored_days": 592,
+            "total_pnl": -559.2282141995374
+          },
+          "out_2023_24": {
+            "annualized_return": 0.05623598739936089,
+            "daily_profit_factor": 1.2531117719519704,
+            "daily_sharpe": 1.3100338246407615,
+            "max_drawdown_fraction": 0.04237451940674925,
+            "scored_days": 731,
+            "total_pnl": 11254.895766990503
+          }
+        },
+        "within_budget_at_p95": true
+      }
+    }
+  },
+  "bootstrap": {
+    "block_days": 20,
+    "resamples": 20000,
+    "seed": 20260803
+  },
+  "cache_sha256": "22f8733840ec9e510451ee7654b9810366243a432f433198d9e9abc24e1e5350",
+  "calibration": {
+    "deciles": [
+      {
+        "decile": 1,
+        "mean_predicted": -0.008378753987807712,
+        "mean_realized": 0.0017188153878581907,
+        "n": 132
+      },
+      {
+        "decile": 2,
+        "mean_predicted": -0.003723119064445398,
+        "mean_realized": -0.0004645190390731908,
+        "n": 131
+      },
+      {
+        "decile": 3,
+        "mean_predicted": -0.0020493002461692018,
+        "mean_realized": 0.0003889484221812345,
+        "n": 132
+      },
+      {
+        "decile": 4,
+        "mean_predicted": -0.0005534827235418253,
+        "mean_realized": 0.0015902094834959262,
+        "n": 131
+      },
+      {
+        "decile": 5,
+        "mean_predicted": 0.0006745885880745187,
+        "mean_realized": 2.542872146079757e-05,
+        "n": 132
+      },
+      {
+        "decile": 6,
+        "mean_predicted": 0.0019320293225411859,
+        "mean_realized": 0.002840439071115219,
+        "n": 132
+      },
+      {
+        "decile": 7,
+        "mean_predicted": 0.0030643135552011667,
+        "mean_realized": 0.00019965603675547877,
+        "n": 131
+      },
+      {
+        "decile": 8,
+        "mean_predicted": 0.004574623420874835,
+        "mean_realized": -0.0013701700848045876,
+        "n": 131
+      },
+      {
+        "decile": 9,
+        "mean_predicted": 0.007143559077092428,
+        "mean_realized": 0.00394446322584532,
+        "n": 132
+      },
+      {
+        "decile": 10,
+        "mean_predicted": 0.013412120431106945,
+        "mean_realized": 0.0016250391667219474,
+        "n": 132
+      }
+    ],
+    "monotonicity_rank_correlation": 0.22796573139173867,
+    "slope_realized_on_predicted": 0.05661246398797744,
+    "top_minus_bottom_decile_realized": -9.377622113624327e-05
+  },
+  "contract": "artifacts/freezes/m03_lineage_032_btc_directional_development_contract.json",
+  "costs": {
+    "charged": {
+      "fee_bps": 5.5,
+      "half_spread_bps": 1.0,
+      "impact_coefficient": 1.0,
+      "slippage_bps": 1.5
+    },
+    "deadband_bps_per_day": 2.285714285714286,
+    "measured_on_venue": {
+      "btc_half_spread_bps": 0.019,
+      "taker_bps": 4.0
+    },
+    "round_trip_bps": 16.0
+  },
+  "execution_universe": [
+    "BTCUSDT"
+  ],
+  "feature_importance_horizon_5": {
+    "AC1_21": {
+      "family": "A_btc_timeseries",
+      "mean_beta": 0.2173512293652829,
+      "sign_agreement": 1.0
+    },
+    "BASIS_1": {
+      "family": "C_positioning_and_basis",
+      "mean_beta": 0.21384310223487388,
+      "sign_agreement": 0.7301587301587301
+    },
+    "BREADTH_MA21": {
+      "family": "B_information_universe",
+      "mean_beta": -0.30202459145251875,
+      "sign_agreement": 1.0
+    },
+    "DD_FROM_HIGH_63": {
+      "family": "A_btc_timeseries",
+      "mean_beta": 0.22123424821097287,
+      "sign_agreement": 1.0
+    },
+    "DIST_MA_63": {
+      "family": "A_btc_timeseries",
+      "mean_beta": 0.29000112467452455,
+      "sign_agreement": 1.0
+    },
+    "FUNDING_21": {
+      "family": "C_positioning_and_basis",
+      "mean_beta": -0.25428267481898736,
+      "sign_agreement": 1.0
+    },
+    "MAXABS_5": {
+      "family": "A_btc_timeseries",
+      "mean_beta": 0.29354179321393475,
+      "sign_agreement": 0.873015873015873
+    },
+    "MEAN_CORR_21": {
+      "family": "B_information_universe",
+      "mean_beta": -0.17341732638823745,
+      "sign_agreement": 0.9841269841269841
+    },
+    "MKT_OFI_5": {
+      "family": "B_information_universe",
+      "mean_beta": 0.2094149756810237,
+      "sign_agreement": 1.0
+    },
+    "RANGE_5": {
+      "family": "A_btc_timeseries",
+      "mean_beta": -0.1728382053601841,
+      "sign_agreement": 0.9841269841269841
+    },
+    "TOPTRADER_LS": {
+      "family": "C_positioning_and_basis",
+      "mean_beta": -0.16472918904271772,
+      "sign_agreement": 0.9523809523809523
+    },
+    "TRADE_COUNT_ACC": {
+      "family": "A_btc_timeseries",
+      "mean_beta": -0.22990514785036892,
+      "sign_agreement": 0.9841269841269841
+    },
+    "UNIVERSE_VOL_ACC": {
+      "family": "B_information_universe",
+      "mean_beta": 0.32894250318836477,
+      "sign_agreement": 0.7301587301587301
+    },
+    "VOL_EXPAND": {
+      "family": "A_btc_timeseries",
+      "mean_beta": -0.27660398125587354,
+      "sign_agreement": 0.9841269841269841
+    },
+    "XS_DISP_21": {
+      "family": "B_information_universe",
+      "mean_beta": 0.25912850145779404,
+      "sign_agreement": 1.0
+    }
+  },
+  "information_universe_size": 40,
+  "lineage": "M03-LINEAGE-032-BTC-DIRECTIONAL-CONDITIONAL-DISTRIBUTION",
+  "lineage_028_independent_reference": {
+    "annualized": 0.0924,
+    "boot_p95_drawdown": 0.0901,
+    "note": "market-neutral cross-sectional book, reported for context only; not the bar"
+  },
+  "model": {
+    "features": 59,
+    "horizons": [
+      1,
+      2,
+      3,
+      5,
+      10,
+      21
+    ],
+    "leakage_rule": "a model used from day T learns only from days t <= T - h",
+    "min_train_days": 504,
+    "predicted_days": 1317,
+    "refit_every": 21,
+    "ridge_grid": [
+      10.0,
+      30.0,
+      100.0,
+      300.0,
+      1000.0,
+      3000.0
+    ]
+  },
+  "per_horizon_ic": {
+    "1": {
+      "ic": 0.0688321310945546,
+      "ic_2020_22": 0.094874117116141,
+      "ic_2023_24": 0.019415472844792142,
+      "n": 1316,
+      "sign_agreement": 0.49848024316109424,
+      "t_stat_overlap_adjusted": 2.4970035539941913
+    },
+    "10": {
+      "ic": 0.04037945466689579,
+      "ic_2020_22": 0.08040123547075792,
+      "ic_2023_24": 0.024062701230499285,
+      "n": 1307,
+      "sign_agreement": 0.5241009946442234,
+      "t_stat_overlap_adjusted": 0.4616344841396742
+    },
+    "2": {
+      "ic": 0.06258994742576787,
+      "ic_2020_22": 0.08318374465488776,
+      "ic_2023_24": 0.03436455693168239,
+      "n": 1315,
+      "sign_agreement": 0.5338403041825095,
+      "t_stat_overlap_adjusted": 1.604916586176663
+    },
+    "21": {
+      "ic": 0.01176345962062803,
+      "ic_2020_22": 0.20077106439765502,
+      "ic_2023_24": -0.08758179371227623,
+      "n": 1296,
+      "sign_agreement": 0.5424382716049383,
+      "t_stat_overlap_adjusted": 0.0924119042504305
+    },
+    "3": {
+      "ic": 0.05491391221971177,
+      "ic_2020_22": 0.08741335445067305,
+      "ic_2023_24": 0.019210137303423823,
+      "n": 1314,
+      "sign_agreement": 0.5273972602739726,
+      "t_stat_overlap_adjusted": 1.1492630407396314
+    },
+    "5": {
+      "ic": 0.054088537908560025,
+      "ic_2020_22": 0.11035136486087602,
+      "ic_2023_24": 4.675624820705213e-05,
+      "n": 1312,
+      "sign_agreement": 0.5274390243902439,
+      "t_stat_overlap_adjusted": 0.8761675356013235
+    }
+  },
+  "variants": {
+    "V1_LONG_ONLY": {
+      "is_benchmark": false,
+      "ladder": [
+        {
+          "annualized_return": 0.008981407076015134,
+          "boot_p50": 0.014215004482422584,
+          "boot_p95": 0.026632996179271125,
+          "boot_p99": 0.03454802271654707,
+          "daily_profit_factor": 1.2000231211749723,
+          "daily_sharpe": 0.7329623572662396,
+          "funding_pnl": -357.76513420631017,
+          "max_drawdown_fraction": 0.015684211058790084,
+          "prob_breach_budget": 0.0,
+          "realised_mean_abs_exposure": 0.01210165917022974,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.02,
+          "total_pnl": 3253.2242468358722,
+          "trades": 905,
+          "turnover": 837903.7411009681,
+          "within_budget_at_p95": true
+        },
+        {
+          "annualized_return": 0.017952073835673793,
+          "boot_p50": 0.028513405411208555,
+          "boot_p95": 0.05306519347520921,
+          "boot_p99": 0.06921596017574021,
+          "daily_profit_factor": 1.1998901756993094,
+          "daily_sharpe": 0.7325259729928034,
+          "funding_pnl": -715.5302684126203,
+          "max_drawdown_fraction": 0.03137111233195075,
+          "prob_breach_budget": 0.0001,
+          "realised_mean_abs_exposure": 0.02420331834045948,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.04,
+          "total_pnl": 6502.558161422705,
+          "trades": 905,
+          "turnover": 1675807.4822019362,
+          "within_budget_at_p95": true
+        },
+        {
+          "annualized_return": 0.026912000278975994,
+          "boot_p50": 0.04264576560388465,
+          "boot_p95": 0.07973004710583653,
+          "boot_p99": 0.10362538091926549,
+          "daily_profit_factor": 1.199756879003778,
+          "daily_sharpe": 0.7320895806128758,
+          "funding_pnl": -1073.2954026189302,
+          "max_drawdown_fraction": 0.04706070381948198,
+          "prob_breach_budget": 0.0127,
+          "realised_mean_abs_exposure": 0.036304977510689215,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.06,
+          "total_pnl": 9748.001743760504,
+          "trades": 905,
+          "turnover": 2513711.2233029124,
+          "within_budget_at_p95": true
+        },
+        {
+          "annualized_return": 0.0358611864059217,
+          "boot_p50": 0.05728418759968819,
+          "boot_p95": 0.10688513204811914,
+          "boot_p99": 0.13744107960820293,
+          "daily_profit_factor": 1.1996236005989014,
+          "daily_sharpe": 0.7316531801368658,
+          "funding_pnl": -1431.0605368252407,
+          "max_drawdown_fraction": 0.06275298552138382,
+          "prob_breach_budget": 0.07025,
+          "realised_mean_abs_exposure": 0.04840663668091896,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.08,
+          "total_pnl": 12989.554993849259,
+          "trades": 905,
+          "turnover": 3351614.9644038724,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.044799632216510954,
+          "boot_p50": 0.07157076814962648,
+          "boot_p95": 0.13276064275164526,
+          "boot_p99": 0.17110479493935035,
+          "daily_profit_factor": 1.199490340480915,
+          "daily_sharpe": 0.7312167715751842,
+          "funding_pnl": -1788.8256710315509,
+          "max_drawdown_fraction": 0.07844795743765615,
+          "prob_breach_budget": 0.18265,
+          "realised_mean_abs_exposure": 0.060508295851148704,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.1,
+          "total_pnl": 16227.21791168898,
+          "trades": 905,
+          "turnover": 4189518.705504848,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.0670987578589245,
+          "boot_p50": 0.10731631936159437,
+          "boot_p95": 0.19877033468694555,
+          "boot_p99": 0.25410651306261556,
+          "daily_profit_factor": 1.199157270166399,
+          "daily_sharpe": 0.7301257148644898,
+          "funding_pnl": -2683.238506547326,
+          "max_drawdown_fraction": 0.11769715691620841,
+          "prob_breach_budget": 0.58055,
+          "realised_mean_abs_exposure": 0.09076244377672305,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.15,
+          "total_pnl": 24304.35500269873,
+          "trades": 905,
+          "turnover": 6284278.058257286,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.08933075652411009,
+          "boot_p50": 0.1433511178396331,
+          "boot_p95": 0.26587832349561535,
+          "boot_p99": 0.3388220035969328,
+          "daily_profit_factor": 1.1988243140626542,
+          "daily_sharpe": 0.7290346078461105,
+          "funding_pnl": -3577.6513420631018,
+          "max_drawdown_fraction": 0.15696317023457676,
+          "prob_breach_budget": 0.8858,
+          "realised_mean_abs_exposure": 0.12101659170229741,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.2,
+          "total_pnl": 32357.17751715199,
+          "trades": 905,
+          "turnover": 8379037.411009696,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.12999303259723943,
+          "boot_p50": 0.19826354438489724,
+          "boot_p95": 0.3617861612750781,
+          "boot_p99": 0.46400295652809687,
+          "daily_profit_factor": 1.1972254313801798,
+          "daily_sharpe": 0.7602592294631213,
+          "funding_pnl": -5372.000733994873,
+          "max_drawdown_fraction": 0.2027592168705188,
+          "prob_breach_budget": 0.9896,
+          "realised_mean_abs_exposure": 0.17873459145472986,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.3,
+          "total_pnl": 47085.77197156681,
+          "trades": 905,
+          "turnover": 12165662.91167448,
+          "within_budget_at_p95": false
+        }
+      ],
+      "operating_point": {
+        "annualized_return": 0.026912000278975994,
+        "beta_alpha": {
+          "alpha_annualized_fraction": 0.01248173921287589,
+          "alpha_dollars_per_day": 3.417313952874987,
+          "alpha_t_stat": 0.802677083124391,
+          "beta_t_stat": 26.853201164575285,
+          "beta_to_btc": 0.03714191100584556,
+          "n": 1323,
+          "r_squared": 0.35311511959022035
+        },
+        "boot_p50": 0.04264576560388465,
+        "boot_p95": 0.07973004710583653,
+        "boot_p99": 0.10362538091926549,
+        "daily_profit_factor": 1.199756879003778,
+        "daily_sharpe": 0.7320895806128758,
+        "flat_days": 525,
+        "funding_pnl": -1073.2954026189302,
+        "long_days": 798,
+        "long_pnl": 10226.604096226247,
+        "max_drawdown_fraction": 0.04706070381948198,
+        "prob_breach_budget": 0.0127,
+        "realised_mean_abs_exposure": 0.036304977510689215,
+        "scored_days": 1323,
+        "short_days": 0,
+        "short_pnl": 0.0,
+        "target_mean_abs_exposure": 0.06,
+        "total_pnl": 9748.001743760504,
+        "trades": 905,
+        "turnover": 2513711.2233029124,
+        "windows": {
+          "in_2020_22": {
+            "annualized_return": -0.000893050601971515,
+            "daily_profit_factor": 0.9939727178688452,
+            "daily_sharpe": -0.022967891005728772,
+            "max_drawdown_fraction": 0.04706070381948198,
+            "scored_days": 592,
+            "total_pnl": -144.74632617854536
+          },
+          "out_2023_24": {
+            "annualized_return": 0.04942990742195947,
+            "daily_profit_factor": 1.3991564096841467,
+            "daily_sharpe": 1.415100127947678,
+            "max_drawdown_fraction": 0.033269953585262954,
+            "scored_days": 731,
+            "total_pnl": 9892.748069939047
+          }
+        },
+        "within_budget_at_p95": true
+      }
+    },
+    "V2_LONG_SHORT": {
+      "is_benchmark": false,
+      "ladder": [
+        {
+          "annualized_return": 0.0053124338317824685,
+          "boot_p50": 0.02405089733013608,
+          "boot_p95": 0.048432837676980194,
+          "boot_p99": 0.06394025464469089,
+          "daily_profit_factor": 1.073119699190554,
+          "daily_sharpe": 0.3446074490087766,
+          "funding_pnl": -66.33415051389727,
+          "max_drawdown_fraction": 0.021061757449052067,
+          "prob_breach_budget": 0.0,
+          "realised_mean_abs_exposure": 0.019949015684537854,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.02,
+          "total_pnl": 1924.2573468715143,
+          "trades": 1318,
+          "turnover": 1416754.6025089752,
+          "within_budget_at_p95": true
+        },
+        {
+          "annualized_return": 0.010602769451363885,
+          "boot_p50": 0.047957229221407216,
+          "boot_p95": 0.09689034908369094,
+          "boot_p99": 0.12446900647119885,
+          "daily_profit_factor": 1.0729616100653532,
+          "daily_sharpe": 0.34389091717519615,
+          "funding_pnl": -132.66830102779454,
+          "max_drawdown_fraction": 0.0421589318127672,
+          "prob_breach_budget": 0.04255,
+          "realised_mean_abs_exposure": 0.03989803136907571,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.04,
+          "total_pnl": 3840.5103310484383,
+          "trades": 1318,
+          "turnover": 2833509.2050179504,
+          "within_budget_at_p95": true
+        },
+        {
+          "annualized_return": 0.015871006858744253,
+          "boot_p50": 0.07278533025600598,
+          "boot_p95": 0.14708489527656277,
+          "boot_p99": 0.1920428881567381,
+          "daily_profit_factor": 1.072803461657072,
+          "daily_sharpe": 0.34317437903845677,
+          "funding_pnl": -199.00245154169187,
+          "max_drawdown_fraction": 0.06329152309114525,
+          "prob_breach_budget": 0.22745,
+          "realised_mean_abs_exposure": 0.05984704705361355,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.06,
+          "total_pnl": 5748.758952530773,
+          "trades": 1318,
+          "turnover": 4250263.807526867,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.02111714605392354,
+          "boot_p50": 0.09608218376941718,
+          "boot_p95": 0.1938696920234617,
+          "boot_p99": 0.2507570989711944,
+          "daily_profit_factor": 1.0726453396694162,
+          "daily_sharpe": 0.3424578346327311,
+          "funding_pnl": -265.3366020555891,
+          "max_drawdown_fraction": 0.08445953128418629,
+          "prob_breach_budget": 0.4607,
+          "realised_mean_abs_exposure": 0.07979606273815142,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.08,
+          "total_pnl": 7649.003211318506,
+          "trades": 1318,
+          "turnover": 5667018.410035901,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.026341187036901772,
+          "boot_p50": 0.12059901589896045,
+          "boot_p95": 0.24493876706322795,
+          "boot_p99": 0.3169225442279952,
+          "daily_profit_factor": 1.0724872440957653,
+          "daily_sharpe": 0.3417412839921951,
+          "funding_pnl": -331.67075256948635,
+          "max_drawdown_fraction": 0.10566295639189029,
+          "prob_breach_budget": 0.68225,
+          "realised_mean_abs_exposure": 0.09974507842268927,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.1,
+          "total_pnl": 9541.243107411648,
+          "trades": 1318,
+          "turnover": 7083773.012544845,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.039304609815967825,
+          "boot_p50": 0.18147053577944938,
+          "boot_p95": 0.3671963586150105,
+          "boot_p99": 0.4740862739204173,
+          "daily_profit_factor": 1.072092120679484,
+          "daily_sharpe": 0.33994988033783974,
+          "funding_pnl": -497.50612885422925,
+          "max_drawdown_fraction": 0.1588264681628004,
+          "prob_breach_budget": 0.9231,
+          "realised_mean_abs_exposure": 0.1496176176340339,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.15,
+          "total_pnl": 14236.823760855696,
+          "trades": 1318,
+          "turnover": 10625659.518817272,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.0554017164914725,
+          "boot_p50": 0.23558118006193468,
+          "boot_p95": 0.47774787791896983,
+          "boot_p99": 0.619455859294424,
+          "daily_profit_factor": 1.076861813362232,
+          "daily_sharpe": 0.3655054024934966,
+          "funding_pnl": -703.7080571033694,
+          "max_drawdown_fraction": 0.20755173692142329,
+          "prob_breach_budget": 0.986,
+          "realised_mean_abs_exposure": 0.19807036629599953,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.2,
+          "total_pnl": 20067.480059744867,
+          "trades": 1318,
+          "turnover": 13946897.872034134,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.09338036772554924,
+          "boot_p50": 0.3068239529461,
+          "boot_p95": 0.5979894824333192,
+          "boot_p99": 0.7716827066478913,
+          "daily_profit_factor": 1.0903853950151599,
+          "daily_sharpe": 0.4494394270443981,
+          "funding_pnl": -1315.5722494604915,
+          "max_drawdown_fraction": 0.24980003850707821,
+          "prob_breach_budget": 1.0,
+          "realised_mean_abs_exposure": 0.2859102890129562,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.3,
+          "total_pnl": 33824.01820695459,
+          "trades": 1318,
+          "turnover": 19854214.637715995,
+          "within_budget_at_p95": false
+        }
+      ],
+      "operating_point": {
+        "annualized_return": 0.010602769451363885,
+        "beta_alpha": {
+          "alpha_annualized_fraction": 0.006475269585349213,
+          "alpha_dollars_per_day": 1.7728321931140898,
+          "alpha_t_stat": 0.4077804970437202,
+          "beta_t_stat": 7.521626816893573,
+          "beta_to_btc": 0.010623732446552906,
+          "n": 1323,
+          "r_squared": 0.04106845385016156
+        },
+        "boot_p50": 0.047957229221407216,
+        "boot_p95": 0.09689034908369094,
+        "boot_p99": 0.12446900647119885,
+        "daily_profit_factor": 1.0729616100653532,
+        "daily_sharpe": 0.34389091717519615,
+        "flat_days": 6,
+        "funding_pnl": -132.66830102779454,
+        "long_days": 798,
+        "long_pnl": 6044.4873963735845,
+        "max_drawdown_fraction": 0.0421589318127672,
+        "prob_breach_budget": 0.04255,
+        "realised_mean_abs_exposure": 0.03989803136907571,
+        "scored_days": 1323,
+        "short_days": 519,
+        "short_pnl": -2201.6447208731684,
+        "target_mean_abs_exposure": 0.04,
+        "total_pnl": 3840.5103310484383,
+        "trades": 1318,
+        "turnover": 2833509.2050179504,
+        "windows": {
+          "in_2020_22": {
+            "annualized_return": 0.01671389590937434,
+            "daily_profit_factor": 1.1263923796199897,
+            "daily_sharpe": 0.5567416157964908,
+            "max_drawdown_fraction": 0.027581378868751172,
+            "scored_days": 592,
+            "total_pnl": 2709.001061834253
+          },
+          "out_2023_24": {
+            "annualized_return": 0.005653676615328055,
+            "daily_profit_factor": 1.0362615001435667,
+            "daily_sharpe": 0.17953170358236506,
+            "max_drawdown_fraction": 0.04215893181276715,
+            "scored_days": 731,
+            "total_pnl": 1131.5092692141843
+          }
+        },
+        "within_budget_at_p95": true
+      }
+    },
+    "V3_LONG_SHORT_COST_DEADBAND": {
+      "is_benchmark": false,
+      "ladder": [
+        {
+          "annualized_return": 0.005062165228010083,
+          "boot_p50": 0.023075471803691606,
+          "boot_p95": 0.04712077155285819,
+          "boot_p99": 0.06089792513781539,
+          "daily_profit_factor": 1.072497783446481,
+          "daily_sharpe": 0.3416280650432054,
+          "funding_pnl": -63.602343769325536,
+          "max_drawdown_fraction": 0.020252718656296725,
+          "prob_breach_budget": 0.0001,
+          "realised_mean_abs_exposure": 0.019146236481636873,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.02,
+          "total_pnl": 1833.6056390574508,
+          "trades": 1312,
+          "turnover": 1363576.1553229284,
+          "within_budget_at_p95": true
+        },
+        {
+          "annualized_return": 0.01010378425101478,
+          "boot_p50": 0.0460324728946825,
+          "boot_p95": 0.09361091632177944,
+          "boot_p99": 0.12139610421391267,
+          "daily_profit_factor": 1.0723448766026076,
+          "daily_sharpe": 0.3409349550515338,
+          "funding_pnl": -127.20468753865107,
+          "max_drawdown_fraction": 0.04053824584941977,
+          "prob_breach_budget": 0.03555,
+          "realised_mean_abs_exposure": 0.038292472963273747,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.04,
+          "total_pnl": 3659.7690798336903,
+          "trades": 1312,
+          "turnover": 2727152.310645857,
+          "within_budget_at_p95": true
+        },
+        {
+          "annualized_return": 0.01512485706901409,
+          "boot_p50": 0.06915368133395541,
+          "boot_p95": 0.1400875211073325,
+          "boot_p99": 0.18473456244942588,
+          "daily_profit_factor": 1.0721919045879464,
+          "daily_sharpe": 0.34024183917689566,
+          "funding_pnl": -190.80703130797662,
+          "max_drawdown_fraction": 0.06085658157936922,
+          "prob_breach_budget": 0.2005,
+          "realised_mean_abs_exposure": 0.05743870944491062,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.06,
+          "total_pnl": 5478.490322328717,
+          "trades": 1312,
+          "turnover": 4090728.465968755,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.02012538368200802,
+          "boot_p50": 0.09274010337134192,
+          "boot_p95": 0.1868686611509417,
+          "boot_p99": 0.24467203475723523,
+          "daily_profit_factor": 1.0720389573931888,
+          "daily_sharpe": 0.3395487174505986,
+          "funding_pnl": -254.40937507730214,
+          "max_drawdown_fraction": 0.08120772584614495,
+          "prob_breach_budget": 0.42705,
+          "realised_mean_abs_exposure": 0.07658494592654749,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.08,
+          "total_pnl": 7289.769366542536,
+          "trades": 1312,
+          "turnover": 5454304.621291714,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.02510536408999656,
+          "boot_p50": 0.1156296659335975,
+          "boot_p95": 0.23330267786448378,
+          "boot_p99": 0.3048357830960319,
+          "daily_profit_factor": 1.0718860350122938,
+          "daily_sharpe": 0.3388555899039508,
+          "funding_pnl": -318.0117188466277,
+          "max_drawdown_fraction": 0.10159167864974701,
+          "prob_breach_budget": 0.6442,
+          "realised_mean_abs_exposure": 0.09573118240818437,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.1,
+          "total_pnl": 9093.60621247514,
+          "trades": 1312,
+          "turnover": 6817880.7766146185,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.03746542546306938,
+          "boot_p50": 0.17361693683106807,
+          "boot_p95": 0.3536347233935422,
+          "boot_p99": 0.46025460290805775,
+          "daily_profit_factor": 1.0715038375810875,
+          "daily_sharpe": 0.337122745778767,
+          "funding_pnl": -477.0175782699414,
+          "max_drawdown_fraction": 0.15269509800736764,
+          "prob_breach_budget": 0.9091,
+          "realised_mean_abs_exposure": 0.14359677361227657,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.15,
+          "total_pnl": 13570.638709826362,
+          "trades": 1312,
+          "turnover": 10226821.16492197,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.05225209745015042,
+          "boot_p50": 0.22780324659327833,
+          "boot_p95": 0.4636202092752686,
+          "boot_p99": 0.5950475069091504,
+          "daily_profit_factor": 1.075289447223716,
+          "daily_sharpe": 0.3575650792697893,
+          "funding_pnl": -664.4778019549071,
+          "max_drawdown_fraction": 0.20019062417310066,
+          "prob_breach_budget": 0.9837,
+          "realised_mean_abs_exposure": 0.19045462274636327,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.2,
+          "total_pnl": 18926.632423422045,
+          "trades": 1312,
+          "turnover": 13478361.886642491,
+          "within_budget_at_p95": false
+        },
+        {
+          "annualized_return": 0.08874453233978337,
+          "boot_p50": 0.2977853772802257,
+          "boot_p95": 0.5859116807754184,
+          "boot_p99": 0.7593406650005474,
+          "daily_profit_factor": 1.0888793994333674,
+          "daily_sharpe": 0.4397657073030324,
+          "funding_pnl": -1240.007409314504,
+          "max_drawdown_fraction": 0.24468278162266924,
+          "prob_breach_budget": 0.9996,
+          "realised_mean_abs_exposure": 0.2757501860114162,
+          "scored_days": 1323,
+          "target_mean_abs_exposure": 0.3,
+          "total_pnl": 32144.836765375334,
+          "trades": 1312,
+          "turnover": 19212235.450852126,
+          "within_budget_at_p95": false
+        }
+      ],
+      "operating_point": {
+        "annualized_return": 0.01010378425101478,
+        "beta_alpha": {
+          "alpha_annualized_fraction": 0.006136636952020177,
+          "alpha_dollars_per_day": 1.6801196309432382,
+          "alpha_t_stat": 0.4020537676077646,
+          "beta_t_stat": 7.521217519379229,
+          "beta_to_btc": 0.01021100250725817,
+          "n": 1323,
+          "r_squared": 0.04106416793663947
+        },
+        "boot_p50": 0.0460324728946825,
+        "boot_p95": 0.09361091632177944,
+        "boot_p99": 0.12139610421391267,
+        "daily_profit_factor": 1.0723448766026076,
+        "daily_sharpe": 0.3409349550515338,
+        "flat_days": 59,
+        "funding_pnl": -127.20468753865107,
+        "long_days": 770,
+        "long_pnl": 5785.72848470833,
+        "max_drawdown_fraction": 0.04053824584941977,
+        "prob_breach_budget": 0.03555,
+        "realised_mean_abs_exposure": 0.038292472963273747,
+        "scored_days": 1323,
+        "short_days": 494,
+        "short_pnl": -1978.0697759765985,
+        "target_mean_abs_exposure": 0.04,
+        "total_pnl": 3659.7690798336903,
+        "trades": 1312,
+        "turnover": 2727152.310645857,
+        "windows": {
+          "in_2020_22": {
+            "annualized_return": 0.016191598986279865,
+            "daily_profit_factor": 1.1275276176682105,
+            "daily_sharpe": 0.561127743547958,
+            "max_drawdown_fraction": 0.026482329029553026,
+            "scored_days": 592,
+            "total_pnl": 2624.346776147209
+          },
+          "out_2023_24": {
+            "annualized_return": 0.005173570402482736,
+            "daily_profit_factor": 1.0345035435161547,
+            "daily_sharpe": 0.17091562195159482,
+            "max_drawdown_fraction": 0.04053824584941977,
+            "scored_days": 731,
+            "total_pnl": 1035.4223036864832
+          }
+        },
+        "within_budget_at_p95": true
+      }
+    }
+  },
+  "verdict": {
+    "all_three_variants": "NO_PASS",
+    "at_equal_bootstrap_drawdown_budget": {
+      "BUY_AND_HOLD_PERP": {
+        "alpha_annualized": -0.0039222682511636416,
+        "alpha_t": -18.06152384532745,
+        "annualized": 0.011583679465316557,
+        "exposure": 0.04,
+        "p95_dd": 0.07037325694575397,
+        "reading": "alpha is NEGATIVE with a large t-statistic, which is the correct sanity check: buy-and-hold is pure beta plus the funding and cost drag, so the regression intercept must BE the drag. The apparatus works."
+      },
+      "TREND_LONG_FLAT": {
+        "alpha_annualized": 0.01263228054878461,
+        "alpha_t": 0.8299943068702884,
+        "annualized": 0.02952828853860091,
+        "exposure": 0.1,
+        "p95_dd": 0.09650557775153763
+      },
+      "V1_LONG_ONLY_best_variant": {
+        "alpha_annualized": 0.01248173921287589,
+        "alpha_t": 0.802677083124391,
+        "annualized": 0.026912000278975994,
+        "exposure": 0.06,
+        "p95_dd": 0.07973004710583653
+      },
+      "verdict_reading": "the best variant earns 2.69% at p95 drawdown 7.97% against the trend rule 2.95% at 9.65%. On return per unit of p95 drawdown it is marginally ahead, 0.338 against 0.306, but on the declared rule -- largest exposure inside the budget, then compare annualised return -- it loses. Both alpha t-statistics are about 0.8, so neither is distinguishable from zero."
+    },
+    "headline": "fifty-nine causal features across three families, including open interest, top-trader positioning, basis and exact funding -- none of which had ever been in this repository -- produce a BTC book whose alpha is statistically indistinguishable both from zero and from a 100-day moving-average crossover.",
+    "ladder_correction_declared": "the exposure ladder was extended DOWNWARD from a floor of 0.10 to 0.02 after the first run, because at 0.10 no book fitted the 10% drawdown budget -- not even buy and hold -- which left the primary metric undefined for four of five books rather than favouring any. The extension is symmetric across benchmarks and variants and cannot advantage either. It is recorded because changing a declared ladder after a run must be visible.",
+    "lineage_032": "CLOSED_NO_PASS",
+    "magnitude_is_uninformative": {
+      "calibration_slope": 0.05661246398797744,
+      "monotonicity": 0.22796573139173867,
+      "reading": "the top decile of predictions realises LOWER next-day returns than the bottom decile. The central architectural request was to size by magnitude and confidence; measured on this instrument and sample, magnitude carries no information, so confidence-weighted sizing has nothing to weight. That is an answer, not an excuse.",
+      "top_minus_bottom_decile_bp": -0.9377622113624328
+    },
+    "mandate_questions_answered": {
+      "can_the_wide_panel_serve_as_sensors_for_btc": "YES mechanically -- BREADTH_MA21 and MEAN_CORR_21 are among the most stable coefficients in the model. But the resulting book does not beat a moving average.",
+      "does_btc_specialisation_beat_the_cross_sectional_book": "NOT on a risk-adjusted basis. Lineage-028 reaches 9.24% at p95 drawdown 9.01% while the best BTC book reaches 2.69% at 7.97%. The comparison is not apples to apples -- one is market-neutral and diversified across twenty names, the other is a single directional instrument -- but the gap is a factor of three and the loss of diversification is the obvious reason.",
+      "should_the_book_size_on_magnitude_and_confidence": "NO on this evidence. Magnitude is uninformative, so there is nothing for confidence weighting to weight.",
+      "was_the_pivot_wasted": "no. It produced three sensor datasets the project never had, a validated single-instrument engine with correct funding accounting, the measured answer that magnitude sizing is unsupported, and the second independent observation of the 2023-2024 predictability collapse. What it did not produce is a promotable candidate."
+    },
+    "the_cross_lineage_finding": {
+      "consequence": "any future candidate validated on 2020-2024 should be checked for whether its edge is concentrated in 2021-2022 before it is believed. That includes Lineage-028, whose walk-forward Sharpe is 1.419 early and 1.720 late -- the OPPOSITE signature, which is mild evidence in its favour.",
+      "lineage_030_cross_sectional": {
+        "early_ic": 0.04273,
+        "late_ic": 0.01563
+      },
+      "lineage_032_btc_directional_per_horizon": {
+        "10": {
+          "early": 0.08040123547075792,
+          "late": 0.024062701230499285
+        },
+        "2": {
+          "early": 0.08318374465488776,
+          "late": 0.03436455693168239
+        },
+        "21": {
+          "early": 0.20077106439765502,
+          "late": -0.08758179371227623
+        },
+        "3": {
+          "early": 0.08741335445067305,
+          "late": 0.019210137303423823
+        },
+        "5": {
+          "early": 0.11035136486087602,
+          "late": 4.675624820705213e-05
+        }
+      },
+      "reading": "horizon 5 goes +0.110 to +0.000 and horizon 21 goes +0.201 to -0.088. Two independent architectures showing the same temporal signature is more likely a property of the SAMPLE than of either model. Two candidate explanations are not distinguished here: crypto microstructure maturing so inefficiency compressed, or 2021-2022 containing two enormous directional regimes that any state-conditional model can fit while 2023-2024 was a steadier grind. This is the most important open question the intraday and BTC rounds produced, and fitting a third model to the same sample does not address it.",
+      "statement": "predictive power collapses between 2021-2022 and 2023-2024, and this has now been observed TWICE with completely different architectures and feature sets."
+    },
+    "what_the_features_do_say": {
+      "economically_coherent_and_sign_stable": {
+        "BREADTH_MA21": "-0.302, sign agreement 1.00. When breadth is broad, BTC forward return is LOWER: breadth extremes mark euphoria. An information-universe sensor doing exactly what the mandate hoped.",
+        "DD_FROM_HIGH_63": "+0.221, sign agreement 1.00. Proximity to the running high predicts continuation.",
+        "FUNDING_21": "-0.254, sign agreement 1.00. Crowded longs pay funding and then underperform. The textbook crowding effect, on a sensor new to this repository.",
+        "MEAN_CORR_21": "-0.173, sign agreement 0.98. High cross-correlation is risk-off and precedes weakness.",
+        "TOPTRADER_LS": "-0.165, sign agreement 0.95. Even top-trader positioning is contrarian."
+      },
+      "reading": "the model is not noise: these signs are stable across every refit and each has a standard economic reading. They simply do not aggregate into enough edge to beat a moving average after costs and risk. Signal existence and economic viability are different claims, and this lineage separates them."
+    },
+    "why_the_short_side_fails": "long-short earns 1.06% against long-only 2.69% and carries a worse p95 drawdown at lower exposure, 9.69% at 0.04 against 7.97% at 0.06. Confirmatory D anticipated this: the sample is one uptrend, and a short sleeve fitted on it adds variance without return. The long-only restriction is the most valuable constraint in this lineage."
+  },
+  "verdicts": {
+    "V1_LONG_ONLY": {
+      "checks": {
+        "confirmatory_A_alpha_t_ge_2": false,
+        "confirmatory_B_both_halves_beat_buy_and_hold": true,
+        "confirmatory_C_calibration_positive": true,
+        "primary_beats_buy_and_hold": true,
+        "primary_beats_trend": false
+      },
+      "failed": [
+        "primary_beats_trend",
+        "confirmatory_A_alpha_t_ge_2"
+      ],
+      "verdict": "NO_PASS"
+    },
+    "V2_LONG_SHORT": {
+      "checks": {
+        "confirmatory_A_alpha_t_ge_2": false,
+        "confirmatory_B_both_halves_beat_buy_and_hold": false,
+        "confirmatory_C_calibration_positive": true,
+        "primary_beats_buy_and_hold": false,
+        "primary_beats_trend": false
+      },
+      "failed": [
+        "primary_beats_buy_and_hold",
+        "primary_beats_trend",
+        "confirmatory_A_alpha_t_ge_2",
+        "confirmatory_B_both_halves_beat_buy_and_hold"
+      ],
+      "verdict": "NO_PASS"
+    },
+    "V3_LONG_SHORT_COST_DEADBAND": {
+      "checks": {
+        "confirmatory_A_alpha_t_ge_2": false,
+        "confirmatory_B_both_halves_beat_buy_and_hold": false,
+        "confirmatory_C_calibration_positive": true,
+        "primary_beats_buy_and_hold": false,
+        "primary_beats_trend": false
+      },
+      "failed": [
+        "primary_beats_buy_and_hold",
+        "primary_beats_trend",
+        "confirmatory_A_alpha_t_ge_2",
+        "confirmatory_B_both_halves_beat_buy_and_hold"
+      ],
+      "verdict": "NO_PASS"
+    }
+  }
+}

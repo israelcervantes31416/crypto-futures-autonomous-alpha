@@ -1,0 +1,81 @@
+{
+  "candidate": {
+    "candidate_hash": "a8b70571daec40237ffe27e6c5c5be88b47780020d5faf6f4d561df6a3bebe5e",
+    "candidate_id": "MH-a8b70571daec",
+    "gross_fraction": 0.5,
+    "hold_days": 14,
+    "legs_per_side": 4,
+    "liquidity_sizing_fraction": 0.0025,
+    "lookback_days": 7,
+    "reference_capital_usd": 100000.0,
+    "signal": "CROSS_SECTIONAL_MOMENTUM"
+  },
+  "costs": {
+    "adverse": {
+      "fee_bps": 6.0,
+      "half_spread_bps": 2.0,
+      "impact_coefficient": 2.0,
+      "slippage_bps": 3.0
+    },
+    "baseline": {
+      "fee_bps": 5.5,
+      "half_spread_bps": 1.0,
+      "impact_coefficient": 1.0,
+      "slippage_bps": 1.5
+    }
+  },
+  "created_before_current_replay": true,
+  "development": {
+    "cache_path": "data/derived/b24/train_daily.npz",
+    "cache_sha256": "f4df986f0cbe971fe957f884f96631af7330c5b266361fb995d1f6357e127e22",
+    "phase": "TRAIN_ONLY",
+    "score_end": "2024-12-31T00:30:00Z",
+    "score_start_after_warmup": "2020-01-01T00:00:00Z",
+    "source": "BINANCE_DATA_VISION_PUBLIC_MONTHLY_ARCHIVES"
+  },
+  "execution": {
+    "execution_bar": "00:30_UTC_15M_OPEN",
+    "maintenance_rate": 0.05,
+    "maximum_realized_participation": 0.02,
+    "no_compounding": true,
+    "quantity_frozen_per_cohort": true,
+    "sizing_history_execution_bars": 20,
+    "sizing_history_quantile": 0.1
+  },
+  "floors": {
+    "adverse_annualized_return_minimum": 0.03,
+    "baseline_annualized_return_minimum": 0.05,
+    "baseline_daily_sharpe_minimum": 0.8,
+    "baseline_profit_factor_minimum": 1.2,
+    "both_chronological_halves_positive": true,
+    "campaigns_minimum": 1500,
+    "capacity_usd_minimum": 1000000.0,
+    "leave_best_symbol_positive": true,
+    "leave_best_year_positive": true,
+    "maximum_drawdown_fraction": 0.1,
+    "maximum_positive_symbol_share": 0.4,
+    "minimum_margin_buffer": 10.0,
+    "positive_quarters_minimum": 12,
+    "positive_years_minimum": 4,
+    "signal_inversion_gross_negative": true,
+    "zero_funding_retention_minimum": 0.7
+  },
+  "identity": {
+    "lineage_id": "M03-LINEAGE-019-BINANCE-BROAD-MOMENTUM-CAPACITY-REPLICATION",
+    "mechanism": "UNCHANGED_BYBIT_SELECTED_MOMENTUM_ON_TARGET_VENUE_TRAIN"
+  },
+  "parameters_optimized_on_bybit_development": true,
+  "phase": "DEVELOPMENT_TARGET_VENUE_REPLICATION_PREDECLARATION",
+  "provenance": {
+    "lineage_018_hourly_result_sha256": "2d1db85f5b49d9bc6e37f4e29eb0a2eda125506c1cbeed1542d650795d2b7484",
+    "lineage_018_verdict": "DEVELOPMENT_FAIL_CAPACITY_ONLY",
+    "parameters_changed_after_lineage_018": false
+  },
+  "schema_version": "1.0",
+  "sealed": {
+    "all_2025_binance": "CONSUMED_PROHIBITED",
+    "binance_2026_selection": "SEALED_UNACQUIRED_REQUIRES_HUMAN_AUTHORIZATION",
+    "confirmation": "SEALED_UNOPENED",
+    "test": "SEALED_UNOPENED"
+  }
+}

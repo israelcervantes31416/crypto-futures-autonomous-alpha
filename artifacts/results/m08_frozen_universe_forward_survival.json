@@ -1,0 +1,345 @@
+{
+  "continuity_with_the_backtest": {
+    "forward_top_n": 20,
+    "forward_top_n_symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT",
+      "ZECUSDT",
+      "XRPUSDT",
+      "DOGEUSDT",
+      "BNBUSDT",
+      "ADAUSDT",
+      "NEARUSDT",
+      "AAVEUSDT",
+      "LINKUSDT",
+      "UNIUSDT",
+      "AVAXUSDT",
+      "BCHUSDT",
+      "XLMUSDT",
+      "LTCUSDT",
+      "FILUSDT",
+      "DOTUSDT",
+      "TRXUSDT",
+      "ETCUSDT"
+    ],
+    "forward_top_n_with_thin_train_history": [
+      {
+        "symbol": "ZECUSDT",
+        "train_membership_days": 244
+      }
+    ],
+    "mean_train_membership_days_in_forward_top_n": 1258.0,
+    "mean_train_membership_days_outside": 358.38461538461536,
+    "train_days_available": 1827
+  },
+  "cost_model_optimism_forward": {
+    "reading": "the flat spread charge was measured against real quoted books to undercharge exactly these two names, and both have been large PnL contributors. If neither enters the forward book, that specific optimism is not live forward.",
+    "status_forward": {
+      "FTMUSDT": "absent post-seal, so not traded",
+      "TRBUSDT": "surviving but below the top-N cut, so not traded"
+    },
+    "undercharged_names": [
+      "FTMUSDT",
+      "TRBUSDT"
+    ]
+  },
+  "design_margin": {
+    "demand_ratio_forward": 0.8,
+    "demand_ratio_on_train_all_train_misleading": 0.8805723720418271,
+    "demand_ratio_on_train_post_2020": 0.8,
+    "legs_per_side": 8,
+    "margin_equals_post_2020_regime": true,
+    "margin_preserved": true,
+    "max_legs_per_side_at_the_train_demand_ratio": 8,
+    "names_demanded_per_day": 16,
+    "train_live_names_reference_all_train": 18.17,
+    "train_live_names_reference_post_2020": 20.0,
+    "why_two_numbers": "the all-TRAIN average is dragged by 2020, when the pool printed 22.37 names and the effective count was 10.87. From 2021 the cap bound every day at exactly 20.00. Comparing forward against the all-TRAIN average flatters forward; the post-2020 comparison is the honest one and it shows the margin is EQUAL, not better."
+  },
+  "effective_universe_per_day_after_top_n": {
+    "max": 20,
+    "mean": 20.0,
+    "min": 20,
+    "top_n": 20
+  },
+  "forward_window": {
+    "days": 31,
+    "first": "2026-07-01",
+    "last": "2026-07-31"
+  },
+  "frozen_list_size": 40,
+  "live_names_per_forward_day": {
+    "max": 33,
+    "mean": 33.0,
+    "min": 33
+  },
+  "missing": 7,
+  "missing_detail": [
+    {
+      "reason": "not listed in the forward universe at all",
+      "symbol": "EOSUSDT"
+    },
+    {
+      "reason": "listed but printed no volume post-seal",
+      "symbol": "FTMUSDT"
+    },
+    {
+      "reason": "not listed in the forward universe at all",
+      "symbol": "LUNAUSDT"
+    },
+    {
+      "reason": "listed but printed no volume post-seal",
+      "symbol": "MKRUSDT"
+    },
+    {
+      "reason": "not listed in the forward universe at all",
+      "symbol": "SRMUSDT"
+    },
+    {
+      "reason": "listed but printed no volume post-seal",
+      "symbol": "WAVESUSDT"
+    },
+    {
+      "reason": "listed but printed no volume post-seal",
+      "symbol": "XEMUSDT"
+    }
+  ],
+  "question": "how much of the hand-fixed forty is still listed and liquid on post-seal data, and does the operating candidate's eight legs per side still have the design margin Lineage-035 measured on TRAIN?",
+  "seal_compliance": "post-seal data only; the 2026H1 seal ends 2026-07-01 exclusive",
+  "surviving": 33,
+  "surviving_detail": [
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 9155492233.058,
+      "symbol": "BTCUSDT",
+      "traded_days": 31,
+      "train_membership_days": 1706
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 7298476098.98838,
+      "symbol": "ETHUSDT",
+      "traded_days": 31,
+      "train_membership_days": 1706
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 1268747606.4244,
+      "symbol": "SOLUSDT",
+      "traded_days": 31,
+      "train_membership_days": 1340
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 493900341.63647,
+      "symbol": "ZECUSDT",
+      "traded_days": 31,
+      "train_membership_days": 244
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 456394121.09634,
+      "symbol": "XRPUSDT",
+      "traded_days": 31,
+      "train_membership_days": 1675
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 275405717.01051,
+      "symbol": "DOGEUSDT",
+      "traded_days": 31,
+      "train_membership_days": 1402
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 204979998.3148,
+      "symbol": "BNBUSDT",
+      "traded_days": 31,
+      "train_membership_days": 1675
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 145350962.7698,
+      "symbol": "ADAUSDT",
+      "traded_days": 31,
+      "train_membership_days": 1706
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 112830081.851,
+      "symbol": "NEARUSDT",
+      "traded_days": 31,
+      "train_membership_days": 974
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 84337205.789,
+      "symbol": "AAVEUSDT",
+      "traded_days": 31,
+      "train_membership_days": 545
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 75179509.3391,
+      "symbol": "LINKUSDT",
+      "traded_days": 31,
+      "train_membership_days": 1706
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 69058332.096,
+      "symbol": "UNIUSDT",
+      "traded_days": 31,
+      "train_membership_days": 579
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 67541406.648,
+      "symbol": "AVAXUSDT",
+      "traded_days": 31,
+      "train_membership_days": 1338
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 58208927.15824,
+      "symbol": "BCHUSDT",
+      "traded_days": 31,
+      "train_membership_days": 1373
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 53332393.65608,
+      "symbol": "XLMUSDT",
+      "traded_days": 31,
+      "train_membership_days": 610
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 50188922.88656,
+      "symbol": "LTCUSDT",
+      "traded_days": 31,
+      "train_membership_days": 1644
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 41498528.5152195,
+      "symbol": "FILUSDT",
+      "traded_days": 31,
+      "train_membership_days": 1187
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 40007369.3466,
+      "symbol": "DOTUSDT",
+      "traded_days": 31,
+      "train_membership_days": 1492
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 34636887.15288,
+      "symbol": "TRXUSDT",
+      "traded_days": 31,
+      "train_membership_days": 763
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 16652016.5283,
+      "symbol": "ETCUSDT",
+      "traded_days": 31,
+      "train_membership_days": 1495
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 12034034.89992,
+      "symbol": "CRVUSDT",
+      "traded_days": 31,
+      "train_membership_days": 881
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 10973663.42715,
+      "symbol": "ATOMUSDT",
+      "traded_days": 31,
+      "train_membership_days": 1126
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 8707324.88707,
+      "symbol": "ALGOUSDT",
+      "traded_days": 31,
+      "train_membership_days": 215
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 4398100.52421,
+      "symbol": "SNXUSDT",
+      "traded_days": 31,
+      "train_membership_days": 92
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 3628897.6048,
+      "symbol": "EGLDUSDT",
+      "traded_days": 31,
+      "train_membership_days": 93
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 3591450.5494,
+      "symbol": "TRBUSDT",
+      "traded_days": 31,
+      "train_membership_days": 397
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 2996418.316,
+      "symbol": "YFIUSDT",
+      "traded_days": 31,
+      "train_membership_days": 121
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 2716884.047446,
+      "symbol": "IOTAUSDT",
+      "traded_days": 31,
+      "train_membership_days": 183
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 2501149.2543,
+      "symbol": "RUNEUSDT",
+      "traded_days": 31,
+      "train_membership_days": 579
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 2454742.71441,
+      "symbol": "THETAUSDT",
+      "traded_days": 31,
+      "train_membership_days": 306
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 2189415.80359,
+      "symbol": "COMPUSDT",
+      "traded_days": 31,
+      "train_membership_days": 215
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 2011435.5942,
+      "symbol": "SUSHIUSDT",
+      "traded_days": 31,
+      "train_membership_days": 332
+    },
+    {
+      "live_days": 31,
+      "median_daily_quote_volume_usdt": 1284081.170558,
+      "symbol": "KAVAUSDT",
+      "traded_days": 31,
+      "train_membership_days": 119
+    }
+  ],
+  "test": "m08_frozen_universe_forward_survival"
+}

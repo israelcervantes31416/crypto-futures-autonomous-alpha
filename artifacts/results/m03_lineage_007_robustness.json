@@ -1,0 +1,170 @@
+{
+  "b10_test_confirmation": "SEALED_UNOPENED",
+  "candidate_parameters_changed": false,
+  "candidate_result_sha256": "7310617854ffd01e2ca91ae7ab6d417544ac7d317a5eb9f90f4e670dba86bcaf",
+  "credentials_used": false,
+  "deterministic_candidate_recomputation": {
+    "authoritative_net_pnl": 33888.289161220484,
+    "passed": true,
+    "recomputed_net_pnl": 33888.289161220484
+  },
+  "independent_cross_agent_reproduction": "PENDING",
+  "lineage_id": "M03-LINEAGE-007-CAUSAL-FUNDING-HYSTERESIS",
+  "mainnet_execution_used": false,
+  "metadata": {
+    "coverage": {
+      "BTCUSD_PERP": {
+        "api_funding_events_in_replay": 4383,
+        "days": 1461,
+        "first_day_ms": 1609459200000,
+        "last_day_ms": 1735603200000,
+        "static_api_exact_matches": 2667
+      },
+      "ETHUSD_PERP": {
+        "api_funding_events_in_replay": 4383,
+        "days": 1461,
+        "first_day_ms": 1609459200000,
+        "last_day_ms": 1735603200000,
+        "static_api_exact_matches": 2667
+      },
+      "XRPUSD_PERP": {
+        "api_funding_events_in_replay": 4383,
+        "days": 1461,
+        "first_day_ms": 1609459200000,
+        "last_day_ms": 1735603200000,
+        "static_api_exact_matches": 2667
+      }
+    },
+    "public_funding_manifest_sha256": "d598009aa0a060865be7d0b9a31b01a9e1888ab87051dc9ae0cdf25a75b83a6b",
+    "public_get_request_pages": 18,
+    "replay_period_ms": [
+      1609459200000,
+      1735689600000
+    ],
+    "static_api_exact_matches": 8001,
+    "static_manifest_sha256": "e1c278a559dfbe9769af988dcec20ebaebbcbfd90927ad35439ddb315760345f"
+  },
+  "order_endpoints_used": false,
+  "phase": "DEVELOPMENT_PRE_FREEZE_FALSIFICATION",
+  "qualification_status": "FREEZE_ENGINEERING_ALLOWED",
+  "robustness_screen_passed": true,
+  "scenario_selection_allowed": false,
+  "scenarios": [
+    {
+      "active_symbol_days": 2085,
+      "chronological_halves_pnl": [
+        19713.752220473107,
+        14868.025460921417
+      ],
+      "contract": {
+        "entry_trailing_funding": 0.0036,
+        "exit_trailing_funding": 0.0018,
+        "funding_sweep_cost_bps": 25.0,
+        "lookback_days": 14,
+        "signal_delay_days": 0,
+        "transition_cost_bps": 18.0
+      },
+      "inverted_funding_net_pnl": -41872.06424746788,
+      "name": "horizon_14d_scaled",
+      "net_pnl": 34581.777681394524,
+      "passed": true
+    },
+    {
+      "active_symbol_days": 1953,
+      "chronological_halves_pnl": [
+        12565.261732311836,
+        14739.376299137633
+      ],
+      "contract": {
+        "entry_trailing_funding": 0.0144,
+        "exit_trailing_funding": 0.0072,
+        "funding_sweep_cost_bps": 25.0,
+        "lookback_days": 56,
+        "signal_delay_days": 0,
+        "transition_cost_bps": 18.0
+      },
+      "inverted_funding_net_pnl": -29806.769604698362,
+      "name": "horizon_56d_scaled",
+      "net_pnl": 27304.638031449467,
+      "passed": true
+    },
+    {
+      "active_symbol_days": 2620,
+      "chronological_halves_pnl": [
+        19699.78175694064,
+        17389.905084083766
+      ],
+      "contract": {
+        "entry_trailing_funding": 0.0054,
+        "exit_trailing_funding": 0.0027,
+        "funding_sweep_cost_bps": 25.0,
+        "lookback_days": 28,
+        "signal_delay_days": 0,
+        "transition_cost_bps": 18.0
+      },
+      "inverted_funding_net_pnl": -42252.156231756926,
+      "name": "thresholds_75pct",
+      "net_pnl": 37089.686841024406,
+      "passed": true
+    },
+    {
+      "active_symbol_days": 1569,
+      "chronological_halves_pnl": [
+        18833.97407767752,
+        12574.528265676383
+      ],
+      "contract": {
+        "entry_trailing_funding": 0.009,
+        "exit_trailing_funding": 0.0045,
+        "funding_sweep_cost_bps": 25.0,
+        "lookback_days": 28,
+        "signal_delay_days": 0,
+        "transition_cost_bps": 18.0
+      },
+      "inverted_funding_net_pnl": -33360.10386153038,
+      "name": "thresholds_125pct",
+      "net_pnl": 31408.502343353903,
+      "passed": true
+    },
+    {
+      "active_symbol_days": 2078,
+      "chronological_halves_pnl": [
+        19086.00821674932,
+        14563.409127234152
+      ],
+      "contract": {
+        "entry_trailing_funding": 0.0072,
+        "exit_trailing_funding": 0.0036,
+        "funding_sweep_cost_bps": 25.0,
+        "lookback_days": 28,
+        "signal_delay_days": 1,
+        "transition_cost_bps": 18.0
+      },
+      "inverted_funding_net_pnl": -38006.328476636074,
+      "name": "signal_delay_one_day",
+      "net_pnl": 33649.41734398347,
+      "passed": true
+    },
+    {
+      "active_symbol_days": 2081,
+      "chronological_halves_pnl": [
+        17743.462559486346,
+        11795.923856721218
+      ],
+      "contract": {
+        "entry_trailing_funding": 0.0072,
+        "exit_trailing_funding": 0.0036,
+        "funding_sweep_cost_bps": 100.0,
+        "lookback_days": 28,
+        "signal_delay_days": 0,
+        "transition_cost_bps": 50.0
+      },
+      "inverted_funding_net_pnl": -42979.229358396,
+      "name": "extreme_friction",
+      "net_pnl": 29539.386416207566,
+      "passed": true
+    }
+  ],
+  "schema_version": "1.0",
+  "sealed_files_opened": 0
+}

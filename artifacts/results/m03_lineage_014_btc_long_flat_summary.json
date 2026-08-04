@@ -1,0 +1,23 @@
+{
+  "candidate_id": "L014-BTCUSDT-LONG-FLAT-SMA50-200-WEEKLY-50PCT",
+  "contract_sha256": "316f9561e59ed86c30c2ed8662bdfa66b145489179fbdeb4c98991e6e96d7138",
+  "cache_sha256": "f4df986f0cbe971fe957f884f96631af7330c5b266361fb995d1f6357e127e22",
+  "engine_sha256": "1fe73f18bb96c56a36ea53331623a66f6ea5129fb7dc7c30949744947723cdb6",
+  "external_result_sha256": "d59e1d8117f24b6d69ff6d21dd7342adecd620f16e048b74ca0df69c3a22732b",
+  "baseline": {
+    "annualized_return": 0.040336488811782076,
+    "daily_sharpe": 0.12938953807744377,
+    "funding_pnl_usd": -32261.861244000374,
+    "maximum_drawdown_fraction": 0.47537311776237856,
+    "net_pnl_usd": 16134.59552471283,
+    "positive_quarters": 7,
+    "positive_years": 3
+  },
+  "zero_funding_net_pnl_usd": 48396.45676871319,
+  "always_long_benchmark": {
+    "maximum_drawdown_fraction": 0.63371037805072,
+    "net_pnl_usd": 49537.29772516269
+  },
+  "selection_2026_acquired": false,
+  "verdict": "DEVELOPMENT_FAIL_LINEAGE_CLOSED"
+}
