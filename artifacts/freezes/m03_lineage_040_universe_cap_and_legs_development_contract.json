@@ -1,0 +1,65 @@
+{
+  "lineage": "M03-LINEAGE-040-UNIVERSE-CAP-AND-LEGS",
+  "declared_at_utc": "2026-08-03",
+  "declared_before_computing_any_number": true,
+  "mission": "MISSION-08 Phase B",
+
+  "question": "Two integers govern this book's universe and only one has ever been examined. Lineage-035 varied legs_per_side against a FIXED top-20 liquidity cap and found a cliff at ten legs. The cap itself -- POINT_IN_TIME_SIZE = 20 -- was inherited and never varied. From 2021 onward the frozen pool printed 37 to 40 names a day and exactly 20 were used, so 17 to 20 majors from the same size-selected pool were discarded every single day.",
+
+  "why_it_matters_forward": "unlike most TRAIN findings this one is not historical. The cap binds forward too: 33 of the frozen forty still print post-seal and 20 are used. So any gain here applies immediately, with zero warmup cost, to the candidate that starts settling in weeks. And the two integers interact: at N=20 eight legs already demand 16 of 20, which is why ten legs failed; at N=25 eight legs demand 16 of 25 and nine or ten become structurally available.",
+
+  "correction_carried_into_this_contract": {
+    "claim_being_corrected": "that the frozen universe averaged 18.17 eligible names per day because most of the forty had not listed yet in 2020-21, and therefore that the forward design margin IMPROVES (ratio 0.800 forward against 0.881 on TRAIN)",
+    "what_the_data_says": "the frozen pool printed 22.37 names/day in 2020 but 39.76 in 2021, 39.00 in 2022, 38.00 in 2023 and 37.39 in 2024. Effective names after the cap were 10.87 in 2020 and exactly 20.00 in every year from 2021. The 18.17 average is dragged almost entirely by 2020 alone.",
+    "corrected_statement": "from 2021 onward the effective universe was 20.00 and the eight-leg demand ratio was already 16/20 = 0.800 -- identical to forward, not worse than it. The forward margin is EQUAL to the regime that matters, not better. The headroom claim survives but its reason changes: forward safety comes from 33 names printing against a cap of 20, so 13 could delist before the cap stops binding.",
+    "also_corrected": "Lineage-035's cliff at ten legs is better described as ten legs demanding the ENTIRE capped universe (20 of 20), which is the Lineage-022 whole-universe failure mode. It is not a consequence of listing dates."
+  },
+
+  "substrate": {
+    "panel": "the frozen 40-symbol panel via claude_l021_independent_replay.load_panel()",
+    "window": "2020-01-01..2024-12-31, TRAIN only, already spent",
+    "sealed_windows_touched": "none. No network, no credentials, no 2025, no 2026H1.",
+    "control": "the operating candidate exactly as PROJECT_STATE declares it: the FROZEN membership array itself, legs_per_side 8, at its risk-honest gross. Not a rebuild.",
+    "funding": "the engine's real funding accounting, unchanged. This is not a zero-funding universe comparison; it is a candidate comparison."
+  },
+
+  "mandatory_reproduction_gate": {
+    "rule": "before any conclusion is drawn, the rebuilt membership at N=20 must reproduce the frozen membership array to at least 0.93 cell agreement and 0.85 Jaccard.",
+    "reason": "varying N requires rebuilding membership from the pool by liquidity rank. If the rebuilt N=20 does not match the frozen array, then any difference between cells measures rule mismatch and not N, and the whole comparison is void. This gate is declared first because it is the one way this design can fail silently.",
+    "if_it_fails": "report the failure and draw no conclusion about N."
+  },
+
+  "inherited_without_research": {
+    "lookback": 14,
+    "hold": 5,
+    "liquidity_window_days": 30,
+    "refresh": "monthly",
+    "overlay": "28d / 60% / 0.25, untouched",
+    "gross_ladder": [0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.70],
+    "operating_point_rule": "highest gross whose stationary-bootstrap p95 drawdown is within the 10 percent budget. Identical to every candidate since Lineage-024."
+  },
+
+  "grid": {
+    "universe_cap_N": [20, 25, 30],
+    "legs_per_side": [8, 9, 10],
+    "cells": 9,
+    "multiple_testing_declared": "this IS a search over nine correlated cells and it spends testing budget. No claim of a free parameter is made. The defence is not that the search is small but that the acceptance standard is the one that retired RANGE_POS, closed Lineage-025 and validated Lineage-026 and Lineage-028: four rolling origins plus improvement in BOTH walk-forward halves. A single-window winner will not be promoted."
+  },
+
+  "predeclared_criteria": {
+    "C1_PROMOTION": "a cell is promotable only if ALL hold: (a) beats the control on annualised return at each side's own risk-honest gross in at least 3 of 4 rolling origins; (b) beats the control on Sharpe in at least 3 of 4 rolling origins; (c) improves walk-forward Sharpe in BOTH halves, 2020-2022 and 2023-2024; (d) passes the 20 frozen floors. Partial improvement is declared here, before running, to be FAILURE.",
+    "C2_SURFACE_DIAGNOSTIC": "report the full nine-cell surface regardless of C1, so the shape of the cap-by-legs interaction is on record whichever way the promotion decision goes. This is diagnostic only and promotes nothing.",
+    "C3_NULL": "if no cell satisfies C1, the inherited pair (N=20, legs=8) is validated by a test that could have overturned it, and that is a real result rather than a null. The universe cap stops being an unexamined integer either way."
+  },
+
+  "declared_prediction_before_running": "I expect the best cell to be N=25 with 9 legs, gaining single digits in percentage terms, and I expect N=30 with 10 legs to be worse because names 26 to 30 are the weakest majors in the pool. I expect the incumbent N=20 / legs 8 NOT to be the best cell -- and if it is, that is strong validation of two integers nobody chose deliberately. Two prior measurements cut in opposite directions and are declared so the surprise is informative either way: Lineage-037 and Lineage-039 found that adding worse names hurts, but here the additional names come from the same size-selected frozen pool rather than from a volume ranking of the wider market; and the 396-symbol breadth test located a Sharpe peak near N=40 to 60, so moving from 20 to 30 travels toward that peak rather than past it.",
+
+  "declared_limitations": [
+    "TRAIN is spent, so nothing here is clean out-of-sample evidence. Walk-forward across both halves is the strongest available standard and it is the one applied.",
+    "2020 contributes little to the cap comparison because the pool printed only 22.37 names that year, so the cap barely bound. The test is effectively powered by 2021-2024.",
+    "the rebuilt membership rule differs from the frozen array in roughly 6 percent of cells. That residual is a confound on every cell including the N=20 rebuild, which is why the reproduction gate is mandatory and why the N=20 rebuild is reported alongside the frozen control rather than in place of it.",
+    "the earlier finding that the permissive universe rule costs 2.41 pp of annual return compared N=20 against 35.3 uncapped names with six times lower median dollar volume. It is a two-point comparison, not a curve, and this lineage supplies the curve between those points."
+  ],
+
+  "what_would_make_this_lineage_wasted": "nothing, in the specific sense that both outcomes change something. A pass raises the live-eligible candidate's return with zero warmup cost. A fail converts an unexamined inherited integer into a measured one and closes the question."
+}
