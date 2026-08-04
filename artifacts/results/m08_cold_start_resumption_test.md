@@ -1,5 +1,13 @@
 # MISSION-08 §5 — prueba de reanudación limpia
 
+> **Actualización 2026-08-04, tras el cierre canónico.** Los dos PR apilados se fusionaron y
+> `main` pasó a ser la autoridad, así que la pregunta «¿está `main` por detrás?» dejó de ser
+> cierta y sus frases se retiraron correctamente del estado — **con lo que esta prueba falló
+> 17/18 sobre un estado que había mejorado**. La necesidad durable que protegía no era «main está
+> por detrás» sino **«cuál es la base autoritativa»**, y eso es lo que comprueba ahora. Reinsertar
+> la frase vieja para que el test pasara habría devuelto una afirmación falsa al archivo de estado.
+> Cifras vigentes: **18/18**, contexto 147,024 → 36,067 bytes (**−75.5%**).
+
 `PASS`. Harness re-ejecutable: `python tools/claude_cold_start_test.py --baseline-ref 6a1d5f5`.
 Resultado JSON: `artifacts/results/m08_cold_start_resumption_test.json`.
 

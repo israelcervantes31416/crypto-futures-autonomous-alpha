@@ -102,7 +102,7 @@
     },
     {
       "answered": true,
-      "question": "main esta por detras",
+      "question": "cual es la base autoritativa",
       "supplied_by": [
         "PROJECT_STATE.md"
       ]
@@ -144,13 +144,13 @@
   "baseline_ref": "6a1d5f5",
   "budget_bytes": {
     "CLAUDE.md": 11067,
-    "PROJECT_STATE.md": 19133,
+    "PROJECT_STATE.md": 21198,
     "docs/missions/MISSION_08_CANONICAL_WIKI_RECONCILIATION_AND_PROFIT_ACCELERATION.md": 19237,
     "index.md": 3802,
     "wiki/Lineage 035 - Leg Concentration.md": 5977,
     "wiki/Prospective Runtime.md": 10712
   },
-  "budget_bytes_total": 69928,
+  "budget_bytes_total": 71993,
   "budget_files": [
     "CLAUDE.md",
     "PROJECT_STATE.md",
@@ -162,17 +162,17 @@
   "budget_files_missing": [],
   "core_context_bytes_after": {
     "CLAUDE.md": 11067,
-    "PROJECT_STATE.md": 19133,
+    "PROJECT_STATE.md": 21198,
     "index.md": 3802
   },
-  "core_context_bytes_after_total": 34002,
+  "core_context_bytes_after_total": 36067,
   "core_context_bytes_before": {
     "CLAUDE.md": 10037,
     "PROJECT_STATE.md": 125458,
     "index.md": 11529
   },
   "core_context_bytes_before_total": 147024,
-  "core_context_reduction_fraction": 0.7687,
+  "core_context_reduction_fraction": 0.7547,
   "passed": true,
   "questions_answered": 18,
   "questions_total": 18,

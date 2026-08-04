@@ -86,8 +86,16 @@ QUESTIONS: tuple[tuple[str, tuple[str, ...]], ...] = (
         (r"(?m)^active_pr\s*:\s*\d+", r"/pull/\d+"),
     ),
     (
-        "main esta por detras",
-        (r"commits por detr.s", r"No empieces desde .main"),
+        # Reframed after the MISSION-08 merge, and the reason matters more than the regex.
+        # This used to ask whether `main` was BEHIND, matching "commits por detras" and
+        # "No empieces desde main" -- true while the work sat in two unmerged stacked PRs. Once
+        # they merged, `main` became the authority and those phrases were correctly removed from
+        # the state, so the check failed on a state that had become MORE accurate. The durable
+        # need it was protecting is not "is main behind" but "which base is authoritative", and
+        # that is what it now asserts. Re-inserting the old wording to make the test pass would
+        # have put a false claim back into the state file.
+        "cual es la base autoritativa",
+        (r"Empieza desde .main", r"contiene .ntegramente", r"base correcta"),
     ),
     (
         "siguiente accion exacta",
