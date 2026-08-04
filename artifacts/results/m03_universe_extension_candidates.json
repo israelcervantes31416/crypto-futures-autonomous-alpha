@@ -1,0 +1,526 @@
+{
+  "frozen_panel": [
+    "AAVEUSDT",
+    "ADAUSDT",
+    "ALGOUSDT",
+    "ATOMUSDT",
+    "AVAXUSDT",
+    "BCHUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "COMPUSDT",
+    "CRVUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "EGLDUSDT",
+    "EOSUSDT",
+    "ETCUSDT",
+    "ETHUSDT",
+    "FILUSDT",
+    "FTMUSDT",
+    "IOTAUSDT",
+    "KAVAUSDT",
+    "LINKUSDT",
+    "LTCUSDT",
+    "LUNAUSDT",
+    "MKRUSDT",
+    "NEARUSDT",
+    "RUNEUSDT",
+    "SNXUSDT",
+    "SOLUSDT",
+    "SRMUSDT",
+    "SUSHIUSDT",
+    "THETAUSDT",
+    "TRBUSDT",
+    "TRXUSDT",
+    "UNIUSDT",
+    "WAVESUSDT",
+    "XEMUSDT",
+    "XLMUSDT",
+    "XRPUSDT",
+    "YFIUSDT",
+    "ZECUSDT"
+  ],
+  "candidates": [
+    {
+      "symbol": "MATICUSDT",
+      "live_days": 1414,
+      "median_daily_dollar_volume": 284893661.30485
+    },
+    {
+      "symbol": "1000SHIBUSDT",
+      "live_days": 1332,
+      "median_daily_dollar_volume": 230061040.472651
+    },
+    {
+      "symbol": "OPUSDT",
+      "live_days": 945,
+      "median_daily_dollar_volume": 195086847.03053
+    },
+    {
+      "symbol": "APEUSDT",
+      "live_days": 1021,
+      "median_daily_dollar_volume": 141538071.547
+    },
+    {
+      "symbol": "GALAUSDT",
+      "live_days": 1201,
+      "median_daily_dollar_volume": 130980958.58302
+    },
+    {
+      "symbol": "DYDXUSDT",
+      "live_days": 1209,
+      "median_daily_dollar_volume": 112595534.9487
+    },
+    {
+      "symbol": "GMTUSDT",
+      "live_days": 1021,
+      "median_daily_dollar_volume": 100278528.093
+    },
+    {
+      "symbol": "SANDUSDT",
+      "live_days": 1432,
+      "median_daily_dollar_volume": 95473799.14250001
+    },
+    {
+      "symbol": "AXSUSDT",
+      "live_days": 1503,
+      "median_daily_dollar_volume": 80100699.848
+    },
+    {
+      "symbol": "PEOPLEUSDT",
+      "live_days": 1099,
+      "median_daily_dollar_volume": 68901584.56588
+    },
+    {
+      "symbol": "CHZUSDT",
+      "live_days": 1441,
+      "median_daily_dollar_volume": 66052659.36508
+    },
+    {
+      "symbol": "ICPUSDT",
+      "live_days": 1223,
+      "median_daily_dollar_volume": 60670154.6381
+    },
+    {
+      "symbol": "MASKUSDT",
+      "live_days": 1218,
+      "median_daily_dollar_volume": 55720083.9235
+    },
+    {
+      "symbol": "MANAUSDT",
+      "live_days": 1383,
+      "median_daily_dollar_volume": 54560518.9801
+    },
+    {
+      "symbol": "GRTUSDT",
+      "live_days": 1469,
+      "median_daily_dollar_volume": 48756365.37073
+    },
+    {
+      "symbol": "ENSUSDT",
+      "live_days": 1128,
+      "median_daily_dollar_volume": 40277767.9438
+    },
+    {
+      "symbol": "JASMYUSDT",
+      "live_days": 987,
+      "median_daily_dollar_volume": 37646794.512146
+    },
+    {
+      "symbol": "XTZUSDT",
+      "live_days": 1791,
+      "median_daily_dollar_volume": 35263000.525
+    },
+    {
+      "symbol": "1INCHUSDT",
+      "live_days": 1468,
+      "median_daily_dollar_volume": 33968359.659549996
+    },
+    {
+      "symbol": "SXPUSDT",
+      "live_days": 1625,
+      "median_daily_dollar_volume": 32634052.05551
+    },
+    {
+      "symbol": "VETUSDT",
+      "live_days": 1778,
+      "median_daily_dollar_volume": 32526366.4536935
+    },
+    {
+      "symbol": "ARUSDT",
+      "live_days": 1191,
+      "median_daily_dollar_volume": 32364508.7371
+    },
+    {
+      "symbol": "XMRUSDT",
+      "live_days": 1794,
+      "median_daily_dollar_volume": 31152478.740220003
+    },
+    {
+      "symbol": "LINAUSDT",
+      "live_days": 1379,
+      "median_daily_dollar_volume": 31113274.8185
+    },
+    {
+      "symbol": "BAKEUSDT",
+      "live_days": 1323,
+      "median_daily_dollar_volume": 30383540.2837
+    },
+    {
+      "symbol": "UNFIUSDT",
+      "live_days": 1345,
+      "median_daily_dollar_volume": 30076281.2933
+    },
+    {
+      "symbol": "CELOUSDT",
+      "live_days": 1192,
+      "median_daily_dollar_volume": 29494760.09045
+    },
+    {
+      "symbol": "IMXUSDT",
+      "live_days": 1050,
+      "median_daily_dollar_volume": 29425265.598899998
+    },
+    {
+      "symbol": "OCEANUSDT",
+      "live_days": 1326,
+      "median_daily_dollar_volume": 28299647.299225
+    },
+    {
+      "symbol": "ENJUSDT",
+      "live_days": 1555,
+      "median_daily_dollar_volume": 28281306.4804
+    },
+    {
+      "symbol": "NEOUSDT",
+      "live_days": 1780,
+      "median_daily_dollar_volume": 28228215.61576
+    },
+    {
+      "symbol": "HBARUSDT",
+      "live_days": 1381,
+      "median_daily_dollar_volume": 27091534.16403
+    },
+    {
+      "symbol": "HNTUSDT",
+      "live_days": 904,
+      "median_daily_dollar_volume": 26324973.511
+    },
+    {
+      "symbol": "RSRUSDT",
+      "live_days": 1530,
+      "median_daily_dollar_volume": 26022609.005002
+    },
+    {
+      "symbol": "STORJUSDT",
+      "live_days": 1563,
+      "median_daily_dollar_volume": 25501356.6319
+    },
+    {
+      "symbol": "ZILUSDT",
+      "live_days": 1653,
+      "median_daily_dollar_volume": 24967524.61383
+    },
+    {
+      "symbol": "ROSEUSDT",
+      "live_days": 1092,
+      "median_daily_dollar_volume": 24269152.989990003
+    },
+    {
+      "symbol": "TOMOUSDT",
+      "live_days": 1129,
+      "median_daily_dollar_volume": 24134680.0525
+    },
+    {
+      "symbol": "FLOWUSDT",
+      "live_days": 1051,
+      "median_daily_dollar_volume": 24100529.7706
+    },
+    {
+      "symbol": "BNXUSDT",
+      "live_days": 980,
+      "median_daily_dollar_volume": 23646643.357924998
+    },
+    {
+      "symbol": "LITUSDT",
+      "live_days": 1408,
+      "median_daily_dollar_volume": 22606896.6083
+    },
+    {
+      "symbol": "ALICEUSDT",
+      "live_days": 1387,
+      "median_daily_dollar_volume": 22463923.9184
+    },
+    {
+      "symbol": "KSMUSDT",
+      "live_days": 1535,
+      "median_daily_dollar_volume": 22050977.8066
+    },
+    {
+      "symbol": "C98USDT",
+      "live_days": 1226,
+      "median_daily_dollar_volume": 21872519.4833
+    },
+    {
+      "symbol": "OMGUSDT",
+      "live_days": 1639,
+      "median_daily_dollar_volume": 21763926.05366
+    },
+    {
+      "symbol": "BANDUSDT",
+      "live_days": 1617,
+      "median_daily_dollar_volume": 21753982.90905
+    },
+    {
+      "symbol": "CHRUSDT",
+      "live_days": 1391,
+      "median_daily_dollar_volume": 21730570.6562
+    },
+    {
+      "symbol": "KNCUSDT",
+      "live_days": 1649,
+      "median_daily_dollar_volume": 21560675.71289
+    },
+    {
+      "symbol": "ONEUSDT",
+      "live_days": 1380,
+      "median_daily_dollar_volume": 21542404.236495003
+    },
+    {
+      "symbol": "REEFUSDT",
+      "live_days": 1409,
+      "median_daily_dollar_volume": 21521963.294502
+    },
+    {
+      "symbol": "MTLUSDT",
+      "live_days": 1372,
+      "median_daily_dollar_volume": 21489831.32465
+    },
+    {
+      "symbol": "ALPHAUSDT",
+      "live_days": 1500,
+      "median_daily_dollar_volume": 21217278.431265
+    },
+    {
+      "symbol": "ANKRUSDT",
+      "live_days": 1436,
+      "median_daily_dollar_volume": 20704583.884680003
+    },
+    {
+      "symbol": "AUDIOUSDT",
+      "live_days": 1002,
+      "median_daily_dollar_volume": 20643804.03455
+    },
+    {
+      "symbol": "RLCUSDT",
+      "live_days": 1610,
+      "median_daily_dollar_volume": 20554246.019755
+    },
+    {
+      "symbol": "BELUSDT",
+      "live_days": 1505,
+      "median_daily_dollar_volume": 20240545.8235
+    },
+    {
+      "symbol": "OGNUSDT",
+      "live_days": 1366,
+      "median_daily_dollar_volume": 19980416.80845
+    },
+    {
+      "symbol": "COTIUSDT",
+      "live_days": 1393,
+      "median_daily_dollar_volume": 19695250.47712
+    },
+    {
+      "symbol": "RENUSDT",
+      "live_days": 1513,
+      "median_daily_dollar_volume": 19666665.17111
+    },
+    {
+      "symbol": "STMXUSDT",
+      "live_days": 1381,
+      "median_daily_dollar_volume": 19449746.46017
+    },
+    {
+      "symbol": "LRCUSDT",
+      "live_days": 1530,
+      "median_daily_dollar_volume": 18864066.367895
+    },
+    {
+      "symbol": "DASHUSDT",
+      "live_days": 1793,
+      "median_daily_dollar_volume": 18811216.44406
+    },
+    {
+      "symbol": "BLZUSDT",
+      "live_days": 1559,
+      "median_daily_dollar_volume": 18807109.61643
+    },
+    {
+      "symbol": "WOOUSDT",
+      "live_days": 999,
+      "median_daily_dollar_volume": 18309910.73939
+    },
+    {
+      "symbol": "HOTUSDT",
+      "live_days": 1368,
+      "median_daily_dollar_volume": 18096751.1811235
+    },
+    {
+      "symbol": "ZRXUSDT",
+      "live_days": 1652,
+      "median_daily_dollar_volume": 18096234.226625003
+    },
+    {
+      "symbol": "ZENUSDT",
+      "live_days": 1494,
+      "median_daily_dollar_volume": 17015962.568949997
+    },
+    {
+      "symbol": "GTCUSDT",
+      "live_days": 1295,
+      "median_daily_dollar_volume": 16783998.7499
+    },
+    {
+      "symbol": "SKLUSDT",
+      "live_days": 1480,
+      "median_daily_dollar_volume": 16659803.27942
+    },
+    {
+      "symbol": "ONTUSDT",
+      "live_days": 1786,
+      "median_daily_dollar_volume": 16604201.51435
+    },
+    {
+      "symbol": "QTUMUSDT",
+      "live_days": 1777,
+      "median_daily_dollar_volume": 15985417.6792
+    },
+    {
+      "symbol": "FLMUSDT",
+      "live_days": 1550,
+      "median_daily_dollar_volume": 15860459.1668
+    },
+    {
+      "symbol": "CELRUSDT",
+      "live_days": 1374,
+      "median_daily_dollar_volume": 15798731.25248
+    },
+    {
+      "symbol": "LPTUSDT",
+      "live_days": 1147,
+      "median_daily_dollar_volume": 15791972.065
+    },
+    {
+      "symbol": "SFPUSDT",
+      "live_days": 1407,
+      "median_daily_dollar_volume": 14928894.9073
+    },
+    {
+      "symbol": "ARPAUSDT",
+      "live_days": 1170,
+      "median_daily_dollar_volume": 14410053.36696
+    },
+    {
+      "symbol": "API3USDT",
+      "live_days": 1044,
+      "median_daily_dollar_volume": 14119943.57655
+    },
+    {
+      "symbol": "BATUSDT",
+      "live_days": 1784,
+      "median_daily_dollar_volume": 13895533.366375
+    },
+    {
+      "symbol": "DENTUSDT",
+      "live_days": 1379,
+      "median_daily_dollar_volume": 13871120.858494
+    },
+    {
+      "symbol": "RVNUSDT",
+      "live_days": 1403,
+      "median_daily_dollar_volume": 13757722.75485
+    },
+    {
+      "symbol": "ICXUSDT",
+      "live_days": 1569,
+      "median_daily_dollar_volume": 13363321.1231
+    },
+    {
+      "symbol": "KLAYUSDT",
+      "live_days": 1107,
+      "median_daily_dollar_volume": 13245904.01544
+    },
+    {
+      "symbol": "CTKUSDT",
+      "live_days": 1230,
+      "median_daily_dollar_volume": 12970961.1578
+    },
+    {
+      "symbol": "DUSKUSDT",
+      "live_days": 1090,
+      "median_daily_dollar_volume": 12845667.27381
+    },
+    {
+      "symbol": "IOTXUSDT",
+      "live_days": 1238,
+      "median_daily_dollar_volume": 12765066.946155
+    },
+    {
+      "symbol": "ATAUSDT",
+      "live_days": 1219,
+      "median_daily_dollar_volume": 12533098.1402
+    },
+    {
+      "symbol": "BALUSDT",
+      "live_days": 1583,
+      "median_daily_dollar_volume": 12509641.8554
+    },
+    {
+      "symbol": "NKNUSDT",
+      "live_days": 1363,
+      "median_daily_dollar_volume": 12417139.46455
+    },
+    {
+      "symbol": "IOSTUSDT",
+      "live_days": 1776,
+      "median_daily_dollar_volume": 12169278.228002
+    },
+    {
+      "symbol": "CTSIUSDT",
+      "live_days": 1163,
+      "median_daily_dollar_volume": 11442307.5465
+    },
+    {
+      "symbol": "TLMUSDT",
+      "live_days": 972,
+      "median_daily_dollar_volume": 11415313.7667385
+    },
+    {
+      "symbol": "DARUSDT",
+      "live_days": 973,
+      "median_daily_dollar_volume": 10255309.24372
+    },
+    {
+      "symbol": "1000XECUSDT",
+      "live_days": 1202,
+      "median_daily_dollar_volume": 10206472.16512
+    },
+    {
+      "symbol": "DGBUSDT",
+      "live_days": 1077,
+      "median_daily_dollar_volume": 8311691.22948
+    },
+    {
+      "symbol": "BTCDOMUSDT",
+      "live_days": 1290,
+      "median_daily_dollar_volume": 5814399.7778
+    },
+    {
+      "symbol": "DEFIUSDT",
+      "live_days": 1587,
+      "median_daily_dollar_volume": 4750102.7711
+    }
+  ]
+}

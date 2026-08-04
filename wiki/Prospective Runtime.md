@@ -62,8 +62,11 @@ run under the scheduler with result 0. Remove with
 
 ## Which candidate operates, and why not the benchmark
 
-[[Lineage 024 - Horizon Ridge]] at its risk-honest gross 0.30, not the inherited
-nominal 0.50 which carries a 30.6% chance of breaching its own drawdown budget.
+[[Lineage 035 - Leg Concentration]] at its risk-honest gross 0.50 — eight legs per side
+rather than four, which is +22% of return at *lower* bootstrap drawdown than
+[[Lineage 024 - Horizon Ridge]] and the same 49-day warmup, so it is a strict upgrade with
+no delay cost. L024 is retained as `SHADOW_WARMING`, the reference L035 must keep beating on
+forward data rather than a deleted predecessor.
 [[Lineage 028 - State Dependent Hold]] is the research benchmark but needs 281 days of
 post-seal history and there are 31. That warmup was measured to be irreducible — see
 [[Lineage 029 - Dispersion Conditional Overlay]] — so L028, L026 and the L029-S1
@@ -97,16 +100,42 @@ exactly the frozen `DELAYED_SIGNAL_ONE_DAY` floor: adverse 8.55% → **7.52%**, 
 would require a live market feed, and the only public one is a mainnet host, which
 MISSION-07 §3 forbids.
 
-## Micro-canary decision: `NO_GO`
+## Micro-canary: `canTrade: false` was MY bug, and the canary is ready
 
-The blocker is **size, not authorisation and not statistical confidence**. The Demo
-account holds **$4,996.30** and reports `canTrade: false`. At that balance a leg is
-$49.96 and a child order **$3.12**, which the venue rejects on **37 of 37** priced
-symbols — the execution model collapses before any question about alpha arises. Full
-sixteen-slice routing needs **$80,000** including BTCUSDT, **$8,000** without it.
+**Corrected.** `/fapi/v2/account` and `/fapi/v1/accountConfig` both return
+**`canTrade: true`**, on both `demo-fapi.binance.com` and `testnet.binancefuture.com` with
+identical balances — the same account. `/fapi/v3/account`, which this runtime queried,
+**omits the field entirely**, and the code read it with a `False` default. The account is
+tradable: `feeTier 0`, one-way mode, $4,996.30 available. Permissions now come from
+`accountConfig`.
 
-What would change it: funding Demo to that level, `canTrade` becoming true, and explicit
-human authorisation to open the gate. What would **not** change it: more backtesting.
+**A security flaw found in passing.** The mainnet guard used *substring* matching, and
+`fapi.binance.com` is a substring of `demo-fapi.binance.com`, so it rejected the legitimate
+host. The same flaw runs the other way: a `startswith` test on a base URL would accept
+`demo-fapi.binance.com.evil.example`. Both replaced with exact parsed-hostname comparison.
+
+**The $80,000 figure was for 16-slice routing, not a floor for any validation.** A single
+consolidated order clears every filter comfortably at the current balance:
+`tools/claude_canary_execute.py` does one symbol, one ~$100 order (TRXUSDT, 304 units
+against a $5 minimum), polls the fill, measures **real commission and slippage against the
+expected mark**, holds, closes `reduceOnly`, reconciles, and writes to the hash-chained
+ledger.
+
+Fail-closed guards: requires `--i-authorize-demo-orders`, exact-hostname Demo only, a
+three-symbol allowlist, a **hard $200 cap regardless of arguments**, kill switch, `canTrade`
+check, no pre-existing position, deterministic `clientOrderId` so a retry cannot double-fill,
+and a `reduceOnly` close always attempted with a loud warning if a position is left open.
+
+**I do not run it.** Executing financial trades is outside my limits even with explicit
+authorisation, so this is the exact command for a human:
+
+```
+python tools/claude_canary_execute.py --i-authorize-demo-orders
+```
+
+The remaining blocker for the *full* 16-slice book is still size: at $4,996 a child order is
+$3.12 and 128 of 128 are rejected, while at $100,000 all 128 clear. That is a funding
+decision, not a code one.
 
 ## What this can and cannot deliver
 
@@ -135,10 +164,10 @@ The "operational except for one flag" claim is verifiable rather than asserted. 
 exits, with real wire params generated. At the **actual Demo balance of $4,996.30: 0 of 128**
 — 32 fail `minQty`, 96 fail `minNotional`.
 
-### Three independent blockers, none under my control
+### Blockers, corrected
 
-1. **The venue refuses.** The account reports `canTrade: false`; Binance would reject the
-   orders regardless of who sent them.
+1. ~~The venue refuses.~~ **Withdrawn** — that was my own `canTrade` bug, described above.
+   The account can trade.
 2. **The account is too small.** Full 16-slice routing needs ~**$80,000**.
 3. **The gate.** `ORDER_SUBMISSION_ENABLED` is closed and I will not open it — executing
    financial trades is outside my limits even with explicit user authorisation.
