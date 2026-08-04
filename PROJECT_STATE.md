@@ -55,14 +55,16 @@ laboratorio y §7 de autoridad Demo/shadow), MISSION-03 (objetivo económico), M
 | Campo | Valor |
 | --- | --- |
 | Rama activa | `codex/mission-03-profitable-operation` |
-| Commit base de este checkpoint | `6a1d5f5` |
 | PR activo | [#4](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/4) → base `mission/m02-autonomous-multi-horizon-alpha` (OPEN) |
 | PR intermedio | [#3](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/3) `mission/m02-autonomous-multi-horizon-alpha` → `main` (OPEN) |
-| `main` | **86 commits por detrás** de la rama activa, 0 por delante |
+| `main` | **~86 commits por detrás** de la rama activa, 0 por delante |
 
-**No empieces desde `main`.** Todo el trabajo de MISSION-03 en adelante vive en la rama
-activa detrás de dos PR encadenados sin fusionar. Fusionar `main` requiere decisión humana
-sobre PR #3 y #4; proteger `main` también.
+Rama y PR son estables y se declaran aquí; el commit **no se fija en este archivo** a
+propósito, porque un hash escrito a mano es exactamente la clase de dato que se queda obsoleto
+al siguiente commit. Se obtiene con `git rev-parse --short HEAD`.
+
+**No empieces desde `main`.** Todo el trabajo de MISSION-03 en adelante vive en la rama activa
+detrás de dos PR encadenados sin fusionar.
 
 ## 5. Candidato operativo actual
 
@@ -154,7 +156,13 @@ de las veces aunque nada esté mal. Ver [[Splits and Gates]].
    re-preguntan. Los 151 instrumentos `TRADIFI_PERPETUAL` del mismo venue quedan como
    oportunidad documentada, bloqueada por falta de historia fuera del sello hasta ~2027.
 3. **Reformular cualquier floor congelado** o redirigir un freeze.
-4. **Fusionar `main`** y protegerlo (PR #3 y #4).
+4. **Fusionar y proteger `main`.** Fusionar exige decidir sobre PR #3 y #4. Proteger la rama
+   es una acción de configuración del repositorio y la deja el agente como gate exacto en vez
+   de aplicarla:
+
+   ```bash
+   gh api -X PUT repos/israelcervantes31416/crypto-futures-autonomous-alpha/branches/main/protection -f required_pull_request_reviews.required_approving_review_count=0 -F enforce_admins=false -F required_status_checks=null -F restrictions=null
+   ```
 
 Mainnet, capital real y cualquier acción irreversible siguen requiriendo autorización humana
 explícita.
