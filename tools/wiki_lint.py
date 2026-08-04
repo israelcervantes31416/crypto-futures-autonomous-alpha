@@ -458,12 +458,24 @@ def lint(root: Path) -> dict[str, object]:
                 )
 
     # 9. Unmerged work must be reachable: branch and PR named in the state.
+    #
+    # Corrected after the MISSION-08 merge exposed the flaw. The PR clause used to fire on any
+    # non-main branch, but a branch freshly cut from main has no unmerged work and therefore
+    # nothing for a PR to describe -- demanding one would have forced a stale or invented
+    # reference into the state, which is the exact drift these invariants exist to prevent. The
+    # branch must always be named; a PR is required only once the branch is actually ahead.
     branch = _git(root, "rev-parse", "--abbrev-ref", "HEAD")
     if branch and branch not in {"main", "HEAD"}:
         if branch not in state_text:
             errors.append({"code": "ACTIVE_BRANCH_MISSING_FROM_STATE", "branch": branch})
-        if not PR_RE.search(state_text):
-            errors.append({"code": "ACTIVE_PR_MISSING_FROM_STATE", "branch": branch})
+        ahead = _git(root, "rev-list", "--count", f"main..{branch}")
+        try:
+            commits_ahead = int(ahead) if ahead is not None else 0
+        except ValueError:
+            commits_ahead = 0
+        if commits_ahead > 0 and not PR_RE.search(state_text):
+            errors.append({"code": "ACTIVE_PR_MISSING_FROM_STATE", "branch": branch,
+                           "commits_ahead_of_main": commits_ahead})
 
     # 10. Archived files must carry all three marks, or they still compete.
     archive_dir = root / "docs" / "archive"

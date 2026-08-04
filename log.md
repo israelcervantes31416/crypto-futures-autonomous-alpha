@@ -990,3 +990,51 @@ y alcance declarado.
   venue), wiki lint sin errores ni warnings, tick del runtime limpio con la regla corregida
   (cadena de 9 entradas, 32 dias post-sello, ningun candidato en warmup; primer dia liquidable
   ~2026-08-21), tarea programada `CryptoFuturesShadowRuntime` corriendo con resultado 0.
+
+## 2026-08-04 — cierre canonico del repositorio: main es la autoridad (Claude Code)
+
+MISSION-08 aceptada por el usuario como PASS cientifico y tecnico, con mandato explicito de
+fusionar de forma autonoma antes de abrir MISSION-09.
+
+- **Topologia inspeccionada antes de tocar nada.** Los dos PR apilados estaban `MERGEABLE` y
+  `CLEAN`, sin revisiones exigidas y sin borradores. `codex/mission-03-profitable-operation` era
+  un **superconjunto estricto** de `mission/m02-…`: cero commits de la base ausentes en la cabeza,
+  cero divergencia, y `merge-base(main, codex)` era exactamente la punta de `main`. Por tanto no
+  habia posibilidad de conflicto.
+- **`SIN CI`, dicho con claridad.** `gh pr checks` reporto *no checks* en ambas ramas y no existe
+  `.github/workflows/`. No habia checks que estuvieran «verdes»: la verificacion la sostienen los
+  chequeos focales locales, no una CI que no existe. Reportarlo como «CI verde» habria sido falso.
+- **Fusionados en orden, con commits de merge.** #4 primero (`a187ebf`), despues #3 (`3c95675`).
+  Se eligio merge y **no** squash deliberadamente: el valor de auditoria de esta historia esta en
+  su granularidad —contratos predeclarados en un commit y resultados en otro, retractaciones como
+  commits propios— y un squash la destruiria. Tampoco rebase: reescribir historia esta prohibido
+  por contrato. Las ramas antiguas **no se borran**; quedan como punteros de procedencia.
+- **`main` verificado por contenido, no por confianza.** 20 comprobaciones sobre los elementos que
+  el usuario nombro, todas `PRESENT`: mision MISSION-08, contratos y resultados de L039 y L040, el
+  artefacto de retractacion, la curva de atricion que refuto mi propia lectura, la recuperacion de
+  la regla, el guard de `ELIGIBILITY_HEADROOM_WARNING` y `riding_the_floor`, `onboard_date_ms` en
+  el venue, `MIN_LISTING_AGE_DAYS = 90`, `listing_age_source` en `HEALTH`, el archivo marcado
+  no-canonico y las decisiones D-034/D-036/D-037. `main` contiene la rama previa **completa**
+  (0 commits ausentes).
+- **Chequeos focales desde `main`:** wiki lint sin errores ni warnings (42 paginas, 501 enlaces),
+  cold start **18/18** con contexto 147,024 -> 34,450 bytes (**-76.6%**), **258 tests PASS**,
+  cadena del ledger verificada con 12 entradas, worktree limpio.
+- **Correccion de metodo propia:** la primera corrida del cold start uso como baseline la punta
+  antigua de `main`, que es anterior a la existencia de `PROJECT_STATE.md`, y produjo una
+  «reduccion» de -27.47 que no significa nada. La cifra valida es contra `6a1d5f5`, el commit
+  pre-reconciliacion: **-76.6%**. Se reporta la buena y se nombra la mala en vez de callarla.
+- **`GATE HUMANO REAL` — proteger `main` esta bloqueado por el PLAN, no por permisos.** El token
+  tiene `admin: true`. Tanto `branches/main/protection` como la API de `rulesets` devuelven **HTTP
+  403: «Upgrade to GitHub Pro or make this repository public»**. Probadas las dos vias, las dos
+  rechazadas. Queda `.github/main-protection.json` preparado y **no aplicado**, con el comando
+  exacto. La opcion de hacer publico el repositorio **no la toma el agente**: publicaria todo el
+  registro de investigacion. Y exigir checks no es aplicable hoy porque no hay CI; exigir un check
+  inexistente dejaria `main` permanentemente no fusionable.
+- **Rama neutral creada:** `mission-09/crypto-opportunity-engine`, desde `main` actualizado, a
+  nivel de `main` (0 commits de diferencia). Las ramas nombradas por agente o por MISSION-03
+  quedan retiradas de uso.
+- **Defecto corregido en mi propio invariante, expuesto por esta fusion:** el lint exigia un PR en
+  cualquier rama distinta de `main`. Una rama recien cortada de `main` no tiene trabajo sin
+  fusionar, asi que exigirle un PR habria forzado una referencia obsoleta o inventada dentro del
+  estado — exactamente la deriva que estos invariantes existen para impedir. Ahora la rama siempre
+  debe nombrarse y el PR sólo se exige cuando la rama está **por delante** de `main`. Con test.
