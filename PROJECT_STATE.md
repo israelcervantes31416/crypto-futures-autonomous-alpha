@@ -2,7 +2,7 @@
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
 status: LINEAGE_035_OPERATIONAL_CANDIDATE_AWAITING_FORWARD_WARMUP
-updated: 2026-08-03
+updated: 2026-08-04
 authority: sole-authority-for-current-state
 canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
 canonical_vault_id: d9259a688e9cf941
@@ -268,11 +268,16 @@ explícita.
 3. **Vigilar la holgura de elegibilidad** en cada `HEALTH` del ledger. Es la variable dominante
    (r = +0.919) y ahora está instrumentada; forward hay ~4 nombres de margen y 13 delistings de
    colchón antes de que el cap de top-20 muerda.
-4. Trabajo reversible en curso bajo MISSION-08 Fase B; la línea elegida y su estado se
-   registran en [[log]] al cierre de cada ronda. **Vía abierta con prior real, sin gate:** la
-   ganancia de +22% por legs resultó atada a la composición congelada y no al mecanismo, así que
-   la pregunta con mayor valor esperado es **por qué el panel congelado tolera ocho legs y ningún
-   universo por regla lo hace**. Requiere contrato predeclarado propio; no iniciada.
+4. Trabajo reversible bajo MISSION-08 Fase B; cada ronda se registra en [[log]]. **Vías abiertas
+   con prior real y sin gate humano, en orden de valor esperado:**
+   - **El ratio de demanda como invariante, no el entero.** L040 mostró que 10 legs es el mejor
+     conteo a todo cap dentro de la familia por regla, y que L035 lo descartó por ratio 1.10 y no
+     por el conteo. Explotarlo exige un comparador apples-to-apples: L040 corrió sobre un sustrato
+     por regla que estaba 23% por debajo del array congelado, defecto ya corregido, así que **la
+     superficie cap × legs merece rehacerse sobre la regla recuperada**. Contrato nuevo obligatorio.
+   - **Por qué el panel congelado tolera ocho legs y ningún universo por regla lo hace.** Queda como
+     la pregunta abierta de mecanismo tras L039/L040.
+   - Ningún backtest adicional cambia la decisión de operar; eso lo decide el registro forward.
 
 Reanudación en tres comandos:
 
