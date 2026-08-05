@@ -1286,3 +1286,65 @@ fusionar de forma autonoma antes de abrir MISSION-09.
 - **Conclusion de la linea:** el mecanismo **existe, replica en 206 simbolos y no es
   promocionable**. Tres bloqueos independientes, **ninguno** removido: multiple testing, la
   decadencia de D-042 —ahora negativa en la segunda mitad— y F3.
+
+## 2026-08-05 — MISSION-10: cuatro fuentes auditadas, y el apalancamiento no compra el floor (Claude Code)
+
+- **Cuatro repositorios auditados con escepticismo, commits y licencias registrados.** ml4t MIT
+  `a7519a59`; numerical **AGPL-3.0** `585ed194` (sólo conceptos, **nada copiado ni enlazado**);
+  compfin BSD-3 `f2c192d6`; awesome-quant **sin licencia en la raíz** `200880bb`, usado sólo como
+  índice. Clonados `--depth 1` **fuera** del repo canónico, nada vendorizado, sin instalar
+  dependencias, **sin ejecutar código externo**, sin secretos presentes.
+- **Higiene de cadena de suministro:** `awesome-quant` trae su propio `CLAUDE.md` y `AGENTS.md` en
+  la raíz. Un repo externo clonado con ficheros de instrucciones dirigidos a agentes es una
+  **superficie de inyección**; ambos se leyeron como **datos** y se verificaron. **BENIGNO** —
+  describen su propio pipeline README→sitio y no contienen instrucciones para un agente visitante.
+  Registrado para que el siguiente agente no lo decida a ciegas.
+- **P contra Q separado con una instancia concreta, no por afirmación.** El generador de Merton de
+  compfin lleva el drift `(r − ξ(E[e^J]−1) − ½σ²)`; el compensador y `r` existen para que los
+  precios descontados sean martingalas **bajo Q**. Se conserva la **estructura de saltos** y se
+  **borra el drift**. Todo lo adoptado es un **null**, una **medida de riesgo** o una **disciplina de
+  validación**; ninguno es fuente de alpha.
+- **awesome-quant: VALOR BAJO** para los cuellos reales de este proyecto, y es un resultado, no una
+  falta de búsqueda. **Cero** aciertos para conformal, microprice, Hawkes, first passage o
+  survivorship. Sus «bots» cripto de consenso de indicadores quedan **rechazados**.
+- **El hallazgo externo de mayor valor es un diagnóstico del fallo propio de F3.** ml4t calibra
+  conformal sobre residuos **out-of-sample previos** con embargo del horizonte; L043/L045 ajustaban
+  el mapa sobre el último 30% de la ventana de **entrenamiento**, tramo donde los scores están mejor
+  ajustados y menos dispersos, lo que **comprime el extremo alto** — y el síntoma medido era
+  exactamente eso, infraconfianza **2.78×** en el bin superior. Expone además un segundo hueco:
+  embargábamos el entrenamiento contra el bloque de predicción pero **nunca el tramo de calibración**.
+- **L046, la hipótesis primaria, no necesitaba fuente externa: sólo la aritmética que §1.4 exigía.**
+  El floor de +10% neto sobre margen exige un movimiento **m\*(L) = 0.10/L + c**, que tiende al
+  **coste** y no a cero. A 42bp: 3.75% a 3×, **2.42% a 5×**, 1.42% a 10×, 0.92% a 20×.
+- **C1 `PASS`: la premisa de frecuencia es real.** Sin gate de magnitud y con target absoluto, Z=4
+  da **19,718 eventos = 14.1×** los 1,399 con gate del padre. El conteo de oportunidades —cuello
+  raíz de todo— **se multiplica por 14 sin tocar apalancamiento**.
+- **C2 `FAIL` en las 32 celdas, y sistemáticamente.** Neto sobre margen: −0.93% a −1.52% (3×),
+  −2.75% a −3.47% (5×), −5.62% a −6.82% (10×), −11.86% a **−14.46%** (20×). **BH-FDR: 0
+  supervivientes de 32.**
+- **La ley que lo decide:** el apalancamiento multiplica `(bruto medio − coste)`. El bruto medio por
+  evento es **+13.2bp en el mejor caso** contra **44.3bp** de coste, así que la cantidad multiplicada
+  es negativa y la pérdida escala **linealmente en L**. §1.3 lo prohibía como conducta; esto lo mide
+  como **imposibilidad**. Registrado como D-047.
+- **La trampa más peligrosa de la ronda:** contra un null de primer paso gaussiano por Monte-Carlo
+  (20,000 trayectorias, volatilidad pre-evento propia), la probabilidad observada bate al null
+  **0.279 contra 0.074 — edge de +20.5 puntos, 3.8×** — **y pierde dinero**. Un informe que citara
+  sólo ese edge describiría un mecanismo excelente. **La probabilidad de alcanzar un target no es la
+  economía de alcanzarlo.**
+- **Tercera instancia de la misma familia de error** (D-048). Mismos eventos: L042 con target 1.0×
+  dislocación da bruto **+0.85%**; L046 con target 2.42% y stop simétrico da **−0.23%**. Un stop
+  estrecho **trunca la cola derecha** que sostenía el mecanismo. Con D-039 (paridad de riesgo) y el
+  gate de L042, van **tres**: un control de riesgo calibrado a un **objetivo externo** en vez de a la
+  **forma del pago** destruye el mecanismo.
+- **Riesgo declarado parcialmente retirado, midiendo lo que el contrato proponía simular.** Pérdida
+  más allá del stop: máximo **0.21 a 5.21bp**, media ~0.0005bp. A distancias de 0.46%–3.75% las
+  barras de 15m **prácticamente nunca saltan por encima del stop**. No aplica a tiempo de tick ni a
+  stops más estrechos. **Liquidación a L=20: 2.6%–4.1% por operación**, sobre el umbral C6 de 1%.
+- **Sub-test H2 de F3: el diagnóstico acertó y no bastó** (D-049). Un solo cambio declarado
+  —calibrar sobre residuos OOS previos con embargo—, sobre mecanismo distinto, juzgado en un
+  **bloque final retenido** que no participó en ningún ajuste. Infraconfianza del bin superior
+  **2.78× → 1.72×**. Pero **P1 `FAIL`** (Brier 0.1977 vs base 0.1919), **P2 `FAIL`** (ECE 0.0918),
+  P3 `PASS` (p=0.0005), y el problema de fondo es la **discriminación**: AUC **0.5698**. **F3 sigue
+  cerrada y no habrá cuarto intento** salvo instrucción humana que nombre otra clase de estimador.
+- **Lo que queda vivo:** la frecuencia ×14 es real y no depende de apalancamiento. Hace falta un
+  mecanismo cuyo **bruto medio por evento supere 44bp**, no un multiplicador sobre uno que no lo hace.

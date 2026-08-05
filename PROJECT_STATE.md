@@ -39,11 +39,9 @@ explota neta de costes. **Nada de la evidencia previa se invalida:** L035 sigue 
 operativo y ahora también el **control económico** contra el que toda arquitectura nueva debe
 demostrar valor.
 
-Sobre la familia transversal el cuello de botella sigue sin ser científico —38 lineages la fijaron en
-7–9% anual a riesgo honesto— y lo que falta es **evidencia prospectiva** y **tamaño de cuenta**.
-
-Sobre la familia **nueva** el cuello de botella es estadístico y está cuantificado: 84 operaciones en
-cinco años no pagan una búsqueda de 289 estrategias. Sólo evidencia forward lo resuelve.
+En la familia transversal el cuello no es científico —38 lineages la fijaron en 7–9% anual a riesgo
+honesto— sino **evidencia prospectiva** y **tamaño de cuenta**. En la familia **nueva** es estadístico
+y cuantificado: 84 operaciones no pagan una búsqueda de 289 estrategias.
 
 ## 1bis. Floor económico vinculante (gate de promoción)
 
@@ -62,14 +60,14 @@ Ejecutable: `python tools/claude_economic_floor_audit.py`. **Auditoría vigente 
 → **`FLOOR_NOT_MET`**. Segunda razón independiente para no promover L042, con la cláusula (h) y la
 decadencia de D-042 — **tres**, no una.
 
-**`F3 CERRADA` — L045 la falló con potencia suficiente** (D-046). Los positivos con gate pasaron de 12
-(L043) y 1 (L044) a **99**, contra un umbral declarado de 40: **`POWER_CHECK` pasa**, así que el fallo
-ya no se atribuye a la muestra. P1 `PASS`, **P2 `FAIL` (ECE 0.0516 contra 0.05, tabla no monótona)**,
-P3 `PASS` (p=0.0005). Consecuencia predeclarada, sin suavizar: **F3 fuera de alcance para este
-mecanismo con esta clase de estimador y, siendo gate duro, cierra la ruta de promoción de toda la
-familia de cascadas.** El modelo **discrimina** (AUC 0.8677, lift 41×) y falla en la **escala** —bin
-superior predice 0.1308, observa 0.3636—: señal mal calibrada, no ausencia de señal. **No se intenta
-un tercer mapa** y **reabrirlo exige decisión humana** (§12.1). Ver [[Calibrated Event Probability]] §6.
+**`F3 CERRADA` dos veces.** L045 la falló **con potencia suficiente** —positivos con gate 12 → 1 → **99**
+contra 40 declarados, así que el fallo no se atribuye a la muestra— con P1 `PASS`, **P2 `FAIL` (ECE
+0.0516)**, P3 `PASS`. Consecuencia predeclarada sin suavizar (D-046): **F3 fuera de alcance para este
+mecanismo con esta clase de estimador y, siendo gate duro, cierra la promoción de toda la familia de
+cascadas.** MISSION-10 §6.1 reabrió el asunto y el intento honró el mandato estrechamente —un solo
+cambio, mecanismo distinto, bloque final retenido—: el diagnóstico **acertó** (infraconfianza
+2.78× → 1.72×) y **no bastó**, con AUC 0.5698 en esa etiqueta (D-049). **No habrá cuarto intento.**
+Ver [[Calibrated Event Probability]] y [[Leverage Cannot Buy The Floor]] §7.
 
 ## 2. Raíz y bóveda canónicas
 
@@ -80,23 +78,27 @@ un tercer mapa** y **reabrirlo exige decisión humana** (§12.1). Ver [[Calibrat
 
 ## 3. Misiones vigentes
 
-Activa: `docs/missions/MISSION_09_CRYPTO_OPPORTUNITY_ENGINE_PARADIGM_RESET.md`.
-Complementarias y no derogadas: MISSION-08 (**cerrada, fusionada y verificada en `main`**;
-no se reabre), MISSION-07 (aceleración operativa), MISSION-06 (postura de laboratorio y §7 de
-autoridad Demo/shadow), MISSION-03 (objetivo económico), MISSION-04 (Research OS),
-`docs/missions/MISSION_05_AUTONOMOUS_LLM_WIKI_IMPLEMENTATION_AND_REPAIR.md` (wiki incremental).
-Router: [[Missions]].
+Activa: `docs/missions/MISSION_10_EXTERNAL_QUANT_RESEARCH_AND_CRYPTO_ALPHA_ACCELERATION.md`,
+que extiende MISSION-09 sin derogarla. Complementarias: MISSION-09 (paradigma y floor),
+MISSION-08 (**cerrada y en `main`**), MISSION-07, MISSION-06 (§7 Demo/shadow), MISSION-03,
+MISSION-04, MISSION-05. Router: [[Missions]].
+
+**MISSION-10, resultado material** (D-047, [[Leverage Cannot Buy The Floor]]): el floor exige un
+movimiento **m\*(L) = 0.10/L + c**, que tiende al **coste**, no a cero. La **frecuencia es real**
+(**14.1×** los eventos del padre sin gate) pero el **apalancamiento es falso**: multiplica
+`(bruto − coste)`, y el bruto es **+13.2bp** en el mejor caso contra **44.3bp** de coste, así que la
+pérdida escala en `L` (−0.9% a 3×, **−14.5% a 20×**). **0 de 32 celdas positivas, 0 supervivientes
+BH-FDR.** Fuentes, licencias y P-contra-Q en [[External Quant Sources]]; F3 **sigue cerrada** (D-049).
 
 ## 4. Rama, commit y PR autoritativos
 
 | Campo | Valor |
 | --- | --- |
-| Rama activa | `mission-09/thin-name-cascade-universe` |
-| PR activo | [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) — L044 hacia `main`, `OPEN` |
+| Rama activa | `mission-10/external-quant-synthesis` |
+| PR activo | [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) — MISSION-10 hacia `main`, `OPEN` |
+| PR apilado por debajo | [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) — L044/L045, `OPEN`. **Fusionar #8 antes de #9**, como se hizo con #4 y #3 |
 | PR [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) | **`MERGED`** 2026-08-05 — reset de paradigma, floor económico, L041–L043 y sleeve prospectivo |
-| `main` | **contiene íntegramente** MISSION-01…MISSION-09 hasta L043, **incluido el floor**. Es la base correcta y está disponible para Codex |
-| PR [#4](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/4) | `MERGED` 2026-08-04 (`codex/mission-03-profitable-operation` → `mission/m02-…`) |
-| PR [#3](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/3) | `MERGED` 2026-08-04 (`mission/m02-…` → `main`) |
+| `main` | **contiene** MISSION-01…MISSION-09 hasta L043, **incluido el floor**. Base correcta, disponible para Codex |
 
 **Cierre canónico hecho: `main` ya es la autoridad.** `main` contiene la rama previa por completo
 (0 commits ausentes) y las ramas antiguas se conservan como punteros de procedencia, sin borrar.
@@ -159,15 +161,13 @@ durables D-038…D-042.
 **L044/L045: REPLICA en 166 símbolos nunca vistos y en el universo causal completo de 206** (D-045,
 D-046, [[Thin Stratum Replication]]). Selección point-in-time por volumen rezagado, 20 deslistados
 conservados, **sin filtro de supervivencia**; regla de L042 congelada. Gradiente Z L045 +0.086 / +0.608
-/ +1.834% con t por día hasta **+7.98**; barra aleatoria +2.724% contra un **máximo** de 200 sorteos de
-+0.161%; `UNGATED` −5.19%. Era la vía por la que L042 podía refutarse y **no se refutó**.
-
-**La economía empeora al ampliar.** Con coste que **por primera vez varía por símbolo** (21.7% de
-eventos sobre el suelo de 42bp, hasta 70.9bp): +2.29% anual, Sharpe 0.565, **mitades +5.21% / −2.08%
-— la segunda NEGATIVA**, 2024 **−4.7%**. Sobre 3× la muestra la decadencia de D-042 **se endurece**.
+/ +1.834%, t por día hasta **+7.98**; barra aleatoria +2.724% contra **máximo** de 200 sorteos +0.161%;
+`UNGATED` −5.19%. Era la vía por la que L042 podía refutarse y **no se refutó**. **Pero la economía
+empeora al ampliar**: +2.29% anual, **mitades +5.21% / −2.08% — la segunda NEGATIVA**, 2024 −4.7%,
+así que la decadencia de D-042 **se endurece** sobre 3× la muestra.
 
 **Conclusión: el mecanismo existe, replica en 206 símbolos y NO es promocionable** — tres bloqueos,
-ninguno removido. **Riesgo abierto:** cuarta pasada sobre TRAIN gastado.
+ninguno removido. **Riesgo abierto:** quinta pasada sobre TRAIN gastado.
 
 ## 7. Evidencia prospectiva disponible
 
@@ -294,19 +294,18 @@ explícita.
 
 ## 12. Siguiente prioridad exacta
 
-1. **`GATE HUMANO` — ¿se reabre F3?** L045 la falló **con potencia suficiente** (99 positivos contra 40
-   declarados) y la consecuencia predeclarada cerró la ruta de promoción de cascadas. Pero **hay señal
-   mal calibrada**, no ausencia de señal: AUC 0.8677, lift 41×, bin superior 0.1308 predicho contra
-   0.3636 observado. Un mapa mejor lo arreglaría casi con seguridad — y **por eso el agente no lo
-   intenta**: van dos contratos en F3 y un tercer intento tras ver el resultado es minería.
-   **Decisión del usuario.**
-2. **Con F3 cerrada, cascadas deja de ser la vía principal.** Queda sin gate humano: **continuación y
-   expansión de volatilidad** sobre la misma maquinaria, ya con **206 símbolos**, a un contrato y una
-   corrida por mecanismo.
-3. **Acumular evidencia prospectiva de cascadas.** Corre solo en el tick programado. Lo primero que
-   responde —antes de cualquier PnL— es si los eventos **disparan al ritmo** del backtest y si la
-   **distribución de dislocaciones** coincide. Ritmo forward: 3 eventos en 5 días decidibles contra
-   1.38/día en TRAIN; se lee a ~30 días decidibles.
+1. **Buscar un mecanismo cuyo bruto medio por evento supere 44bp.** Es la consecuencia directa de
+   D-047: la frecuencia ×14 ya está disponible sin apalancamiento, y el apalancamiento no rescata un
+   bruto por debajo del coste. Sin ese umbral no hay ruta agresiva, con o sin floor. La maquinaria de
+   eventos cubre **206 símbolos** y cada mecanismo nuevo cuesta un contrato y una corrida:
+   **continuación** y **expansión de volatilidad** son los siguientes candidatos.
+2. **`GATE HUMANO` — F3 quedó cerrada dos veces.** MISSION-10 §6.1 reabrió el asunto y el intento
+   honró el mandato estrechamente: un solo cambio, mecanismo distinto, bloque final retenido. El
+   diagnóstico acertó (infraconfianza 2.78× → 1.72×) y **no bastó** (D-049). **No habrá cuarto
+   intento** salvo instrucción humana explícita que nombre otra clase de estimador.
+3. **Acumular evidencia prospectiva de cascadas.** Corre solo en el tick programado. Responde primero
+   si los eventos **disparan al ritmo** del backtest y si la **distribución de dislocaciones** coincide;
+   se lee a ~30 días decidibles.
 4. **Warmup del runtime diario el ~2026-08-21**: L035 y L024 empiezan a liquidar en paralelo y dan la
    primera comparación forward entre candidatos. Después, **medir la divergencia acumulada
    modelo-contra-shadow**; a 60–90 días responde si el PnL shadow pertenece a la distribución del
