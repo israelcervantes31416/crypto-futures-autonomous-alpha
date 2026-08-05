@@ -1422,3 +1422,33 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   domicilio local.
 - **Chequeos:** **340 tests PASS** incluidos 9 nuevos que fijan ambas invariantes como regresion;
   wiki lint limpio; escaneo de secretos limpio; ningun clon externo commiteado.
+
+## 2026-08-05 — Cierre canonico: PRs #8, #9 y #10 fusionados en orden, y `main` vuelve a ser la unica base (Claude Code)
+
+- **Autorizacion humana explicita** para fusionar la pila **#8 → #9 → #10** en ese orden, con lista de
+  verificacion antes de cada merge. Se cumplio entera, sin atajos.
+- **Verificacion previa comun:** los tres PRs `MERGEABLE`/`CLEAN` con base `main` correcta; apilamiento
+  confirmado por ancestria (`m09 ⊂ m10 ⊂ m11`, y `main ⊂ m09`), asi que el orden pedido es el unico
+  que no reordena historia.
+- **#8** (`mission-09/thin-name-cascade-universe`, L044/L045): 311 tests + 30 subtests `PASS`, lint sin
+  errores ni avisos, cadena del ledger `verified` (17 entradas), escaneo de secretos limpio sobre 21
+  ficheros, y ningun blob de datos, `.env`, `.npz`, `.parquet` ni clon externo en el diff. Fusionado.
+- **#9** (`mission-10/external-quant-synthesis`, MISSION-10 y L046): actualizado contra el `main` nuevo
+  con `git merge` —**sin force-push ni reescritura de historia**—, cero conflictos y **cero cambios de
+  contenido** (`git diff ORIG_HEAD HEAD` vacio: el merge solo anadio su propio commit). Revalidado
+  entero: 331 tests + 30 subtests, lint limpio, ledger `verified`, secretos limpios. Fusionado.
+- **#10** (`mission-11/execution-stack-synthesis`, MISSION-11): mismo procedimiento contra el `main`
+  con #9 dentro. Cero conflictos, cero cambios de contenido, **343 tests + 30 subtests**, lint limpio,
+  ledger `verified`, secretos limpios sobre 13 ficheros, y el test que **prohibe una ruta de ordenes**
+  en el sleeve sigue pasando. Fusionado.
+- **Verificacion posterior:** `main` limpio y sincronizado (`0 0` contra el remoto), **cero commits
+  ausentes** desde las **seis** ramas historicas, **ningun PR abierto**, **un solo worktree**, y
+  ninguna rama borrada: se conservan como punteros de procedencia. En `main`: 343 tests + 30 subtests
+  `PASS`, lint sin errores ni avisos, ledger `verified`, y los cinco artefactos canonicos de L045,
+  L046, la auditoria de invarianza, las fuentes de M11 y el floor presentes.
+- **`MISSION-10` verificada intacta**: el ultimo commit que toca su fichero sigue siendo `e075d26`, de
+  la propia MISSION-10. MISSION-11 no la modifico ni la reemplazo, como exigia el mandato.
+- **Estado canonico actualizado** en `PROJECT_STATE.md`: rama activa `main`, ningun PR abierto, los
+  tres PRs marcados `MERGED`, y MISSION-10/11 registradas como `PASS` fusionadas. MISSION-09 vuelve a
+  ser la mision activa porque su delta —§12.1, un mecanismo con bruto medio por evento por encima de
+  **44bp**— sigue abierto. Nada cientifico cambio en este cierre: es contabilidad de procedencia.

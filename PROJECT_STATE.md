@@ -9,8 +9,8 @@ canonical_vault_id: d9259a688e9cf941
 operational_candidate: LINEAGE_035_LEG_CONCENTRATION
 scientific_benchmark: LINEAGE_028_STATE_DEPENDENT_HOLD
 orthogonal_mechanism_in_shadow: LINEAGE_042_MAGNITUDE_GATED_CASCADE
-active_branch: mission-09/thin-name-cascade-universe
-active_pr: see-section-4
+active_branch: main
+active_pr: none-see-section-4
 history_archive: docs/archive/PROJECT_STATE.20260803.superseded.md
 tags: [crypto-futures, mission-09, development, operation, llm-wiki]
 sources:
@@ -76,10 +76,11 @@ bastó** (AUC 0.5698, D-049). **No habrá cuarto intento.** Ver [[Calibrated Eve
 
 ## 3. Misiones vigentes
 
-Activa: `docs/missions/MISSION_11_EXECUTION_STACK_AND_AGENT_ARCHITECTURE_SYNTHESIS.md`, focal sobre
-freqtrade, ccxt, hummingbot y TradingAgents. **No sustituye a MISSION-10**, que conserva su alcance.
-Complementarias: MISSION-10, MISSION-09 (paradigma y floor), MISSION-08 (**cerrada y en `main`**),
-MISSION-07, MISSION-06 (§7 Demo/shadow), MISSION-03, MISSION-04, MISSION-05. Router: [[Missions]].
+Activa: `docs/missions/MISSION_09_CRYPTO_OPPORTUNITY_ENGINE_PARADIGM_RESET.md` — el motor
+oportunista y el floor económico siguen siendo el marco vigente, y §12.1 es su delta abierto.
+**MISSION-10 y MISSION-11: `PASS`, ejecutadas, fusionadas y verificadas en `main`**; no se reabren y
+ninguna sustituyó a la otra. Complementarias: MISSION-08 (**cerrada y en `main`**), MISSION-07,
+MISSION-06 (§7 Demo/shadow), MISSION-03, MISSION-04, MISSION-05. Router: [[Missions]].
 
 **MISSION-11, resultado material** (D-050…D-053, [[Execution Stack Sources]]): nuestra disciplina
 anti-leakage era **por construcción** más razonamiento, nunca un test empírico del pipeline completo.
@@ -100,16 +101,19 @@ eventos del padre) pero el **apalancamiento es falso**: multiplica `(bruto − c
 
 | Campo | Valor |
 | --- | --- |
-| Rama activa | `mission-11/execution-stack-synthesis` |
-| PR activo | [#10](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/10) — MISSION-11 hacia `main`, `OPEN` |
-| PRs apilados por debajo | [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) (L044/L045) y [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) (MISSION-10), ambos `OPEN`. **Fusionar en orden #8 → #9 → #10**, como se hizo con #4 y #3 |
-| PR [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) | **`MERGED`** 2026-08-05 — reset de paradigma, floor económico, L041–L043 y sleeve prospectivo |
-| `main` | **contiene** MISSION-01…MISSION-09 hasta L043, **incluido el floor**. Base correcta, disponible para Codex |
+| Rama activa | **`main`** — no hay rama de trabajo abierta ni PR abierto |
+| PRs abiertos | **ninguno** |
+| PR [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) | **`MERGED`** 2026-08-05 — L044/L045, universo causal de 206 símbolos |
+| PR [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) | **`MERGED`** 2026-08-05 — MISSION-10 y L046, la ley del apalancamiento |
+| PR [#10](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/10) | **`MERGED`** 2026-08-05 — MISSION-11 y el primer test empírico de leakage |
+| PR [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) | `MERGED` 2026-08-05 — paradigma, floor, L041–L043 y sleeve prospectivo |
+| `main` | **contiene íntegramente** MISSION-01…MISSION-11: floor, L041–L046, sleeve e invariantes de leakage. Base correcta, disponible para Codex |
 
-**Cierre canónico hecho: `main` ya es la autoridad.** `main` contiene la rama previa por completo
-(0 commits ausentes) y las ramas antiguas se conservan como punteros de procedencia, sin borrar.
-**Empieza desde `main`.** Verificado una sola vez en MISSION-09 Track A: la rama activa es idéntica
-a `origin/main`; el `main` **local** puede estar obsoleto, así que el remoto es la autoridad.
+**`main` es la autoridad y está al día.** Fusión autorizada por el usuario en orden **#8 → #9 → #10**,
+revalidando contra `main` entre uno y otro; ninguna actualización intermedia cambió contenido
+(`git diff ORIG_HEAD HEAD` vacío), sólo añadió el commit de merge. **Cero commits ausentes** desde las
+seis ramas históricas, un worktree, ninguna rama borrada. **Empieza desde `main`**, y del remoto: el
+local se queda obsoleto entre sesiones.
 
 El commit **no se fija aquí** a propósito: un hash escrito a mano es la clase de dato que caduca al
 siguiente commit. Se obtiene con `git rev-parse --short HEAD`.
