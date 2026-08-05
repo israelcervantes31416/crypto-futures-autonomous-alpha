@@ -1136,3 +1136,36 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   D-042, que atenua D-041 sin derogarla.
 - Se detecto revisando el propio artefacto antes de cerrar, no despues de una pregunta. La cifra
   estaba en el JSON desde la primera corrida; lo que fallaba era donde la habia puesto.
+
+## 2026-08-04 — MISSION-09 rev 3: floor economico vinculante, y lo que mide (Claude Code)
+
+- **Mandato del usuario incorporado como gate ejecutable, no como prosa.** MISSION-09 gana §2.3 con
+  cinco clausulas simultaneas para toda oportunidad agresiva promovida: target base minimo de **+10%
+  neto sobre margen**, expectativa neta positiva, **probabilidad calibrada** de alcanzar el target
+  antes del stop, perdidas y riesgo de ruina controlados y medidos, y prohibicion de usar
+  apalancamiento para maquillar una senal debil. Registrado como D-043. `retorno sobre margen =
+  retorno sobre notional x apalancamiento`, definido explicitamente en vez de dejado ambiguo; a 1x
+  coinciden, que es el caso de todos los libros que este proyecto opera.
+- **Exenciones declaradas y acotadas.** L035, L024, L026, L028, coberturas, cierres y sleeves
+  defensivos quedan exentos. **La exencion no es cumplimiento:** su comportamiento no cuenta como que
+  el motor oportunista alcanzo el floor. Escrito asi para que no pueda leerse al reves mas adelante.
+- **1,000% anual sigue siendo aspiracional del sistema completo**, nunca floor ni criterio de
+  promocion. La distancia entre 9.41% y esa cifra **no es un defecto que se cierre con
+  apalancamiento**; cerrarlo asi es el fallo concreto que el floor prohibe.
+- **Auditado, no afirmado.** `tools/claude_economic_floor_audit.py` devuelve veredicto por clausula.
+  Sobre L042, el unico candidato agresivo que existe: **F1 PASS al 100%** de las operaciones tomadas
+  (mediana **14.91%** neto sobre margen, minimo **10.22%**, maximo 104.72%); **F2 PASS** (+2.853%
+  neto por operacion); **F3 FAIL**; **F4 PASS** (p95 9.27% dentro del presupuesto, peor caso por
+  operacion acotado por construccion en 4.0% del equity); **F5 PASS** (1x, cumple F1 sin ayuda).
+- **Convergencia que no se diseno.** F1 pasa al 100% porque el gate de magnitud admite dislocaciones
+  en o sobre el percentil 80 causal —cerca de 10.8%— y el target es 1.0x la dislocacion. **El gate de
+  magnitud y el floor de +10% son la misma restriccion alcanzada por dos vias independientes**, una
+  desde el mecanismo y otra desde el mandato. Evidencia debil pero real de que el umbral no es
+  arbitrario.
+- **El floor no rescata nada y anade una segunda razon independiente para no promover.** L042 ya
+  fallaba la clausula (h) de su contrato; ahora tambien falla **F3**, porque es deliberadamente una
+  **regla** y no lleva modelo de probabilidad. Falla por definicion, no por un numero.
+- **Consecuencia dirigida:** F3 convierte el trabajo de probabilidad de «cerrado por inutil» en
+  **requisito de entrada** de cualquier promocion agresiva. El ridge de minimos cuadrados sobre un
+  objetivo cuyo maximo es +105% era el **instrumento** equivocado, no la pregunta equivocada. Eso es
+  lo siguiente, y no otro backtest de la misma regla.

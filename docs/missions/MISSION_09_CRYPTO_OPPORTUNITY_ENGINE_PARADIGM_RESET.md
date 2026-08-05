@@ -5,7 +5,7 @@ status: ACTIVE
 issued_by: USER
 issued_at: 2026-08-04
 updated_at: 2026-08-04
-revision: 2
+revision: 3
 project: crypto-futures-autonomous-alpha
 canonical_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
 canonical_vault_id: d9259a688e9cf941
@@ -30,7 +30,8 @@ preserves:
 
 # MISSION-09 — RESET DE PARADIGMA Y MOTOR AUTÓNOMO DE OPORTUNIDADES CRIPTO
 
-> Revisión canónica 2 — prioridad económica, vertical slices y prevención de sobrearquitectura.
+> Revisión canónica 3 — prioridad económica, vertical slices, prevención de sobrearquitectura y
+> **floor económico vinculante** (§2.3).
 
 ## 0. Mandato directo del usuario
 
@@ -214,6 +215,22 @@ Debe decidirse dinámicamente según:
 - riesgo de ruina del portafolio.
 
 Una señal mediocre puede merecer cero exposición. Una oportunidad extraordinaria puede justificar mayor concentración o apalancamiento en DEVELOPMENT y Demo, siempre bajo límites predeclarados y protección de capital.
+
+### 2.3 Floor económico vinculante
+
+**Mandato directo del usuario, incorporado en la revisión 3. Es vinculante y es un gate de promoción, no una métrica más que se reporta al lado de otras.** Toda **oportunidad agresiva** propuesta para promoción debe cumplir, simultáneamente:
+
+- **F1 — Target base mínimo de +10% neto sobre margen.** Requisito sobre el **target**, no sobre la media realizada; la media la gobierna F2. `retorno sobre margen = retorno sobre notional × apalancamiento aplicado`, con margen inicial `= notional / apalancamiento`. A 1× coinciden, que es el caso de todos los libros que este proyecto opera hoy porque la exposición se expresa como fracción del equity y no se aplica apalancamiento encima.
+- **F2 — Expectativa matemática neta positiva**, después de fees, spread, slippage, impacto, funding y fills parciales.
+- **F3 — Probabilidad calibrada suficiente de alcanzar el target antes del stop.** Una regla sin modelo de probabilidad **no puede** satisfacer esta cláusula: falla por definición, no por un número, y ninguna lectura del resultado lo repara.
+- **F4 — Pérdidas, drawdown y riesgo de ruina controlados y medidos**, no afirmados: p95 de bootstrap dentro del presupuesto, Expected Shortfall, pérdidas consecutivas y pérdida máxima por operación acotada por construcción.
+- **F5 — Prohibido usar apalancamiento para maquillar una señal débil.** La prueba es si la señal cumple F1 y F2 **al apalancamiento aplicado y también a 1×**.
+
+**Exenciones, y lo que la exención no significa.** L035, L024, L026, L028, las coberturas, los cierres y los sleeves defensivos quedan **exentos** del floor: son transversales y defensivos, siguen siendo el candidato operativo y el control económico. **La exención no es cumplimiento.** Su comportamiento **no cuenta** como que el motor oportunista alcanzó el floor; el motor oportunista tiene que cumplirlo con sus propios mecanismos.
+
+**Stretch target.** El **1,000% anual permanece como stretch target aspiracional del sistema completo**. No es floor, no es criterio de promoción, no es permiso para sobreapalancar, fabricar evidencia o aceptar riesgo de ruina intolerable, y la distancia entre un resultado real y ese objetivo **no es un defecto que se cierre con apalancamiento** — cerrarlo así es exactamente el fallo que este floor prohíbe.
+
+**Implementación.** El floor vive como código ejecutable en `tools/claude_economic_floor_audit.py`, que devuelve un veredicto por cláusula. Un candidato que no lo pase **no se promueve**, con independencia de lo atractivo que sea el resto de su evidencia.
 
 ---
 
@@ -939,6 +956,8 @@ Una nueva lineage o sleeve solo puede ascender si:
 - tiene una ruta prospectiva clara.
 
 El agente puede usar diferentes gates para diferentes tipos de estrategia. Una estrategia de eventos escasos no debe evaluarse con el mismo contrato que una estrategia transversal diaria, pero todo contrato debe ser predeclarado y económicamente honesto.
+
+**El floor de §2.3 se suma a esta lista y no la sustituye.** Para una oportunidad agresiva, cumplir los criterios de esta sección es necesario y no suficiente: además tiene que pasar F1–F5. Los sleeves exentos siguen evaluándose por esta sección sola.
 
 ---
 

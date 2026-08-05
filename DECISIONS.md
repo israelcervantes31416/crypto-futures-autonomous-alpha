@@ -368,3 +368,63 @@ real y probablemente en vías de arbitraje** en lugar de descubrimiento explotab
 Consecuencia: **refuerza** la decisión de no promocionar de D-041, y hace que la medición
 prospectiva sea la única prueba que importa, porque forward es el único régimen que todavía no se ha
 visto. Ver [[Cascade Exhaustion]] §4bis.
+
+## D-043 — Floor económico vinculante para toda oportunidad agresiva promovida
+
+Autoridad: **mandato humano explícito** del usuario, incorporado a MISSION-09 §2.3 en la revisión 3.
+Estado: `ACTIVE`. **Es un gate de promoción, no una métrica.** No deroga ningún criterio previo: se
+suma a §14 de la misión, que pasa a ser necesario y no suficiente para una oportunidad agresiva.
+
+Cinco cláusulas simultáneas:
+
+- **F1 — target base mínimo de +10% neto sobre margen.** Requisito sobre el **target**, no sobre la
+  media realizada. `retorno sobre margen = retorno sobre notional × apalancamiento aplicado`, con
+  margen inicial `= notional / apalancamiento`; a 1× coinciden, que es el caso de todos los libros
+  que este proyecto opera, porque la exposición se expresa como fracción del equity y no se aplica
+  apalancamiento encima.
+- **F2 — expectativa matemática neta positiva** después de todos los cargos.
+- **F3 — probabilidad calibrada suficiente de alcanzar el target antes del stop.** Una regla sin
+  modelo de probabilidad **falla por definición**, no por un número.
+- **F4 — pérdidas, drawdown y riesgo de ruina controlados y medidos**, no afirmados.
+- **F5 — prohibido usar apalancamiento para maquillar una señal débil**: debe cumplir F1 y F2 al
+  apalancamiento aplicado **y también a 1×**.
+
+**Exentos:** L035, L024, L026, L028, coberturas, cierres y sleeves defensivos. **La exención no es
+cumplimiento:** su comportamiento no cuenta como que el motor oportunista alcanzó el floor.
+
+**Stretch:** 1,000% anual sigue siendo aspiracional para el sistema completo, nunca floor ni
+criterio de promoción. La distancia entre un resultado real y esa cifra **no es un defecto que se
+cierre con apalancamiento**.
+
+### Lo que el floor cambia, medido y no supuesto
+
+El floor existe como código en `tools/claude_economic_floor_audit.py`, que devuelve veredicto por
+cláusula. Aplicado a Lineage-042, el único candidato agresivo que existe:
+
+| Cláusula | Veredicto | Medida |
+| --- | --- | --- |
+| F1 target ≥ +10% neto sobre margen | `PASS` | **100%** de las operaciones tomadas lo cumplen; mediana **14.91%**, mínimo **10.22%**, máximo 104.72% |
+| F2 expectativa neta positiva | `PASS` | +2.853% neto por operación sobre 84 operaciones |
+| F3 probabilidad calibrada | **`FAIL`** | **no emite probabilidad alguna**; P(target) 0.143 contra P(stop) 0.060, timeout 0.798 |
+| F4 pérdidas y ruina | `PASS` | p95 bootstrap 9.27% ≤ 10%; peor caso por operación acotado por construcción en 0.20 × 0.20 = **4.0%** del equity |
+| F5 sin maquillaje por apalancamiento | `PASS` | apalancamiento aplicado 1×; cumple F1 sin ayuda |
+
+**Convergencia que no se diseñó y merece registro.** F1 pasa al 100% porque el gate de magnitud de
+L042 admite dislocaciones en o por encima del percentil 80 causal —que se sitúa cerca de 10.8%— y el
+target es 1.0× la dislocación. **El gate de magnitud y el floor de +10% son la misma restricción
+alcanzada por dos vías independientes:** una desde el mecanismo económico, otra desde el mandato del
+usuario. Que coincidan dentro de décimas es evidencia débil pero real de que el umbral no es
+arbitrario.
+
+**Lo que el floor añade es una segunda razón independiente para no promover.** L042 ya no era
+promocionable por la cláusula (h) de su contrato —84 operaciones no pagan una búsqueda de 289
+estrategias— y ahora tampoco lo es por **F3**: es deliberadamente una **regla** y no lleva modelo de
+probabilidad, porque su predecesor midió que un modelo lineal no aportaba nada (AUC 0.528, Brier peor
+que la tasa base). El floor **no rescata nada y no se esperaba que lo hiciera**.
+
+**Consecuencia dirigida, no cosmética.** La cláusula F3 convierte el trabajo de probabilidad de
+«cerrado por inútil» en **requisito de entrada** para cualquier promoción agresiva futura. Reabrirlo
+exige un estimador adecuado a un objetivo sesgado y condicionado a evento —el ridge de mínimos
+cuadrados sobre un objetivo cuyo máximo es +105% era el instrumento equivocado, no la pregunta
+equivocada— y calibración explícita medida contra la tasa base. Eso, y no otro backtest de la misma
+regla, es lo que el floor pide a continuación.
