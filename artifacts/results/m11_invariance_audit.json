@@ -1,0 +1,154 @@
+{
+  "configuration": {
+    "k_bars": 4,
+    "start_offsets_days": [
+      0,
+      120,
+      400
+    ],
+    "truncate_at_day": 1400,
+    "vol_min_count": 336,
+    "vol_window": 672,
+    "z": 6.0
+  },
+  "external_provenance": {
+    "commit_sha": "a765493e1f10cd3ad75e7e468dd486b5174b1de3",
+    "handling": "CONCEPTS ONLY. No code copied, linked or vendored. The transferable content is the two comparison designs, which are ideas rather than implementations.",
+    "license": "GPL-3.0",
+    "modules_that_inspired_it": [
+      "freqtrade/optimize/analysis/lookahead.py",
+      "freqtrade/optimize/analysis/recursive.py"
+    ],
+    "source": "https://github.com/freqtrade/freqtrade.git"
+  },
+  "mission": "MISSION-11",
+  "overall": "PASS",
+  "purpose": "two empirical invariance tests reimplemented independently from freqtrade's lookahead-analysis and recursive-analysis. Our leakage discipline was by construction plus reasoning; this is the first whole-pipeline empirical check.",
+  "test_a_truncation_invariance": {
+    "arrays": [
+      {
+        "bit_identical": 4648126,
+        "bit_identical_fraction": 1.0,
+        "finite_only_in_full": 0,
+        "finite_only_in_part": 0,
+        "label": "sigma_pre_event_window",
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "overlapping_finite": 4648126,
+        "verdict": "INVARIANT"
+      },
+      {
+        "bit_identical": 4639489,
+        "bit_identical_fraction": 1.0,
+        "finite_only_in_full": 0,
+        "finite_only_in_part": 0,
+        "label": "jump_z",
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "overlapping_finite": 4639489,
+        "verdict": "INVARIANT"
+      }
+    ],
+    "events": {
+      "events_cut": 3051,
+      "events_full": 3051,
+      "label": "event_set_on_shared_region",
+      "only_in_cut": 0,
+      "only_in_full": 0,
+      "verdict": "INVARIANT"
+    },
+    "truncated_at_day": 1400,
+    "verdict": "INVARIANT"
+  },
+  "test_b2_eligibility_declared_exception": {
+    "agreement_fraction": 0.9399614576033637,
+    "cells_agreeing": 53653,
+    "cells_compared": 57080,
+    "eligible_full_mean_per_day": 38.394533987386126,
+    "eligible_part_mean_per_day": 35.99299229152067,
+    "start_offset_days": 400,
+    "verdict": "NOT_INVARIANT_AS_EXPECTED",
+    "why_this_is_declared_and_not_a_defect": "listing age is a cumulative count of printed days inside the panel, so a panel that begins later necessarily sees less history and admits fewer symbols. Inside TRAIN this is self-consistent and CONSERVATIVE -- it can only exclude, never admit early. The forward runtime deliberately does not use this construction: D-036 records that a panel-relative count can never reach 90 days in a short forward window and measured 0.00 eligible names per day, which is why the sleeve reads the venue's onboardDate instead. Reported as EXPECTED rather than dressed up as a pass."
+  },
+  "test_b_history_length_invariance": {
+    "bitwise_invariant": false,
+    "cause_of_the_bitwise_difference": "floating-point accumulation ORDER, not information. Verified three ways: the cumulative-sum path matches a direct per-window standard deviation to 3.3e-15 at the same origin; recomputing at the same origin is bit-identical (max diff exactly 0); and the differences appear only when the cumulative sum's origin moves, which changes the order in which rounding accumulates. This is a numerical property of any accumulating rolling statistic and is not leakage.",
+    "decision_invariant": true,
+    "float_tolerances": {
+      "jump_z": 0.01,
+      "sigma": 0.0001
+    },
+    "note": "judged only on bars where the shortened panel holds a FULL 672-bar window. Bars below that threshold are NaN in the shortened panel by design, which is the conservative behaviour the forward sleeve relies on via its 30-day warmup.",
+    "rows": [
+      {
+        "decision_invariant": true,
+        "event_flip_fraction": 0.0,
+        "event_flips": 0,
+        "events_full": 3995,
+        "events_shifted": 3995,
+        "jump_z": {
+          "bit_identical": 5185415,
+          "bit_identical_fraction": 0.8604888347026207,
+          "finite_only_in_full": 0,
+          "finite_only_in_part": 0,
+          "label": "jump_z_from_day_120",
+          "max_abs_diff": 0.0006439747546373997,
+          "mean_abs_diff": 8.03365338880664e-10,
+          "overlapping_finite": 6026127,
+          "verdict": "NOT_INVARIANT"
+        },
+        "sigma": {
+          "bit_identical": 5176804,
+          "bit_identical_fraction": 0.8578303973444529,
+          "finite_only_in_full": 0,
+          "finite_only_in_part": 0,
+          "label": "sigma_from_day_120",
+          "max_abs_diff": 4.000288488291946e-06,
+          "mean_abs_diff": 6.310374978828893e-12,
+          "overlapping_finite": 6034764,
+          "verdict": "NOT_INVARIANT"
+        },
+        "start_offset_days": 120,
+        "within_float_tolerance": true
+      },
+      {
+        "decision_invariant": true,
+        "event_flip_fraction": 0.0,
+        "event_flips": 0,
+        "events_full": 3558,
+        "events_shifted": 3558,
+        "jump_z": {
+          "bit_identical": 2305478,
+          "bit_identical_fraction": 0.43870555982541426,
+          "finite_only_in_full": 0,
+          "finite_only_in_part": 0,
+          "label": "jump_z_from_day_400",
+          "max_abs_diff": 0.0021441916986899567,
+          "mean_abs_diff": 3.2083945001251166e-09,
+          "overlapping_finite": 5255183,
+          "verdict": "NOT_INVARIANT"
+        },
+        "sigma": {
+          "bit_identical": 2247212,
+          "bit_identical_fraction": 0.426916573895004,
+          "finite_only_in_full": 0,
+          "finite_only_in_part": 0,
+          "label": "sigma_from_day_400",
+          "max_abs_diff": 5.89276803675768e-05,
+          "mean_abs_diff": 7.110240302214673e-11,
+          "overlapping_finite": 5263820,
+          "verdict": "NOT_INVARIANT"
+        },
+        "start_offset_days": 400,
+        "within_float_tolerance": true
+      }
+    ],
+    "start_offsets_days": [
+      120,
+      400
+    ],
+    "verdict": "DECISION_INVARIANT",
+    "within_float_tolerance": true
+  },
+  "what_a_pass_does_and_does_not_mean": "A pass means no future information reaches sigma, jump_z or the event set, and that those quantities do not depend on how much history the panel holds once a full window exists. It does NOT validate the economics, the labels, the cost model or the multiple-testing accounting, and it does not reopen any closed verdict."
+}

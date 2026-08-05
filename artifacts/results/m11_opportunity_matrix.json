@@ -1,0 +1,235 @@
+{
+  "mission": "MISSION-11",
+  "created_at_utc": "2026-08-05",
+  "scoring_rule": "value is scored against D-047: cost is the dominant term in (mean gross minus cost), so a verifiable cost reduction or an avoided operational loss has direct economic value. Architectural elegance with no effect on cost, loss or validity scores zero.",
+  "bottlenecks_scored_against": {
+    "B1_mean_gross_below_cost": "best measured mean gross per event is +13.2bp against a 44.3bp round trip (D-047). Nothing in these four repositories raises gross; the reachable term is cost.",
+    "B2_validity_of_our_own_results": "our leakage controls are by construction plus reasoning, never an empirical whole-pipeline test. A silent leak would invalidate everything downstream.",
+    "B3_forward_versus_backtest_divergence": "the forward cascade sleeve computes sigma over 672 bars with min_count 336 on a panel that starts at the seal floor. Suspected history-length dependence.",
+    "B4_untracked_position_risk": "an ambiguous timeout on order submission could create a venue position the ledger does not know about. Latent today because submission is disabled; live the moment the canary runs.",
+    "B5_stop_execution_semantics": "L046 assumed a stop fills at the barrier. We have never chosen between stop-market and stop-limit, which fail differently."
+  },
+  "rows": [
+    {
+      "rank": 1,
+      "source": "freqtrade/optimize/analysis/lookahead.py",
+      "concept": "truncation-invariance leakage test: run the pipeline on the full range and on a truncated range, compare values on the overlapping index",
+      "bottleneck": "B2_validity_of_our_own_results",
+      "expected_value": "HIGH",
+      "effort": "LOW",
+      "evidence_that_would_promote": "already promoted -- implemented as a test in this mission. It either passes, in which case our results survive an empirical check they had never faced, or it fails, in which case it is the most important finding of the round.",
+      "license": "GPL-3.0 -- concepts only, independently reimplemented",
+      "decision": "REIMPLEMENT",
+      "why": "our leakage discipline is by construction and by reasoning. Reasoning cannot detect the errors reasoning makes. This is an empirical test of the whole pipeline and we had nothing like it."
+    },
+    {
+      "rank": 2,
+      "source": "freqtrade/optimize/analysis/recursive.py",
+      "concept": "history-length invariance: recompute with different startup history and compare the value at a fixed timestamp",
+      "bottleneck": "B3_forward_versus_backtest_divergence",
+      "expected_value": "HIGH",
+      "effort": "LOW",
+      "evidence_that_would_promote": "already promoted -- implemented as a test. A specific suspect exists: the 672-bar / min_count-336 sigma in the forward sleeve.",
+      "license": "GPL-3.0 -- concepts only",
+      "decision": "REIMPLEMENT",
+      "why": "same family as D-036, where a panel-relative count silently emptied the universe. If sigma depends on how much history the panel happens to hold, the forward-versus-backtest comparison we are accumulating right now is biased for a reason unrelated to alpha."
+    },
+    {
+      "rank": 3,
+      "source": "ccxt/ts/src/base/errors.ts",
+      "concept": "error taxonomy whose top-level split is 'exchange answered' (ExchangeError) versus 'outcome unknown' (OperationFailed, with RequestTimeout beneath it)",
+      "bottleneck": "B4_untracked_position_risk",
+      "expected_value": "HIGH",
+      "effort": "LOW",
+      "evidence_that_would_promote": "adopted as a design constraint recorded now and enforced before any order path is enabled. It prevents a loss rather than producing a gain, so it promotes on correctness, not on PnL.",
+      "license": "MIT",
+      "decision": "ADAPT",
+      "why": "runtime/venue.py splits OrderSubmissionDisabled from VenueUnavailable but does not separate 'definitely rejected' from 'outcome unknown'. That distinction is the whole of ambiguous-timeout safety and it costs nothing to encode."
+    },
+    {
+      "rank": 4,
+      "source": "hummingbot/connector/exchange_py_base.py lines 424 and 462",
+      "concept": "register the order in local state as PENDING_CREATE before the network call, never after",
+      "bottleneck": "B4_untracked_position_risk",
+      "expected_value": "HIGH",
+      "effort": "LOW",
+      "evidence_that_would_promote": "a ledger entry naming intended child order IDs before submission, so reconcile_fills can attribute an unknown fill instead of merely detecting it",
+      "license": "Apache-2.0",
+      "decision": "ADAPT",
+      "why": "we commit the BOOK intent before the day but never the CHILD ORDER before its send. We already compute 'unknown' fills; we cannot attribute them. This closes that gap and it is the same discipline our ledger already embodies one level up."
+    },
+    {
+      "rank": 5,
+      "source": "ccxt wiki/Manual.md, RequestTimeout section",
+      "concept": "a written recovery procedure for an ambiguous createOrder timeout",
+      "bottleneck": "B4_untracked_position_risk",
+      "expected_value": "MEDIUM_HIGH",
+      "effort": "LOW",
+      "evidence_that_would_promote": "the procedure written down before it is needed",
+      "license": "MIT",
+      "decision": "REFERENCE_ONLY for their procedure, ADOPT the discipline",
+      "why": "their procedure gropes through order lists and diffs balances because the unified API has no idempotency key. Ours can be a single query by our deterministic clientOrderId, which is strictly better. The gap is not the method, it is that we have written nothing down."
+    },
+    {
+      "rank": 6,
+      "source": "freqtrade docs/stoploss.md",
+      "concept": "an exchange-hosted stop-limit can fail to fill entirely; a stop-market fills at an unknown price",
+      "bottleneck": "B5_stop_execution_semantics",
+      "expected_value": "MEDIUM",
+      "effort": "LOW",
+      "evidence_that_would_promote": "recorded as a forward design constraint; it does not change L046's measured result",
+      "license": "GPL-3.0 -- documentation concept only",
+      "decision": "ADAPT as a recorded constraint",
+      "why": "L046 measured that bars do not gap through stops at 0.46-3.75 percent distances, but that assumed the stop EXECUTES. A stop-limit that never fills is a different failure we had not named."
+    },
+    {
+      "rank": 7,
+      "source": "hummingbot/core/data_type/in_flight_order.py",
+      "concept": "PENDING_CREATE and PENDING_CANCEL as first-class order states",
+      "bottleneck": "B4_untracked_position_risk",
+      "expected_value": "MEDIUM",
+      "effort": "LOW",
+      "evidence_that_would_promote": "restart recovery that can enumerate orders whose outcome was in doubt",
+      "license": "Apache-2.0",
+      "decision": "ADAPT the two pending states only",
+      "why": "our Reject enum enumerates rejection reasons well but has no 'submitted, outcome unknown' state. Their full nine-state machine is more than we need."
+    },
+    {
+      "rank": 8,
+      "source": "tradingagents/agents/trader + agents/schemas",
+      "concept": "schema-constrained LLM output, so a model emits fields rather than prose",
+      "bottleneck": "none binding; a governance control",
+      "expected_value": "MEDIUM",
+      "effort": "LOW",
+      "evidence_that_would_promote": "not an economic promotion. It is the control that keeps advisory text from becoming an executable intent.",
+      "license": "Apache-2.0",
+      "decision": "ADAPT as a discipline",
+      "why": "if an LLM is ever used in this project's research loop, its output must be schema-bound and must terminate in a contract- or human-gated step. Free prose cannot be audited, diffed or refused."
+    },
+    {
+      "rank": 9,
+      "source": "ccxt Pro: per-URL WebSocket clients, Futures for subscription resolution, typed caches; hummingbot: REST fallback and snapshot-plus-delta order books with sequence-gap detection",
+      "concept": "streaming market-data state management",
+      "bottleneck": "none currently",
+      "expected_value": "MEDIUM if a mechanism ever needs it",
+      "effort": "HIGH",
+      "evidence_that_would_promote": "a mechanism that requires sub-15-minute reaction, plus acquisition of continuous L2 data. We hold three days for six symbols.",
+      "license": "MIT / Apache-2.0",
+      "decision": "DEFER",
+      "why": "correct designs, absent requirement. Building a streaming layer for a 15-minute decision grid would be over-architecture by MISSION-11 section 0.1."
+    },
+    {
+      "rank": 10,
+      "source": "hummingbot TWAP executor",
+      "concept": "time-weighted execution scheduling to reduce impact",
+      "bottleneck": "cost, conditionally",
+      "expected_value": "LOW now, MEDIUM at scale",
+      "effort": "MEDIUM",
+      "evidence_that_would_promote": "the participation cap binding on a material share of trades. L045 measured it binding on 4 of 177.",
+      "license": "Apache-2.0",
+      "decision": "DEFER with a named trigger",
+      "why": "an execution schedule is not an edge. It reduces cost only when impact binds, and impact does not bind at our current size."
+    },
+    {
+      "rank": 11,
+      "source": "freqtrade FreqAI",
+      "concept": "per-pair rolling-retrain ML wrapper",
+      "bottleneck": "B1, nominally",
+      "expected_value": "LOW",
+      "effort": "HIGH",
+      "evidence_that_would_promote": "nothing available. It would have to beat what L041/L043/L045 already measured under predeclared calibration criteria.",
+      "license": "GPL-3.0",
+      "decision": "DEFER, effectively REJECT",
+      "why": "conceptually it is what this project already did and refuted at greater rigour -- AUC 0.528, then 0.648, then 0.5698 against declared criteria. FreqAI carries no calibration standard, no multiple-testing accounting and no closure rule, so adopting it would be a step DOWN in rigour while adding a GPL dependency."
+    },
+    {
+      "rank": 12,
+      "source": "freqtrade protections (StoplossGuard, MaxDrawdown, LowProfitPairs, CooldownPeriod)",
+      "concept": "reactive circuit breakers keyed on recent realised losses",
+      "bottleneck": "risk, nominally",
+      "expected_value": "LOW",
+      "effort": "LOW",
+      "evidence_that_would_promote": "none for the family. A post-stop cooldown is the only piece with a defensible mechanism.",
+      "license": "GPL-3.0",
+      "decision": "REJECT as a model, note the cooldown",
+      "why": "consolation controls rather than causal risk models. Our drawdown-budgeted gross with a stationary bootstrap is better founded, and D-048 warns specifically that risk controls calibrated to an external objective rather than to the payoff shape destroy the mechanism."
+    },
+    {
+      "rank": 13,
+      "source": "freqtrade VolumePairList and pairlist filters",
+      "concept": "universe selection by volume ranking with filters",
+      "bottleneck": "none",
+      "expected_value": "NEGATIVE",
+      "effort": "LOW",
+      "evidence_that_would_promote": "nothing",
+      "license": "GPL-3.0",
+      "decision": "REJECT",
+      "why": "no point-in-time discipline and no delisting handling. L044 already built a causal monthly point-in-time universe on trailing volume with 20 delistings preserved and no survival filter, and measured that a liquidity-rank stratum is not where the opportunity lives."
+    },
+    {
+      "rank": 14,
+      "source": "ccxt as a connector dependency",
+      "concept": "replace our venue layer with a unified multi-exchange library",
+      "bottleneck": "none",
+      "expected_value": "NEGATIVE",
+      "effort": "HIGH",
+      "evidence_that_would_promote": "nothing",
+      "license": "MIT",
+      "decision": "REJECT",
+      "why": "it would replace a small, audited, allowlisted, GET-only surface with 1118 files covering hundreds of venues we will never touch. Strictly larger attack surface and maintenance burden for zero economic gain."
+    },
+    {
+      "rank": 15,
+      "source": "hummingbot market making, XEMM, cross-venue arbitrage",
+      "concept": "spread capture and venue-dislocation mechanisms",
+      "bottleneck": "none reachable",
+      "expected_value": "NEGATIVE for this project",
+      "effort": "VERY HIGH",
+      "evidence_that_would_promote": "sub-second latency infrastructure, maker rebate tiers and multi-venue capital, none of which exist here or are planned",
+      "license": "Apache-2.0",
+      "decision": "REJECT for our case",
+      "why": "no criticism of the mechanisms. Adopting them would be adopting an infrastructure programme, not a strategy, and this project runs a daily scheduled task on a 15-minute grid."
+    },
+    {
+      "rank": 16,
+      "source": "TradingAgents as a whole",
+      "concept": "LLM multi-agent debate producing trade recommendations",
+      "bottleneck": "none it can address",
+      "expected_value": "NEGATIVE as a signal source",
+      "effort": "HIGH",
+      "evidence_that_would_promote": "nothing achievable. Structural look-ahead cannot be purged from a model trained on the future; the project itself states backtest results are not reproducible; and the repository contains zero occurrences of slippage, commission, transaction cost, sharpe or drawdown.",
+      "license": "Apache-2.0",
+      "decision": "REJECT as signal or executable component",
+      "why": "under this project's floor -- net expectancy after full costs, quantified adverse tail, controlled risk of ruin, calibrated probability -- a system with no cost model and no reproducibility cannot produce a compliant verdict even in principle. Its adversarial-debate idea is already implemented here in a stronger non-LLM form: predeclared contracts, sign-flipped and random-bar nulls, day-clustered bootstraps, BH-FDR and recorded retractions."
+    }
+  ],
+  "counts": {"ADOPT": 1, "ADAPT": 5, "REIMPLEMENT": 2, "REFERENCE_ONLY": 2, "DEFER": 3, "REJECT": 6},
+  "already_surpassed_by_our_system": [
+    "adverse same-bar barrier resolution. Freqtrade's backtest favours the exit signal at the candle open and assumes the minimum trailing offset rather than the high; both are optimistic. Ours resolves adversely.",
+    "predeclared contracts with closure criteria, multiple-testing accounting, stationary bootstraps and recorded retractions. None of the four has any equivalent.",
+    "point-in-time universe construction with survivorship preserved and delistings kept, versus freqtrade's volume pairlists.",
+    "ambiguous-timeout recovery by deterministic idempotency key, versus ccxt's order-list groping and balance diffing.",
+    "prospective evidence committed to a hash chain before outcomes are knowable, versus hummingbot paper trading and freqtrade dry-run, neither of which makes back-dating detectable.",
+    "adversarial arbitration by reproducible statistics rather than by LLM rhetoric."
+  ],
+  "new_hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Our feature pipeline is truncation-invariant and history-length-invariant. If either fails, some portion of L041 through L046 is contaminated and the forward-versus-backtest comparison is biased for non-economic reasons.",
+      "falsifiable_by": "recomputing features on truncated and history-varied panels and comparing values at fixed timestamps",
+      "status": "TESTED IN THIS MISSION -- see m11_invariance_audit.json"
+    },
+    {
+      "id": "H2",
+      "statement": "An ambiguous submission timeout is the only failure mode that can create a venue position absent from our ledger, and a per-child pre-send chain entry plus a two-branch error taxonomy closes it completely.",
+      "falsifiable_by": "constructing the timeout case in a test once an order path exists; not testable while submission is disabled",
+      "status": "recorded as a design constraint to enforce before the order path is ever enabled"
+    },
+    {
+      "id": "H3",
+      "statement": "Choosing stop-market over stop-limit changes the measured beyond-stop loss distribution: stop-market fills at an unknown price, stop-limit may not fill at all and leaves the position open past the intended exit.",
+      "falsifiable_by": "not testable from bar data alone; requires either Demo fills or tick data. Named rather than resolved.",
+      "status": "open, with the trade-off recorded"
+    }
+  ]
+}

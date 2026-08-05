@@ -60,14 +60,12 @@ Ejecutable: `python tools/claude_economic_floor_audit.py`. **Auditoría vigente 
 → **`FLOOR_NOT_MET`**. Segunda razón independiente para no promover L042, con la cláusula (h) y la
 decadencia de D-042 — **tres**, no una.
 
-**`F3 CERRADA` dos veces.** L045 la falló **con potencia suficiente** —positivos con gate 12 → 1 → **99**
-contra 40 declarados, así que el fallo no se atribuye a la muestra— con P1 `PASS`, **P2 `FAIL` (ECE
-0.0516)**, P3 `PASS`. Consecuencia predeclarada sin suavizar (D-046): **F3 fuera de alcance para este
-mecanismo con esta clase de estimador y, siendo gate duro, cierra la promoción de toda la familia de
-cascadas.** MISSION-10 §6.1 reabrió el asunto y el intento honró el mandato estrechamente —un solo
-cambio, mecanismo distinto, bloque final retenido—: el diagnóstico **acertó** (infraconfianza
-2.78× → 1.72×) y **no bastó**, con AUC 0.5698 en esa etiqueta (D-049). **No habrá cuarto intento.**
-Ver [[Calibrated Event Probability]] y [[Leverage Cannot Buy The Floor]] §7.
+**`F3 CERRADA` dos veces.** L045 la falló **con potencia suficiente** (positivos con gate 12 → 1 →
+**99** contra 40 declarados) con P1 `PASS`, **P2 `FAIL` (ECE 0.0516)**, P3 `PASS`. Consecuencia
+predeclarada sin suavizar (D-046): **F3 fuera de alcance con esta clase de estimador y, siendo gate
+duro, cierra la promoción de la familia de cascadas.** MISSION-10 §6.1 reabrió el asunto y el intento
+honró el mandato estrechamente; el diagnóstico **acertó** (infraconfianza 2.78× → 1.72×) y **no
+bastó** (AUC 0.5698, D-049). **No habrá cuarto intento.** Ver [[Calibrated Event Probability]].
 
 ## 2. Raíz y bóveda canónicas
 
@@ -78,25 +76,33 @@ Ver [[Calibrated Event Probability]] y [[Leverage Cannot Buy The Floor]] §7.
 
 ## 3. Misiones vigentes
 
-Activa: `docs/missions/MISSION_10_EXTERNAL_QUANT_RESEARCH_AND_CRYPTO_ALPHA_ACCELERATION.md`,
-que extiende MISSION-09 sin derogarla. Complementarias: MISSION-09 (paradigma y floor),
-MISSION-08 (**cerrada y en `main`**), MISSION-07, MISSION-06 (§7 Demo/shadow), MISSION-03,
-MISSION-04, MISSION-05. Router: [[Missions]].
+Activa: `docs/missions/MISSION_11_EXECUTION_STACK_AND_AGENT_ARCHITECTURE_SYNTHESIS.md`, focal sobre
+freqtrade, ccxt, hummingbot y TradingAgents. **No sustituye a MISSION-10**, que conserva su alcance.
+Complementarias: MISSION-10, MISSION-09 (paradigma y floor), MISSION-08 (**cerrada y en `main`**),
+MISSION-07, MISSION-06 (§7 Demo/shadow), MISSION-03, MISSION-04, MISSION-05. Router: [[Missions]].
 
-**MISSION-10, resultado material** (D-047, [[Leverage Cannot Buy The Floor]]): el floor exige un
-movimiento **m\*(L) = 0.10/L + c**, que tiende al **coste**, no a cero. La **frecuencia es real**
-(**14.1×** los eventos del padre sin gate) pero el **apalancamiento es falso**: multiplica
-`(bruto − coste)`, y el bruto es **+13.2bp** en el mejor caso contra **44.3bp** de coste, así que la
-pérdida escala en `L` (−0.9% a 3×, **−14.5% a 20×**). **0 de 32 celdas positivas, 0 supervivientes
-BH-FDR.** Fuentes, licencias y P-contra-Q en [[External Quant Sources]]; F3 **sigue cerrada** (D-049).
+**MISSION-11, resultado material** (D-050…D-053, [[Execution Stack Sources]]): nuestra disciplina
+anti-leakage era **por construcción** más razonamiento, nunca un test empírico del pipeline completo.
+El test de **invarianza por truncamiento** —de freqtrade, GPL, sólo conceptos— pasa **bit-exacto**:
+4.6M valores con `max|diff| = 0` y conjunto de eventos idéntico. **No hay leakage.** El de
+**longitud de historia** falla bitwise y es **decision-invariante** (cero de 3,558 eventos cambian),
+por acumulación en punto flotante, no por información. **Precondición del canary** (D-052): dividir
+errores de venue en «respondió» contra «desconocido» y escribir los IDs de órdenes hijas a la cadena
+**antes** de enviarlas. TradingAgents **rechazado** como señal (D-053).
+
+**MISSION-10, resultado material** (D-047, [[Leverage Cannot Buy The Floor]]): el floor exige
+**m\*(L) = 0.10/L + c**, que tiende al **coste**, no a cero. La **frecuencia es real** (**14.1×** los
+eventos del padre) pero el **apalancamiento es falso**: multiplica `(bruto − coste)`, y el bruto es
+**+13.2bp** contra **44.3bp** de coste, así que la pérdida escala en `L` (−0.9% a 3×, **−14.5% a
+20×**). **0 de 32 celdas positivas.** Fuentes y P-contra-Q en [[External Quant Sources]].
 
 ## 4. Rama, commit y PR autoritativos
 
 | Campo | Valor |
 | --- | --- |
-| Rama activa | `mission-10/external-quant-synthesis` |
-| PR activo | [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) — MISSION-10 hacia `main`, `OPEN` |
-| PR apilado por debajo | [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) — L044/L045, `OPEN`. **Fusionar #8 antes de #9**, como se hizo con #4 y #3 |
+| Rama activa | `mission-11/execution-stack-synthesis` |
+| PR activo | [#10](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/10) — MISSION-11 hacia `main`, `OPEN` |
+| PRs apilados por debajo | [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) (L044/L045) y [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) (MISSION-10), ambos `OPEN`. **Fusionar en orden #8 → #9 → #10**, como se hizo con #4 y #3 |
 | PR [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) | **`MERGED`** 2026-08-05 — reset de paradigma, floor económico, L041–L043 y sleeve prospectivo |
 | `main` | **contiene** MISSION-01…MISSION-09 hasta L043, **incluido el floor**. Base correcta, disponible para Codex |
 
@@ -122,15 +128,13 @@ siguiente commit. Se obtiene con `git rev-parse --short HEAD`.
 Estado epistémico: **TRAIN-informed**, como todo candidato aquí. La regla honesta de riesgo es «mayor
 gross cuyo p95 bootstrap de DD ≤ 10%»; sin ella los titulares sobreestiman 30–37%.
 
-**Universo forward y delistings (MISSION-08, cerrada).** **7 de los 40 congelados ya no cotizan**
-(EOS, FTM, LUNA, MKR, SRM, WAVES, XEM). Protege el **pool**: 33 imprimiendo contra un cap de 20, así
-que caben **13 delistings más** antes de que el cap deje de morder. FTMUSDT y TRBUSDT —donde el modelo
-de costes subcobra— **no entran en el libro forward**; FTMUSDT aportaba **24.6% del PnL** y ya no es
-operable. **Riesgo de primer orden:** los nombres elegibles/día gobiernan esta economía (**r = +0.919**)
-con piso en 2 × legs; el runtime registra la holgura en cada intent y `HEALTH`. La regla de universo
-del runtime tuvo un **defecto material ya corregido** (D-036): 93.6% de acuerdo con el array congelado
-no era equivalencia económica —5.78% contra 7.49%—. Detalle, correcciones y las dos retractaciones en
-[[Forward Universe Operability]], [[Universe Composition]], D-035 y D-036.
+**Universo forward y delistings (MISSION-08, cerrada).** **7 de los 40 congelados ya no cotizan.**
+Protege el **pool**: 33 imprimiendo contra un cap de 20, así que caben **13 delistings más**. FTMUSDT y
+TRBUSDT —donde el modelo de costes subcobra— **no entran en el libro forward**. **Riesgo de primer
+orden:** los nombres elegibles/día gobiernan esta economía (**r = +0.919**) con piso en 2 × legs; el
+runtime registra la holgura en cada intent y `HEALTH`. La regla de universo tuvo un **defecto material
+ya corregido** (D-036). Detalle y las dos retractaciones en [[Forward Universe Operability]],
+[[Universe Composition]], D-035 y D-036.
 
 ## 6. Benchmark científico actual
 
@@ -148,26 +152,19 @@ L035 **no** bate a L028. Lo que entrega es el mejor libro que **sí puede operar
 **evento** a 15 minutos, por símbolo, por primer paso. Detalle en [[Cascade Exhaustion]]; decisiones
 durables D-038…D-042.
 
-- **Lineage-041 `NO_PASS`** (7 de 8 cláusulas, alpha t −2.98). **La causa fue el sizing** (D-039).
-- **Lineage-042**, con gate y sizing corregidos: **+9.41% anual**, Sharpe 1.119, p95 DD 9.27% dentro
-  del presupuesto, **alpha +10.42%/año t +2.78** contra panel y BTC. Controles: `UNGATED` +0.25%,
-  `RISK_PARITY_GATED` +1.45%, `SIGN_FLIPPED` −12.14%. Casi insensible al coste (+5.6% a 160bp). El
-  espejo SQUEEZE es negativo y queda cerrado.
-- **`NO PROMOCIONA`, por tres razones independientes.** (a) cláusula (h): 84 operaciones no pagan una
-  búsqueda de 289 estrategias; (b) **F3 del floor** (§1bis); (c) **el edge decae de forma monótona**
-  —2021 +26.9%, 2024 +1.8%— así que la lectura honesta es **mecanismo real y probablemente en vías de
-  arbitraje** (D-042).
-
-**L044/L045: REPLICA en 166 símbolos nunca vistos y en el universo causal completo de 206** (D-045,
-D-046, [[Thin Stratum Replication]]). Selección point-in-time por volumen rezagado, 20 deslistados
-conservados, **sin filtro de supervivencia**; regla de L042 congelada. Gradiente Z L045 +0.086 / +0.608
-/ +1.834%, t por día hasta **+7.98**; barra aleatoria +2.724% contra **máximo** de 200 sorteos +0.161%;
-`UNGATED` −5.19%. Era la vía por la que L042 podía refutarse y **no se refutó**. **Pero la economía
-empeora al ampliar**: +2.29% anual, **mitades +5.21% / −2.08% — la segunda NEGATIVA**, 2024 −4.7%,
-así que la decadencia de D-042 **se endurece** sobre 3× la muestra.
-
-**Conclusión: el mecanismo existe, replica en 206 símbolos y NO es promocionable** — tres bloqueos,
-ninguno removido. **Riesgo abierto:** quinta pasada sobre TRAIN gastado.
+- **L041 `NO_PASS`** (7 de 8 cláusulas, alpha t −2.98); **la causa fue el sizing** (D-039). **L042**,
+  con gate y sizing corregidos: **+9.41% anual**, Sharpe 1.119, p95 DD 9.27%, **alpha +10.42%/año t
+  +2.78** contra panel y BTC; `UNGATED` +0.25%, `SIGN_FLIPPED` −12.14%; casi insensible al coste
+  (+5.6% a 160bp). El espejo SQUEEZE es negativo y queda cerrado.
+- **L044/L045: REPLICA** en 166 símbolos nunca vistos y en el universo causal de 206 (D-045, D-046,
+  [[Thin Stratum Replication]]): selección point-in-time por volumen rezagado, 20 deslistados
+  conservados, **sin filtro de supervivencia**, regla congelada; barra aleatoria +2.724% contra un
+  **máximo** de 200 sorteos de +0.161%. **Pero la economía empeora al ampliar**: +2.29% anual,
+  **mitades +5.21% / −2.08%**, así que la decadencia de D-042 **se endurece** sobre 3× la muestra.
+- **`NO PROMOCIONA`, por tres razones independientes:** (a) 84 operaciones no pagan una búsqueda de
+  289 estrategias; (b) **F3 del floor** (§1bis); (c) **el edge decae** (2021 +26.9% → 2024 +1.8%), así
+  que la lectura honesta es **mecanismo real y probablemente en vías de arbitraje** (D-042).
+  **Riesgo abierto:** quinta pasada sobre TRAIN gastado.
 
 ## 7. Evidencia prospectiva disponible
 
