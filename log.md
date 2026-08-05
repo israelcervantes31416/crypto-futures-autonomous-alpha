@@ -2,7 +2,7 @@
 id: wiki-log
 type: append-only-log
 status: active
-updated: 2026-08-03
+updated: 2026-08-04
 sources:
   - PROJECT_STATE.md
   - artifacts/results
@@ -1038,3 +1038,84 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   fusionar, asi que exigirle un PR habria forzado una referencia obsoleta o inventada dentro del
   estado — exactamente la deriva que estos invariantes existen para impedir. Ahora la rama siempre
   debe nombrarse y el PR sólo se exige cuando la rama está **por delante** de `main`. Con test.
+
+## 2026-08-04 — MISSION-09: reset de paradigma y el primer mecanismo no diario (Claude Code)
+
+- **Track A cerrado en una sola verificacion.** Rama activa `mission-09/crypto-opportunity-engine`,
+  identica a `origin/main` (0 commits de diferencia en ambos sentidos), y `main` contiene MISSION-08
+  integra. `main` local estaba obsoleto en 2 commits; el remoto es la autoridad. Worktree limpio
+  salvo el documento de mision sin trackear, que se commiteo. No se repitieron L039, L040,
+  retractaciones ni reconciliacion de wiki.
+- **Track B y C verificados sin tocar nada.** Ledger encadenado en 12 entradas, cadena verificada,
+  store post-sello en 148 objetos 1d y 148 15m. `order_submission_enabled: false`, mainnet
+  `NOT_REACHABLE_BY_CONSTRUCTION`, kill switch en `false`, allowlist intacta. L035 `OPERATING`,
+  warmup 49 dias. El canary sigue siendo accion humana y el comando exacto no cambia.
+- **Lineage-041 declarado antes del primer numero y cerrado `NO_PASS`.** Primer lineage del
+  proyecto que decide sobre un **evento** a 15 minutos en vez de una vez al dia en la rejilla de
+  00:30. Falla siete de ocho clausulas de C1: alpha t **-2.98**, p de bootstrap 0.9935 contra
+  `FLAT`, ningun escalon de la escalera de riesgo dentro del presupuesto de drawdown. Se registra
+  como fallo, no como casi-acierto.
+- **El mecanismo, en cambio, aguanta todo lo construido para matarlo.** Gradiente monotono en Z
+  (+0.11% / +0.85% / +2.00%) y en quintil de dislocacion (+0.07 / +0.03 / +0.18 / +0.25 /
+  **+3.70%**); mediana +1.68% contra media +1.99% a Z=8; sobrevive recortar el 5% mejor;
+  positivo en los cinco anos; ningun simbolo sobre 4.4% del PnL positivo bruto; t agrupada por
+  dia **+6.28** sobre 175 dias distintos. Y **bate los 200 sorteos de barra aleatoria** con
+  geometria y distribucion de dislocacion igualadas: el mejor sorteo da +0.089% contra +0.846%.
+- **Ataque a la entrada, que era la via mas probable de autoengano.** La entrada de etapa 1 es la
+  apertura de `t+1`, o sea la primera impresion de la barra siguiente a un movimiento violento.
+  Medido con retardo: +0.846% en `t+1`, +0.705% en `t+2`, +0.822% en `t+3`, +0.452% en `t+5`.
+  Decae con el retardo, que es lo que el agotamiento predice, y no desaparece. Por eso la
+  configuracion primaria de L042 **mueve la entrada mas tarde**, a `t+2`.
+- **Hallazgo de primer orden, y el mas transferible de esta mision: la paridad de riesgo invertia
+  el alpha.** `notional = riesgo x equity / distancia al stop` y la distancia al stop **es** la
+  dislocacion, asi que la dislocacion mas pequena recibia la posicion mas grande. Mismas
+  operaciones, mismos costes, mismos resultados: **notional igual de $10k da +$107,510; paridad
+  de riesgo da -$16,090.** La regla de tamano, sola, cambia el signo. Ver D-039.
+- **Coste de ejecucion medido contra libros reales, y el resultado va contra una suposicion del
+  proyecto.** Media-horquilla ponderada por tiempo de vigencia: BTCUSDT **0.02bp** frente al
+  1.0bp que el proyecto asumia; TRBUSDT 4.28bp. Ensanchamiento en el 1% de barras mas movidas de
+  solo x1.01 a x1.34; elasticidad **intra-simbolo 0.007**, mientras la agrupada de 0.176 es una
+  seccion cruzada entre libros y **no** una ley de ensanchamiento. Como el ajuste habria hecho el
+  escenario conservador **mas barato** que el baseline, se invoco el **fallback declarado**: 42bp
+  de ida y vuelta. Ver D-040.
+- **Dos defectos propios declarados en vez de corregidos en silencio.** La feature `breadth` del
+  contrato vale >=0.9 en 2,455 de 2,494 eventos: sin varianza, y el cap de correlacion anclado en
+  ella actuaba como limite ciego de dos posiciones; se conserva el umbral declarado de 0.7 y se
+  repara la medida. Y el maximo estadistico sobre medias crudas esta dominado por las celdas mas
+  ruidosas de la rejilla, asi que es **ininformativo y no conservador**; se anade la version
+  studentizada al lado, con un test que demuestra la patologia.
+- **Lineage-042 declarado y corrido: ocho de nueve clausulas pasan, la novena falla.** Gate causal
+  de percentil 80 sobre eventos anteriores, notional fijo, stop `min(1.0 x d, 20%)`, entrada en
+  `t+2`. **+9.41% anual**, Sharpe 1.119, p95 DD 9.27% dentro del presupuesto, DD realizado 5.50%,
+  racha perdedora mas larga 2 dias, 1.574x compuesto, **alpha +10.42%/ano con t +2.78** contra
+  panel y BTC, `beta_panel -0.0115`. Positivo en ambas mitades y en los cinco anos. Controles:
+  `UNGATED` +0.25% —el gate es **37x** el resultado—, `RISK_PARITY_GATED` +1.45%, `SIGN_FLIPPED`
+  **-12.14%**. **Casi insensible al coste:** +10.8% a cero, +9.4% a 42bp, **+5.6% a 160bp**. Las
+  doce combinaciones del lado CRASH son positivas; el **espejo SQUEEZE es negativo en las doce**,
+  como el contrato predijo.
+- **No promociona, y el veredicto no depende del instrumento.** Maximo estadistico sobre las 289
+  estrategias buscadas: p = 0.985 en medias crudas, p = 0.598 studentizado, y Bonferroni cruda
+  exige t ~3.8 contra la t observada de 2.31. Ochenta y cuatro operaciones en cinco anos no pagan
+  la busqueda que las encontro. Veredicto predeclarado
+  `ECONOMICALLY_PROMISING_STATISTICALLY_UNDERPOWERED`. **No se busco un criterio mas debil despues
+  de verlo.**
+- **Consecuencia aplicada, no propuesta: la ruta prospectiva esta activa.**
+  `runtime/cascade_sleeve.py` corre en el **mismo** tick programado que el runtime diario y
+  escribe al **mismo** ledger encadenado. Primera corrida: 3 entradas `CASCADE_DECISION`
+  comprometidas antes de que el resultado sea conocible, cadena verificada en 15 entradas. Las
+  tres quedaron por debajo del gate y se registraron igual, porque una decision `FLAT` declarada
+  de antemano tambien es evidencia. Sin ruta de ordenes, con un test que busca `submit_order`,
+  `POST` y `newOrder` en el modulo.
+- **Defecto reproducido y corregido con la solucion que D-036 ya tenia escrita.** La primera
+  version del sleeve conto la edad de listado **dentro** del panel forward de 34 dias, que nunca
+  alcanza 90, y midio **0.00 elegibles/dia** — exactamente el fallo que el runtime diario ya habia
+  documentado. Se lee del `onboardDate` del venue y se registra `listing_age_source` en cada tick.
+  Warmup honesto de 30 dias: primer dia decidible 2026-07-31, sin relajar la ventana de liquidez,
+  porque relajarla haria que la regla forward difiriese de la regla medida.
+- **Objeto de oportunidad minimo, usado de inmediato y no antes.** `alpha_engine/opportunity.py`
+  rehusa por construccion las dos cosas que falsearian alpha en silencio: una entrada que no sea
+  **estrictamente posterior** a la decision, y una posicion «tomada» que a la vez sea `FLAT`. La
+  unidad de comparacion es utilidad neta por dia de capital comprometido, no una puntuacion sin
+  interpretacion. Sin registry, sin plugins, sin capas comunes especulativas.
+- **Chequeos:** **293 tests PASS** mas 30 subtests, incluidos 34 nuevos; wiki lint sin errores;
+  cadena del ledger verificada; escaneo de secretos limpio.

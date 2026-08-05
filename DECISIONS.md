@@ -215,3 +215,125 @@ Autoridad: agente, Lineage-040 bajo contrato predeclarado. Estado: `ACTIVE`.
 `POINT_IN_TIME_SIZE = 20` y `legs_per_side = 8` eran enteros heredados; el segundo lo examinó L035 y el primero **nunca** se había variado, pese a que desde 2021 el pool imprimía 37–40 nombres al día y sólo 20 se usaban. Nueve celdas de cap × legs, cada una en su propio gross honesto por presupuesto de drawdown: **ninguna satisface el criterio predeclarado** (las mejores llegan a 2 de 4 orígenes donde se exigían 3). El par heredado queda validado por un test que podía tumbarlo, y no se buscó un criterio más débil después de verlo.
 
 Diagnóstico predeclarado que **no promueve nada**: dentro de la familia construida por regla, **10 legs es el mejor conteo a todo cap**. Eso no contradice el acantilado de L035 sino que lo explica — L035 probó 10 legs contra 18.17 nombres, ratio de demanda 1.10, infeasible; a N=25 los mismos 10 legs quedan en ratio 0.85. **El invariante es el ratio de demanda, no el entero.** Cualquier explotación de esto exigiría un contrato nuevo y un comparador apples-to-apples, porque el sustrato construido por regla estaba 23% por debajo del array congelado mientras se corrió L040.
+
+## D-038 — Reset de paradigma: el proyecto deja de ser un fondo transversal diario
+
+Autoridad: **mandato humano explícito** (MISSION-09). Estado: `ACTIVE`. No deroga evidencia previa.
+
+Queda sustituido como **centro** del proyecto el enfoque de una sola familia transversal diaria
+optimizando retorno anual moderado sobre un universo casi fijo. La pregunta central pasa a ser
+dónde existe **ahora** una distribución de retornos suficientemente asimétrica para asumir
+riesgo, qué mecanismo la genera, cuánto dura y cómo se explota neta de costes.
+
+**Nada de la evidencia acumulada se invalida.** L035 queda preservado como candidato operativo
+vigente y como **control económico** contra el cual toda arquitectura nueva debe demostrar
+valor; L028 sigue siendo el benchmark científico; L024 la referencia forward. Lo que cambia es
+que ninguno define el techo ni la arquitectura futura.
+
+Consecuencia medible y no retórica: **la frecuencia de decisión deja de ser diaria**. El panel
+de 15 minutos existía desde MISSION-03 pero sólo se usaba para resolver barreras y construir
+features diarias; nunca para **decidir**. Decidir por evento a 15 minutos multiplica el tamaño
+muestral efectivo de un mecanismo condicionado por dos órdenes de magnitud frente a 1,827
+observaciones diarias, y eso es un cambio de poder estadístico, no de estética. Ver
+[[Cascade Exhaustion]].
+
+## D-039 — Para un mecanismo convexo, la paridad de riesgo es ponderación anti-alpha
+
+Autoridad: agente, Lineage-041 bajo contrato predeclarado. Estado: `ACTIVE`. **Es la decisión
+más transferible de MISSION-09** y aplica a cualquier mecanismo cuyo pago escale con la
+magnitud del evento.
+
+Lineage-041 dio `NO_PASS`: falló siete de ocho cláusulas de C1, alpha t **−2.98**, p de
+bootstrap 0.9935 contra `FLAT`, y ningún escalón de la escalera de riesgo entró en el
+presupuesto de drawdown. Se registra como `NO_PASS`, no como casi-acierto.
+
+**La causa no fue el mercado, fueron dos decisiones del propio contrato.**
+
+`notional = riesgo × equity / distancia al stop`, y la distancia al stop **es** la dislocación.
+Así que la dislocación más pequeña recibe la posición más grande, exactamente donde la
+expectativa bruta es +0.07% contra el +3.70% del quintil superior. Mismas operaciones, mismos
+costes, mismos resultados: **notional igual de $10k da +$107,510; paridad de riesgo da
+−$16,090.** La regla de tamaño, sola, cambia el signo.
+
+**Regla durable:** cuando la expectativa escala con la magnitud del evento, el límite de
+pérdida se impone **estrechando el stop**, no encogiendo la posición. Encoger la posición
+invierte la ponderación respecto de donde vive la expectativa.
+
+Segunda causa, del mismo tipo: **sin gate de magnitud**, cuatro de cinco quintiles tienen
+expectativa bruta por debajo del coste de decisión, así que la política paga cuatro cubos
+perdedores para llegar al que paga.
+
+**Lo que el mecanismo sí demostró**, y sobrevive a Lineage-041 como hallazgo independiente:
+gradiente monótono en Z (+0.11% / +0.85% / +2.00%) y en quintil de dislocación; mediana ≈ media;
+supervivencia al recorte del 5% mejor; positivo en los cinco años; ningún símbolo sobre 4.4%
+del PnL positivo; t agrupada por día **+6.28** sobre 175 días distintos; y **bate los 200
+sorteos de barra aleatoria** con geometría y distribución de dislocación igualadas — el mejor
+sorteo da +0.089% contra +0.846%. Sobrevive además retardos de entrada de 15, 30 y 60 minutos,
+así que no es el privilegio de la primera impresión tras una barra violenta.
+
+**Dos defectos declarados, no corregidos en silencio.** (a) La feature `breadth` del contrato
+—fracción de pares moviéndose igual— vale ≥0.9 en 2,455 de 2,494 eventos de crash: sin varianza,
+incapaz de separar idiosincrático de sistemático, y el cap de correlación anclado en ella actuaba
+como un límite ciego de dos posiciones. Se conserva el **umbral** declarado de 0.7 y se repara la
+**medida** (pares más allá de 2 sigma en sus propias unidades). (b) El máximo estadístico sobre
+medias crudas está dominado por las celdas más ruidosas de la rejilla y es **ininformativo**, no
+conservador; se añade la versión studentizada al lado y ambas se reportan.
+
+## D-040 — Las horquillas cotizadas del venue son mucho más estrechas de lo que el proyecto asumía
+
+Autoridad: agente, medición contra libros archivados. Estado: `ACTIVE`. Complementa el hallazgo
+de MISSION-03 sobre subcobro en dos nombres, sin sustituirlo.
+
+Media-horquilla relativa **ponderada por tiempo de vigencia de la cotización** por barra de 15
+minutos, sobre bookTicker de Binance USD-M de 2023-06: BTCUSDT **0.02bp**, SOLUSDT 0.24bp,
+WAVESUSDT 0.30bp, KAVAUSDT 0.50bp, FTMUSDT 1.56bp, TRBUSDT 4.28bp. **El proyecto cargaba 1.0bp
+planos.** La ponderación importa: las actualizaciones llegan más rápido cuando el libro está
+estrecho, así que una media simple sobre actualizaciones subestima lo que un taker encuentra.
+
+El ensanchamiento en el 1% de barras más movidas es de **×1.01 a ×1.34**. La elasticidad
+**intra-símbolo** es **0.007**; la agrupada de 0.176 es una **sección cruzada** entre un libro de
+0.02bp y uno de 4.3bp y no debe leerse como ley de ensanchamiento. Reportarla como tal habría
+sido una falacia de agregación con consecuencia económica.
+
+**Decisión de gobernanza aplicada:** como el ajuste habría hecho el escenario «conservador» **más
+barato** que el baseline, se invocó el **fallback declarado** del contrato —42bp de ida y vuelta—
+en lugar del ajuste. Un escenario construido para ser conservador no puede salir más barato que
+el cargo plano al que iba a desafiar, y la regla se declaró antes de ver el resultado
+precisamente para que esta elección no se hiciera después.
+
+Profundidad, que no necesita extrapolación: el nombre más delgado medido sostiene ≈134,558 USDT
+dentro del 1% del mid. **Más allá de ~$1M de equity el límite lo pone la participación, no el
+alpha.**
+
+## D-041 — Lineage-042 no promociona, y la razón es aritmética de potencia, no de economía
+
+Autoridad: agente, Lineage-042 bajo contrato predeclarado. Estado: `ACTIVE`.
+
+Ocho de nueve cláusulas de C1 pasan: **+9.41% anual**, Sharpe 1.119, p95 bootstrap DD 9.27%
+dentro del presupuesto, DD realizado 5.50%, racha perdedora más larga 2 días, 1.574× compuesto;
+**alpha +10.42%/año con t +2.78** contra el panel equiponderado **y** contra BTC, con
+`beta_panel −0.0115` — neutral al mercado, no exposición disfrazada; positivo en ambas mitades
+walk-forward y en los cinco años; concentración dentro de límites. Los controles aíslan cada
+afirmación: `UNGATED` +0.25% (el gate es **37×** el resultado), `RISK_PARITY_GATED` +1.45%
+(confirma D-039), `SIGN_FLIPPED` **−12.14%**. Y es **casi insensible al coste**: +10.8% a coste
+cero, +9.4% a 42bp, todavía **+5.6% a 160bp** — lo contrario de todo lineage anterior de este
+proyecto.
+
+**Falla la cláusula (h).** Máximo estadístico sobre las 289 estrategias buscadas: p = 0.985 en
+medias crudas, p = 0.598 studentizado, y una Bonferroni cruda exige t ≈ 3.8 contra la t observada
+de 2.31. **Los tres coinciden, así que el veredicto no depende del instrumento.** Ochenta y
+cuatro operaciones en cinco años no pagan la búsqueda que las encontró.
+
+Veredicto predeclarado que aplica: `ECONOMICALLY_PROMISING_STATISTICALLY_UNDERPOWERED`. **No
+promociona y no se busca un criterio más débil después de verlo.**
+
+Consecuencia aplicada, no propuesta: el paso siguiente que el contrato nombró de antemano era
+medición **prospectiva**, no otro backtest, porque ningún trabajo adicional sobre un TRAIN
+gastado cambia esa aritmética. `runtime/cascade_sleeve.py` ya corre en el mismo tick programado y
+escribe al mismo ledger encadenado, comprometiendo cada decisión —tomada o `FLAT`— **antes de que
+el resultado sea conocible**. Sin ruta de órdenes, con un test que lo fija. Ver
+[[Cascade Exhaustion]] y [[Prospective Runtime]].
+
+**El espejo SQUEEZE es negativo en las doce combinaciones** (−0.19% a −0.95%), como el contrato
+predijo: un mercado apalancado es asimétrico porque los largos están más aglomerados que los
+cortos. Eso cierra el lado squeeze de esta familia por ahora en vez de dejarlo abierto.

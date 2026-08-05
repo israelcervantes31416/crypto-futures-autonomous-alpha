@@ -45,6 +45,7 @@ activa → hasta dos páginas focales → artefacto o código estrictamente nece
 ## Investigación y mecanismos
 
 - [[Mechanisms]] — mecanismos económicos identificados y su estado.
+- [[Cascade Exhaustion]] — agotamiento de cascadas de liquidación: el primer mecanismo no diario y no transversal del proyecto, y por qué la paridad de riesgo invertía su alpha.
 - [[Universe Composition]] — por qué más legs ayuda, por qué más símbolos no, y el riesgo de composición abierto.
 - [[Intraday Panel and Expectancy]] — panel de 15m, modelo de expectativa, hora de ejecución y frecuencia refutada.
 - [[BTC Execution Universe]] — pivote a un solo instrumento con sensores nuevos; cerrado `NO_PASS`.

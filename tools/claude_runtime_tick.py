@@ -27,13 +27,22 @@ def main() -> None:
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--verify", action="store_true", help="verify the ledger chain and exit")
     ap.add_argument("--out", default=None, help="write the tick report to this path")
+    ap.add_argument("--no-cascade", action="store_true",
+                    help="skip the Lineage-042 cascade shadow sleeve")
     args = ap.parse_args()
 
     if args.verify:
         print(json.dumps(ledger.verify(), indent=2))
         return
     if args.status:
-        print(json.dumps(supervisor.status(), indent=2))
+        state = supervisor.status()
+        try:
+            from tools.claude_cascade_shadow_tick import status as cascade_status
+        except ImportError:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from claude_cascade_shadow_tick import status as cascade_status
+        state["cascade_sleeve"] = cascade_status()
+        print(json.dumps(state, indent=2, default=float))
         return
 
     as_of = date.fromisoformat(args.as_of) if args.as_of else None
@@ -42,6 +51,19 @@ def main() -> None:
     except ledger.Halted as exc:
         print(f"HALTED: {exc}")
         raise SystemExit(2)
+
+    # The Lineage-042 cascade sleeve rides the same scheduled task rather than a second one.
+    # It writes to the same hash-chained ledger and sends nothing anywhere. A failure here
+    # must never take down the daily candidate settlement, so it is caught and recorded.
+    if not args.no_cascade:
+        try:
+            from runtime import cascade_sleeve
+            report["cascade_sleeve"] = cascade_sleeve.tick(
+                as_of=as_of or (date.today() - __import__("datetime").timedelta(days=1)),
+                verbose=True)
+        except Exception as exc:                    # noqa: BLE001 - never fatal, always recorded
+            report["cascade_sleeve_error"] = f"{type(exc).__name__}: {exc}"
+            print(f"cascade sleeve skipped: {type(exc).__name__}: {exc}")
 
     if args.out:
         # Traces belong in the ledger, not duplicated into a second artifact.

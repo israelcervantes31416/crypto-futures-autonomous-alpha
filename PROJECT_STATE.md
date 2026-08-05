@@ -1,17 +1,18 @@
 ---
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
-status: LINEAGE_035_OPERATIONAL_CANDIDATE_AWAITING_FORWARD_WARMUP
+status: PARADIGM_RESET_APPLIED_CASCADE_MECHANISM_IN_PROSPECTIVE_SHADOW
 updated: 2026-08-04
 authority: sole-authority-for-current-state
 canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
 canonical_vault_id: d9259a688e9cf941
 operational_candidate: LINEAGE_035_LEG_CONCENTRATION
 scientific_benchmark: LINEAGE_028_STATE_DEPENDENT_HOLD
+orthogonal_mechanism_in_shadow: LINEAGE_042_MAGNITUDE_GATED_CASCADE
 active_branch: mission-09/crypto-opportunity-engine
-active_pr: none-yet-branch-is-level-with-main
+active_pr: see-section-4
 history_archive: docs/archive/PROJECT_STATE.20260803.superseded.md
-tags: [crypto-futures, mission-08, development, operation, llm-wiki]
+tags: [crypto-futures, mission-09, development, operation, llm-wiki]
 sources:
   - artifacts/forward/runtime_ledger.jsonl
   - artifacts/results
@@ -29,11 +30,23 @@ son permanentes y no contienen estado. `index.md` sólo enruta. La historia deta
 
 ## 1. Objetivo actual
 
-Llevar el proyecto a un bot de futuros cripto **netamente rentable, robusto y operable**. El
-cuello de botella hoy **no es científico**: 38 lineages establecieron que el momentum
-transversal sobre el panel congelado vale del orden de 7–9% anual a riesgo honestamente
-controlado, y el modelo de ejecución, los filtros del venue, la fee y el lag ya están
-medidos contra la realidad. Lo que falta es **evidencia prospectiva** y **tamaño de cuenta**.
+Llevar el proyecto a un bot de futuros cripto **netamente rentable, robusto y operable**.
+
+**MISSION-09 cambió el centro del proyecto por mandato del usuario** (D-038): deja de ser un
+fondo transversal diario que optimiza retorno anual moderado sobre un universo casi fijo, y pasa
+a ser un motor oportunista, multidireccional y multihorizonte. La pregunta central es dónde existe
+**ahora** una distribución suficientemente asimétrica para asumir riesgo, qué mecanismo la genera
+y cómo se explota neta de costes. **Nada de la evidencia previa se invalida:** L035 sigue siendo el
+candidato operativo y ahora también el **control económico** contra el que toda arquitectura nueva
+debe demostrar valor.
+
+Sobre la familia transversal el cuello de botella sigue sin ser científico —38 lineages la fijaron
+en 7–9% anual a riesgo honesto, con ejecución, filtros, fee y lag medidos contra la realidad— y lo
+que falta es **evidencia prospectiva** y **tamaño de cuenta**.
+
+Sobre la familia **nueva** el cuello de botella sí es estadístico y está cuantificado: el mecanismo
+de agotamiento de cascadas produce 84 operaciones en cinco años, y eso no paga una búsqueda de 289
+estrategias. Sólo evidencia forward lo resuelve, y ya se está acumulando.
 
 ## 2. Raíz y bóveda canónicas
 
@@ -44,31 +57,30 @@ medidos contra la realidad. Lo que falta es **evidencia prospectiva** y **tamañ
 
 ## 3. Misiones vigentes
 
-Activa: `docs/missions/MISSION_08_CANONICAL_WIKI_RECONCILIATION_AND_PROFIT_ACCELERATION.md`.
-Complementarias y no derogadas: MISSION-07 (aceleración operativa), MISSION-06 (postura de
-laboratorio y §7 de autoridad Demo/shadow), MISSION-03 (objetivo económico), MISSION-04
-(Research OS), `docs/missions/MISSION_05_AUTONOMOUS_LLM_WIKI_IMPLEMENTATION_AND_REPAIR.md`
-(wiki incremental). Router: [[Missions]].
+Activa: `docs/missions/MISSION_09_CRYPTO_OPPORTUNITY_ENGINE_PARADIGM_RESET.md`.
+Complementarias y no derogadas: MISSION-08 (**cerrada, fusionada y verificada en `main`**;
+no se reabre), MISSION-07 (aceleración operativa), MISSION-06 (postura de laboratorio y §7 de
+autoridad Demo/shadow), MISSION-03 (objetivo económico), MISSION-04 (Research OS),
+`docs/missions/MISSION_05_AUTONOMOUS_LLM_WIKI_IMPLEMENTATION_AND_REPAIR.md` (wiki incremental).
+Router: [[Missions]].
 
 ## 4. Rama, commit y PR autoritativos
 
 | Campo | Valor |
 | --- | --- |
 | Rama activa | `mission-09/crypto-opportunity-engine` |
-| PR activo | ninguno todavía — la rama está **a nivel de `main`**, 0 commits de diferencia |
+| PR activo | PR de MISSION-09 hacia `main`; el número se registra al abrirlo y el enlace vive en el propio PR |
 | `main` | **contiene íntegramente** MISSION-01…MISSION-08. Es la base correcta desde ahora |
 | PR [#4](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/4) | `MERGED` 2026-08-04 (`codex/mission-03-profitable-operation` → `mission/m02-…`) |
 | PR [#3](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/3) | `MERGED` 2026-08-04 (`mission/m02-…` → `main`) |
 
-**Cierre canónico hecho: `main` ya es la autoridad.** Los dos PR apilados se fusionaron en orden
-—#4 y después #3— con commits de merge para preservar la procedencia granular; `main` contiene la
-rama previa por completo (0 commits ausentes) y las ramas antiguas se conservan como punteros de
-procedencia, sin borrar. **Empieza desde `main`.** Las ramas nombradas por agente o por
-MISSION-03 quedan retiradas de uso.
+**Cierre canónico hecho: `main` ya es la autoridad.** `main` contiene la rama previa por completo
+(0 commits ausentes) y las ramas antiguas se conservan como punteros de procedencia, sin borrar.
+**Empieza desde `main`.** Verificado una sola vez en MISSION-09 Track A: la rama activa es idéntica
+a `origin/main`; el `main` **local** puede estar obsoleto, así que el remoto es la autoridad.
 
-Rama y PR se declaran aquí; el commit **no se fija en este archivo** a propósito, porque un hash
-escrito a mano es exactamente la clase de dato que se queda obsoleto al siguiente commit. Se
-obtiene con `git rev-parse --short HEAD`.
+El commit **no se fija aquí** a propósito: un hash escrito a mano es la clase de dato que caduca al
+siguiente commit. Se obtiene con `git rev-parse --short HEAD`.
 
 ## 5. Candidato operativo actual
 
@@ -86,51 +98,27 @@ Estado epistémico, sin adornos: **TRAIN-informed**, como todo candidato de este
 regla honesta de riesgo es «mayor gross cuyo p95 bootstrap de DD ≤ 10%»; los titulares sin
 esa corrección sobreestiman 30–37%.
 
-**Universo forward y delistings (MISSION-08 Fase B).** **7 de los 40 nombres congelados ya no
-cotizan** post-sello (EOS, FTM, LUNA, MKR, SRM, WAVES, XEM). Tres cosas medidas, en orden de
-importancia:
+**Universo forward y delistings (MISSION-08, cerrada).** **7 de los 40 nombres congelados ya no
+cotizan** post-sello (EOS, FTM, LUNA, MKR, SRM, WAVES, XEM). El margen de diseño forward **iguala**
+al del régimen que importa —post-2020 el ratio de demanda de 8 legs ya era 16/20 = 0.800, idéntico
+a forward— y lo que protege es el **pool**: 33 imprimiendo contra un cap de 20, así que caben **13
+delistings más** antes de que el cap deje de morder. Continuidad fuerte con el backtest (69% de los
+días de membresía TRAIN). Los dos nombres donde el modelo de costes subcobra, FTMUSDT y TRBUSDT,
+**no entran en el libro forward**. Detalle, correcciones y las dos retractaciones asociadas en
+[[Forward Universe Operability]], [[Universe Composition]], D-035, D-036 y [[log]]. Lo que sobrevive
+de la retractación, sin cifra agregada detrás: `FTMUSDT` aportaba **24.6% del PnL total** y ya no es
+operable.
 
-1. **El margen de diseño forward IGUALA al del régimen que importa** — `CORREGIDO`, antes dije
-   que «mejora». El pool congelado imprimió 22.37 nombres/día en 2020 pero **39.76 en 2021** y
-   37–40 después, y el universo efectivo fue **exactamente 20.00 todos los años desde 2021**
-   porque el cap de top-20 muerde. El 18.17 promedio lo arrastra 2020 solo. Post-2020 el ratio de
-   demanda de 8 legs ya era **16/20 = 0.800**, idéntico a forward. Lo que sí protege forward es el
-   **pool**: 33 imprimiendo contra un cap de 20, así que caben 13 delistings más antes de que el
-   cap deje de morder.
-2. **La continuidad con el backtest es fuerte.** El top-20 forward acumula 1,258 de 1,827 días de
-   membresía TRAIN (69%) contra 358 de los 13 restantes; sólo ZECUSDT tiene historia fina.
-3. **El optimismo de costes se va con los delistings.** Los dos nombres donde el modelo subcobra
-   contra libros reales son FTMUSDT y TRBUSDT; el primero no cotiza y el segundo queda en el
-   puesto 26, bajo el corte de top-20. **Ninguno entra en el libro forward.**
+**Riesgo estructural de primer orden:** los nombres elegibles/día gobiernan la economía de este
+libro (**r = +0.919**) con un piso mecánico en 2 × legs. Bajo el piso la retención cae a 0.323
+contra 0.898 por encima. El runtime registra la holgura en cada intent y en cada `HEALTH`.
 
-**`RETRACTADO` — dos afirmaciones propias de esta misma ronda.** (a) Dije que los siete nombres
-eran «picks desproporcionadamente buenos»: la curva de atrición aleatoria lo **refuta**, la
-pérdida observada cae en el **percentil 38** y es *mejor* que la media aleatoria. (b) Dije que la
-economía forward estaría «más cerca de 5–6% que de 7.49%»: ese número salió de una configuración
-**más fina que TRAIN y que forward**, y la retención correlaciona **+0.919** con nombres
-elegibles/día, así que la medida no es un estimador válido de forward. **Lo que sí sobrevive:**
-`FTMUSDT` aportaba +$7,986, **24.6% del PnL total**, y ya no es operable — una pérdida concreta,
-sin cifra agregada detrás. Ver
-[[artifacts/results/m08_universe_composition_explained_and_a_retraction|composición explicada y retractación]].
-
-**Riesgo estructural nuevo, de primer orden:** los nombres elegibles/día gobiernan la economía de
-este libro (**r = +0.919**) con un piso mecánico en 2 × legs. Bajo el piso la retención cae a
-0.323 contra 0.898 por encima. El runtime ahora registra la holgura en cada intent y en cada
-`HEALTH`.
-
-**`DEFECTO OPERATIVO MATERIAL ENCONTRADO Y CORREGIDO`.** La regla de universo que el runtime
-ejecutaba reproducía el array congelado en 93.6% de celdas — y **93.6% de acuerdo no es
-equivalencia económica**: a igual cap e igual número de legs daba **5.78% contra 7.49%** y Sharpe
-1.187 contra 1.367. La regla congelada llevaba dos condiciones que faltaban: **≥90 días de
-historia de listado** y haber impreso todos los días de la ventana de ranking. Recuperadas por
-ingeniería inversa contra el array como ground truth (**sin consultar PnL nunca**), el acuerdo
-sube a **0.978/0.953** y la economía a **7.45% — 98.1% del hueco cerrado**. La edad de listado se
-toma del `onboardDate` del venue, no contando días en el panel, porque un conteo relativo al panel
-**nunca** alcanza 90 en 32 días y vaciaría el universo (medido: 0.00 nombres/día). **Valor
-honesto:** forward es **no-op** hoy (edad mediana 2,504 días, el gate no muerde a nadie) — lo que
-arregla es la **fidelidad del backtest** y por tanto la futura medición modelo-contra-shadow, que
-iba a estar sesgada 23% por una razón ajena al alpha y al venue. Detalle en
-[[artifacts/results/m08_universe_cap_and_the_recovered_rule|el cap y la regla recuperada]].
+**Regla de universo del runtime: defecto material encontrado y corregido** (D-036). El 93.6% de
+acuerdo de celdas con el array congelado **no era equivalencia económica** —5.78% contra 7.49%—;
+faltaban ≥90 días de historia de listado y haber impreso toda la ventana de ranking. Recuperadas
+por ingeniería inversa contra el array como ground truth **sin consultar PnL**, cierran 98.1% del
+hueco. Forward el gate es **no-op** hoy; lo que arregla es la **fidelidad del backtest** y con ella
+la futura medición modelo-contra-shadow.
 
 ## 6. Benchmark científico actual
 
@@ -142,12 +130,47 @@ un mecanismo más simple; tampoco es live-eligible. Ver [[Lineage 028 - State De
 
 L035 **no** bate a L028. Lo que entrega es el mejor libro que **sí puede operarse hoy**.
 
+## 6bis. Mecanismo ortogonal nuevo — agotamiento de cascadas (MISSION-09)
+
+**Primer mecanismo del proyecto que no decide una vez al día y no es transversal.** Decide sobre un
+**evento** a 15 minutos, por símbolo, y pregunta por primer paso. Detalle en
+[[Cascade Exhaustion]]; decisiones durables en D-038…D-041.
+
+- **Lineage-041 `NO_PASS`** bajo contrato predeclarado: siete de ocho cláusulas de C1 fallan, alpha
+  t **−2.98**, p de bootstrap 0.9935 contra `FLAT`. **La causa fue el sizing, no el mercado.**
+- **Lineage-042** corrige gate y sizing: **+9.41% anual**, Sharpe **1.119**, p95 bootstrap DD
+  **9.27%** dentro del presupuesto, DD realizado 5.50%, racha perdedora más larga **2 días**,
+  **1.574×** compuesto, **alpha +10.42%/año con t +2.78** contra el panel equiponderado y contra
+  BTC, `beta_panel −0.0115`. Positivo en ambas mitades walk-forward y en los cinco años.
+  Controles: `UNGATED` +0.25% (el gate es **37×** el resultado), `RISK_PARITY_GATED` +1.45%,
+  `SIGN_FLIPPED` **−12.14%**, y el evento bate los **200** sorteos de barra aleatoria con
+  geometría igualada. **Casi insensible al coste:** +5.6% todavía a **160bp** de ida y vuelta.
+- **`NO PROMOCIONA`**, y no se buscó un criterio más débil después de verlo. Falla la cláusula (h):
+  **84 operaciones en cinco años no pagan una búsqueda de 289 estrategias.** p = 0.985 en medias
+  crudas, 0.598 studentizado, y Bonferroni exige t ≈ 3.8 contra 2.31 observada. Veredicto
+  predeclarado `ECONOMICALLY_PROMISING_STATISTICALLY_UNDERPOWERED`.
+- El **espejo SQUEEZE es negativo** en las doce combinaciones. Predicho en el contrato y cerrado.
+
+**Riesgo abierto propio de esta familia:** es una **segunda pasada sobre TRAIN gastado**. El gate y
+la regla de tamaño se informaron con la misma ventana, así que ninguna cantidad de walk-forward
+interno lo convierte en evidencia fuera de muestra. El panel de 40 nombres además **excluye** los
+nombres delgados donde las cascadas son mayores, lo que probablemente **subestima la magnitud** y
+**sobrestima la operabilidad**.
+
 ## 7. Evidencia prospectiva disponible
 
-- Ledger encadenado `artifacts/forward/runtime_ledger.jsonl`: **4 entradas** (2
-  `RECONCILIATION`, 2 `HEALTH`), cadena **verificada**, head `c206ba13…`.
-- Store post-sello: **111 objetos 1d + 111 15m**, verificados por checksum, sello mínimo
+- Ledger encadenado `artifacts/forward/runtime_ledger.jsonl`: **15 entradas** (6
+  `RECONCILIATION`, 6 `HEALTH`, **3 `CASCADE_DECISION`**), cadena **verificada**. El head no se
+  fija aquí a propósito: se obtiene con `python tools/claude_runtime_tick.py --verify`.
+- Store post-sello: **148 objetos 1d + 148 15m**, verificados por checksum, sello mínimo
   `2026-07-01`.
+- **Sleeve prospectivo de cascadas activo** (`runtime/cascade_sleeve.py`), en el **mismo** tick
+  programado y el **mismo** ledger. Cada decisión —tomada o `FLAT`— se compromete **antes de que el
+  resultado sea conocible**; las liquidaciones llegan en entradas posteriores, así que la cadena
+  hace **detectable** el back-dating. Umbral del gate **congelado** en el valor terminal de TRAIN
+  (percentil 80 = 10.8142%). Warmup 30 días: primer día decidible **2026-07-31**. Primeras 3
+  decisiones registradas, las tres por debajo del gate — una decisión `FLAT` declarada de antemano
+  también es evidencia. **Sin ruta de órdenes**, fijado por test.
 - `artifacts/forward/prediction_log.jsonl` intacto como evidencia previa; el ledger lo
   sustituye hacia adelante.
 - **PnL prospectivo liquidado: ninguno todavía.** Ningún candidato ha alcanzado warmup. Los
@@ -213,22 +236,13 @@ de las veces aunque nada esté mal. Ver [[Splits and Gates]].
    Pro or make this repository public»**. Probadas ambas vías, las dos rechazadas.
 
    Requiere decisión humana entre dos opciones, y el agente **no toma ninguna**: hacer público el
-   repositorio publicaría todo el registro de investigación, que es una acción externa e
-   irreversible en la práctica y no le corresponde al agente.
+   repositorio publicaría todo el registro de investigación, que es irreversible en la práctica.
+   **Opción A** — subir a GitHub Pro y ejecutar `gh api -X PUT
+   repos/israelcervantes31416/crypto-futures-autonomous-alpha/branches/main/protection --input
+   .github/main-protection.json`. **Opción B** — hacer público el repositorio.
 
-   - **Opción A — plan de pago.** Subir el repo a GitHub Pro y luego ejecutar:
-     ```bash
-     gh api -X PUT repos/israelcervantes31416/crypto-futures-autonomous-alpha/branches/main/protection --input .github/main-protection.json
-     ```
-   - **Opción B — hacer público el repositorio.** Decisión del usuario, no del agente.
-
-   Nota sobre «exigir checks»: **no hay CI configurada** (`gh pr checks` reportó *no checks* en
-   ambas ramas y no existe `.github/workflows/`). Exigir un check inexistente dejaría `main`
-   permanentemente no fusionable, así que la carga de verificación la llevan hoy los chequeos
-   focales locales. Añadir un workflow es trabajo propuesto, no aplicado: consumiría minutos de
-   Actions en un repo privado, y además la suite completa necesita `data/`, que está fuera de Git,
-   de modo que sólo el subconjunto sin datos (`wiki_lint`, `test_wiki_lint`,
-   `test_research_os_contract`) es ejecutable en CI.
+   **No hay CI** y exigir un check inexistente dejaría `main` permanentemente no fusionable, así que
+   la verificación la llevan los chequeos focales locales. Detalle y lo probado en [[log]].
 
 Mainnet, capital real y cualquier acción irreversible siguen requiriendo autorización humana
 explícita.
@@ -240,20 +254,15 @@ explícita.
   causal —rank promedio de *ticket medio* (volumen/número de operaciones) e *inverso de Amihud*
   (volumen por unidad de movimiento de precio), con 200 días de historia exigidos— **reproduce y
   supera ligeramente** al panel congelado a igual número de legs: Sharpe **1.05×** a N=20 con
-  **78.4%** de tenencias dentro de los 40, y 1.10× a N=30. Eso es lo contrario de hindsight: es
-  una propiedad medible en el momento. **`SUPERSEDIDO`:** el «78% del Sharpe del control» de L038
-  comparaba una regla de **4 legs** contra un control de **8 legs**; como-por-como es **89.2%**.
-  **Lo que queda abierto:** a **8 legs** —la configuración que opera— toda regla pierde (mejor
-  0.83×), y la dirección se invierte: en el panel congelado más legs ayudan, en toda regla más
-  legs dañan. **La ganancia de +22% por legs parece propiedad de la composición congelada, no del
-  mecanismo**, lo que concentra la dependencia en dos sitios en vez de uno. El sesgo de
-  composición, selección y survivorship parcial queda **reducido y acotado, no eliminado**: la
-  lista sigue habiendo sido fijada con conocimiento del período. Ver [[Universe Composition]].
-  **Segunda mitad de la explicación, hallada por otra vía:** la regla congelada **contenía** un
-  requisito de **≥90 días de historia de listado**, recuperado por ingeniería inversa. L038 había
-  medido de forma independiente que exigir historia de listado sube el Sharpe de 0.706 a 0.998.
-  Dos rutas llegando al mismo factor: el panel congelado es **majors de alta capitalización con
-  listado establecido**, y ambas mitades están ahora medidas.
+  **78.4%** de tenencias dentro de los 40, y 1.10× a N=30 — lo contrario de hindsight, porque es
+  una propiedad medible en el momento. **Lo que queda abierto:** a **8 legs** —la configuración que
+  opera— toda regla pierde (mejor 0.83×) y la dirección se invierte, así que **la ganancia de +22%
+  por legs parece propiedad de la composición congelada, no del mecanismo**. El sesgo queda
+  **reducido y acotado, no eliminado**: la lista sigue habiendo sido fijada con conocimiento del
+  período. La otra mitad de la explicación es el requisito de **≥90 días de historia de listado**
+  que la regla congelada contenía — el panel es **majors de alta capitalización con listado
+  establecido**. Detalle, la corrección del «78%» a 89.2% y ambas rutas en
+  [[Universe Composition]] y D-034.
 - **El cap de universo (top-20) y el número de legs quedan VALIDADOS** por L040, un test que podía
   tumbarlos: 9 celdas de cap × legs, ninguna pasa el criterio predeclarado. Diagnóstico que no
   promueve nada: dentro de la familia por regla **10 legs es lo mejor a todo cap**, lo que no
@@ -269,7 +278,14 @@ explícita.
   limpia. El reality check honesto sobre la búsqueda de horizontes da p=0.030, y 0.083
   cargando también el mapa de scouting.
 - **El modelo de costes subcobra en dos nombres** —FTMUSDT y TRBUSDT— que además han sido
-  principales contribuyentes de PnL. Un cargo plano no aplica ese haircut.
+  principales contribuyentes de PnL. Un cargo plano no aplica ese haircut. **Matizado por D-040,
+  no derogado:** medido contra libros reales, la media-horquilla *cotizada* es mucho más estrecha
+  de lo que el proyecto asume (0.02bp en BTCUSDT contra 1.0bp asumidos) y se ensancha sólo ×1.01
+  a ×1.34 en el 1% de barras más movidas. Lo que sigue sin medir, y lo que el fallback de 42bp
+  suple, es el **impacto** de una orden taker recorriendo un libro que una cascada está consumiendo.
+- **Nada de la familia de cascadas es evidencia fuera de muestra en sentido de split.** L042 es una
+  segunda pasada sobre TRAIN gastado y su gate y su regla de tamaño se informaron con esa misma
+  ventana. Está registrado en su contrato y no se presenta de otra manera.
 - **Alcanzar significancia estadística convencional exige ~6 años de datos limpios.** Shadow
   no resolverá la pregunta estadística en ningún plazo útil; sí resuelve ruta de datos,
   fills, participación, funding, reconciliación, outages y pertenencia distribucional.
@@ -280,29 +296,44 @@ explícita.
 
 ## 12. Siguiente prioridad exacta
 
-1. **Dejar que el runtime alcance el warmup el ~2026-08-21**, cuando L035 y L024 empiezan a
-   liquidar en paralelo y producen la primera comparación forward entre candidatos. Corre
-   solo por tarea programada; no requiere intervención ni decisión humana.
-2. Después, **medir la divergencia acumulada modelo-contra-shadow** conforme crezca el
+1. **Acumular evidencia prospectiva de cascadas.** Corre solo en el tick programado y no requiere
+   intervención. Es lo único que puede resolver la cláusula que L042 falló, porque el problema es de
+   potencia y TRAIN está gastado. Lo primero que responde —antes de cualquier PnL— es si los eventos
+   **disparan al ritmo** que el backtest implica y si la **distribución de dislocaciones** coincide.
+   Ritmo forward hasta ahora: 3 eventos en 4 días decidibles (0.75/día) contra 1.38/día en TRAIN;
+   muestra demasiado corta para leer nada, y se lee cuando haya ~30 días decidibles.
+2. **Dejar que el runtime diario alcance el warmup el ~2026-08-21**, cuando L035 y L024 empiezan a
+   liquidar en paralelo y producen la primera comparación forward entre candidatos.
+3. Después, **medir la divergencia acumulada modelo-contra-shadow** conforme crezca el
    ledger. A 60–90 días responde si el PnL shadow pertenece a la distribución del backtest.
-3. **Vigilar la holgura de elegibilidad** en cada `HEALTH` del ledger. Es la variable dominante
+4. **Vigilar la holgura de elegibilidad** en cada `HEALTH` del ledger. Es la variable dominante
    (r = +0.919) y ahora está instrumentada; forward hay ~4 nombres de margen y 13 delistings de
    colchón antes de que el cap de top-20 muerda.
-4. Trabajo reversible bajo MISSION-08 Fase B; cada ronda se registra en [[log]]. **Vías abiertas
+5. Trabajo reversible bajo MISSION-09 Track D; cada ronda se registra en [[log]]. **Vías abiertas
    con prior real y sin gate humano, en orden de valor esperado:**
-   - **El ratio de demanda como invariante, no el entero.** L040 mostró que 10 legs es el mejor
-     conteo a todo cap dentro de la familia por regla, y que L035 lo descartó por ratio 1.10 y no
-     por el conteo. Explotarlo exige un comparador apples-to-apples: L040 corrió sobre un sustrato
-     por regla que estaba 23% por debajo del array congelado, defecto ya corregido, así que **la
-     superficie cap × legs merece rehacerse sobre la regla recuperada**. Contrato nuevo obligatorio.
-   - **Por qué el panel congelado tolera ocho legs y ningún universo por regla lo hace.** Queda como
-     la pregunta abierta de mecanismo tras L039/L040.
+   - **Continuación, squeeze y expansión de volatilidad sobre la misma maquinaria de eventos.** El
+     universo point-in-time, la detección, las etiquetas de primer paso, el replay de portafolio y
+     el objeto de oportunidad ya existen, así que cada mecanismo nuevo cuesta un contrato y una
+     corrida. Es la vía de mayor valor esperado por unidad de esfuerzo que queda.
+   - **Cascadas en nombres delgados.** El panel de 40 excluye precisamente donde el mecanismo debería
+     ser mayor. `usdm_daily_full_universe_396` ya existe a diario; haría falta adquirir 15m para un
+     subconjunto. Datos públicos, read-only, sin gate humano.
+   - **Aplicar D-039 a los libros existentes.** Si la paridad de riesgo invierte el alpha en un
+     mecanismo convexo, conviene comprobar si alguna decisión de tamaño de la familia transversal
+     sufre una versión más leve del mismo defecto. Contrato nuevo obligatorio.
+   - **El ratio de demanda como invariante, no el entero** (herencia de MISSION-08). L040 mostró que
+     10 legs es el mejor conteo a todo cap dentro de la familia por regla, y que L035 lo descartó por
+     ratio 1.10 y no por el conteo. Exige un comparador apples-to-apples sobre la regla recuperada.
    - Ningún backtest adicional cambia la decisión de operar; eso lo decide el registro forward.
 
-Reanudación en tres comandos:
+Reanudación en dos comandos:
 
 ```bash
 python tools/claude_runtime_tick.py --status
+```
+
+```bash
+python tools/claude_cascade_shadow_tick.py --status
 ```
 
 ## 13. Páginas focales y evidencia primaria
@@ -312,8 +343,8 @@ python tools/claude_runtime_tick.py --status
   [[Capacity and Execution]] · [[Splits and Gates]]
 - Candidatos: [[Lineage 035 - Leg Concentration]] · [[Lineage 028 - State Dependent Hold]] ·
   [[Lineage 024 - Horizon Ridge]] · [[Lineages]]
-- Mecanismo y riesgo: [[Mechanisms]] · [[Universe Composition]] · [[Risks]] ·
-  [[Open Questions]]
+- Mecanismo y riesgo: [[Mechanisms]] · [[Cascade Exhaustion]] · [[Universe Composition]] ·
+  [[Risks]] · [[Open Questions]]
 - Datos: `DATA_CATALOG.json` (catálogo maestro) · [[Datasets]] · [[Sources]]
 - Evidencia primaria: `artifacts/freezes/` (contratos predeclarados),
   `artifacts/results/` (resultados con hash), `artifacts/forward/` (ledger y log de

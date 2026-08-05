@@ -16,7 +16,13 @@ sources:
   [[Lineage 008 - Diversified Trend]] ganó agregado, pero falló estabilidad y
   riesgo; no diversifica de forma defendible.
 - Liquidación/OI intradía — [[Lineage 009 - OI Liquidation Reversal]] rechazó
-  tanto reversión como continuación bajo el mismo evento causal.
+  tanto reversión como continuación bajo el mismo evento causal. **Reabierto y esta
+  vez con señal**, por otra vía: [[Cascade Exhaustion]] mide el sobrepaso a 15
+  minutos condicionado a la **magnitud** de la dislocación y no al OI, con gradiente
+  monótono en Z y en tamaño, y bate 200 sorteos de barra aleatoria con geometría
+  igualada. Lineage-041 dio `NO_PASS` porque la paridad de riesgo invertía su alpha;
+  Lineage-042 corrige el sizing y llega a +9.41% neutral al mercado, pero **no
+  promociona**: 84 operaciones no pagan una búsqueda de 289 estrategias.
 - Persistencia temporal de funding — falsificada por [[Lineage 004 - Funding Persistence]].
 - Momentum cross-sectional broad — replicó en Bybit y Binance. Por sí solo falló
   capacidad/riesgo; account netting más 16 slices resolvió capacidad y el overlay
