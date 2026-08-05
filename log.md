@@ -1203,3 +1203,48 @@ fusionar de forma autonoma antes de abrir MISSION-09.
 - **Cuello de botella medido:** el numero de **positivos**, no la eleccion de estimador. Eso apunta
   a acumulacion prospectiva, universos de nombres delgados y mecanismos de mayor frecuencia, y no a
   mas modelos sobre los mismos 2,525 eventos. Registrado como D-044.
+
+## 2026-08-05 — PR #7 fusionado, y L044: el mecanismo replica, mi estrato estaba mal (Claude Code)
+
+- **PR #7 `MERGED` en `main`.** Validaciones en la puerta de fusion: **303 tests** mas 30 subtests,
+  wiki lint **sin errores ni warnings**, escaneo de secretos limpio sobre los **39** ficheros del
+  diff —no solo sobre el worktree, que estaba limpio y habria dado 0 ficheros escaneados—, cadena
+  del ledger verificada, auditoria del floor ejecutable. `main` verificado por contenido: 0 commits
+  ausentes, contratos, floor, sleeve y wiki presentes. El mandato actualizado queda canonico y
+  disponible para Codex.
+- **Adquisicion point-in-time fuera del universo congelado, limpia.** 166 simbolos, **5,473 objetos
+  verificados por checksum, 0 mismatches**, 0.64 GB; 4,487 «absent» son meses anteriores al listado
+  de cada simbolo, que es el resultado correcto y lo que conserva las fechas reales. Panel
+  1827 x 166 x 96, cobertura de barras 0.539, **0 simbolos sin datos**.
+- **Supervivencia conservada y verificada en los datos, no solo declarada.** BZRXUSDT termina
+  2021-12, BTTUSDT 2022-01, DODOUSDT 2022-05, HNTUSDT 2024-05, mientras los vivos llegan a 2024-12.
+  Fechas de listado igualmente reales: ARBUSDT arranca 2023-03, SUIUSDT 2023-05. **Sin filtro de
+  minimo de dias vivos** en ningun sitio — el defecto exacto que sesgo la extension previa de 80.
+- **A2 `PASS`: el mecanismo replica en simbolos nunca vistos.** Gradiente Z +0.094 / +0.811 /
+  **+2.503%** contra +0.11 / +0.85 / +2.00 de los majors; t por dia +1.03 / +3.58 / +5.41; barra
+  aleatoria observado con gate **+2.218%** contra maximo de 200 sorteos **+0.342%**; `SIGN_FLIPPED`
+  pierde. Era la via por la que este lineage podia refutar mi propio L042 y **no lo hizo**.
+- **Hallazgo nuevo sobre D-042: la decadencia esta AUSENTE en este estrato.** Majors cayeron factor
+  15 (2021 +26.9% → 2024 +1.8%); aqui plano (+6.8 / +5.0 / +5.2 / +3.9%). Consistente con la lectura
+  de **prima por liquidez**: los libros mas competidos se comprimen primero.
+- **A1 `FAIL`, y la causa es mi eleccion de estrato.** 0.61x los positivos totales y 0.24x los que
+  pasan el gate, contra un umbral declarado de 3x. **Sospecha descartada antes de escribirlo:** el
+  cociente suma-15m sobre diario-verdadero tiene mediana **1.000** y **cero** symbol-days perdidos,
+  asi que no era mi filtro. Dos causas medidas: (1) **36,168** symbol-days elegibles contra **65,272**
+  de los cuarenta congelados —**45% menos** con 166 simbolos—, porque los rangos 21-60 exigen >=60
+  elegibles y hubo meses con **3**; media real 19.83 huecos de 40. (2) **el estrato no es delgado**:
+  volumen diario mediano **$70M**, p05 $19M. Los rangos 21-60 son el **segundo escalon de majors**,
+  y por eso el coste escalado por liquidez que construi y corregi **nunca mordio** (suelo de 42bp en
+  el 94.5% de los symbol-days).
+- **A3 `FAIL` y de hecho impotente:** n=129 con **1 positivo** en el subconjunto con gate. No se
+  calibra nada con un positivo.
+- **A4 `PASS` sin promover nada:** +4.16% anual, Sharpe 0.746, p95 DD 7.55%, ambas mitades positivas,
+  alpha t +1.91 sobre **40 operaciones**. L042 sigue bloqueado por multiple testing y por D-042.
+- **Marcador de mis predicciones: 1 de 3.** «A1 pasa casi mecanicamente» **MAL**, y era comprobable
+  antes de adquirir porque la propia seleccion ya imprimio «elegibles/mes, minimo 3». «A2 replica»
+  **BIEN**. «A4 falla porque la capacidad muerde» **MAL en ambos**: 0 de 40 topadas, porque una
+  cascada llega **con** shock de volumen, asi que **la capacidad debe medirse en barras de evento,
+  no en barras medias**. El mecanismo que invalido mi prediccion es en si un hallazgo.
+- **Consecuencia:** los positivos escalan con **symbol-days elegibles**, no con delgadez. Comprarlos
+  exige una banda **mas ancha** o tiempo prospectivo, y el contrato de L044 **prohibe** ensanchar
+  despues, asi que eso exige contrato nuevo. Registrado como D-045.

@@ -1,0 +1,671 @@
+{
+  "A1_power": {
+    "gated_positives_ratio_vs_majors": 0.24390243902439024,
+    "majors_gated_target_first": 41,
+    "majors_target_first": 97,
+    "passes_3x": false,
+    "positives_ratio_vs_majors": 0.6082474226804123,
+    "thin_events": 1384,
+    "thin_gated_events": 165,
+    "thin_gated_target_first": 10,
+    "thin_target_first": 59
+  },
+  "A2_replication": {
+    "beats_random_p95": true,
+    "gated_gross_positive": true,
+    "replicates": true,
+    "sign_flipped_loses": true,
+    "z_gradient_monotone": true
+  },
+  "A3_F3": {
+    "P1": false,
+    "P2": false,
+    "P3": false,
+    "calibration_all": {
+      "auc": 0.4557868601986249,
+      "base_rate": 0.009271523178807948,
+      "beats_base_rate": false,
+      "brier": 0.010277185249496055,
+      "brier_at_base_rate": 0.009185562036752774,
+      "ece_within_limit": true,
+      "expected_calibration_error": 0.017946155568892577,
+      "n": 755,
+      "positives": 7,
+      "reliability": [
+        {
+          "bin": 1,
+          "mean_predicted": 0.006478200850470863,
+          "n": 114,
+          "observed": 0.017543859649122806,
+          "positives": 2
+        },
+        {
+          "bin": 2,
+          "mean_predicted": 0.011935668481951765,
+          "n": 188,
+          "observed": 0.010638297872340425,
+          "positives": 2
+        },
+        {
+          "bin": 3,
+          "mean_predicted": 0.012945679446663253,
+          "n": 137,
+          "observed": 0.0,
+          "positives": 0
+        },
+        {
+          "bin": 4,
+          "mean_predicted": 0.014281815800429573,
+          "n": 162,
+          "observed": 0.006172839506172839,
+          "positives": 1
+        },
+        {
+          "bin": 5,
+          "mean_predicted": 0.07114769112336486,
+          "n": 154,
+          "observed": 0.012987012987012988,
+          "positives": 2
+        }
+      ],
+      "reliability_monotone": false
+    },
+    "calibration_gated": {
+      "auc": 0.234375,
+      "base_rate": 0.007751937984496124,
+      "beats_base_rate": false,
+      "brier": 0.008028862156832624,
+      "brier_at_base_rate": 0.007691845441980651,
+      "ece_within_limit": true,
+      "expected_calibration_error": 0.015252886383400515,
+      "n": 129,
+      "positives": 1,
+      "reliability": [
+        {
+          "bin": 1,
+          "mean_predicted": 0.01194260197141135,
+          "n": 43,
+          "observed": 0.023255813953488372,
+          "positives": 1
+        },
+        {
+          "bin": 2,
+          "mean_predicted": 0.013071895424836602,
+          "n": 24,
+          "observed": 0.0,
+          "positives": 0
+        },
+        {
+          "bin": 3,
+          "mean_predicted": 0.013215859030837005,
+          "n": 27,
+          "observed": 0.0,
+          "positives": 0
+        },
+        {
+          "bin": 4,
+          "mean_predicted": 0.024563652854565965,
+          "n": 33,
+          "observed": 0.0,
+          "positives": 0
+        }
+      ],
+      "reliability_monotone": false
+    },
+    "decile_lift": {
+      "bottom_decile_rate": 0.0,
+      "bottom_n": 27,
+      "difference": 0.0,
+      "n": 129,
+      "p_value": 1.0,
+      "top_decile_rate": 0.0,
+      "top_n": 13
+    },
+    "refits": 35,
+    "satisfied": false
+  },
+  "A4_economics": {
+    "annualised_positive": true,
+    "both_halves_positive": true,
+    "concentration": {
+      "by_year": {
+        "2021": {
+          "pnl": 6770.371056437949,
+          "trades": 3
+        },
+        "2022": {
+          "pnl": 4971.477510817306,
+          "trades": 10
+        },
+        "2023": {
+          "pnl": 5172.120785150223,
+          "trades": 14
+        },
+        "2024": {
+          "pnl": 3877.2920080866334,
+          "trades": 13
+        }
+      },
+      "max_month": "2022-05",
+      "max_month_share_of_gross_positive": 0.2603058007107878,
+      "max_symbol": "PEOPLEUSDT",
+      "max_symbol_share_of_gross_positive": 0.16677811918105231,
+      "top_5_months": {
+        "2021-12": 0.2312496642633469,
+        "2022-05": 0.2603058007107878,
+        "2022-11": 0.05869032505097143,
+        "2023-06": 0.07486634617252658,
+        "2024-04": 0.12141057659413658
+      },
+      "top_5_symbols": {
+        "1000BONKUSDT": 0.08523718021594379,
+        "1INCHUSDT": 0.10829099362374976,
+        "ALICEUSDT": 0.12295867063959715,
+        "DODOUSDT": 0.0935276815297355,
+        "PEOPLEUSDT": 0.16677811918105231
+      },
+      "trades": 40
+    },
+    "controls": {
+      "RISK_PARITY_GATED": {
+        "active_days": 28,
+        "annualised_return": 0.005657241055295624,
+        "best_day": 1102.1713481792337,
+        "compounded_final_equity_multiple": 1.0285426311637171,
+        "daily_sharpe": 0.7172978145089763,
+        "days": 1827,
+        "expected_shortfall_5pct_daily": -0.8372457837891046,
+        "longest_losing_run_days": 2,
+        "mean_loss_day": -137.7649880598436,
+        "realised_max_drawdown": 0.008342418267102813,
+        "total_pnl": 2829.7821787885296,
+        "trades": 40,
+        "worst_day": -514.7373133391641
+      },
+      "SIGN_FLIPPED": {
+        "active_days": 28,
+        "annualised_return": -0.054999935478487916,
+        "best_day": 2765.9088696435592,
+        "compounded_final_equity_multiple": 0.7527182772566036,
+        "daily_sharpe": -0.9400694853933056,
+        "days": 1827,
+        "expected_shortfall_5pct_daily": -19.21997983386831,
+        "longest_losing_run_days": 2,
+        "mean_loss_day": -2053.146081076756,
+        "realised_max_drawdown": 0.27712975146237323,
+        "total_pnl": -27511.26136049211,
+        "trades": 40,
+        "worst_day": -8184.302526008308
+      },
+      "UNGATED": {
+        "active_days": 214,
+        "annualised_return": -8.395256473213627e-05,
+        "best_day": 5574.901700922014,
+        "compounded_final_equity_multiple": 0.9836335932134814,
+        "daily_sharpe": -0.0010443698454474565,
+        "days": 1827,
+        "expected_shortfall_5pct_daily": -895.3849398675881,
+        "longest_losing_run_days": 3,
+        "mean_loss_day": -769.1245374723412,
+        "realised_max_drawdown": 0.20032190905173403,
+        "total_pnl": -41.99352108572566,
+        "trades": 384,
+        "worst_day": -4242.451156822383
+      }
+    },
+    "declines": {
+      "BELOW_MAGNITUDE_GATE": 1219,
+      "CORRELATION_CAP": 125
+    },
+    "economically_live": true,
+    "flat_cost_variants": {
+      "flat_42bp": {
+        "active_days": 28,
+        "annualised_return": 0.04156545271986724,
+        "best_day": 7848.302526008308,
+        "compounded_final_equity_multiple": 1.2219144515495624,
+        "daily_sharpe": 0.7456457590928965,
+        "days": 1827,
+        "expected_shortfall_5pct_daily": -5.383548076139636,
+        "longest_losing_run_days": 2,
+        "mean_loss_day": -885.8383652557037,
+        "realised_max_drawdown": 0.0433836562823617,
+        "total_pnl": 20791.26136049211,
+        "worst_day": -2933.9088696435592
+      },
+      "flat_80bp": {
+        "active_days": 28,
+        "annualised_return": 0.03548794861477692,
+        "best_day": 7696.302526008308,
+        "compounded_final_equity_multiple": 1.185658330345746,
+        "daily_sharpe": 0.6491287201424327,
+        "days": 1827,
+        "expected_shortfall_5pct_daily": -5.971393380007039,
+        "longest_losing_run_days": 2,
+        "mean_loss_day": -982.5656379829762,
+        "realised_max_drawdown": 0.04621297106154571,
+        "total_pnl": 17751.26136049211,
+        "worst_day": -3009.9088696435592
+      }
+    },
+    "halves": {
+      "first_2020_2022": {
+        "active_days": 10,
+        "annualised_return": 0.03913056741961662,
+        "best_day": 7848.302526008308,
+        "compounded_final_equity_multiple": 1.117837060265902,
+        "daily_sharpe": 0.6045860275661357,
+        "days": 1096,
+        "expected_shortfall_5pct_daily": -4.978547556339014,
+        "longest_losing_run_days": 2,
+        "mean_loss_day": -1086.3190767931728,
+        "realised_max_drawdown": 0.0433836562823617,
+        "total_pnl": 11741.848567255254,
+        "worst_day": -2933.9088696435592
+      },
+      "second_2023_2024": {
+        "active_days": 18,
+        "annualised_return": 0.045216115222021375,
+        "best_day": 3789.2842980765176,
+        "compounded_final_equity_multiple": 1.0931060482633346,
+        "daily_sharpe": 1.1717155530293255,
+        "days": 731,
+        "expected_shortfall_5pct_daily": -5.998089894084667,
+        "longest_losing_run_days": 1,
+        "mean_loss_day": -718.7711056411459,
+        "realised_max_drawdown": 0.020107823080746528,
+        "total_pnl": 9049.412793236857,
+        "worst_day": -1154.0534417833408
+      }
+    },
+    "ladder": [
+      {
+        "active_days": 28,
+        "annualised_return": 0.004156545271986722,
+        "best_day": 784.8302526008308,
+        "boot_p50": 0.0037871529285740343,
+        "boot_p95": 0.007668772689773178,
+        "boot_p99": 0.009983843827087365,
+        "compounded_final_equity_multiple": 1.0209297872296788,
+        "daily_sharpe": 0.7456457590928965,
+        "days": 1827,
+        "expected_shortfall_5pct_daily": -0.5383548076139635,
+        "longest_losing_run_days": 2,
+        "mean_loss_day": -88.58383652557036,
+        "notional_fraction": 0.02,
+        "prob_breach_budget": 0.0,
+        "realised_max_drawdown": 0.004911396251871328,
+        "total_pnl": 2079.126136049211,
+        "trades": 40,
+        "within_budget": true,
+        "worst_day": -293.3908869643559
+      },
+      {
+        "active_days": 28,
+        "annualised_return": 0.008313090543973445,
+        "best_day": 1569.6605052016616,
+        "boot_p50": 0.007571894297882516,
+        "boot_p95": 0.015106044966176947,
+        "boot_p99": 0.020155284546965174,
+        "compounded_final_equity_multiple": 1.0421373376075362,
+        "daily_sharpe": 0.7456457590928965,
+        "days": 1827,
+        "expected_shortfall_5pct_daily": -1.076709615227927,
+        "longest_losing_run_days": 2,
+        "mean_loss_day": -177.16767305114072,
+        "notional_fraction": 0.04,
+        "prob_breach_budget": 0.0,
+        "realised_max_drawdown": 0.009680717808684264,
+        "total_pnl": 4158.252272098422,
+        "trades": 40,
+        "within_budget": true,
+        "worst_day": -586.7817739287118
+      },
+      {
+        "active_days": 28,
+        "annualised_return": 0.01246963581596017,
+        "best_day": 2354.490757802492,
+        "boot_p50": 0.011044922969737348,
+        "boot_p95": 0.022674208492358766,
+        "boot_p99": 0.02993139231259167,
+        "compounded_final_equity_multiple": 1.0636236918377535,
+        "daily_sharpe": 0.7456457590928969,
+        "days": 1827,
+        "expected_shortfall_5pct_daily": -1.6150644228418904,
+        "longest_losing_run_days": 2,
+        "mean_loss_day": -265.7515095767111,
+        "notional_fraction": 0.06,
+        "prob_breach_budget": 0.0,
+        "realised_max_drawdown": 0.014314041586038623,
+        "total_pnl": 6237.378408147633,
+        "trades": 40,
+        "within_budget": true,
+        "worst_day": -880.1726608930678
+      },
+      {
+        "active_days": 28,
+        "annualised_return": 0.01662618108794689,
+        "best_day": 3139.3210104033233,
+        "boot_p50": 0.01506313132963107,
+        "boot_p95": 0.030350032598012125,
+        "boot_p99": 0.03991227338349486,
+        "compounded_final_equity_multiple": 1.0853898549302663,
+        "daily_sharpe": 0.7456457590928965,
+        "days": 1827,
+        "expected_shortfall_5pct_daily": -2.153419230455854,
+        "longest_losing_run_days": 2,
+        "mean_loss_day": -354.33534610228145,
+        "notional_fraction": 0.08,
+        "prob_breach_budget": 0.0,
+        "realised_max_drawdown": 0.01881710280332535,
+        "total_pnl": 8316.504544196843,
+        "trades": 40,
+        "within_budget": true,
+        "worst_day": -1173.5635478574236
+      },
+      {
+        "active_days": 28,
+        "annualised_return": 0.02078272635993362,
+        "best_day": 3924.151263004154,
+        "boot_p50": 0.01893576464287017,
+        "boot_p95": 0.03788193564509037,
+        "boot_p99": 0.05035046908617348,
+        "compounded_final_equity_multiple": 1.107436795600726,
+        "daily_sharpe": 0.7456457590928965,
+        "days": 1827,
+        "expected_shortfall_5pct_daily": -2.691774038069818,
+        "longest_losing_run_days": 2,
+        "mean_loss_day": -442.91918262785185,
+        "notional_fraction": 0.1,
+        "prob_breach_budget": 0.0,
+        "realised_max_drawdown": 0.023195318667163088,
+        "total_pnl": 10395.630680246055,
+        "trades": 40,
+        "within_budget": true,
+        "worst_day": -1466.9544348217796
+      },
+      {
+        "active_days": 28,
+        "annualised_return": 0.031174089539900425,
+        "best_day": 5886.226894506231,
+        "boot_p50": 0.02836203679369465,
+        "boot_p95": 0.05673143092364679,
+        "boot_p99": 0.07580948070887726,
+        "compounded_final_equity_multiple": 1.163788571844244,
+        "daily_sharpe": 0.7456457590928967,
+        "days": 1827,
+        "expected_shortfall_5pct_daily": -4.037661057104727,
+        "longest_losing_run_days": 2,
+        "mean_loss_day": -664.3787739417777,
+        "notional_fraction": 0.15,
+        "prob_breach_budget": 0.00105,
+        "realised_max_drawdown": 0.03362759065683119,
+        "total_pnl": 15593.446020369083,
+        "trades": 40,
+        "within_budget": true,
+        "worst_day": -2200.4316522326694
+      },
+      {
+        "active_days": 28,
+        "annualised_return": 0.04156545271986724,
+        "best_day": 7848.302526008308,
+        "boot_p50": 0.03756727535762315,
+        "boot_p95": 0.07552854711626428,
+        "boot_p99": 0.09977872719001872,
+        "compounded_final_equity_multiple": 1.2219144515495624,
+        "daily_sharpe": 0.7456457590928965,
+        "days": 1827,
+        "expected_shortfall_5pct_daily": -5.383548076139636,
+        "longest_losing_run_days": 2,
+        "mean_loss_day": -885.8383652557037,
+        "notional_fraction": 0.2,
+        "prob_breach_budget": 0.0097,
+        "realised_max_drawdown": 0.0433836562823617,
+        "total_pnl": 20791.26136049211,
+        "trades": 40,
+        "within_budget": true,
+        "worst_day": -2933.9088696435592
+      },
+      {
+        "active_days": 28,
+        "annualised_return": 0.06215552538257224,
+        "best_day": 11772.453789012461,
+        "boot_p50": 0.056796926403271046,
+        "boot_p95": 0.11399611553206124,
+        "boot_p99": 0.15237845449360096,
+        "compounded_final_equity_multiple": 1.3422549346340389,
+        "daily_sharpe": 0.7435640496090424,
+        "days": 1827,
+        "expected_shortfall_5pct_daily": -8.075322114209454,
+        "longest_losing_run_days": 2,
+        "mean_loss_day": -1328.7575478835554,
+        "notional_fraction": 0.3,
+        "prob_breach_budget": 0.09305,
+        "realised_max_drawdown": 0.06111414468690257,
+        "total_pnl": 31090.525632843113,
+        "trades": 40,
+        "within_budget": false,
+        "worst_day": -4400.863304465339
+      }
+    ],
+    "market_regression": {
+      "alpha_annualised": 0.047195048021982086,
+      "alpha_daily": 0.00012921299937572098,
+      "alpha_t_stat": 1.9145272231139323,
+      "beta_btc": -0.0047888364955105765,
+      "beta_btc_t": -6.701140753518035,
+      "beta_panel": -0.004788836495510577,
+      "beta_panel_t": -6.701140753518039
+    },
+    "operating_point": {
+      "active_days": 28,
+      "annualised_return": 0.04156545271986724,
+      "best_day": 7848.302526008308,
+      "boot_p50": 0.03756727535762315,
+      "boot_p95": 0.07552854711626428,
+      "boot_p99": 0.09977872719001872,
+      "compounded_final_equity_multiple": 1.2219144515495624,
+      "daily_sharpe": 0.7456457590928965,
+      "days": 1827,
+      "expected_shortfall_5pct_daily": -5.383548076139636,
+      "longest_losing_run_days": 2,
+      "mean_loss_day": -885.8383652557037,
+      "notional_fraction": 0.2,
+      "prob_breach_budget": 0.0097,
+      "realised_max_drawdown": 0.0433836562823617,
+      "total_pnl": 20791.26136049211,
+      "trades": 40,
+      "within_budget": true,
+      "worst_day": -2933.9088696435592
+    },
+    "participation_capped_share": 0.0,
+    "within_drawdown_budget": true,
+    "years": {
+      "2020": {
+        "active_days": 0,
+        "annualised_return": 0.0,
+        "best_day": 0.0,
+        "compounded_final_equity_multiple": 1.0,
+        "daily_sharpe": NaN,
+        "days": 366,
+        "expected_shortfall_5pct_daily": 0.0,
+        "longest_losing_run_days": 0,
+        "mean_loss_day": 0.0,
+        "realised_max_drawdown": 0.0,
+        "total_pnl": 0.0,
+        "worst_day": 0.0
+      },
+      "2021": {
+        "active_days": 2,
+        "annualised_return": 0.06775008296887564,
+        "best_day": 7217.416688974736,
+        "compounded_final_equity_multiple": 1.067381059103479,
+        "daily_sharpe": 0.9364277270888375,
+        "days": 365,
+        "expected_shortfall_5pct_daily": -1.2281473421340303,
+        "longest_losing_run_days": 1,
+        "mean_loss_day": -447.045632536787,
+        "realised_max_drawdown": 0.00447045632536785,
+        "total_pnl": 6770.371056437949,
+        "worst_day": -447.045632536787
+      },
+      "2022": {
+        "active_days": 8,
+        "annualised_return": 0.049748826324000565,
+        "best_day": 7848.302526008308,
+        "compounded_final_equity_multiple": 1.0472708417786638,
+        "daily_sharpe": 0.5798693791607921,
+        "days": 365,
+        "expected_shortfall_5pct_daily": -13.807617039969744,
+        "longest_losing_run_days": 2,
+        "mean_loss_day": -1246.1374378572693,
+        "realised_max_drawdown": 0.046100192008835014,
+        "total_pnl": 4971.477510817305,
+        "worst_day": -2933.9088696435592
+      },
+      "2023": {
+        "active_days": 11,
+        "annualised_return": 0.051756633336332014,
+        "best_day": 2336.6157872247227,
+        "compounded_final_equity_multiple": 1.0524856295963863,
+        "daily_sharpe": 1.5325908972842455,
+        "days": 365,
+        "expected_shortfall_5pct_daily": -5.8266294217545695,
+        "longest_losing_run_days": 1,
+        "mean_loss_day": -693.368901188794,
+        "realised_max_drawdown": 0.007326232447360933,
+        "total_pnl": 5172.120785150222,
+        "worst_day": -757.1790201757918
+      },
+      "2024": {
+        "active_days": 7,
+        "annualised_return": 0.038693467375782595,
+        "best_day": 3789.2842980765176,
+        "compounded_final_equity_multiple": 1.038594748968236,
+        "daily_sharpe": 0.9018606010879737,
+        "days": 366,
+        "expected_shortfall_5pct_daily": -6.16718212784667,
+        "longest_losing_run_days": 1,
+        "mean_loss_day": -744.1733100934981,
+        "realised_max_drawdown": 0.02010379827660909,
+        "total_pnl": 3877.2920080866343,
+        "worst_day": -1154.0534417833408
+      }
+    }
+  },
+  "contract": "artifacts/freezes/m09_lineage_044_thin_stratum_cascade_development_contract.json",
+  "cost_model": {
+    "conservative_multiplier": 2.497048640587181,
+    "fee_bps_per_side": 6.0,
+    "floor_round_trip_bps": 42.0,
+    "intercept": 11.4805,
+    "median_charge_bps": 42.0,
+    "note": "replaces the contract's original 0.176 move-size elasticity; see the contract's corrections_after_declaration block",
+    "p90_charge_bps": 42.0,
+    "residual_sd": 0.9151094907183159,
+    "slippage_multiple_of_half_spread": 2.0,
+    "slope": -0.6555
+  },
+  "frozen_rule": {
+    "entry_offset": 1,
+    "gate_percentile": 0.8,
+    "horizon": 8,
+    "k": 4,
+    "max_stop": 0.2,
+    "stop": 1.0,
+    "target": 1.0,
+    "z": 6.0
+  },
+  "lineage": "M09-LINEAGE-044-THIN-STRATUM-CASCADE",
+  "no_promotion_sought": "L042 remains blocked on multiple testing and the D-042 decay regardless of anything measured here.",
+  "panel": "data/derived/intraday/train_15m_thin_stratum.npz",
+  "random_bar_control": {
+    "beats_p95": true,
+    "draws": 200,
+    "matched_n": 165,
+    "observed_gated_mean_pct": 2.2178377640604503,
+    "random_max_pct": 0.3420706946849424,
+    "random_mean_pct": 0.00821356188394994,
+    "random_p95_pct": 0.24816496425610252
+  },
+  "universe": {
+    "days_with_zero_eligible": 213,
+    "eligible_per_day_mean": 19.720306513409962,
+    "symbols": 166
+  },
+  "verdict": "REPLICATES",
+  "what_replicated_and_is_new": {
+    "capacity_is_better_than_average_when_it_matters": "zero of 40 trades hit the 2 percent participation cap, because cascades arrive with volume shocks. Capacity for this mechanism should be measured on event bars, not on average bars, and measuring it on average bars would have understated it.",
+    "the_decay_of_D_042_is_ABSENT_here": {
+      "majors_by_year": {
+        "2021": 26.93,
+        "2022": 12.78,
+        "2023": 2.18,
+        "2024": 1.8
+      },
+      "reading": "the majors decayed by a factor of 15 across the window; this stratum is flat. That is consistent with the liquidity-premium reading of D-042 -- the most competed books compress first -- and it is new evidence bearing on it rather than a restatement.",
+      "thin_by_year": {
+        "2021": 6.8,
+        "2022": 5.0,
+        "2023": 5.2,
+        "2024": 3.9
+      }
+    },
+    "z_gradient_on_unseen_symbols": "thin +0.094 / +0.811 / +2.503 percent at Z = 4, 6, 8 against majors +0.11 / +0.85 / +2.00. An independent replication on 166 symbols this project had never seen at 15-minute resolution, on a test that could have refuted Lineage-042 and did not."
+  },
+  "why_A1_failed_diagnosed": {
+    "cause_1_the_band_is_narrower_in_symbol_days_than_the_majors": {
+      "majors_symbol_days_with_at_least_48_bars": 65272,
+      "mean_stratum_slots_per_day": 19.83,
+      "nominal_band_width": 40,
+      "reading": "ranks 21-60 needs at least 60 eligible names to be full, and early in the window there were as few as 3 eligible names in a month. The band is therefore often partly or wholly empty, and 166 distinct symbols pass through it only briefly each. Drawing on four times the symbols yielded 45 percent FEWER eligible symbol-days than the frozen forty.",
+      "stratum_symbol_days_with_at_least_48_bars": 36168
+    },
+    "cause_2_the_stratum_is_not_actually_thin": {
+      "reading": "ranks 21-60 of all USDT perpetuals is the SECOND TIER OF MAJORS, not a thin-name stratum. The mechanism argument in the contract aimed at shallow books; this band has deep ones. The liquidity-scaled cost I built and corrected therefore never bound -- the 42bp floor applied to 94.5 percent of symbol-days.",
+      "share_of_symbol_days_below_20m_where_cost_scaling_bites": 0.055,
+      "trailing_median_daily_volume_median": 70011898.0,
+      "trailing_median_daily_volume_p05": 19015950.0,
+      "trailing_median_daily_volume_p95": 212072505.0
+    },
+    "prediction_scorecard": {
+      "A1_passes_near_mechanically": "WRONG. And checkable before acquiring: the selection run already printed eligible names/month with a minimum of 3, which implied the band would be empty early. I did not join those two facts.",
+      "A2_replicates": "RIGHT.",
+      "A4_fails_or_marginal_because_capacity_binds": "WRONG on both counts. A4 passed, and capacity never bound: 0 of 40 trades were participation-capped, because a cascade arrives WITH a volume shock, so 2 percent of the entry bar is generous at exactly the moment the strategy trades. The mechanism that made my prediction wrong is itself a finding."
+    },
+    "suspicion_tested_and_ruled_out": "that thin_eligibility re-applied a liquidity screen from SUMMED 15-minute volume, understating daily volume where bar coverage is partial. Measured: the 15m sum over true daily volume has median 1.000, p10 1.000, p90 1.000 on stratum days, and ZERO symbol-days are lost to it. The failure is a property of the stratum, not of the screening.",
+    "what_this_means_for_F3": "adding symbols raises positives only in proportion to ELIGIBLE SYMBOL-DAYS, and under this rule family the frozen forty already supply more of those than any 40-slot band below them. So the positive count cannot be bought by going thinner; it needs a WIDER band or forward time. That is a power argument, not a mechanism argument, and acting on it requires a new contract because this one declared ranks 21-60 and forbade widening afterwards."
+  },
+  "z_gradient": {
+    "Z4": {
+      "distinct_days": 567,
+      "events": 3393,
+      "mean_dislocation_pct": 6.24797572989143,
+      "mean_gross_pct": 0.09442337277607703,
+      "median_gross_pct": 0.19289026502400386,
+      "resolved": 3393,
+      "t_clustered_by_day": 1.0283749531198956,
+      "target_first": 142
+    },
+    "Z6": {
+      "distinct_days": 213,
+      "events": 1384,
+      "mean_dislocation_pct": 9.590645112887376,
+      "mean_gross_pct": 0.8108065036942929,
+      "median_gross_pct": 0.3841460010099329,
+      "resolved": 1384,
+      "t_clustered_by_day": 3.575782026656954,
+      "target_first": 59
+    },
+    "Z8": {
+      "distinct_days": 97,
+      "events": 730,
+      "mean_dislocation_pct": 12.68837704370746,
+      "mean_gross_pct": 2.5027891863549914,
+      "median_gross_pct": 1.04144654235101,
+      "resolved": 730,
+      "t_clustered_by_day": 5.408224479503892,
+      "target_first": 51
+    }
+  }
+}

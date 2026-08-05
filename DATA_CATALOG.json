@@ -3,7 +3,7 @@
   "catalog_role": "MASTER",
   "authority": "pointer_and_checksum_only",
   "note": "Master catalog of every active dataset. Its role changed, its filename did not: EXPERIMENT_PROTOCOL.md and immutable historical missions reference DATA_CATALOG.json for the B33 ten-symbol inventory, which is preserved verbatim as the first entry. Raw values, credentials, fills, large logs and ledgers stay outside the wiki and, except for the two forward artifacts flagged in_git, outside Git. Current project state lives in PROJECT_STATE.md, never here.",
-  "updated": "2026-08-04",
+  "updated": "2026-08-05",
   "datasets_in_git": false,
   "confirmation_opened": false,
   "sealed_windows_never_to_acquire": [
@@ -176,7 +176,8 @@
       "known_limitations": [
         "TRADIFI_PERPETUAL instruments are excluded automatically: onboarded from 2025-12, so zero TRAIN history",
         "listing-date bias: the volume ranking admitted later-listed, cycle-specific mid caps"
-      ]
+      ],
+      "superseded_note": "its 900-live-day requirement is a SURVIVAL FILTER. intraday_15m_thin_stratum_166 is the causal alternative: point-in-time monthly selection on trailing volume with no survival requirement and delistings kept."
     },
     {
       "dataset_id": "usdm_daily_full_universe_396",
@@ -410,6 +411,58 @@
       },
       "known_limitations": [
         "consumed as a clean holdout; may never be reused for tuning"
+      ]
+    },
+    {
+      "dataset_id": "intraday_15m_thin_stratum_166",
+      "purpose": "point-in-time liquidity stratum BELOW the majors, acquired to test whether the cascade mechanism generalises off the frozen forty and to raise the positive count that clause F3 of the economic floor is blocked by",
+      "path": "data/derived/intraday/train_15m_thin_stratum.npz",
+      "in_git": false,
+      "timezone": "UTC",
+      "resolution_minutes": 15,
+      "shape": "1827 days x 166 symbols x 96 bars",
+      "window": {
+        "first": "2020-01-01",
+        "last_exclusive": "2025-01-01"
+      },
+      "manifest": "artifacts/results/m09_thin_stratum_acquisition_manifest.json",
+      "panel_sha256": "6b4d1bc6ad7f84740f6a2a3e2508db48db78bc094ed4dc44a60f84f350408b62",
+      "acquisition": {
+        "objects_verified": 5473,
+        "objects_absent_before_listing": 4487,
+        "checksum_mismatches": 0,
+        "total_bytes": 635963744,
+        "source": "data.binance.vision monthly klines 15m, futures/um"
+      },
+      "selection_rule": {
+        "evaluated": "first day of each calendar month, using only data strictly before it",
+        "ranked_by": "trailing 30-day median daily quote volume, descending. Volume only -- never a return, a Sharpe or any outcome.",
+        "stratum_ranks": [
+          21,
+          60
+        ],
+        "min_listing_age_days": 90,
+        "min_median_daily_quote_usdt": 5000000.0,
+        "survival_filter": "NONE, deliberately",
+        "stores_point_in_time_membership": true
+      },
+      "survivorship": {
+        "terminated_inside_window_and_kept": 20,
+        "verified_examples": "BZRXUSDT ends 2021-12, BTTUSDT 2022-01, DODOUSDT 2022-05, HNTUSDT 2024-05, while still-listed names run to 2024-12. Listing dates are equally real: ARBUSDT begins 2023-03, SUIUSDT 2023-05.",
+        "why_it_matters": "the project's earlier 80-symbol extension required 900 live days, which is a survival filter; its listing-date bias is recorded on that dataset. Nothing of the kind is applied here."
+      },
+      "coverage": {
+        "bar_coverage_fraction": 0.5393481080864234,
+        "symbols_with_no_data": 0
+      },
+      "access": "public, read-only, unauthenticated, checksum verified; no credentials, no account, no orders, no mainnet",
+      "status": "MEASURED. The mechanism REPLICATES here (Z gradient +0.094/+0.811/+2.503 percent against the majors' +0.11/+0.85/+2.00; event mean beats the max of 200 random-bar draws), and the D-042 decay is ABSENT. But the acquisition FAILED its own purpose: ranks 21-60 supply 36,168 eligible symbol-days against the frozen forty's 65,272 -- 45 percent fewer from four times the symbols -- and the stratum is not thin at all, with a median trailing daily volume of 70M USDT. See D-045.",
+      "known_limitations": [
+        "same calendar window as the spent TRAIN split; new symbols are not new time",
+        "bar coverage 0.539 because many symbols listed part-way through the window, which is correct behaviour and preserves listing dates rather than a data defect",
+        "ranks 21-60 is the SECOND TIER OF MAJORS, not a thin-name stratum. The liquidity-scaled cost model built for it never bound: the 42bp floor applied to 94.5 percent of symbol-days.",
+        "for symbols listed before 2020-01-01 the first observed print is the panel start, so the age gate is censored from below and therefore conservative",
+        "quote volume is not depth"
       ]
     }
   ]

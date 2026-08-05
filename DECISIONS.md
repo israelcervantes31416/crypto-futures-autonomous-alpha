@@ -487,3 +487,84 @@ independientes —cláusula (h) de multiple testing, la decadencia monótona de 
 tercera es ahora **cuantificada y direccionable** en vez de definicional. El cuello de botella
 medido es el **número de positivos**, que la acumulación prospectiva y los universos de nombres
 delgados sí pueden aumentar y más trabajo sobre los mismos 2,525 eventos no.
+
+## D-045 — El mecanismo de cascadas replica en 166 símbolos nuevos; mi estrato elegido estaba mal
+
+Autoridad: agente, Lineage-044 bajo contrato predeclarado. Estado: `ACTIVE`.
+
+Dos resultados independientes, y el segundo es una crítica a mi propio diseño.
+
+### A2 `PASS` — replicación independiente, en una prueba que podía refutar L042
+
+166 símbolos que este proyecto **nunca había visto** a 15 minutos, seleccionados por regla
+point-in-time sobre volumen **rezagado** —nunca por resultado—, con **20 deslistados conservados**
+y **sin filtro de supervivencia** de ningún tipo. Regla de L042 congelada en todos sus aspectos.
+
+| Corte | Estrato nuevo | Panel congelado |
+| --- | --- | --- |
+| Z=4 | +0.094% | +0.11% |
+| Z=6 | +0.811% | +0.85% |
+| Z=8 | **+2.503%** | +2.00% |
+
+Gradiente monótono, t agrupada por día +1.03 / +3.58 / +5.41, y el control de barra aleatoria
+separa por completo: observado con gate **+2.218%** contra un máximo de 200 sorteos de **+0.342%**.
+`SIGN_FLIPPED` pierde (−5.50%). **El mecanismo no es específico de la composición del panel
+congelado**, que era la vía por la que este lineage podía tumbar mi propio resultado anterior.
+
+**Hallazgo nuevo sobre D-042:** la decadencia monótona **está ausente** en este estrato. Los
+majors cayeron un factor 15 (2021 +26.9% → 2024 +1.8%); aquí es plano (2021 +6.8%, 2022 +5.0%,
+2023 +5.2%, 2024 +3.9%). Es **consistente con la lectura de prima por liquidez** —los libros más
+competidos se comprimen primero— y es evidencia nueva sobre D-042, no una repetición.
+
+### A1 `FAIL` — y la causa es mi elección de estrato, no el mercado
+
+El propósito declarado de la adquisición era comprar los positivos que F3 necesita. Falló, y no
+por poco: **0.61× los positivos totales** del panel congelado y **0.24× los positivos con gate**,
+contra un umbral declarado de 3×.
+
+**Sospecha descartada limpiamente antes de escribir esto:** que mi filtro de liquidez sobre la
+**suma** de volumen de 15m subestimara el volumen diario donde la cobertura de barras es parcial.
+Medido, el cociente suma-15m sobre diario-verdadero tiene mediana **1.000**, p10 1.000, p90 1.000
+y **cero** symbol-days se pierden por ahí. **El fallo es propiedad del estrato, no del filtro.**
+
+Dos causas medidas:
+
+1. **El estrato es más estrecho en symbol-days que el propio panel congelado.** 36,168 symbol-days
+   elegibles contra **65,272** de los cuarenta congelados: **45% menos**, pese a recurrir a 166
+   símbolos. Los rangos 21–60 exigen ≥60 nombres elegibles para llenarse, y al principio de la
+   ventana había hasta **3** elegibles en un mes, así que la banda va medio vacía y cada símbolo
+   pasa por ella brevemente. Media real: **19.83 huecos/día** de 40 nominales.
+2. **El estrato no es delgado.** Volumen diario mediano rezagado **$70M**, p05 **$19M**. Los rangos
+   21–60 de todos los perpetuos USDT son el **segundo escalón de majors**, no nombres delgados. El
+   argumento de mecanismo del contrato apuntaba a libros poco profundos; los de esta banda son
+   profundos. Por eso el **coste escalado por liquidez que construí y corregí nunca mordió**: el
+   suelo de 42bp aplicó al **94.5%** de los symbol-days.
+
+**Consecuencia para F3:** los positivos escalan con **symbol-days elegibles**, y bajo esta familia
+de reglas los cuarenta congelados ya aportan más que cualquier banda de 40 huecos por debajo. El
+conteo de positivos **no se compra bajando de liquidez**; exige una banda **más ancha** o tiempo
+prospectivo. Eso es un argumento de **potencia**, no de mecanismo, y actuar sobre él **exige
+contrato nuevo**: este declaró rangos 21–60 y prohibió expresamente ensancharlos después.
+
+### A3 `FAIL`, y de hecho no medible
+
+Sobre el subconjunto con gate quedan **n=129 con 1 positivo**. No se calibra nada con un positivo;
+AUC 0.2344 es ruido. F3 aquí no falló, **fue impotente**.
+
+### A4 `PASS` en sus propios términos, sin promover nada
+
++4.16% anual, Sharpe 0.746, p95 DD 7.55%, ambas mitades positivas (+3.91%/+4.52%), alpha t **+1.91**
+sobre **40 operaciones**. Insuficiente por potencia, y no se busca promoción: L042 sigue bloqueado
+por multiple testing y por D-042 con independencia de esto.
+
+### Marcador de mis predicciones: 1 de 3
+
+- «A1 pasa casi mecánicamente» — **MAL**, y era comprobable **antes** de adquirir: la propia
+  corrida de selección ya imprimió «elegibles/mes, mínimo 3», lo que implicaba una banda vacía al
+  principio. No uní esos dos hechos.
+- «A2 replica» — **BIEN**.
+- «A4 falla o es marginal porque la capacidad muerde» — **MAL en ambos**. A4 pasó y la capacidad
+  **nunca** mordió: 0 de 40 operaciones topadas por participación, porque una cascada llega **con**
+  shock de volumen, así que el 2% de la barra de entrada es generoso justo cuando se opera. **La
+  capacidad de este mecanismo debe medirse en barras de evento, no en barras medias**, y medirla en
+  barras medias la habría subestimado. El mecanismo que invalidó mi predicción es en sí un hallazgo.
