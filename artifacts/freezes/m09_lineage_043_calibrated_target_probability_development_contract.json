@@ -1,0 +1,78 @@
+{
+  "lineage": "M09-LINEAGE-043-CALIBRATED-TARGET-PROBABILITY",
+  "declared_at_utc": "2026-08-04",
+  "declared_before_computing_any_number": true,
+  "mission": "MISSION-09 Track D, third vertical slice",
+  "parent": "M09-LINEAGE-042-MAGNITUDE-GATED-CASCADE",
+  "why_this_exists": "clause F3 of the binding economic floor (MISSION-09 section 2.3, D-043) requires a CALIBRATED probability of reaching the target before the stop. Lineage-042 fails F3 by definition because it is deliberately a rule and carries no probability model. Until F3 can be satisfied, NO aggressive opportunity in this project can ever be promoted, whatever its economics. That makes this the binding constraint on the entire opportunistic engine, not an incremental improvement.",
+
+  "question": "Lineage-041 fitted a walk-forward L2 logistic and an L2 ridge over 19 dimensionless features and got AUC 0.528 with a Brier score WORSE than the base rate. I closed that as 'the model adds nothing'. The floor forces the question to be asked properly: was the model uninformative, or was the ESTIMATOR wrong for the target? Least squares on an outcome whose maximum single value is +105 percent is dominated by a handful of extremes, and a raw logistic optimises discrimination while F3 asks for CALIBRATION. Those are different objectives and the previous attempt conflated them.",
+
+  "what_changes_from_the_parent_attempt": {
+    "target": "the label is now the BINARY first-passage event -- target touched before stop -- for the opportunity's own barrier geometry, not the continuous gross return. A skewed continuous target was the wrong object for least squares; a binary first-passage label is exactly what F3 asks about.",
+    "estimator": "two stages. An L2 logistic on a SMALL declared feature set produces a score; then a monotone binned recalibration map turns that score into a probability. The recalibration is fitted on a held-out tail of the training window, never on the window the logistic saw, so the probability is not the logistic's own overconfident output relabelled.",
+    "dimensionality": "SIX features, down from nineteen. With roughly 14 percent target-hit rate the positive count is the binding sample constraint, and nineteen features on that many positives is fitting noise. The six are declared below and are not searched over.",
+    "training_population": "all CRASH events at K=4, Z=6, not only the gated ones. The label is well defined for every event and the gated subset is a subset, so training on all of them is more power at no cost in causality. Evaluation is reported separately on the gated subset, because that is where the floor applies.",
+    "objective_that_is_judged": "calibration first, discrimination second. F3 says calibrated. A model with strong AUC and useless calibration does not satisfy it, and neither does the reverse."
+  },
+
+  "substrate": {
+    "panel": "data/derived/intraday/train_15m_panel.npz, 1827 days x 40 symbols x 96 bars",
+    "window": "2020-01-01..2025-01-01, TRAIN_DEVELOPMENT, access ALLOWED",
+    "sealed_windows_touched": "none. No network, no credentials, no 2025 SELECTION, no 2026H1 seal, no mainnet, no orders.",
+    "events": "the parent's event set, frozen: K=4 bars, Z=6 sigma, CRASH polarity, target 1.0x dislocation, stop min(1.0x dislocation, 20 percent), horizon 8 bars, entry at the open of t+2",
+    "sample_reality_stated_up_front": "2,525 CRASH events, of which roughly 14 percent touch the target first, so roughly 350 positives in total and only a few tens inside the gated subset. This is a small-sample problem and the contract is written knowing that rather than discovering it afterwards."
+  },
+
+  "features_declared_and_not_searched": [
+    "abs_jump_z -- event severity in pre-event volatility units",
+    "ofi_event -- taker imbalance across the event window, the cascade fingerprint, since liquidations are taker orders on one side by construction",
+    "volume_shock -- event-window quote volume over its trailing median, separating a real liquidity event from a quiet drift that happens to be large in volatility units",
+    "close_loc -- where the event window closed inside its own range: at the low, or already bouncing. Directly informative about whether exhaustion has already happened.",
+    "breadth_extreme -- fraction of eligible peers also beyond 2 sigma the same way, separating idiosyncratic from systematic",
+    "rv_expansion -- realised volatility of the event window over trailing realised volatility"
+  ],
+
+  "model": {
+    "stage_a": "L2-penalised logistic by IRLS on the six standardised features, L2 = 5.0, a single declared value carried from Lineage-033 and not searched",
+    "stage_b": "monotone binned recalibration: the score is bucketed into declared quantile bins on the calibration slice and each bin's empirical frequency becomes the probability, with the resulting map forced monotone by pooling adjacent violators",
+    "nesting": "within each training window, the first 70 percent by time fits stage A and the last 30 percent fits stage B. No event contributes to both.",
+    "walk_forward": "refit every 21 days on events whose labels resolved strictly before the refit date minus one full day. Minimum 400 training events and minimum 40 positives, otherwise no forecast is issued for that block.",
+    "calibration_bins": 5
+  },
+
+  "metrics_reported": [
+    "Brier score against the base-rate Brier, on all scored events AND on the gated subset separately",
+    "Expected Calibration Error over the declared bins",
+    "reliability table: mean predicted against observed frequency per bin, with counts",
+    "AUC, reported second because F3 asks for calibration",
+    "decile lift: realised target-hit rate in the top versus bottom predicted decile",
+    "the count of positives available in each evaluation population, so the reader can price the sample rather than trust the score"
+  ],
+
+  "predeclared_criteria": {
+    "P1_CALIBRATION_ON_THE_GATED_SUBSET": "out-of-sample Brier score strictly below the base-rate Brier ON THE GATED SUBSET. This is the clause F3 actually requires, because the gated subset is the only population the floor governs.",
+    "P2_CALIBRATION_ERROR": "Expected Calibration Error at or below 0.05 on the gated subset, with a monotone reliability table.",
+    "P3_USEFULNESS": "the top predicted decile must show a strictly higher realised target-hit rate than the bottom decile, and the difference must survive a stationary-bootstrap test at p below 0.05. A probability that is calibrated but constant is calibrated and useless.",
+    "F3_SATISFIED": "F3 is met only if P1 AND P2 AND P3 all hold. Partial satisfaction is declared here, before running, to be FAILURE.",
+    "CLOSURE": "if P1 fails, the finding is decisive and is recorded as such: no aggressive mechanism in the cascade family can satisfy F3 at this sample size, so the family is PERMANENTLY BLOCKED from promotion under the floor until the event count grows -- which prospective accumulation and thinner-name universes can do and further TRAIN work cannot. That would redirect the opportunistic engine toward mechanisms with more events per unit of time, and the redirection is named here rather than improvised later."
+  },
+
+  "selection_accounting": {
+    "declared_search": "ONE feature set, ONE estimator, ONE bin count, ONE L2 value. No grid. The point of a small declared design here is that the sample cannot afford a search and saying so in advance is the only honest option.",
+    "this_is_a_third_pass_on_spent_TRAIN": "the events, the barrier geometry and the gate all come from lineages that already looked at this window. Nothing here is out-of-sample in the split sense, and a pass would establish that F3 CAN be satisfied in principle, not that this particular map should be trusted with capital.",
+    "no_promotion_is_sought": "L042 remains not promotable on three independent grounds -- clause (h) multiple testing, the monotone decay in D-042, and F3. Satisfying F3 removes one of the three and nothing more. This lineage does not and cannot promote anything."
+  },
+
+  "declared_prediction_before_running": "I expect this to be marginal and I expect the honest verdict to be a FAILURE of P1 or P2 on the gated subset. The reasoning is arithmetic rather than pessimism: the gated subset holds a few tens of positives, and a Brier score on that population is dominated by sampling noise, so beating the base-rate Brier there is a genuinely hard test and it is the one the floor demands. I expect calibration to look acceptable on the FULL event set and to fall apart on the gated subset, and I expect that gap to be the finding. I also expect the binary first-passage target to behave better than the parent's continuous one -- AUC somewhere in 0.55 to 0.62 rather than 0.528 -- because the estimator now matches the object, and I expect that improvement to be real but insufficient. If P1, P2 and P3 all pass, that is a genuine surprise and I will say so.",
+
+  "declared_limitations": [
+    "roughly 350 positives in total and a few tens in the gated subset. This is the dominant limitation and no modelling choice repairs it.",
+    "TRAIN is spent and this is a third pass over it.",
+    "the recalibration map is fitted on 30 percent of each training window, which is itself a small sample, so the map is coarse by necessity -- five bins, not twenty.",
+    "a calibrated probability on TRAIN does not imply a calibrated probability forward, and the decay recorded in D-042 is a specific reason to expect drift.",
+    "SQUEEZE events are excluded from training because that side measured negative in the parent and pooling two different mechanisms to buy sample size would be exactly the wrong trade. A pooled variant is reported as a diagnostic only."
+  ],
+
+  "what_would_make_this_lineage_wasted": "nothing. F3 is a hard gate on the entire opportunistic engine, so establishing whether it CAN be satisfied is load-bearing either way. A pass removes one of three blocks on the cascade family and tells the project that calibrated event probabilities are achievable here. A failure is more useful than it looks: it converts a vague hope that more modelling might help into a measured statement that the binding constraint is EVENT COUNT, which points at prospective accumulation, thinner names and higher-frequency mechanisms instead of at more estimators."
+}
