@@ -1,0 +1,71 @@
+{
+  "lineage": "M09-LINEAGE-045-FULL-CAUSAL-UNIVERSE",
+  "declared_at_utc": "2026-08-05",
+  "declared_before_computing_any_number": true,
+  "mission": "MISSION-09 Track D, fifth vertical slice",
+  "parents": ["M09-LINEAGE-043-CALIBRATED-TARGET-PROBABILITY", "M09-LINEAGE-044-THIN-STRATUM-CASCADE"],
+
+  "why_this_exists": "Lineage-044 failed its power criterion and diagnosed exactly why: the event rate per eligible symbol-day is essentially CONSTANT across liquidity strata (0.0387 for the frozen forty, 0.0383 for ranks 21-60), so target-first positives scale with ELIGIBLE SYMBOL-DAYS and with nothing else. Its rank-21-to-60 cap supplied 36,168 of them against the frozen forty's 65,272. The cap was the restriction, not the universe.",
+
+  "the_measurement_that_redirects_this": {
+    "unrestricted_eligible_symbol_days_available": 229286,
+    "already_covered_by_the_206_symbols_on_disk": 199818,
+    "share_already_on_disk": 0.871,
+    "symbols_still_unacquired": 108,
+    "probes_those_would_cost": 6480,
+    "additional_symbol_days_they_would_buy": 29468,
+    "decision": "DO NOT acquire the remaining 108 symbols. They cost 6,480 probes for 13 percent more symbol-days, while removing my own rank cap unlocks 3.06x the frozen forty's symbol-days from data already on disk and already checksum-verified. The cheap action and the correct action are the same one here, and the numbers are recorded so the judgement can be checked rather than trusted.",
+    "declared_consequence_of_that_choice": "the universe is therefore the 206 symbols acquired so far, not all 314 the rule would admit. That is a data-availability bound, it is stated here rather than discovered later, and it biases the sample toward names that were once in the top 60 by liquidity."
+  },
+
+  "what_changes_from_the_parent": {
+    "the_rank_cap_is_REMOVED": "eligibility becomes the point-in-time conditions alone -- 90 days of listing history, the prior day printed at least 48 of 96 bars, trailing 30-day median daily quote volume at least 5M USDT -- with NO ranking and NO stratum. A symbol is eligible on a day if it clears those conditions, full stop.",
+      "why_removing_a_restriction_is_not_a_new_search": "going from 'ranks 21 to 60' to 'every name that clears the causal conditions' removes a choice rather than adding a dimension to sweep. There is no stratum left to tune, which is the point: the least selective universe the rule admits is also the one with nothing left to pick. This is the opposite of widening from 21-60 to 21-100 and then to 21-150 until something works, which the Lineage-044 contract forbade and which is still forbidden.",
+    "panel": "the frozen forty and the 166 acquired names combined into ONE panel of 206 symbols on one 15-minute grid",
+    "cost_model_now_actually_bites": "the unrestricted universe reaches down to the 5M USDT/day floor, where the measured spread-liquidity cross-section charges about 70bp round trip. In Lineage-044 the 42bp floor applied to 94.5 percent of symbol-days and the scaling was inert; here it should bind on a real share of events, which is the first time this project's execution cost varies by symbol at all."
+  },
+
+  "rule_frozen_from_L042_and_not_re_searched": {
+    "K_bars": 4, "Z_threshold": 6.0, "polarity": "CRASH traded LONG",
+    "target": "1.0 x dislocation", "stop": "min(1.0 x dislocation, 20 percent)",
+    "horizon_bars": 8, "entry": "the open of bar t+2",
+    "gate": "causal expanding 80th percentile of prior events' dislocation",
+    "sizing": "fixed notional fraction, ladder chosen by the standing 10 percent bootstrap drawdown budget"
+  },
+
+  "estimator_frozen_from_L043_and_not_re_searched": {
+    "target": "binary first passage: target touched before stop",
+    "features": ["abs_jump_z", "ofi_event", "volume_shock", "close_loc", "breadth_extreme", "rv_expansion"],
+    "stage_a": "L2 logistic, L2 = 5.0, six standardised features",
+    "stage_b": "monotone binned recalibration, 5 bins, fitted on the last 30 percent of each training window and never on stage A's slice",
+    "walk_forward": "refit every 21 days, minimum 400 training events and 40 positives, one full day of gap",
+    "why_frozen": "Lineage-043 diagnosed the bottleneck as sample size, not estimator. Changing the estimator at the same time as the sample would make the two effects inseparable, and the whole point is to isolate the sample effect."
+  },
+
+  "predeclared_criteria": {
+    "PRIMARY_F3": "the Lineage-043 criteria unchanged, on the gated subset: P1 out-of-sample Brier below the base-rate Brier; P2 Expected Calibration Error at or below 0.05 with a monotone reliability table; P3 top predicted decile beating the bottom decile with a stationary-bootstrap p below 0.05. F3 is met only if all three hold.",
+    "POWER_CHECK": "the gated, scored subset must contain at least 40 target-first positives. Lineage-043 had 12 and Lineage-044 had 1; below 40 this lineage is another powerless measurement and must say so rather than report a Brier score as if it meant something.",
+    "REPLICATION": "the Z gradient must remain monotone non-decreasing across Z in 4, 6, 8 and the gated event mean must beat the 95th percentile of 200 matched random-bar draws.",
+    "ECONOMICS": "reported under liquidity-scaled cost with the participation cap enforced, with both walk-forward halves and all five calendar years shown. No promotion is sought or possible: L042 stays blocked by multiple testing and by the D-042 decay whatever happens here.",
+    "CLOSURE": "if the power check passes -- 40 or more gated positives -- and F3 still fails on P1 or P2, then the failure is no longer attributable to sample size and clause F3 is measured to be UNSATISFIABLE for this mechanism by this estimator class. That closes the calibrated-probability route for cascades and, because F3 is a hard gate, closes the promotion route for the whole cascade family. It would be the most consequential negative in MISSION-09 so far and it is named here, in advance, so it cannot be softened afterwards."
+  },
+
+  "selection_accounting": {
+    "this_is_the_fourth_pass_over_a_spent_TRAIN_window": "L041 measured it, L042 refined the rule on it, L043 fitted a probability on it, L044 extended the symbols within it. Nothing here is a clean holdout and no combination of walk-forward and symbol-independence makes it one.",
+    "what_is_genuinely_new": "eligible symbol-days rise 3.06x against the frozen forty, and 166 of the 206 symbols were unseen until yesterday. The estimator has never been fitted at this sample size.",
+    "what_is_NOT_claimed": "that a pass here would justify capital. F3 is one of three independent blocks on L042 and the other two are untouched.",
+    "no_parameter_is_swept": "one universe rule, one frozen trading rule, one frozen estimator, one bin count. The only thing that changes from L043 is how many events exist."
+  },
+
+  "declared_prediction_before_running": "From the measured rate of 0.0385 events per eligible symbol-day and 4.0 percent positives per event, 199,818 symbol-days implies roughly 7,700 events and roughly 300 target-first positives, against 97 in the frozen forty. I therefore expect the POWER_CHECK to pass comfortably -- that part is arithmetic. On F3 itself I genuinely do not know, and that is why this is worth running: L043's ECE missed by 0.012 on 12 positives, which is well inside sampling noise, so the honest position is that the calibration error could land either side of 0.05 once the noise shrinks. If I had to choose I would say P1 passes, P3 passes, and P2 lands near the limit again -- but with a real chance of clearing it, and if it clears, F3 is satisfied for the first time in this project. I also expect the economics to be WORSE than both parents, because the unrestricted universe admits names charged about 70bp round trip, and I expect that to be the honest price of the statistical power.",
+
+  "declared_limitations": [
+    "the universe is the 206 symbols on disk, not the 314 the rule admits, which biases it toward names once in the top 60 by liquidity. Stated as a data bound, with the 108 missing names and their 13 percent of symbol-days quantified above.",
+    "same spent TRAIN calendar window as every parent.",
+    "the spread-liquidity cross-section rests on 6 symbols over 3 days in one month. It is used because it is the best measurement available and it is floored at 42bp so it can never make anything cheaper.",
+    "thin names carry more outages and gaps; the prior-day 48-bar condition excludes the worst but a noisier panel stays noisier.",
+    "no liquidation stream exists anywhere in this project; forced flow remains a fingerprint inferred from price, volume, trade count and taker imbalance."
+  ],
+
+  "what_would_make_this_lineage_wasted": "nothing, and this one is unusually well posed because both outcomes are decisive. If F3 passes at adequate power, the cascade family loses one of its three blocks and the project learns that calibrated event probabilities are achievable here. If F3 fails AT adequate power, the sample-size excuse is gone and F3 is measured to be out of reach for this mechanism and this estimator class -- which closes the promotion route for the whole family and redirects the opportunistic engine elsewhere. The only bad outcome is another powerless measurement, and the POWER_CHECK exists to make that visible instead of letting a Brier score on a dozen positives pass for evidence."
+}

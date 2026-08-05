@@ -92,7 +92,46 @@ el test **más duro** que el que diseñé, no más fácil.
 set completo y se rompería en el subconjunto con gate. Ocurrió **lo contrario**. Acerté que P2
 fallaría, por la razón equivocada.
 
-## 6. El cuello de botella medido, y qué desbloquea
+## 6. Lineage-045 — F3 falla **con potencia suficiente**, y la ruta queda cerrada
+
+L045 quitó **mi propio** cap de rangos: elegibilidad por las condiciones causales solas, sin ranking
+ni estrato. **No adquirió nada** —los 206 símbolos en disco cubren el 87% de los symbol-days que la
+regla admite— y compró **3.09×** los symbol-days de los cuarenta congelados. Regla de L042 y
+estimador de L043 **congelados**, para que el efecto del tamaño de muestra fuera separable.
+
+| | positivos con gate |
+| --- | --- |
+| L043 (majors) | 12 |
+| L044 (rangos 21–60) | 1 |
+| **L045 (universo causal completo)** | **99** |
+
+Umbral declarado 40: **`POWER_CHECK` pasa**. Y eso es lo que hace decisivo el fallo.
+
+- **P1 `PASS`** — Brier con gate **0.06761** contra tasa base **0.07535**.
+- **P2 `FAIL`** — ECE **0.0516** contra el límite de 0.05, **y tabla no monótona**.
+- **P3 `PASS`** — decil superior **0.3885** contra inferior **0.0094**, p = **0.0005**.
+
+**Consecuencia predeclarada, aplicada:** con potencia suficiente el fallo ya no es atribuible a la
+muestra, así que F3 queda **medida fuera de alcance** para este mecanismo con esta clase de
+estimador. Como F3 es **gate duro**, esto **cierra la ruta de promoción de toda la familia de
+cascadas** (D-046).
+
+### 6.1 El diagnóstico, que no cambia el veredicto
+
+El modelo **discrimina bien**: AUC con gate **0.8677** sobre 99 positivos, lift de deciles 41× con
+p=0.0005. Lo que falla es la **escala**: el bin superior predice **0.1308** y observa **0.3636**,
+infraconfianza de **2.8×**; la no-monotonía viene de bins bajos con 2–4 positivos.
+
+**Hay señal y está mal calibrada**, no «no hay señal». Es información real y se registra.
+
+### 6.2 Por qué no se intenta un tercer mapa
+
+El patrón «falla, cambio el instrumento, pasa» es exactamente lo que la predeclaración existe para
+impedir. Ya se gastaron **dos** contratos en F3, y reabrirlo por tercera vez en la misma sesión sería
+indistinguible de minería. **Reabrir F3 exige decisión humana visible**, no otro contrato escrito por
+el agente.
+
+## 7. El cuello de botella medido, y qué desbloquea
 
 No es la elección de estimador: es el **número de positivos**. Con 97 en total y 12 puntuados dentro
 del gate, ninguna elección de estimador cierra un hueco de 0.012 de ECE de forma creíble.

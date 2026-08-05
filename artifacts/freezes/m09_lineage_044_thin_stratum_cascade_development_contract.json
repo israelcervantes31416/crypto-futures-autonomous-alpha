@@ -1,0 +1,115 @@
+{
+  "lineage": "M09-LINEAGE-044-THIN-STRATUM-CASCADE",
+  "declared_at_utc": "2026-08-05",
+  "declared_before_computing_any_number": true,
+  "declared_before_acquiring_any_data": true,
+  "mission": "MISSION-09 Track D, fourth vertical slice",
+  "parents": ["M09-LINEAGE-042-MAGNITUDE-GATED-CASCADE", "M09-LINEAGE-043-CALIBRATED-TARGET-PROBABILITY"],
+
+  "why_this_exists": "Lineage-043 measured that the binding constraint on clause F3 of the economic floor is the POSITIVE COUNT -- 97 target-first events in total, 12 inside the scored gated subset -- and not the choice of estimator. No further modelling on the same 2,525 events can close a 0.012 gap in Expected Calibration Error. The only honest ways to raise the positive count are more symbols and more forward time. This lineage does the first.",
+
+  "two_jobs_in_one_contract": "an acquisition rule and the experiment it unlocks are declared together, because MISSION-09 section 0.1 requires every new piece of infrastructure to unlock an experiment inside the same cycle. Neither half is allowed to exist without the other.",
+
+  "part_1_acquisition": {
+    "question": "does a point-in-time liquidity stratum BELOW the majors carry the same cascade mechanism, with enough events to make F3 testable?",
+    "candidate_pool": {
+      "source": "data/derived/universe/usdm_daily_full_universe.npz, 396 USDT perpetuals with any 1d data in 2020-01-01..2025-01-01, checksum verified, already on disk",
+      "how_the_396_were_chosen": "every USDT-quoted perpetual in the public archive that printed any 1d bar inside the window. The archive carries 832; the remaining 436 listed after the window. The pre-filter is therefore COMPLETENESS, not selection: no volume threshold, no survival requirement and no reference to returns.",
+      "inherited_limitation": "for symbols listed before 2020-01-01 the first observed print is the panel start, so their true listing age is censored from below. That makes the 90-day age gate CONSERVATIVE for them, never permissive."
+    },
+    "point_in_time_selection_rule": {
+      "evaluated": "at the first day of each calendar month, using only data strictly before that day",
+      "conditions": [
+        "the symbol printed its first 1d bar at least 90 days before the month start",
+        "the symbol printed at least once in the 5 days before the month start, so a delisted name drops out immediately",
+        "trailing 30-day median daily quote volume, ending the day before the month start, is at least 5,000,000 USDT"
+      ],
+      "ranking": "eligible symbols ranked by that trailing 30-day median daily quote volume, descending. Volume only. Never a return, never a Sharpe, never an outcome of any kind.",
+      "declared_stratum": "ranks 21 to 60",
+      "acquisition_set": "the UNION over months of that stratum, minus the 40 symbols whose 15m data this project already holds",
+      "membership_is_stored_not_recomputed": "the monthly stratum membership is written into the panel as a (day x symbol) boolean array, so the experiment consumes point-in-time membership rather than re-deriving it and drifting"
+    },
+    "why_ranks_21_to_60_and_not_something_else": "declared on mechanism, not on outcome. Cascade overshoot should scale with leveraged positioning relative to book depth, so a thinner book should overshoot MORE. But past some thinness the 2 percent participation cap binds and the trade stops being executable, so the useful stratum is thinner than the majors and still tradable. Ranks 21-60 with a 5M USDT floor is that band, and it sits IMMEDIATELY ADJACENT to the ranks 1-20 the existing book trades, which makes the comparison apples-to-apples inside one rule family instead of a jump to a different asset class.",
+    "survivorship_is_preserved_deliberately": {
+      "rule": "there is NO minimum-live-days requirement and no requirement to be alive at the end of the window.",
+      "why_this_matters_here": "the project's previous 80-symbol extension required 900 live days, which is a survival filter, and DATA_CATALOG already records its listing-date bias. A symbol that was liquid in 2021 and delisted in 2022 belongs in this panel with its real termination, because a cascade strategy is exactly the kind that would have been holding such a name.",
+      "measured_before_acquiring": "56 of the 396 pool symbols terminate inside the window. Of the names this rule selects outside the frozen forty, 20 terminate inside the window and all 20 are kept."
+    },
+    "provenance": {
+      "source": "https://data.binance.vision monthly 15m klines, futures/um",
+      "verification": "each object's sha256 checked against the published .CHECKSUM; mismatches are recorded and the object is discarded, never imputed",
+      "manifest": "artifacts/results/m09_thin_stratum_acquisition_manifest.json with per-symbol object counts, checksum results and the selection rule that produced the set",
+      "storage": "raw and derived arrays stay outside Git under data/, registered in DATA_CATALOG.json by pointer and checksum",
+      "authority": "public, read-only, unauthenticated, no credentials, no account, no orders, no mainnet. DEVELOPMENT window only: 2020-01-01..2025-01-01. The 2025 consumed split and the 2026H1 seal are refused in code, not by convention."
+    }
+  },
+
+  "part_2_experiment": {
+    "rule_is_frozen_from_the_parent_and_not_re_searched": {
+      "K_bars": 4, "Z_threshold": 6.0, "polarity": "CRASH traded LONG",
+      "target": "1.0 x dislocation", "stop": "min(1.0 x dislocation, 20 percent)",
+      "horizon_bars": 8, "entry": "the open of bar t+2",
+      "gate": "causal expanding 80th percentile of prior events' dislocation",
+      "sizing": "fixed notional fraction of equity, ladder chosen by the standing 10 percent bootstrap drawdown budget",
+      "why_frozen": "the question is whether the mechanism GENERALISES to a different liquidity stratum. Re-tuning any of it here would answer a different and much weaker question."
+    },
+    "eligibility_inside_the_experiment": "a symbol-bar is tradable only if the symbol is in that month's stratum AND satisfies the parent's bar-level conditions: 90 days of listing history, 48 of 96 bars printed the prior day, trailing 30-day median daily quote volume at least 5M, finite pre-event sigma above 2bp.",
+    "cost_model_must_be_harsher_here_and_here_is_how": {
+      "problem": "a flat 42bp round trip was calibrated against the majors. Applying it to names 21-60 would be the same error as the flat 1.0bp half-spread the project has been making, only larger.",
+      "declared_solution": "the per-symbol half-spread is scaled by that symbol's own trailing liquidity using the POOLED cross-sectional elasticity of 0.176 measured in Lineage-041 against real 2023-06 books. That elasticity was explicitly rejected as a within-symbol widening law and is used here for the only thing it actually measures: differences BETWEEN symbols of different liquidity.",
+      "floor": "the resulting round trip is floored at the EVENT_CONDITIONAL 42bp, so the thin stratum can never be charged LESS than the majors. A cost model that came out cheaper on thinner names would be self-serving and is forbidden by construction.",
+      "also_reported": "a flat 42bp run and a flat 80bp run, so the reader can see how much of any result depends on the scaling",
+      "capacity": "the 2 percent participation cap on the entry bar's quote volume is enforced exactly as in the parent and WILL bind harder here. The share of events declined for size is a headline output, not a footnote."
+    },
+    "controls": [
+      "the frozen-40 result as the incumbent to compare against, unchanged",
+      "UNGATED, which isolates the magnitude gate in this stratum",
+      "RISK_PARITY_GATED, which re-tests D-039 on independent symbols",
+      "SIGN_FLIPPED, which must lose",
+      "RANDOM_BAR matched in count and dislocation distribution, 200 draws",
+      "MARKET_REGRESSION on the equal-weight eligible panel and on BTC",
+      "the per-year table, because D-042 recorded monotone decay in the majors and the same question must be asked here"
+    ]
+  },
+
+  "predeclared_criteria": {
+    "A1_POWER": "the acquisition succeeds on its own terms only if the thin stratum yields at least 3x the target-first positives of the frozen forty at the same frozen configuration. Below that, F3 stays out of reach and the acquisition did not buy what it was for.",
+    "A2_REPLICATION": "the mechanism replicates only if ALL hold: the gated gross expectancy is positive; the response is monotone non-decreasing across Z in 4, 6, 8; the event mean beats the 95th percentile of the 200 random-bar draws; and SIGN_FLIPPED loses.",
+    "A3_F3_RETEST": "the Lineage-043 estimator, unchanged in every declared respect, is refitted on the enlarged sample and judged on the same P1, P2, P3. F3 is met only if all three hold on the gated subset.",
+    "A4_ECONOMICS": "reported under liquidity-scaled cost with the participation cap enforced. Positive net annualised return in both walk-forward halves is required for this stratum to be called economically live; anything less is recorded as a mechanism result with a capacity ceiling.",
+    "CLOSURE": "if A2 fails, the cascade family's generality is REFUTED and that is the most important possible outcome of this lineage: it would mean the frozen-40 result is composition-specific, which retroactively weakens Lineage-042 rather than extending it. That would be recorded as a decisive negative against my own prior work and would redirect the opportunistic engine away from this mechanism entirely.",
+    "NO_PROMOTION_IS_SOUGHT": "L042 remains blocked on three independent grounds. Even a clean pass here removes only the F3 ground and leaves multiple testing and the D-042 decay untouched. This lineage cannot promote anything and does not try."
+  },
+
+  "selection_accounting": {
+    "what_is_new_and_genuinely_independent": "166 symbols whose 15-minute data this project has never seen. The events on them are new observations, not a reslicing of the 2,525 already used, so A2 is a real out-of-sample-in-symbols replication test even though the calendar window is the same spent TRAIN.",
+    "what_is_not_independent": "the calendar window, the rule, the gate percentile and the barrier geometry all come from work that already looked at TRAIN. Symbol-independence is not time-independence, and this does not become a clean holdout.",
+    "declared_search": "ONE stratum, ONE frozen rule, ONE estimator. The stratum bounds were chosen on the mechanism argument above and are not swept. If ranks 21-60 fail, widening to 21-100 afterwards would be a new search and needs a new contract."
+  },
+
+  "declared_prediction_before_running": "I expect the positive count to rise roughly in proportion to symbol-days, so A1 should pass comfortably -- that part is close to mechanical and is not evidence of anything economic. I expect the raw gross overshoot to be LARGER in the thin stratum than in the majors, because that is what the depth argument predicts, and I expect the monotone Z gradient to survive. I expect the ECONOMICS to be worse than the frozen forty rather than better, because the participation cap will decline a large share of events and the liquidity-scaled cost will take a real bite -- so my central expectation is A2 passes, A1 passes, A4 fails or is marginal, and F3 becomes satisfiable or close. The outcome I would find most informative is A2 FAILING, because that would refute the generality of my own Lineage-042 result rather than extend it, and I am recording in advance that I would report that as a decisive negative rather than hunt for a stratum where it works.",
+
+  "declared_limitations": [
+    "the calendar window is the same spent TRAIN. New symbols are not new time.",
+    "no liquidation stream exists anywhere in this project; forced flow remains a fingerprint.",
+    "thin names have worse data quality: more missing bars, more outages, wider gaps. Bar coverage is reported per symbol and events on days with fewer than 48 printed bars are excluded, but a thin panel is a noisier panel and no amount of care removes that.",
+    "the cross-sectional spread elasticity comes from 6 symbols over 3 days in one month. It is the best measurement this project has and it is thin; the 42bp floor and the flat-cost variants exist so no conclusion rests on it alone.",
+    "quote volume is not depth. The participation cap bounds feasibility; it does not model a fill.",
+    "for symbols listed before the window the age gate is censored and therefore conservative."
+  ],
+
+  "what_would_make_this_lineage_wasted": "nothing, and the asymmetry is deliberate. If the mechanism replicates, F3 becomes testable and the cascade family gains 166 symbols of independent support. If it does not, I have refuted the generality of my own headline result using data acquired specifically to give it the chance to fail, which is worth more than another confirmation on the same forty names.",
+
+  "corrections_after_declaration": [
+    {
+      "corrected_at_utc": "2026-08-05",
+      "made_before_any_economic_result": true,
+      "clause": "part_2_experiment.cost_model_must_be_harsher_here_and_here_is_how.declared_solution",
+      "what_was_wrong": "the clause said to scale the per-symbol half-spread by liquidity 'using the POOLED cross-sectional elasticity of 0.176'. That number is the elasticity of half-spread with respect to MOVE SIZE, contaminated by between-symbol variation. It is not an elasticity with respect to LIQUIDITY, and using it as one would be a category error dressed as rigour. The original wording is left in place above rather than edited, so the mistake stays visible.",
+      "what_replaces_it": "the spread-versus-liquidity cross-section fitted directly from the same measured 2023-06 books: log(half_spread_bp) = 11.4805 - 0.6555 * log(median_daily_quote_volume), n=6, R2=0.758, slope t=-3.54. A doubling of liquidity multiplies the half-spread by 0.635. At the 5M USDT/day eligibility floor it predicts 3.93bp of half-spread against the 1.0bp this project assumes for the majors.",
+      "conservative_adjustment": "the fitted half-spread is multiplied by exp(residual standard deviation) so the model errs EXPENSIVE. The fit under-predicts the worst measured offender (FTMUSDT: 1.564bp measured against 0.444bp fitted) and n is 6, so erring cheap would be indefensible.",
+      "unchanged": "the 42bp floor stands, so the thin stratum can never be charged less than the majors, and the flat-42bp and flat-80bp variants are still reported so no conclusion rests on this fit alone.",
+      "why_this_is_not_retuning": "no economic quantity had been computed when this was written. The 15-minute data was still downloading and no event, label, return or PnL from the thin stratum had been observed. What changed is the identity of a measurement input, corrected in the direction of a higher charge."
+    }
+  ]
+}
