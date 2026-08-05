@@ -1,0 +1,113 @@
+{
+  "lineage": "M10-LINEAGE-046-LEVERAGE-FLOOR-FREQUENCY",
+  "declared_at_utc": "2026-08-05",
+  "declared_before_computing_any_number": true,
+  "mission": "MISSION-10, first vertical slice",
+  "parents": ["M09-LINEAGE-042-MAGNITUDE-GATED-CASCADE", "M09-LINEAGE-045-FULL-CAUSAL-UNIVERSE"],
+  "external_provenance": {
+    "ml4t": {"sha": "a7519a591fbc5f191c910a883831b22f46c92bee", "license": "MIT", "used_for": "split-conformal calibration on prior out-of-sample residuals, and the calibration embargo"},
+    "numerical": {"sha": "585ed19462665bd822c88b5b6e34fca8ad441370", "license": "AGPL-3.0, CONCEPTS ONLY, independently implemented, no code copied or linked", "used_for": "Monte-Carlo first passage as a null"},
+    "compfin": {"sha": "f2c192d64a939bcc8d628bc69a93cd8dfc71369a", "license": "BSD-3-Clause", "used_for": "Poisson-arrival marked-jump path structure with the risk-neutral drift REMOVED"}
+  },
+
+  "the_question": "The +10-percent-net-on-margin floor does NOT require a 10-percent underlying move. At leverage L with round-trip cost c on notional, the floor requires an underlying move of 0.10/L + c, which tends to c rather than to zero as L rises. Does that arithmetic unlock a materially larger and more frequent opportunity set than the 10-percent dislocations Lineage-042 traded, and does it survive once the cost is charged at L times the notional rate and once beyond-stop and liquidation losses are charged?",
+
+  "why_this_is_the_highest_value_slice": "every block on this project traces to opportunity count. Lineage-042 failed clause (h) because 84 trades cannot pay for a 289-strategy search. Lineage-045 failed F3 partly because positives are scarce. Lineage-043 diagnosed the bottleneck as positives, not estimators. A mechanism whose floor-implied target is 1 to 2.5 percent instead of 10.8 percent has one to two orders of magnitude more reachable events, which attacks the root rather than a symptom.",
+
+  "the_arithmetic_declared_up_front": {
+    "required_underlying_move_for_the_floor": "m*(L) = 0.10/L + c, where c is the ROUND-TRIP cost as a fraction of notional",
+    "worked_values_at_c_equal_0.0042": {"L_3": 0.03753, "L_5": 0.02420, "L_10": 0.01420, "L_20": 0.00920},
+    "loss_on_margin_if_the_stop_is_hit": "L * s + L * c, where s is the stop distance on notional",
+    "distance_to_liquidation": "approximately 1/L - mmr, with mmr the maintenance-margin rate. At mmr = 0.005: 19.5 percent at L=5, 9.5 percent at L=10, 4.5 percent at L=20.",
+    "the_tension_this_creates": "raising L lowers the move the floor needs but shrinks the distance to liquidation as 1/L. At L=20 a 4.5 percent adverse move liquidates, and the cascade events this project studies have a mean dislocation near 8 percent, so an adverse continuation would liquidate before the stop could act. The experiment exists to locate where that crossover bites.",
+    "status": "this is algebra, not a result. It is declared here so the target and stop grids below are derived rather than chosen."
+  },
+
+  "substrate": {
+    "panel": "the combined 206-symbol 15-minute panel built in Lineage-044/045: data/derived/intraday/train_15m_panel.npz plus data/derived/intraday/train_15m_thin_stratum.npz",
+    "window": "2020-01-01..2025-01-01, TRAIN_DEVELOPMENT, access ALLOWED",
+    "sealed_windows_touched": "none. No network, no credentials, no 2025 SELECTION, no 2026H1 seal, no mainnet, no orders.",
+    "eligibility": "the unrestricted causal rule from Lineage-045: 90 days of listing history, the prior day printed at least 48 of 96 bars, trailing 30-day median daily quote volume at least 5M USDT. No ranking, no stratum.",
+    "declared_data_bound": "206 of the 314 symbols the rule admits, biasing toward names once in the top 60 by liquidity. Unchanged from Lineage-045 and restated rather than rediscovered."
+  },
+
+  "event_definition_frozen_from_the_parent": {
+    "trigger": "K=4 bars, |jump_z| >= Z, CRASH polarity traded LONG, sigma estimated over the 672 bars ending strictly BEFORE the event window",
+    "Z_grid": [4.0, 6.0],
+    "why_Z_4_is_included_here_when_the_parent_used_6": "the parent needed large dislocations because its target was 1.0x the dislocation. This lineage's target is set by the FLOOR, not by the dislocation, so smaller events become admissible and Z=4 roughly triples the event count. Both are reported; neither is selected after the fact.",
+    "entry": "the open of bar t+2, one full bar after the decision bar, unchanged from the parent",
+    "decision_and_gate": "NO magnitude gate. The parent's gate existed to find dislocations large enough that a 1.0x target cleared cost; here the target is absolute, so gating on dislocation would reintroduce the scarcity this lineage exists to remove. Its absence is a declared design change, not an oversight."
+  },
+
+  "grid": {
+    "leverage": [3, 5, 10, 20],
+    "target_on_notional": "derived per leverage as 0.10/L + c, not swept",
+    "stop_on_notional_as_a_multiple_of_target": [0.5, 1.0],
+    "horizon_bars": [8, 32],
+    "cells": "2 Z x 4 leverage x 2 stop ratios x 2 horizons = 32 cells",
+    "multiple_testing": "declared as a search over 32 correlated cells. Reported with Benjamini-Hochberg FDR across the grid, adopted from ml4t, ALONGSIDE the day-clustered stationary bootstrap this project already uses. BH-FDR is used because this is a discovery question over correlated cells, not a single confirmatory claim; the switch is declared here rather than chosen after seeing which instrument is kinder."
+  },
+
+  "costs": {
+    "round_trip_on_notional": "the liquidity-scaled charge from Lineage-044/045: per-symbol half-spread from the measured 2023-06 spread-liquidity cross-section, pushed to the expensive side of its residuals, floored at 42bp",
+    "the_leverage_multiplier_that_matters": "cost on MARGIN is L times cost on notional. At L=20 a 42bp round trip is 8.4 percent of margin, which is most of the floor. This is the single most likely way for the hypothesis to die and it is charged in full.",
+    "funding": "not charged. Horizons are 2 and 8 hours so at most one settlement lands inside the longest. Declared, and reported separately for resolved campaigns.",
+    "beyond_stop": "charged. See the jump model below. A stop is NOT assumed to fill at the barrier price.",
+    "liquidation": "charged as a total loss of margin when the simulated adverse path reaches 1/L - mmr before the stop can act, with mmr = 0.005."
+  },
+
+  "the_three_nulls_this_must_beat": {
+    "N1_MONTE_CARLO_FIRST_PASSAGE": "a driftless Gaussian random walk with the symbol's own pre-event per-bar volatility, same barriers, same horizon, 20,000 paths per cell. Reimplemented independently from the concept in the AGPL source; no code copied. This isolates how much of the observed target-first rate is barrier geometry plus volatility.",
+    "N2_RANDOM_MATCHED_BARS": "entries at random eligible bars matched in count and in target/stop geometry, 200 draws. Already used in this project. This embeds real fat tails and volatility clustering, which N1 deliberately does not, so the two together separate geometry from tails from event conditioning.",
+    "N3_SIGN_FLIPPED": "the same policy traded the other way, which must lose."
+  },
+
+  "jump_model_for_beyond_stop_and_liquidation": {
+    "structure": "Poisson arrivals with log-normal marks superimposed on diffusion, adapted from the compfin Merton path generator",
+    "the_drift_is_removed": "the source's drift (r - xiP*(E[e^J]-1) - 0.5 sigma^2) is a RISK-NEUTRAL construction. Under P the drift is set to zero. Importing the compensator would silently impose a pricing measure on a forecasting problem, which is the specific error the mission warned about.",
+    "fitting": "jump intensity and mark scale fitted to the observed 15-minute return distribution of the eligible panel, by matching the frequency and mean absolute size of returns beyond 4 pre-event sigma. Fitted under P to realised returns, never to an option surface.",
+    "what_it_produces": "the distribution of loss CONDITIONAL on the stop being breached, and the probability of touching the liquidation distance before the stop resolves, per leverage.",
+    "what_it_is_not": "not a directional predictor and not an alpha source. If any later report presents it as one, that report is wrong."
+  },
+
+  "calibration_sub_test_H2": {
+    "purpose": "clause F3 of the economic floor requires a calibrated P(target before stop). Lineage-045 failed it at adequate power with ECE 0.0516 while discriminating well, and Lineage-043 fitted the recalibration map on the last 30 percent of each TRAINING window.",
+    "the_single_change": "the recalibration map is fitted on PRIOR OUT-OF-SAMPLE residuals only -- scores the model already produced on unseen blocks -- with the first block emitting no probability, and with a trailing embargo of the label horizon dropped from the calibration set. Adapted from ml4t. Everything else about the estimator is unchanged from Lineage-043.",
+    "why_this_is_not_the_forbidden_third_attempt": "D-046 closed F3 for the CASCADE family with the L043 estimator class and recorded that reopening needs a visible human decision. MISSION-10 is that decision: section 6.1 Route A explicitly mandates out-of-fold calibration and a conformal lower bound. The mandate is honoured narrowly -- ONE declared change to the calibration data source, on a DIFFERENT mechanism (absolute-target, not dislocation-target), with a STRICTER bar than L043/L045 used, stated below.",
+    "stricter_bar_than_the_parents": "in addition to P1 Brier below base rate, P2 ECE at or below 0.05 with a monotone reliability table, and P3 decile lift at p below 0.05, this lineage requires the calibration to hold on a FINAL HELD-OUT TEMPORAL BLOCK -- the last 20 percent of the window -- that contributed to neither model fitting nor map fitting at any point. L043 and L045 had no such block. If F3 passes here it passes on a harder test than the one it failed.",
+    "and_if_it_fails": "F3 stays closed and no fourth attempt is made under any mandate short of an explicit new human instruction naming a different estimator class."
+  },
+
+  "predeclared_criteria": {
+    "C1_FREQUENCY": "the mechanism must produce at least 10x the parent's tradable events per eligible symbol-day at the same Z, otherwise the entire premise of this lineage -- that the floor arithmetic unlocks frequency -- is false and must be reported as such.",
+    "C2_NET_EXPECTANCY": "positive net expectancy on MARGIN at the chosen leverage after the liquidity-scaled round trip charged at L times notional, after beyond-stop loss, and after liquidation loss.",
+    "C3_FLOOR_COMPLIANCE": "the target must be at least +10 percent net on margin BY CONSTRUCTION -- it is derived from the floor -- and this is verified rather than assumed by running the existing economic-floor audit against the produced opportunities.",
+    "C4_BEATS_ALL_THREE_NULLS": "observed target-first rate above the Monte-Carlo first-passage null N1 and above the 95th percentile of the random-bar null N2, and SIGN_FLIPPED must lose.",
+    "C5_STABILITY": "positive in both walk-forward halves and in at least 4 of 5 calendar years, with no single symbol above 35 percent and no single month above 25 percent of gross positive PnL.",
+    "C6_RISK": "stationary-bootstrap p95 drawdown inside the 10 percent budget at the operating point, and liquidation probability per trade below 1 percent at the chosen leverage.",
+    "C7_SEARCH_PAID": "the day-clustered stationary bootstrap p-value below 0.05 AND survival of Benjamini-Hochberg FDR at 0.05 across the 32 declared cells.",
+    "PROMOTION": "requires C1 through C7 simultaneously. Partial satisfaction is declared here, in advance, to be FAILURE.",
+    "CLOSURE": "if C1 fails, the floor-arithmetic premise is refuted and this route closes. If C1 passes but C2 fails, the finding is that leverage cannot buy the floor because cost scales with leverage while edge does not -- which is a precise, quotable economic result and closes the leverage route specifically rather than the event-driven paradigm.",
+    "NO_PROMOTION_OF_THE_PARENT": "nothing here un-blocks Lineage-042. It stays closed on multiple testing and on the D-046 decay regardless of any outcome in this lineage."
+  },
+
+  "selection_accounting": {
+    "this_is_the_fifth_pass_over_the_same_spent_TRAIN_window": "L041 measured it, L042 refined a rule on it, L043 fitted a probability, L044 added symbols, L045 removed the rank cap. Nothing here is a clean holdout and no amount of walk-forward makes it one. The final held-out temporal block in the H2 sub-test is the closest thing to one and it is still inside the same spent window.",
+    "what_is_genuinely_new": "the target is set by an external economic constraint (the user's floor) rather than by the data, which is the first time in this project that a label threshold comes from outside the sample. That does not make it out-of-sample, but it does mean the target was not chosen to fit anything.",
+    "declared_search": "32 cells, one estimator, one null set, one jump model. No parameter outside the declared grid is swept, and the grid is derived from the floor arithmetic rather than chosen."
+  },
+
+  "declared_prediction_before_running": "I expect C1 to PASS easily and near-mechanically -- dropping the magnitude gate and using an absolute 1-to-4 percent target instead of a 10.8-percent one must raise event count by more than 10x, and that is arithmetic rather than evidence. I expect C2 to be the killer, and specifically at high leverage: at L=20 the 42bp round trip becomes 8.4 percent of margin against a 10 percent target, so almost the entire floor is eaten by cost, and I expect the net expectancy surface to peak somewhere near L=3 to L=5 and go negative by L=20. I expect the liquidation constraint to bind hard at L=20, where 4.5 percent of adverse move wipes the margin and cascade continuations of that size are common. My central expectation is therefore a MIXED verdict: the frequency premise is real, the leverage premise is false beyond modest multiples, and the honest headline is that the floor is reachable at L=3 to L=5 with a 2.4 to 3.8 percent target if and only if the reversion edge at those targets is real -- which the nulls will decide. On H2 I expect the prior-out-of-sample calibration to reduce the top-bin under-confidence materially, because the diagnosis is specific, but I would put it near even odds on clearing ECE 0.05 on the harder held-out block. If both C2 and H2 pass I will say plainly that I did not expect it.",
+
+  "declared_limitations": [
+    "fifth pass over a spent TRAIN window.",
+    "206 of 314 eligible symbols, biased toward names once in the top 60 by liquidity.",
+    "the jump model is fitted to 15-minute bar returns, which already smooth over intra-bar paths, so the fitted intensity understates true tick-level jump frequency and the beyond-stop loss it produces is a LOWER bound.",
+    "maintenance margin is modelled as a flat 0.5 percent. Binance uses tiered maintenance margin that rises with position size; at the notionals here the flat approximation is close but it is an approximation and it errs optimistic for large positions.",
+    "funding is not charged inside the horizon.",
+    "no liquidation stream exists anywhere in this project, so forced flow remains a fingerprint and liquidation is modelled from margin arithmetic rather than observed.",
+    "quote volume is not depth; the participation cap bounds feasibility and does not model a fill."
+  ],
+
+  "what_would_make_this_lineage_wasted": "nothing, because the arithmetic guarantees an informative answer either way. If the floor is reachable at modest leverage with a real edge, this project gains a high-frequency mechanism and the statistical problem that blocks everything else becomes tractable. If cost-times-leverage eats the floor, that is a precise and permanent constraint on the whole leverage route, expressible in one sentence, and it stops this project from ever again reaching for leverage as a way to hit an economic target."
+}

@@ -1,0 +1,198 @@
+{
+  "mission": "MISSION-10",
+  "created_at_utc": "2026-08-05",
+  "note": "one row per concept, scored against THIS project's measured bottlenecks rather than against general interest. 'expected value' is the expected effect on net economic outcome, not on sophistication.",
+  "bottlenecks_this_is_scored_against": {
+    "B1_opportunity_count": "84 gated trades in five years cannot pay for a 289-strategy search (L042 clause h). Every other block traces back to this.",
+    "B2_calibration": "floor clause F3 needs a calibrated P(target before stop). Failed at adequate power in L045: ECE 0.0516 against 0.05, non-monotone, while discriminating well (AUC 0.8677).",
+    "B3_decay": "the cascade edge decays; on the full causal universe the second walk-forward half is NEGATIVE (D-046).",
+    "B4_unmeasured_tails": "the stop is assumed to fill AT the barrier price. Beyond-stop loss and distance to liquidation have never been measured.",
+    "B5_leverage_arithmetic": "MISSION-10 section 1.4 requires testing whether a ~2 percent underlying move can yield ~10 percent on margin at 5x after costs, and what the adverse case costs."
+  },
+  "rows": [
+    {
+      "source": "ml4t/case_studies/utils/conformal.py",
+      "concept": "split-conformal calibration on PRIOR out-of-sample residuals, first fold emits nothing, trailing embargo of h steps",
+      "bottleneck": "B2_calibration",
+      "crypto_mechanism": "P(target before stop) for cascade and small-move events at 15-minute resolution",
+      "expected_value": "HIGH",
+      "effort": "LOW",
+      "evidence_that_would_promote": "gated ECE at or below 0.05 with a monotone reliability table, at adequate power, with the calibration set drawn only from prior out-of-sample folds and embargoed by the label horizon",
+      "license": "MIT",
+      "decision": "ADAPT",
+      "lineage": "feeds L046",
+      "why": "it is a direct diagnosis of the measured L045 failure. Calibrating on a training-adjacent slice compresses the high end, and the observed symptom was exactly 2.8x under-confidence in the top bin."
+    },
+    {
+      "source": "numerical/6.1 Ornstein-Uhlenbeck process and applications.ipynb",
+      "concept": "Monte-Carlo first passage as a NULL for target-before-stop; the source itself states the OU hitting-time density is an open problem",
+      "bottleneck": "B2_calibration",
+      "crypto_mechanism": "how much of the observed target-first rate is barrier geometry plus volatility, and how much is the event",
+      "expected_value": "HIGH",
+      "effort": "LOW",
+      "evidence_that_would_promote": "observed target-first rate exceeding the simulated Gaussian null by a margin that survives the day-clustered bootstrap",
+      "license": "AGPL-3.0, concepts only, independent implementation",
+      "decision": "REIMPLEMENT",
+      "lineage": "feeds L046",
+      "why": "complements the existing random-bar control rather than duplicating it: random bars embed fat tails, a Gaussian null does not, so together they separate geometry from tails from event conditioning."
+    },
+    {
+      "source": "compfin/Lecture 05 Jump Processes/MertonProcess_paths.py",
+      "concept": "Poisson-arrival log-normal-mark jumps superimposed on diffusion, with the risk-neutral drift REMOVED",
+      "bottleneck": "B4_unmeasured_tails",
+      "crypto_mechanism": "loss beyond the stop when a bar gaps through it, and distance to liquidation at a given leverage",
+      "expected_value": "MEDIUM_HIGH",
+      "effort": "LOW",
+      "evidence_that_would_promote": "not an alpha claim. It promotes as a RISK instrument if it produces a beyond-stop loss distribution and a liquidation probability that change a sizing or leverage decision.",
+      "license": "BSD-3-Clause",
+      "decision": "ADAPT",
+      "lineage": "feeds L046",
+      "why": "answers a question this project has repeatedly declared unmeasured, and it must never be presented as a strategy."
+    },
+    {
+      "source": "MISSION-10 section 1.4 arithmetic, no external source needed",
+      "concept": "the +10 percent-net-on-margin floor implies a required underlying move of 0.10/L + c, which tends to c and not to zero as leverage rises",
+      "bottleneck": "B1_opportunity_count and B5_leverage_arithmetic",
+      "crypto_mechanism": "small, frequent moves can clear the floor with leverage, which unlocks a far larger event set than 10-percent dislocations",
+      "expected_value": "HIGH",
+      "effort": "LOW",
+      "evidence_that_would_promote": "positive net expectancy at the floor-implied target with the liquidation and beyond-stop cost fully charged, at an event frequency materially above the cascade mechanism's",
+      "license": "n/a",
+      "decision": "ADOPT as the primary hypothesis",
+      "lineage": "L046",
+      "why": "it attacks B1, which is the root of every other block, and the mission explicitly requires the test."
+    },
+    {
+      "source": "ml4t/07_defining_the_learning_task/07_multiple_testing.py",
+      "concept": "Benjamini-Hochberg FDR and Holm-Bonferroni FWER alongside deflated Sharpe",
+      "bottleneck": "B1_opportunity_count (its statistical consequence)",
+      "crypto_mechanism": "paying honestly for a search over many correlated cells",
+      "expected_value": "MEDIUM",
+      "effort": "LOW",
+      "evidence_that_would_promote": "adopted as a reporting standard, not as a result. It would change a verdict only where FWER was the wrong instrument for a discovery question.",
+      "license": "MIT",
+      "decision": "ADAPT",
+      "lineage": "reporting standard from L046 onward",
+      "why": "this project used a max-statistic plus a crude Bonferroni. BH-FDR is the right instrument for many correlated cells; it does not rescue L042, whose t of 2.31 fails under any correction."
+    },
+    {
+      "source": "ml4t/19_risk_management/03_position_sizing_mae_mfe.py",
+      "concept": "position sizing driven by MAE/MFE rather than by volatility alone",
+      "bottleneck": "B3_decay, sizing quality",
+      "crypto_mechanism": "size from the excursion the trade actually endures",
+      "expected_value": "LOW_INCREMENTAL",
+      "effort": "LOW",
+      "evidence_that_would_promote": "already reached independently and at cost in D-039; external confirmation only",
+      "license": "MIT",
+      "decision": "REFERENCE_ONLY",
+      "lineage": "confirms D-039",
+      "why": "this project already measured that inverse-risk sizing inverted the alpha of a convex mechanism. The external source agrees; agreement is not new information."
+    },
+    {
+      "source": "numerical: Kalman filter 5.1/5.2, volatility tracking 5.3",
+      "concept": "latent state estimation replacing rigid thresholds; dynamic AR(1) for trend and reversion",
+      "bottleneck": "none currently binding",
+      "crypto_mechanism": "continuation versus reversion regime with an uncertainty estimate",
+      "expected_value": "MEDIUM",
+      "effort": "MEDIUM",
+      "evidence_that_would_promote": "a state estimate that improves target-before-stop over the frozen z-threshold at equal cost",
+      "license": "AGPL-3.0, concepts only",
+      "decision": "DEFER",
+      "lineage": "none yet",
+      "why": "ordering. The binding constraints are opportunity count and calibration; a better state estimator does not create events and would be tuned against a probability that is not yet trustworthy."
+    },
+    {
+      "source": "numerical: 2.3 American Options, Longstaff-Schwartz",
+      "concept": "optimal stopping as the correct frame for exit timing",
+      "bottleneck": "holding and exit (Ruta D)",
+      "crypto_mechanism": "when to close rather than a fixed horizon",
+      "expected_value": "MEDIUM",
+      "effort": "HIGH",
+      "evidence_that_would_promote": "a stopping rule beating the frozen 8-bar horizon plus barriers, net of costs",
+      "license": "AGPL-3.0, concepts only",
+      "decision": "DEFER",
+      "lineage": "none yet",
+      "why": "Longstaff-Schwartz needs a trustworthy conditional value function, which presupposes the calibrated probability that F3 does not yet have. Stopping comes after calibration."
+    },
+    {
+      "source": "compfin: affine jump diffusion, Heston, Bates, implied volatility, Fourier pricing",
+      "concept": "stochastic volatility and derivative valuation under Q",
+      "bottleneck": "none",
+      "crypto_mechanism": "none defensible",
+      "expected_value": "LOW",
+      "effort": "HIGH",
+      "evidence_that_would_promote": "nothing available. There is no liquid perpetual option surface to calibrate against, and a Q-measure probability is the wrong object for a forecasting question.",
+      "license": "BSD-3-Clause",
+      "decision": "REJECT",
+      "lineage": "none",
+      "why": "answers 'what is this contract worth', not 'will price reach A before B'. Conflating the two is the specific failure the mission named."
+    },
+    {
+      "source": "awesome-quant: purgedcv",
+      "concept": "sklearn-compatible purged, group-purged and combinatorial purged cross-validation",
+      "bottleneck": "B1's statistical consequence",
+      "crypto_mechanism": "honest temporal validation",
+      "expected_value": "LOW",
+      "effort": "LOW",
+      "evidence_that_would_promote": "n/a",
+      "license": "unverified, and it depends on scikit-learn",
+      "decision": "REIMPLEMENT if needed",
+      "lineage": "none",
+      "why": "this environment has no scikit-learn, and purged walk-forward is roughly fifty lines. Adding a dependency tree to obtain fifty lines fails the mission's own no-mass-install rule."
+    },
+    {
+      "source": "awesome-quant: hftbacktest",
+      "concept": "queue-position-aware limit-order-book backtesting",
+      "bottleneck": "fill realism",
+      "crypto_mechanism": "maker execution and queue priority for perpetuals",
+      "expected_value": "MEDIUM if data existed",
+      "effort": "HIGH",
+      "evidence_that_would_promote": "acquisition of continuous L2 data. This project holds three days for six symbols.",
+      "license": "unverified",
+      "decision": "DEFER",
+      "lineage": "none",
+      "why": "credible tool, absent input. Revisit only if continuous order-book data is ever acquired."
+    },
+    {
+      "source": "awesome-quant: indicator-consensus crypto perpetual bots",
+      "concept": "composite verdicts from N indicators",
+      "bottleneck": "none",
+      "crypto_mechanism": "none",
+      "expected_value": "NEGATIVE",
+      "effort": "n/a",
+      "evidence_that_would_promote": "nothing",
+      "license": "various",
+      "decision": "REJECT",
+      "lineage": "none",
+      "why": "indicator consensus carries no causal claim, no cost accounting and no falsification standard. Listing in an awesome index is not validation."
+    }
+  ],
+  "counts": {
+    "ADOPT": 1,
+    "ADAPT": 3,
+    "REIMPLEMENT": 2,
+    "REFERENCE_ONLY": 2,
+    "DEFER": 3,
+    "REJECT": 3
+  },
+  "new_or_improved_hypotheses": [
+    {
+      "id": "H1",
+      "statement": "The +10-percent-net-on-margin floor implies a required underlying move of 0.10/L + c. Because that tends to the cost c rather than to zero as leverage rises, the floor is reachable with SMALL, FREQUENT moves, which unlocks an event set one to two orders of magnitude larger than 10-percent dislocations and therefore attacks the project's root constraint of opportunity count.",
+      "falsifiable_by": "measuring, at the floor-implied target and stop, whether net expectancy is positive once the cost is charged at L times the notional rate and once beyond-stop and liquidation losses are charged",
+      "status": "carried into L046 as the primary hypothesis"
+    },
+    {
+      "id": "H2",
+      "statement": "The F3 calibration failure is caused by fitting the recalibration map on a training-adjacent slice, which compresses the high end of the score distribution. Calibrating on PRIOR OUT-OF-SAMPLE residuals with an embargo of the label horizon should remove the 2.8x top-bin under-confidence that was measured.",
+      "falsifiable_by": "the same P1/P2/P3 criteria at adequate power, with the only change being the calibration data source and the embargo",
+      "status": "carried into L046 as a secondary, pre-registered sub-test"
+    },
+    {
+      "id": "H3",
+      "statement": "The assumption that a stop fills AT the barrier price is materially optimistic at high leverage, and a jump-augmented simulation with the risk-neutral drift removed will show that beyond-stop loss and liquidation probability, not the edge, are what bound usable leverage.",
+      "falsifiable_by": "simulating Poisson-arrival marked jumps fitted to observed 15-minute returns and measuring the loss distribution conditional on the stop being breached, at each candidate leverage",
+      "status": "carried into L046 as the risk half of the verdict"
+    }
+  ]
+}
