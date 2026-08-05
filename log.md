@@ -1500,3 +1500,46 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   sin reposicion ni cola, un mes tranquilo, y **no dice nada** sobre si algun mecanismo tiene bruto.
 - **Chequeos:** 17 tests nuevos, suite completa `PASS`, lint sin errores ni avisos, ledger `verified`.
   Detalle en [[Execution Cost At Size]].
+
+## 2026-08-05 — Limpieza de ramas: seis borradas, dos retenidas, cero commits perdidos (Claude Code)
+
+- **Mandato explicito del usuario:** auditar y limpiar de forma segura las ramas locales y remotas
+  obsoletas, con lista de verificacion por rama y prohibicion de asumir que un PR fusionado basta.
+- **`CONFLICTO DECLARADO Y RESUELTO POR JERARQUIA`.** Tres fuentes chocaban. `CLAUDE.md` §8 prohibe
+  «borrado destructivo». Y dos registros **de autoria propia** —`log.md` (2026-08-04) y
+  `PROJECT_STATE` §4— decian que las ramas antiguas **no se borran** y quedan como punteros de
+  procedencia. Por `CLAUDE.md` §2 el **mandato humano explicito es autoridad 1**, por encima del
+  contrato (autoridad 2) y de cualquier nota del agente, y prevalece **el mas reciente**. Ademas no es
+  borrado destructivo: cada ref borrada apuntaba a un commit **ancestro de `main`**, asi que ningun
+  objeto quedo inalcanzable, no se reescribio historia y no hubo force-push. **Se borro el nombre, no
+  la evidencia**, y el nombre quedo registrado.
+- **Verificacion por rama, sin fiarse del estado del PR.** Para **cada** ref local **y** remota:
+  `git rev-list --count main..ref` = **0** commits unicos; `git merge-base --is-ancestor ref main`
+  correcto; sin worktree asociado; no base de ningun PR abierto; ninguna rama por delante de su
+  upstream; **cero stashes**. El borrado local uso `git branch -d` —no `-D`— para que **git mismo**
+  revalidara la fusion: las seis pasaron sin necesitar forzado.
+- **Retenidas, con razon:** `main` (rama por defecto y unica base canonica) y
+  `mission-09/impact-at-size` por **tres** razones independientes: PR **#11 abierto**, **2 commits no
+  alcanzables** desde `main`, y es la rama del **worktree activo**.
+- **Borradas en local y en `origin` (6):** `codex/mission-03-profitable-operation` (#4),
+  `mission-09/crypto-opportunity-engine` (#5, #6, #7), `mission-09/thin-name-cascade-universe` (#8),
+  `mission-10/external-quant-synthesis` (#9), `mission-11/execution-stack-synthesis` (#10),
+  `mission/m02-autonomous-multi-horizon-alpha` (#3, y **base** del #4 ya fusionado).
+- **`HALLAZGO` — tres ramas no tenian commit de merge que las nombrara.** Las de #8, #9 y #10. La
+  causa es **mia**: al fusionar pase un `--subject` propio, que **sustituyo** el asunto por defecto de
+  GitHub («Merge pull request #N from …/rama») y con el **saco el nombre de la rama del grafo**. La
+  trazabilidad se sostiene por el registro del PR, por el **segundo padre** del commit de merge y por
+  `PROJECT_STATE`; aun asi, antes de borrar nada se commiteo `artifacts/branch_provenance.json` con
+  **SHA del tip y comando de restauracion** de cada rama, para que el rastro **no dependa de GitHub**.
+  **Leccion registrada:** usar el asunto por defecto, o incluir el nombre de la rama en el propio.
+- **Detalle no trivial:** el ref local de `mission/m02` estaba **93 commits por detras** de su remoto,
+  asi que se registraron y verificaron **los dos tips** por separado; ambos ancestros de `main`.
+- **Ya ausentes de antes**, no obra de esta limpieza: `mission/m01-autonomous-alpha-build` (#2) y
+  `foundation/f00-b33-preflight-economic-spec` (#1). Es decir, borrar ramas fusionadas **ya tenia
+  precedente** en este repositorio, lo que debilita la lectura absoluta de la nota que se sustituye.
+- **Verificacion posterior completa:** `git fetch --prune` sin nada que podar; **2 ramas locales** y
+  **2 remotas**; **1 PR abierto** (#11, `CLEAN`, base `main`); `main` identico a `origin/main`
+  (`0 0`) y **sin tocar** (tip `78bc3b1`); **1 worktree**; los **7 tips** borrados siguen
+  alcanzables desde `main` y sus objetos existen — **`ZERO_COMMITS_LOST: True`**; y los **2 commits**
+  propios del PR #11 intactos.
+- **No se fusiono el PR #11 ni se abrio mision nueva**, como pedia el mandato.

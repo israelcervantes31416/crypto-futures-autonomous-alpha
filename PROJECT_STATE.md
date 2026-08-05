@@ -53,7 +53,7 @@ sin modelo de probabilidad falla por definición—; **F4** pérdidas y ruina me
 apalancamiento que maquille una señal débil, comprobado también a 1×.
 
 **Exentos:** L035, L024, L026, L028, coberturas, cierres y sleeves defensivos — **la exención no es
-cumplimiento**. **1,000% anual** sigue siendo stretch aspiracional, **nunca** floor ni criterio.
+cumplimiento**. **1,000% anual** es stretch aspiracional, **nunca** floor ni criterio.
 
 Ejecutable: `python tools/claude_economic_floor_audit.py`. **Auditoría vigente de L042:** F1 `PASS` al
 **100%** (mediana 14.91%, mínimo 10.22%), F2 `PASS`, **F3 `FAIL`**, F4 y F5 `PASS` →
@@ -70,8 +70,8 @@ bastó** (AUC 0.5698, D-049). **No habrá cuarto intento.** Ver [[Calibrated Eve
 
 - Repo y bóveda Obsidian comparten raíz: `C:\Users\israe\Desktop\crypto-futures-autonomous-alpha`; vault id `d9259a688e9cf941`.
 - `C:\Users\israe\Desktop\Trading` es laboratorio legado, nunca router de este proyecto.
-- `.obsidian/` es local e ignorada por Git. Datasets, credenciales, fills y ledgers grandes
-  permanecen fuera de Git.
+- `.obsidian/` es local e ignorada por Git. Datasets, credenciales, fills y ledgers grandes quedan
+  fuera de Git.
 
 ## 3. Misiones vigentes
 
@@ -100,22 +100,23 @@ eventos del padre) pero el **apalancamiento es falso**: multiplica `(bruto − c
 
 | Campo | Valor |
 | --- | --- |
-| Rama activa | `mission-09/impact-at-size` — D-054 y D-055, el coste medido en vez de asumido |
-| PR activo | [#11](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/11) — hacia `main`, `OPEN` |
-| PR [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) | **`MERGED`** 2026-08-05 — L044/L045, universo causal de 206 símbolos |
-| PR [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) | **`MERGED`** 2026-08-05 — MISSION-10 y L046, la ley del apalancamiento |
-| PR [#10](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/10) | **`MERGED`** 2026-08-05 — MISSION-11 y el primer test empírico de leakage |
-| PR [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) | `MERGED` 2026-08-05 — paradigma, floor, L041–L043 y sleeve prospectivo |
+| Rama activa | `mission-09/impact-at-size` — D-054/D-055, coste medido en vez de asumido |
+| PR activo | [#11](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/11) hacia `main`, `OPEN` |
+| PRs `MERGED` 2026-08-05 | [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) paradigma, floor, L041–L043 y sleeve · [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) L044/L045 · [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) MISSION-10 y L046 · [#10](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/10) MISSION-11 |
 | `main` | **contiene íntegramente** MISSION-01…MISSION-11: floor, L041–L046, sleeve e invariantes de leakage. Base correcta, disponible para Codex |
 
-**`main` es la autoridad y está al día.** Fusión autorizada por el usuario en orden **#8 → #9 → #10**,
-revalidando contra `main` entre uno y otro; ninguna actualización intermedia cambió contenido
-(`git diff ORIG_HEAD HEAD` vacío), sólo añadió el commit de merge. **Cero commits ausentes** desde las
-seis ramas históricas, un worktree, ninguna rama borrada. **Empieza desde `main`**, y del remoto: el
-local se queda obsoleto entre sesiones.
+**`main` es la autoridad y está al día.** Fusionado en orden **#8 → #9 → #10** con autorización del
+usuario, revalidando contra `main` entre uno y otro y sin que ninguna actualización intermedia
+cambiara contenido. **Empieza desde `main`**, y del remoto: el local se queda obsoleto.
 
-El commit **no se fija aquí** a propósito: un hash escrito a mano es la clase de dato que caduca al
-siguiente commit. Se obtiene con `git rev-parse --short HEAD`.
+**Ramas: sólo quedan dos.** Por mandato del usuario (2026-08-05) las **seis** fusionadas se borraron
+en local y en `origin`; **la política previa de conservarlas como punteros queda SUSTITUIDA**. Se
+retienen `main` y `mission-09/impact-at-size` (PR #11 abierto, 2 commits fuera de `main`, worktree).
+**Cero commits perdidos**: los 7 tips siguen alcanzables desde `main`, con SHA y restauración en
+`artifacts/branch_provenance.json`.
+
+El commit **no se fija aquí** a propósito: un hash a mano caduca al siguiente commit. Se lee con
+`git rev-parse --short HEAD`.
 
 ## 5. Candidato operativo actual
 
