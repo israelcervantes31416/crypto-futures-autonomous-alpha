@@ -1169,3 +1169,37 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   **requisito de entrada** de cualquier promocion agresiva. El ridge de minimos cuadrados sobre un
   objetivo cuyo maximo es +105% era el **instrumento** equivocado, no la pregunta equivocada. Eso es
   lo siguiente, y no otro backtest de la misma regla.
+
+## 2026-08-04 — L043: F3 falla por tolerancia, y el estimador de L041 era el problema (Claude Code)
+
+- **F3 es un gate duro sobre todo el motor oportunista**, asi que la accion de mayor valor
+  esperado despues del floor era medir si una probabilidad calibrada **puede** existir aqui.
+  Contrato predeclarado y commiteado antes del primer numero.
+- **Dos de tres criterios pasan.** P1 calibracion bate la tasa base sobre el subconjunto con gate
+  (Brier **0.08094** contra base **0.08804**); P3 lift de deciles decil superior **31.25%** contra
+  inferior **0.00%**, p = **0.0165**; **P2 FALLA** con ECE **0.0622** contra un limite declarado de
+  0.05, aunque la tabla de fiabilidad **si** es monotona. **F3 no se cumple, y falla por 0.012.**
+- **La clausura predeclarada NO se dispara.** El contrato la ato a que fallara P1, y P1 paso. Lo
+  medido no es que esta familia nunca pueda cumplir F3, sino que la **tolerancia** no se alcanza
+  con esta muestra. La distincion importa: una cosa cierra la linea y la otra no.
+- **No se retoca nada para pasar.** El contrato declaro un estimador, seis features y un numero de
+  bins. Cambiar cualquiera ahora, habiendo visto que el ECE se quedo a 0.012, es el retuning que la
+  predeclaracion existe para impedir. Cualquier intento adicional exige **contrato nuevo**.
+- **`RETRACTACION PARCIAL` de L041.** Cerre la linea de modelado con «el modelo no aporta nada». La
+  decision era correcta y **el razonamiento estaba mal**. Con objetivo **binario** de primer paso en
+  vez de un retorno continuo cuyo maximo es +105%, seis features en vez de diecinueve, y un mapa de
+  recalibracion monotono ajustado sobre una porcion **retenida** de cada ventana, el AUC pasa de
+  **0.528** a **0.648** sobre todos los eventos y **0.886** sobre el subconjunto con gate. **El
+  estimador era el problema, no la pregunta.** Con la fragilidad que corresponde: ese 0.886 descansa
+  sobre **12 positivos** y no soporta ningun peso.
+- **`CORRECCION` de un numero de mi propio contrato.** Declare «~14% de aciertos, ~350 positivos».
+  Medido: tasa base **3.84%**, **97** positivos en total, **41** con gate, **12** con gate y
+  puntuados. El 14% era la tasa sobre las 84 operaciones **tomadas** del padre, no una tasa base de
+  muestra completa. Error mio, y hace el test **mas duro** que el que disene.
+- **Prediccion propia fallada en una direccion informativa.** Predije que la calibracion se veria
+  bien en el set completo y se rompería con gate. Ocurrio **lo contrario**: sobre todos los eventos
+  el Brier **no** bate la tasa base (0.03024 contra 0.02853) y con gate **si**. Acerte que P2
+  fallaria, por la razon equivocada.
+- **Cuello de botella medido:** el numero de **positivos**, no la eleccion de estimador. Eso apunta
+  a acumulacion prospectiva, universos de nombres delgados y mecanismos de mayor frecuencia, y no a
+  mas modelos sobre los mismos 2,525 eventos. Registrado como D-044.

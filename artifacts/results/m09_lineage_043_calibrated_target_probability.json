@@ -1,0 +1,160 @@
+{
+  "F3_satisfied": false,
+  "calibration_all_scored": {
+    "auc": 0.6482374318594791,
+    "base_rate": 0.029394473838918283,
+    "beats_base_rate": false,
+    "brier": 0.03023617720187,
+    "brier_at_base_rate": 0.02853043874665143,
+    "ece_within_limit": true,
+    "expected_calibration_error": 0.02428701759870375,
+    "n": 1701,
+    "positives": 50,
+    "reliability": [
+      {
+        "bin": 1,
+        "mean_predicted": 0.004923890993836254,
+        "n": 338,
+        "observed": 0.011834319526627219,
+        "positives": 4
+      },
+      {
+        "bin": 2,
+        "mean_predicted": 0.011018875468146254,
+        "n": 310,
+        "observed": 0.0032258064516129032,
+        "positives": 1
+      },
+      {
+        "bin": 3,
+        "mean_predicted": 0.027052135390358077,
+        "n": 344,
+        "observed": 0.0377906976744186,
+        "positives": 13
+      },
+      {
+        "bin": 4,
+        "mean_predicted": 0.05726312282023978,
+        "n": 357,
+        "observed": 0.04481792717086835,
+        "positives": 16
+      },
+      {
+        "bin": 5,
+        "mean_predicted": 0.12620352393080675,
+        "n": 352,
+        "observed": 0.045454545454545456,
+        "positives": 16
+      }
+    ],
+    "reliability_monotone": false
+  },
+  "calibration_gated_subset": {
+    "auc": 0.8862612612612613,
+    "base_rate": 0.0975609756097561,
+    "beats_base_rate": true,
+    "brier": 0.08093821872691552,
+    "brier_at_base_rate": 0.0880428316478287,
+    "ece_within_limit": false,
+    "expected_calibration_error": 0.062181708528325746,
+    "n": 123,
+    "positives": 12,
+    "reliability": [
+      {
+        "bin": 1,
+        "mean_predicted": 0.0049760799545282295,
+        "n": 20,
+        "observed": 0.0,
+        "positives": 0
+      },
+      {
+        "bin": 2,
+        "mean_predicted": 0.007789801569571811,
+        "n": 37,
+        "observed": 0.0,
+        "positives": 0
+      },
+      {
+        "bin": 3,
+        "mean_predicted": 0.028702252965282605,
+        "n": 40,
+        "observed": 0.075,
+        "positives": 3
+      },
+      {
+        "bin": 4,
+        "mean_predicted": 0.1381270765218981,
+        "n": 26,
+        "observed": 0.34615384615384615,
+        "positives": 9
+      }
+    ],
+    "reliability_monotone": true
+  },
+  "closure_note": "the contract tied CLOSURE to P1 failing. P1 PASSED, so closure does NOT trigger: this is not a measurement that the cascade family can never satisfy F3. The failure is specifically the calibration TOLERANCE, P2, at ECE 0.0622 against a declared limit of 0.05, with a reliability table that IS monotone.",
+  "consequence": "the cascade family stays blocked from promotion under the floor, on the calibration tolerance rather than on the impossibility of calibration. Any further attempt needs a NEW contract: this one declared one estimator, one feature set and one bin count, and adjusting any of them now -- after seeing that ECE missed by 0.012 -- would be exactly the retuning the predeclaration exists to prevent.",
+  "contract": "artifacts/freezes/m09_lineage_043_calibrated_target_probability_development_contract.json",
+  "criteria": {
+    "P1_calibration_gated": true,
+    "P2_ece_and_monotone_gated": false,
+    "P3_decile_lift_gated": true
+  },
+  "decile_lift_all": {
+    "bottom_decile_rate": 0.02072538860103627,
+    "bottom_n": 193,
+    "difference": 0.013757370019653384,
+    "n": 1701,
+    "p_value": 0.30484757621189407,
+    "top_decile_rate": 0.034482758620689655,
+    "top_n": 174
+  },
+  "decile_lift_gated": {
+    "bottom_decile_rate": 0.0,
+    "bottom_n": 18,
+    "difference": 0.3125,
+    "n": 123,
+    "p_value": 0.01649175412293853,
+    "top_decile_rate": 0.3125,
+    "top_n": 16
+  },
+  "features_declared": [
+    "abs_jump_z",
+    "ofi_event",
+    "volume_shock",
+    "close_loc",
+    "breadth_extreme",
+    "rv_expansion"
+  ],
+  "frozen_from_parent": {
+    "entry_offset": 1,
+    "gate_percentile": 0.8,
+    "horizon": 8,
+    "k": 4,
+    "max_stop": 0.2,
+    "stop": 1.0,
+    "target": 1.0,
+    "z": 6.0
+  },
+  "lineage": "M09-LINEAGE-043-CALIBRATED-TARGET-PROBABILITY",
+  "model": {
+    "min_train_events": 400,
+    "min_train_positives": 40,
+    "refit_every_days": 21,
+    "refits": 48,
+    "stage_a": "L2 logistic, L2=5.0, six standardised features",
+    "stage_b": "monotone binned recalibration, 5 bins, fitted on the last 30% of each training window so it never sees stage A's slice"
+  },
+  "predeclared_closure_triggered": false,
+  "purpose": "clause F3 of the binding economic floor requires a calibrated probability of target before stop. This measures whether one can exist here at all.",
+  "sample": {
+    "base_rate": 0.038415841584158415,
+    "events": 2525,
+    "events_scored": 1701,
+    "gated_events": 354,
+    "gated_target_first": 41,
+    "target_first_total": 97
+  },
+  "sample_correction_against_the_contract": "the contract declared 'roughly 14 percent target-hit rate, so roughly 350 positives in total'. Measured, the base rate over ALL events is 3.84 percent and there are 97 positives in total, 41 inside the gated set and only 12 inside the scored gated set. The 14 percent figure was the hit rate over the parent's 84 TAKEN trades after the gate and the portfolio caps, and using it as a whole-sample base rate was my error. The correction makes the test HARDER than the one I designed, not easier, and it is recorded rather than quietly absorbed.",
+  "verdict": "F3_NOT_MET_CALIBRATION_TOLERANCE",
+  "what_this_says_about_the_parent_closure": "Lineage-041's modelling line was closed with the words 'the model adds nothing'. That reasoning was wrong even though the decision was right: with a binary first-passage target, six features instead of nineteen and a held-out recalibration slice, AUC moves from 0.528 to 0.648 on all events and 0.886 on the gated subset. The estimator was the problem, not the question. The 0.886 rests on 12 positives and is far too fragile to lean on, but the direction is measured."
+}

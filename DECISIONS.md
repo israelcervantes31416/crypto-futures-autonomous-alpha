@@ -428,3 +428,62 @@ exige un estimador adecuado a un objetivo sesgado y condicionado a evento —el 
 cuadrados sobre un objetivo cuyo máximo es +105% era el instrumento equivocado, no la pregunta
 equivocada— y calibración explícita medida contra la tasa base. Eso, y no otro backtest de la misma
 regla, es lo que el floor pide a continuación.
+
+## D-044 — F3 sigue sin cumplirse, pero por tolerancia de calibración y no por imposibilidad
+
+Autoridad: agente, Lineage-043 bajo contrato predeclarado. Estado: `ACTIVE`.
+
+F3 del floor (D-043) es un gate duro sobre **todo** el motor oportunista: sin probabilidad
+calibrada no se promueve nada agresivo, por buena que sea la economía. L043 midió si tal
+probabilidad **puede** existir aquí.
+
+| Criterio | Veredicto | Medida sobre el subconjunto con gate |
+| --- | --- | --- |
+| P1 calibración bate la tasa base | `PASS` | Brier **0.08094** contra base **0.08804** |
+| P2 ECE ≤ 0.05 y tabla monótona | **`FAIL`** | ECE **0.0622**; la tabla **sí** es monótona |
+| P3 lift de deciles, p < 0.05 | `PASS` | decil superior **31.25%** contra inferior **0.00%**, p = **0.0165** |
+
+**F3 no se cumple.** Falla **sólo** en P2, y por 0.012 de ECE.
+
+**La clausura predeclarada NO se dispara.** El contrato la ató a que fallara P1, y P1 pasó. Por
+tanto **no** está medido que esta familia nunca pueda cumplir F3; lo medido es que la
+**tolerancia** de calibración no se alcanza con esta muestra. La distinción importa porque una
+cosa cierra la línea y la otra no.
+
+**No se retoca nada para pasar.** El contrato declaró un estimador, un conjunto de seis features
+y un número de bins. Ajustar cualquiera de ellos ahora, habiendo visto que el ECE se quedó a
+0.012, es exactamente el retuning que la predeclaración existe para impedir. Cualquier intento
+adicional exige **contrato nuevo**.
+
+### Corrección de un número propio del contrato
+
+El contrato de L043 declaró «~14% de tasa de acierto del target, o sea ~350 positivos en total».
+**Falso.** Medido: la tasa base sobre todos los eventos es **3.84%**, con **97** positivos en
+total, **41** dentro del set con gate y sólo **12** dentro del set con gate y puntuado. El 14%
+era la tasa sobre las **84 operaciones tomadas** del padre —después del gate y de los caps de
+portafolio— y usarlo como tasa base de muestra completa fue error mío. La corrección hace el test
+**más duro** que el que diseñé, no más fácil.
+
+### Retractación parcial de una afirmación propia de L041
+
+L041 cerró la línea de modelado con «el modelo no aporta nada». **La decisión era correcta y el
+razonamiento estaba mal.** Con objetivo **binario** de primer paso en vez de un retorno continuo
+cuyo máximo es +105%, seis features en vez de diecinueve, y un mapa de recalibración monótono
+ajustado sobre una porción **retenida** de cada ventana de entrenamiento, el AUC pasa de **0.528**
+a **0.648** sobre todos los eventos y a **0.886** sobre el subconjunto con gate.
+
+**El estimador era el problema, no la pregunta.** Dicho con la fragilidad que corresponde: ese
+0.886 descansa sobre **12 positivos** y no soporta ningún peso; lo que está medido es la
+dirección, no la magnitud. Y la calibración sigue siendo el punto débil — sobre todos los eventos
+el bin superior predice 0.126 contra 0.046 observado, sobreconfianza clara en la cola.
+
+**Predicción propia, fallada en una dirección informativa.** Predije que la calibración se vería
+bien en el set completo y se rompería en el subconjunto con gate. Ocurrió **lo contrario**: sobre
+todos los eventos el Brier **no** bate la tasa base (0.03024 contra 0.02853) y sobre el
+subconjunto con gate **sí**. Predije correctamente que P2 fallaría, por la razón equivocada.
+
+**Consecuencia:** la familia de cascadas sigue bloqueada bajo el floor por **tres** razones
+independientes —cláusula (h) de multiple testing, la decadencia monótona de D-042, y F3— y la
+tercera es ahora **cuantificada y direccionable** en vez de definicional. El cuello de botella
+medido es el **número de positivos**, que la acumulación prospectiva y los universos de nombres
+delgados sí pueden aumentar y más trabajo sobre los mismos 2,525 eventos no.

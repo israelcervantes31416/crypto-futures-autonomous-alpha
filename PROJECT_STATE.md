@@ -53,18 +53,24 @@ estrategias. Sólo evidencia forward lo resuelve, y ya se está acumulando.
 **Mandato del usuario, MISSION-09 §2.3 rev 3, D-043. Vigente desde 2026-08-04.** Toda oportunidad
 **agresiva** propuesta para promoción debe cumplir a la vez: **F1** target base ≥ **+10% neto sobre
 margen** (`sobre margen = sobre notional × apalancamiento`; a 1× coinciden y 1× es lo que se opera);
-**F2** expectativa neta positiva; **F3** **probabilidad calibrada** de target antes de stop —una
-regla sin modelo de probabilidad falla por definición—; **F4** pérdidas, drawdown y ruina medidos;
-**F5** sin apalancamiento que maquille una señal débil, comprobado también a 1×.
+**F2** expectativa neta positiva; **F3** **probabilidad calibrada** de target antes de stop —una regla
+sin modelo de probabilidad falla por definición—; **F4** pérdidas, drawdown y ruina medidos; **F5** sin
+apalancamiento que maquille una señal débil, comprobado también a 1×.
 
 **Exentos:** L035, L024, L026, L028, coberturas, cierres y sleeves defensivos. **La exención no es
-cumplimiento:** no cuentan como que el motor oportunista alcanzó el floor. **1,000% anual** sigue
-siendo stretch aspiracional del sistema completo, **nunca** floor ni criterio de promoción.
+cumplimiento.** **1,000% anual** sigue siendo stretch aspiracional del sistema completo, **nunca**
+floor ni criterio de promoción.
 
 Ejecutable: `python tools/claude_economic_floor_audit.py`. **Auditoría vigente de L042:** F1 `PASS`
-al **100%** (mediana 14.91% neto sobre margen, mínimo 10.22%), F2 `PASS`, **F3 `FAIL` — no emite
-probabilidad**, F4 `PASS`, F5 `PASS` → **`FLOOR_NOT_MET`**. Es la **segunda** razón independiente
-para no promover L042, además de la cláusula (h) de su contrato.
+al **100%** (mediana 14.91% neto sobre margen, mínimo 10.22%), F2 `PASS`, **F3 `FAIL`**, F4 `PASS`,
+F5 `PASS` → **`FLOOR_NOT_MET`**. Es la **segunda** razón independiente para no promover L042, además
+de la cláusula (h) de su contrato y de la decadencia de D-042 — **tres** razones, no una.
+
+**L043 atacó F3 y no lo cumplió, por tolerancia y no por imposibilidad** (D-044): con gate, P1 y P3
+`PASS`, **P2 `FAIL` con ECE 0.0622 contra 0.05**. La clausura estaba atada a P1 y **no se dispara**;
+nada se retoca y cualquier intento exige contrato nuevo. **El cuello de botella medido es el número de
+positivos** —97 en total, 12 puntuados con gate— **no el estimador**. Incluye una **retractación
+parcial de L041**. Ver [[Calibrated Event Probability]].
 
 ## 2. Raíz y bóveda canónicas
 
@@ -152,12 +158,12 @@ durables D-038…D-042.
   mercado** (D-039).
 - **Lineage-042**, con gate y sizing corregidos: **+9.41% anual**, Sharpe 1.119, p95 DD 9.27% dentro
   del presupuesto, **alpha +10.42%/año t +2.78** contra panel y BTC. Controles: `UNGATED` +0.25%,
-  `RISK_PARITY_GATED` +1.45%, `SIGN_FLIPPED` −12.14%. Casi insensible al coste (+5.6% a 160bp).
-- **`NO PROMOCIONA`, por tres razones independientes.** (a) cláusula (h) de su contrato: 84
-  operaciones no pagan una búsqueda de 289 estrategias; (b) **F3 del floor**: no emite probabilidad
-  calibrada (§1bis); (c) **el edge decae de forma monótona** —2021 +26.9%, 2024 +1.8%; por mitades
-  +14.35% contra +1.99%— así que la lectura honesta es **mecanismo real y probablemente en vías de
-  arbitraje** (D-042). El espejo SQUEEZE es negativo en las doce combinaciones y queda cerrado.
+  `RISK_PARITY_GATED` +1.45%, `SIGN_FLIPPED` −12.14%. Casi insensible al coste (+5.6% a 160bp). El
+  espejo SQUEEZE es negativo en las doce combinaciones y queda cerrado.
+- **`NO PROMOCIONA`, por tres razones independientes.** (a) cláusula (h): 84 operaciones no pagan una
+  búsqueda de 289 estrategias; (b) **F3 del floor** (§1bis); (c) **el edge decae de forma monótona**
+  —2021 +26.9%, 2024 +1.8%; por mitades +14.35% contra +1.99%— así que la lectura honesta es
+  **mecanismo real y probablemente en vías de arbitraje** (D-042).
 
 **Riesgo abierto propio de esta familia:** es una **segunda pasada sobre TRAIN gastado** y el panel de
 40 **excluye** los nombres delgados donde las cascadas son mayores, lo que probablemente
@@ -291,12 +297,12 @@ explícita.
 
 ## 12. Siguiente prioridad exacta
 
-1. **Probabilidad calibrada de target-antes-de-stop para los eventos con gate.** La cláusula **F3**
-   del floor la convirtió de «cerrada por inútil» en **requisito de entrada** de cualquier promoción
-   agresiva: sin ella no se promueve nada, por mucha economía que haya. El ridge de mínimos cuadrados
-   sobre un objetivo cuyo máximo es +105% era el **instrumento** equivocado, no la pregunta
-   equivocada. Exige contrato nuevo, un estimador adecuado a un objetivo sesgado y condicionado a
-   evento, y calibración medida contra la tasa base.
+1. **Subir el número de positivos, el cuello de botella medido de F3** (D-044). Con 97 positivos en
+   total y 12 puntuados dentro del gate, ningún estimador cierra el hueco de 0.012 de ECE y retocar el
+   mapa sería retuning. Dos vías reversibles sin gate humano: **(a)** adquirir 15m para nombres
+   delgados fuera del panel de 40, donde las cascadas son mayores y más frecuentes, que sube eventos y
+   positivos a la vez; **(b)** acumulación prospectiva, que además da eventos fuera de muestra. La (a)
+   es más rápida y es la siguiente. Contrato nuevo obligatorio.
 2. **Acumular evidencia prospectiva de cascadas.** Corre solo en el tick programado y no requiere
    intervención. Es lo único que puede resolver la cláusula (h) que L042 falló, porque el problema es
    de potencia y TRAIN está gastado. Lo primero que responde —antes de cualquier PnL— es si los
@@ -311,19 +317,15 @@ explícita.
    instrumentada; forward hay ~4 nombres de margen y 13 delistings de colchón.
 5. Trabajo reversible bajo MISSION-09 Track D; cada ronda se registra en [[log]]. **Vías abiertas
    con prior real y sin gate humano, en orden de valor esperado:**
-   - **Continuación, squeeze y expansión de volatilidad sobre la misma maquinaria de eventos.** El
-     universo point-in-time, la detección, las etiquetas de primer paso, el replay de portafolio y
-     el objeto de oportunidad ya existen, así que cada mecanismo nuevo cuesta un contrato y una
-     corrida. Es la vía de mayor valor esperado por unidad de esfuerzo que queda.
-   - **Cascadas en nombres delgados.** El panel de 40 excluye precisamente donde el mecanismo debería
-     ser mayor. `usdm_daily_full_universe_396` ya existe a diario; haría falta adquirir 15m para un
-     subconjunto. Datos públicos, read-only, sin gate humano.
+   - **Continuación y expansión de volatilidad sobre la misma maquinaria de eventos.** El universo,
+     la detección, las etiquetas, el replay y el objeto de oportunidad ya existen, así que cada
+     mecanismo nuevo cuesta un contrato y una corrida.
    - **Aplicar D-039 a los libros existentes.** Si la paridad de riesgo invierte el alpha en un
      mecanismo convexo, conviene comprobar si alguna decisión de tamaño de la familia transversal
      sufre una versión más leve del mismo defecto. Contrato nuevo obligatorio.
-   - **El ratio de demanda como invariante, no el entero** (herencia de MISSION-08). L040 mostró que
-     10 legs es el mejor conteo a todo cap dentro de la familia por regla, y que L035 lo descartó por
-     ratio 1.10 y no por el conteo. Exige un comparador apples-to-apples sobre la regla recuperada.
+   - **El ratio de demanda como invariante, no el entero** (herencia de MISSION-08): L040 mostró que 10
+     legs es el mejor conteo a todo cap por regla, y L035 lo descartó por ratio 1.10 y no por el
+     conteo. Exige un comparador apples-to-apples sobre la regla recuperada.
    - Ningún backtest adicional cambia la decisión de operar; eso lo decide el registro forward.
 
 Reanudación en dos comandos:
