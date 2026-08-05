@@ -69,7 +69,7 @@ Router: [[Missions]].
 | Campo | Valor |
 | --- | --- |
 | Rama activa | `mission-09/crypto-opportunity-engine` |
-| PR activo | PR de MISSION-09 hacia `main`; el número se registra al abrirlo y el enlace vive en el propio PR |
+| PR activo | [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) — MISSION-09 hacia `main`, `OPEN` |
 | `main` | **contiene íntegramente** MISSION-01…MISSION-08. Es la base correcta desde ahora |
 | PR [#4](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/4) | `MERGED` 2026-08-04 (`codex/mission-03-profitable-operation` → `mission/m02-…`) |
 | PR [#3](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/3) | `MERGED` 2026-08-04 (`mission/m02-…` → `main`) |
