@@ -98,5 +98,18 @@
     "for symbols listed before the window the age gate is censored and therefore conservative."
   ],
 
-  "what_would_make_this_lineage_wasted": "nothing, and the asymmetry is deliberate. If the mechanism replicates, F3 becomes testable and the cascade family gains 166 symbols of independent support. If it does not, I have refuted the generality of my own headline result using data acquired specifically to give it the chance to fail, which is worth more than another confirmation on the same forty names."
+  "what_would_make_this_lineage_wasted": "nothing, and the asymmetry is deliberate. If the mechanism replicates, F3 becomes testable and the cascade family gains 166 symbols of independent support. If it does not, I have refuted the generality of my own headline result using data acquired specifically to give it the chance to fail, which is worth more than another confirmation on the same forty names.",
+
+  "corrections_after_declaration": [
+    {
+      "corrected_at_utc": "2026-08-05",
+      "made_before_any_economic_result": true,
+      "clause": "part_2_experiment.cost_model_must_be_harsher_here_and_here_is_how.declared_solution",
+      "what_was_wrong": "the clause said to scale the per-symbol half-spread by liquidity 'using the POOLED cross-sectional elasticity of 0.176'. That number is the elasticity of half-spread with respect to MOVE SIZE, contaminated by between-symbol variation. It is not an elasticity with respect to LIQUIDITY, and using it as one would be a category error dressed as rigour. The original wording is left in place above rather than edited, so the mistake stays visible.",
+      "what_replaces_it": "the spread-versus-liquidity cross-section fitted directly from the same measured 2023-06 books: log(half_spread_bp) = 11.4805 - 0.6555 * log(median_daily_quote_volume), n=6, R2=0.758, slope t=-3.54. A doubling of liquidity multiplies the half-spread by 0.635. At the 5M USDT/day eligibility floor it predicts 3.93bp of half-spread against the 1.0bp this project assumes for the majors.",
+      "conservative_adjustment": "the fitted half-spread is multiplied by exp(residual standard deviation) so the model errs EXPENSIVE. The fit under-predicts the worst measured offender (FTMUSDT: 1.564bp measured against 0.444bp fitted) and n is 6, so erring cheap would be indefensible.",
+      "unchanged": "the 42bp floor stands, so the thin stratum can never be charged less than the majors, and the flat-42bp and flat-80bp variants are still reported so no conclusion rests on this fit alone.",
+      "why_this_is_not_retuning": "no economic quantity had been computed when this was written. The 15-minute data was still downloading and no event, label, return or PnL from the thin stratum had been observed. What changed is the identity of a measurement input, corrected in the direction of a higher charge."
+    }
+  ]
 }
