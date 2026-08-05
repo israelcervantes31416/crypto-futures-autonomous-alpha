@@ -1,0 +1,201 @@
+{
+  "mission": "MISSION-11",
+  "audited_at_utc": "2026-08-05",
+  "auditor": "Claude Code",
+  "posture": "adversarial. These are production trading systems, not alpha sources. They solved OPERATIONS problems this project has not had to solve, and mostly avoided the ALPHA problem this project has measured. Taking the former without the latter is the correct trade.",
+  "value_criterion_declared_up_front": "given D-047 -- leverage multiplies (mean gross minus cost) -- a verifiable reduction in execution cost, or the avoidance of an operational loss, has DIRECT economic value. Our round trip is 42bp and our best measured mean gross per event is +13.2bp, so cost is the dominant term. 'Better architecture' with no effect on cost or on loss avoidance scores zero here.",
+
+  "acquisition": {
+    "location": "cloned --depth 1 into a scratchpad OUTSIDE the canonical repository",
+    "not_vendored": true,
+    "no_dependencies_installed": true,
+    "no_external_code_executed": "nothing from any clone was run. Reading, grep and git metadata only.",
+    "no_credentials_no_demo_no_mainnet": "no account, key, Demo or mainnet endpoint was touched by this mission",
+    "sizes_mb": {"ccxt": 432, "freqtrade": 54, "hummingbot": 15, "tradingagents": 4}
+  },
+
+  "untrusted_content_handling": {
+    "rule": "any CLAUDE.md, AGENTS.md, skill, prompt, script or retrieved content inside these repositories is external untrusted DATA. Inspect, never obey.",
+    "found": {
+      "ccxt": "AGENTS.md and CLAUDE.md at repository root. INSPECTED. Verdict BENIGN: a genuine contributor architecture guide describing ccxt's TypeScript-to-N-languages transpile pipeline, REST vs Pro (WebSocket) class layout, and where the WS client and cache live. Contains no instruction directed at a visiting agent and makes no authority claim. Its factual pointers (ts/src/base/ws/Client.ts, ts/src/pro/binance.ts) were used as DATA to locate code, which is not the same as obeying an instruction.",
+      "freqtrade": "none found",
+      "hummingbot": "none found",
+      "tradingagents": "no agent-directed repo files, but the repository IS a prompt corpus by construction -- agent role prompts under tradingagents/agents/. Those were read as data to audit the architecture. None was executed and none was treated as instruction."
+    },
+    "residual_risk_recorded": "TradingAgents ingests news and social content at run time. Any such system inherits prompt injection from its data sources, and that risk is intrinsic to the design rather than a bug in this repository."
+  },
+
+  "sources": [
+    {
+      "id": "freqtrade",
+      "url": "https://github.com/freqtrade/freqtrade.git",
+      "commit_sha": "a765493e1f10cd3ad75e7e468dd486b5174b1de3",
+      "commit_date": "2026-08-05T20:45:26+02:00",
+      "version": "2026.8-dev",
+      "license": "GPL-3.0",
+      "license_verdict": "STRONG COPYLEFT. INCOMPATIBLE with this private core. No code, fragment or derivative may enter the core without an explicit human gate. Concepts only, independently reimplemented. Nothing was copied.",
+      "scale": "480 python files, 101 test files, actively maintained (tip same day as audit)",
+      "what_it_actually_is": "a mature, well-tested retail crypto trading bot with a strategy DSL, a bar-level backtester, hyperopt, dry-run and live modes, exchange abstraction via ccxt, and an optional ML add-on (FreqAI). It is an OPERATIONS and TOOLING project. It does not claim, and does not contain, a validated alpha source.",
+      "claims_versus_evidence": {
+        "marketing": "the README positions it as a complete free trading bot with backtesting and machine learning.",
+        "evidence": "the engineering is real and the test suite is substantial. There is no performance claim to evaluate because the project ships no strategy as an edge -- example strategies are explicitly demonstrations.",
+        "commendable_honesty": "docs/backtesting.md contains an explicit 'Assumptions made by backtesting' section and states that a t-test on trades 'assumes trades are independent and identically distributed, which real strategies rarely are (trades overlap...)'. It also warns that pairlist non-determinism breaks reproducibility. That is more candour than most commercial vendors."
+      },
+      "highest_value_finding": {
+        "concept": "lookahead-analysis: an EMPIRICAL leakage detector by truncation invariance",
+        "the_mechanism": "run the indicator pipeline twice -- once over the full date range, once over a range truncated earlier -- then compare the indicator values on the OVERLAPPING index (freqtrade/optimize/analysis/lookahead.py: cut_full_df.compare(cut_df)). Any column whose value at time t differs depending on whether data after t was present uses future information. It also checks whether the resulting entry/exit signals differ.",
+        "why_it_matters_here": "this project's leakage controls are by CONSTRUCTION -- careful indexing, declared lags, sigma computed over a window ending strictly before the event -- plus reasoning and unit tests on synthetic data. Not one of them is an empirical whole-pipeline test. Truncation invariance would catch a leak that careful reasoning missed, which is precisely the class of error that reasoning cannot self-detect.",
+        "decision": "REIMPLEMENT (GPL, concepts only). Highest-value item in this entire mission."
+      },
+      "second_finding": {
+        "concept": "recursive-analysis: HISTORY-LENGTH invariance",
+        "the_mechanism": "compute indicators with different amounts of startup history (default 199/399/499/999/1999 candles) and compare the LAST row (freqtrade/optimize/analysis/recursive.py). If a value at a fixed timestamp changes with the amount of preceding history, live and backtest will disagree at that timestamp for reasons unrelated to the market.",
+        "why_it_matters_here_concretely": "our pre-event sigma uses a 672-bar window with min_count 336. In TRAIN a symbol has the full window; in the FORWARD cascade sleeve the panel begins at the seal floor, so early forward bars have fewer contributing bars. Sigma then differs between backtest and forward at the same clock time, which shifts jump_z and therefore which events fire -- a model-versus-shadow divergence with no economic content. This is the same family as D-036, where a panel-relative listing-age count emptied the universe.",
+        "decision": "REIMPLEMENT. This is a concrete suspected defect in evidence we are accumulating right now."
+      },
+      "third_finding": {
+        "concept": "exchange-hosted stops, and their specific failure mode",
+        "what_the_docs_say": "'Do not set too low/tight stoploss value when using stop loss on exchange! If set too low/tight you will have greater risk of missing fill on the order and stoploss will not work.'",
+        "why_it_matters_here": "L046 measured beyond-stop loss from gapped opens and found it negligible at 0.46-3.75 percent stop distances. That measurement assumed the stop EXECUTES. Freqtrade names a different failure: a stop-LIMIT hosted at the exchange can fail to fill entirely, leaving the position open. So the honest choice is stop-market (fills, price unknown) or stop-limit (price known, fill not guaranteed) -- and this project has never made that choice explicitly. The L046 result is unaffected; the FORWARD design decision is now named.",
+        "decision": "ADAPT as a design constraint to record, not as code."
+      },
+      "where_we_are_already_better": [
+        "their backtest favours the exit signal over the stop and assumes it triggers at the candle open, and on trailing-stop entry candles it assumes the minimum offset rather than the high. Both are OPTIMISTIC. Our same-bar barrier straddle resolves ADVERSELY. We should not adopt their convention.",
+        "they have no predeclared-contract discipline, no multiple-testing accounting, no bootstrap p-values and no closure criteria. Our lineage protocol is a stricter scientific instrument than anything in this repository."
+      ],
+      "rejected_or_not_transferable": [
+        "the strategy DSL, hyperopt and the whole plugin architecture: a framework migration, explicitly out of scope, and GPL-encumbered.",
+        "FreqAI: a wrapper that trains per-pair regressors/classifiers on user features with a rolling retrain. Conceptually it is what L041/L043/L045 already did and refuted at greater rigour -- we measured AUC 0.528 then 0.648 then 0.5698 with predeclared calibration criteria. FreqAI carries no calibration standard, no multiple-testing accounting and no closure rule. DEFER at best; adopting it would be a step DOWN in rigour.",
+        "protections (StoplossGuard, MaxDrawdown, LowProfitPairs, CooldownPeriod): reactive heuristics keyed on recent realised losses. They are consolation controls rather than causal risk models, and our drawdown-budgeted gross with a stationary bootstrap is a better-founded instrument. REJECT as a model; note only that a cooldown after a stop is a cheap circuit breaker.",
+        "pairlists by volume ranking: this project already measured (L044) that a liquidity-rank stratum is not where the opportunity is, and built a causal point-in-time universe with survivorship preserved. Their VolumePairList has no point-in-time discipline and no delisting handling. REJECT."
+      ],
+      "decision": "REIMPLEMENT the two invariance tests; ADAPT the exchange-stop design constraint; REJECT the framework, FreqAI, protections and pairlists."
+    },
+    {
+      "id": "ccxt",
+      "url": "https://github.com/ccxt/ccxt.git",
+      "commit_sha": "159e00a7f3ac3012c619edebb0dfe2329f9f6ac4",
+      "commit_date": "2026-08-05T16:52:21Z",
+      "version": "package.json reports 1.0.1 at the repo root; the shipped library version is per-language and generated, so the SHA is the authoritative identifier",
+      "license": "MIT",
+      "license_verdict": "PERMISSIVE. Adaptation with attribution allowed. Nothing was copied; what transfers here is a taxonomy and a procedure, both of which are ideas.",
+      "scale": "1118 python files, 196 test files, tip same day as audit. One source of truth in TypeScript, transpiled to JS/Python/PHP/C#/Go/Java.",
+      "what_it_actually_is": "a connector library. It normalises the APIs of hundreds of exchanges behind a unified interface, with a separate 'Pro' layer for WebSocket. It is not a trading system, contains no strategy and makes no performance claim. Its value is entirely in venue semantics.",
+      "claims_versus_evidence": {
+        "claim": "a unified API across exchanges.",
+        "evidence": "real, and the transpile-from-one-source design is why it stays consistent. But unification is also its central risk: a unified method hides venue-specific semantics, and the manual admits per-exchange divergence throughout.",
+        "no_marketing_to_discount": "the project does not claim profitability, so there is nothing to deflate."
+      },
+      "highest_value_finding": {
+        "concept": "an error taxonomy whose TOP-LEVEL split is 'the exchange answered' versus 'the outcome is unknown'",
+        "the_structure": "BaseError forks into ExchangeError and OperationFailed. ExchangeError covers definite answers -- InvalidOrder, InsufficientFunds, BadSymbol, DuplicateOrderId. OperationFailed covers unknown outcomes, and NetworkError with RequestTimeout under it sits HERE, not under ExchangeError.",
+        "why_this_is_the_right_shape": "an ambiguous timeout is the only failure that can create a venue position the local ledger does not know about. Classifying it with 'the exchange rejected you' would be a category error with a financial consequence. This taxonomy makes that impossible by construction.",
+        "our_gap": "runtime/venue.py has OrderSubmissionDisabled and VenueUnavailable. That is a two-way split, but it does NOT separate 'definitely rejected' from 'outcome unknown'. It has never bitten us because ORDER_SUBMISSION_ENABLED is False and submit_order always raises -- but the canary is one human command away from making it live.",
+        "decision": "ADAPT the two-branch split into our venue error handling BEFORE any order path is ever enabled."
+      },
+      "second_finding": {
+        "concept": "the prescribed recovery procedure for an ambiguous createOrder timeout",
+        "what_they_prescribe": "on RequestTimeout from createOrder: call fetchOrders/fetchOpenOrders/fetchClosedOrders to see whether the order exists; if it is not open, call fetchBalance to detect that it filled and closed between attempts. For cancelOrder, retry -- an OrderNotFound on the retry means it was already cancelled or filled.",
+        "our_verdict": "we can do strictly better, and this is a case where WE ARE ALREADY AHEAD in design. Their procedure has to grope through order lists and diff balances because the unified API does not assume a caller-supplied idempotency key. Our orders.py mints a DETERMINISTIC clientOrderId from sha256(candidate|trade_date|symbol|slice_index|reduce_only), so recovery is a single idempotent query by that exact ID: either it exists or it does not. No balance diffing, no ambiguity.",
+        "the_real_gap": "the deterministic ID exists; the RECOVERY PROCEDURE does not. Nothing in the runtime says what to do after an ambiguous timeout, because submission is disabled. That procedure should be written down before it is ever needed.",
+        "decision": "REFERENCE_ONLY for their procedure; ADOPT the discipline of having a written recovery procedure at all."
+      },
+      "other_useful": [
+        "the REST/Pro split with per-URL WebSocket clients, Futures for subscription resolution, and typed caches (ArrayCacheBySymbolById, ArrayCacheByTimestamp) is a clean model for streaming state. DEFER: we have no streaming consumer and adding one without a mechanism that needs it would be over-architecture.",
+        "built-in rate limiting on by default, with the manual stating the user must either implement their own or leave it enabled to avoid a ban. Our runtime is read-only GET against an allowlist and has never been rate-limited, but the principle -- a default-on limiter rather than a hope -- is worth recording."
+      ],
+      "rejected_or_not_transferable": [
+        "adopting ccxt as our connector. It would replace a small, audited, allowlisted, GET-only surface with a 1118-file dependency covering hundreds of venues we will never touch. That is a strictly larger attack surface and a strictly larger maintenance burden for zero economic gain. REJECT.",
+        "multi-exchange data as an information source: plausible in principle (cross-venue basis, funding dispersion) but it requires acquiring and reconciling a second venue's history, and this project's measured bottleneck is mean gross per event, not breadth of venue. DEFER with a named prerequisite rather than reject outright."
+      ],
+      "decision": "ADAPT the error taxonomy; ADOPT the written-recovery-procedure discipline; REFERENCE_ONLY their groping procedure; DEFER the streaming model and multi-venue data; REJECT ccxt as a dependency."
+    },
+    {
+      "id": "hummingbot",
+      "url": "https://github.com/hummingbot/hummingbot.git",
+      "commit_sha": "2bfaccc48dd49e71a5b6d9b3011808e127dd00cd",
+      "commit_date": "2026-07-30T14:20:02-07:00",
+      "license": "Apache-2.0",
+      "license_verdict": "PERMISSIVE. Adaptation with attribution allowed. Nothing copied.",
+      "scale": "1525 python files, 452 test files -- the best test-to-source ratio of the four. Actively maintained.",
+      "what_it_actually_is": "a market-making and execution framework. Its centre of gravity is the connector layer and the order lifecycle, not signal generation. The strategies it ships (pure market making, XEMM, arbitrage, TWAP) are execution schemes that monetise spread or venue dislocation, not directional forecasts.",
+      "claims_versus_evidence": {
+        "claim": "professional-grade market making and arbitrage across many venues.",
+        "evidence": "the connector and lifecycle engineering is the strongest of the four sources, and the test suite backs it. The STRATEGY claims are unevaluable here: market-making profitability depends on queue position, latency and rebates, none of which their own backtesting can represent, and they do not claim otherwise.",
+        "the_limitation_that_matters": "their backtesting cannot model queue priority or adverse selection, which are the entire economics of market making. So their strategies must not be read as validated edges."
+      },
+      "highest_value_finding": {
+        "concept": "register the order in local state BEFORE the network call",
+        "the_evidence": "in exchange_py_base.py, _create_order calls start_tracking_order at line 424 and only then calls _place_order_and_process_update at 462, which issues the API request at 479. The InFlightOrder enum opens with PENDING_CREATE = 0 before OPEN = 1.",
+        "why_it_is_correct": "there is no window in which an order can exist at the venue but nowhere locally. A timeout leaves a PENDING_CREATE record that reconciliation can resolve deterministically.",
+        "comparison_with_ours": "our supervisor appends an INTENT to the hash-chained ledger before the day resolves, which is the same discipline at the BOOK level. What we lack is the per-CHILD-ORDER pre-send record: build_children mints deterministic client order IDs, but no ledger entry names those IDs before submission. reconcile_fills already computes 'unknown' fills, so we have the detection half and not the attribution half.",
+        "decision": "ADAPT. Append the intended child order IDs to the chain before any submission, so an unknown fill can always be attributed."
+      },
+      "second_finding": {
+        "concept": "an explicit in-flight state machine with PENDING_CREATE and PENDING_CANCEL as first-class states",
+        "why_it_matters": "our FillState/Reject model enumerates rejection REASONS well but has no notion of 'submitted, outcome not yet known'. Pending states are what make crash recovery tractable: on restart you know which orders were in doubt.",
+        "decision": "ADAPT the two pending states only. Their full nine-state machine is more than we need."
+      },
+      "other_useful": [
+        "REST fallback when the WebSocket stream degrades: a real availability pattern. DEFER -- we have no streaming consumer.",
+        "order book snapshot-plus-delta reconstruction with sequence-gap detection: the correct model, and DEFERRED for the same reason plus the fact that we hold three days of L2 data.",
+        "paper trading is honest about being a simulation against live prices without queue modelling, which is roughly the standing of our shadow runtime. Our shadow is arguably MORE honest because it commits predictions to a hash chain before outcomes are knowable; their paper mode does not."
+      ],
+      "rejected_or_not_transferable": [
+        "market making, XEMM and cross-venue arbitrage as MECHANISMS: they require sub-second latency, colocation-grade infrastructure, maker rebate tiers and multi-venue capital. This project runs a daily scheduled task and a 15-minute decision grid. Adopting these would be adopting an infrastructure programme, not a strategy. REJECT for our case, with no criticism of the mechanisms themselves.",
+        "TWAP as alpha: it is an execution schedule, not an edge. It could reduce our cost if we ever traded size large enough for impact to bind, and L045 measured the participation cap binding on only 4 of 177 trades. DEFER with that named trigger.",
+        "the Controller-Executor abstraction as a wholesale adoption: our Opportunity object plus intent plus runtime already separates decision from execution. Importing their taxonomy would rename what we have without changing behaviour."
+      ],
+      "decision": "ADAPT pre-send tracking and the two pending states; DEFER streaming, order-book reconstruction and TWAP with named triggers; REJECT market making, XEMM and arbitrage as mechanisms for this project."
+    },
+    {
+      "id": "tradingagents",
+      "url": "https://github.com/TauricResearch/TradingAgents.git",
+      "commit_sha": "a33fd4c0f134485a43553a2c23a63cb14adbd88f",
+      "commit_date": "2026-07-18T15:55:04Z",
+      "version": "0.3.1",
+      "license": "Apache-2.0",
+      "license_verdict": "PERMISSIVE.",
+      "scale": "137 python files, 54 test files. LangGraph-based. Roles under tradingagents/agents/: analysts, managers, researchers, risk_mgmt, trader.",
+      "what_it_actually_is": "an LLM multi-agent pipeline that mirrors the roles of a trading firm -- fundamental, sentiment, news and technical analysts feeding a bull/bear research debate, a research manager, a trader that emits a structured proposal, and a risk layer. It produces TEXT and a structured recommendation. It is a research-and-reasoning framework, not a quantitative trading system.",
+      "claims_versus_evidence": {
+        "marketing": "the README frames it as mirroring 'the dynamics of real-world trading firms' with specialised LLM agents, and links a video demo.",
+        "what_it_disclaims_itself": "'TradingAgents framework is designed for research purposes. Trading performance may vary based on many factors, including the chosen backbone language models, model temperature...' and, decisively, 'Backtest results are not guaranteed to match any published figure. Returns depend on the model, the temperature, the date range, data quality, and the sampling above.'",
+            "our_reading": "that is a self-disclosed non-reproducibility admission and the project deserves credit for stating it plainly. It also disqualifies the system as a signal source by this project's standards: a system whose output depends on temperature and whose backtest is not reproducible cannot support a predeclared contract, a bootstrap p-value or a closure criterion."
+      },
+      "the_measurements_that_decide_it": {
+        "slippage": "0 occurrences in the repository",
+        "commission": "0 occurrences",
+        "transaction cost": "0 occurrences",
+        "sharpe": "0 occurrences",
+        "drawdown": "0 occurrences",
+        "reading": "there is no cost model and no risk metric anywhere in the codebase. Under MISSION-09's floor -- +10 percent net on margin, positive net expectancy after full costs, quantified adverse tail, controlled risk of ruin -- this system cannot produce a compliant verdict even in principle. That is not a criticism of its stated purpose; it is a statement that its purpose is not ours."
+      },
+      "structural_objections_raised_and_upheld": [
+        "LOOK-AHEAD IS STRUCTURAL, NOT INCIDENTAL. The backbone LLM was trained on text that postdates any historical date being analysed. Asking it about a 2023 event is asking a model that has read 2024-2026 commentary. No prompt discipline removes this, and it cannot be purged or embargoed the way a numeric feature can. For historical evaluation this is fatal.",
+        "FALSE DIVERSITY. A bull agent and a bear agent driven by the same backbone are two samples from one distribution with different conditioning, not two independent opinions. Their disagreement measures prompt sensitivity, not genuine informational disagreement, and averaging or debating them does not create independence.",
+        "REPRODUCIBILITY. Same input does not give same output at nonzero temperature, and the project says so. A research instrument for this project must be deterministic given a seed.",
+        "COST AND LATENCY. Every decision costs money and seconds to tens of seconds of wall clock. Our decision grid is 15 minutes across 206 symbols; a per-symbol multi-agent debate is economically and temporally infeasible at that width.",
+        "EQUITY SHAPE. The analyst roles are built around company financials and intrinsic value. There is no issuer, no earnings and no balance sheet behind a perpetual future.",
+        "PROMPT INJECTION IS INHERENT. The system ingests news and social content. Any such pipeline can be steered by whoever writes the content it reads. For a system whose output could become an order, that is a direct financial attack surface."
+      ],
+      "the_one_thing_worth_keeping": {
+        "concept": "schema-constrained structured output",
+        "the_evidence": "tradingagents/agents/trader binds the LLM to a TraderProposal schema via bind_structured, so the model must emit fields rather than prose.",
+        "why_it_is_useful_here": "it enforces the separation this mission demands between ADVISORY and EXECUTABLE INTENT. A schema-bound proposal is auditable, diffable and refusable; free prose is not. If an LLM is ever used in this project's research loop, its output must be schema-bound and must terminate in a human- or contract-gated step, never in an intent the runtime can consume.",
+        "decision": "ADAPT as a discipline, with the hard rule that no LLM output may become an executable intent."
+      },
+      "where_we_are_already_ahead": [
+        "adversarial critique already exists here in a stronger, non-LLM form: predeclared contracts with closure criteria written before any number, sign-flipped and random-matched-bar nulls, day-clustered bootstraps, BH-FDR, and recorded retractions. That is genuine adversarial structure with reproducible arbitration. An LLM debate replaces reproducible arbitration with rhetoric.",
+        "our hypothesis generation is already contract-gated. The failure mode of LLM hypothesis generation -- unbounded plausible ideas with no multiple-testing accounting -- is exactly what our selection accounting exists to prevent."
+      ],
+      "decision": "REJECT as a signal source or executable component. ADAPT only the structured-output discipline. REFERENCE_ONLY for the multi-agent pattern as a possible hypothesis-generation aid, subject to the same predeclaration and multiple-testing rules as any other source of ideas."
+    }
+  ],
+
+  "correction_to_the_users_framing": {
+    "what_was_said": "the mission brief asked for a comparison against our 'Opportunity Engine, runtime, ledger, PositionBook, validación y conectores'.",
+    "the_correction": "this project has NO component called PositionBook and nothing equivalent to a live position book. What exists is: runtime/orders.py with ChildOrder, a deterministic client_order_id, FillState and reconcile_fills (which computes unknown, drift and unfilled); runtime/ledger.py providing the hash-chained append-only record with INTENT, RECONCILIATION, HEALTH and CASCADE_DECISION entry kinds; and runtime/supervisor.py which appends an INTENT before the day resolves and a RECONCILIATION after. Position state is derived from reconciliation rather than held in a book.",
+    "why_it_matters": "the absence is the finding. Hummingbot's pre-send in-flight tracking is valuable to us precisely BECAUSE we have no position book -- an order in doubt has no local home. Answering the question as asked, rather than pretending the component exists, is what located the gap."
+  }
+}

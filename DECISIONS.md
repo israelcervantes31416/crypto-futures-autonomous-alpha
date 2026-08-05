@@ -740,3 +740,152 @@ clase de estimador. El contrato lo declaró antes de correr y se cumple.
 OOS previos con embargo queda disponible y documentada para el siguiente mecanismo, junto con el
 segundo hueco que expuso — L043/L045 embargaban el entrenamiento contra el bloque de predicción pero
 **nunca el tramo de calibración**.
+
+## D-050 — El pipeline no filtra futuro: primera comprobación empírica, y pasa bit-exacta
+
+Autoridad: agente, MISSION-11, método reimplementado de freqtrade `a765493e` (GPL-3.0, sólo
+conceptos). Estado: `ACTIVE`.
+
+Toda la disciplina anti-leakage de este proyecto era **por construcción** —indexado cuidadoso, lags
+declarados, sigma sobre una ventana que termina estrictamente antes del evento— más razonamiento y
+tests unitarios sobre datos sintéticos. **Ninguno era un test empírico del pipeline completo.** El
+razonamiento no detecta los errores que comete el razonamiento.
+
+**Test de invarianza por truncamiento:** recalcular sobre el rango completo y sobre uno truncado
+antes, comparar en los timestamps compartidos. Si un valor en `t` cambia porque existían datos
+posteriores a `t`, usa el futuro.
+
+**Resultado `INVARIANT`, bit-exacto:** 4,648,126 valores de sigma y 4,639,489 de `jump_z` con
+`max|diff| = 0.000e+00`, y **conjunto de eventos idéntico** (3,051 contra 3,051, cero diferencias en
+ambos sentidos).
+
+**Qué significa y qué no.** Significa que no llega información futura a sigma, `jump_z` ni la
+detección de eventos, y eso **no se seguía** de los tests existentes, que ejercitan el
+comportamiento del lag sobre datos sintéticos y no el pipeline completo sobre datos reales. **No**
+valida la economía, las etiquetas, el modelo de costes ni la contabilidad de multiple testing, y
+**no reabre ningún veredicto cerrado**.
+
+Queda como test de regresión permanente.
+
+## D-051 — Sensibilidad al orden de acumulación en punto flotante: real, acotada y sin efecto en decisiones
+
+Autoridad: agente, MISSION-11. Estado: `ACTIVE`. **Incluye una corrección de mi propia herramienta.**
+
+**Test de invarianza a longitud de historia** (concepto de `recursive-analysis` de freqtrade):
+recalcular con distinto historial previo y comparar en el mismo timestamp absoluto.
+
+**Bitwise falla:** `max|Δσ| = 5.9e-05`, `max|Δz| = 2.1e-03`; sólo 42.7% de valores bit-idénticos al
+desplazar el origen 400 días. **Y cero de 3,558 eventos cambian.**
+
+**Causa verificada por tres vías, y no es información:**
+
+1. la ruta de sumas acumuladas coincide con una desviación típica calculada **directamente por
+   ventana** hasta **3.3e-15** al mismo origen;
+2. recalcular al mismo origen es **bit-idéntico**, `max|diff|` exactamente **0**;
+3. las diferencias aparecen **sólo** al mover el origen del `cumsum`, que cambia el orden en que se
+   acumula el redondeo.
+
+Es una propiedad numérica de **cualquier** estadístico rodante acumulativo. No es leakage.
+
+**`CORRECCIÓN` de mi propia herramienta.** Su primera versión calificó esto `FAIL` con el mensaje
+«hay un defecto; todo lo que dependa de esta cantidad es sospechoso hasta que se corrija y se
+remidan los lineages afectados». **Eso estaba sobredimensionado** y se escribió antes de establecer
+la causa. La suma en punto flotante **no es asociativa**, así que exigir independencia exacta del
+origen mantendría el test permanentemente rojo por una razón sin contenido económico. El estándar
+honesto —y el que ahora aplica— es **tolerancia declarada más cero cambios de decisión**, siendo el
+segundo el que importa. La calificación se corrigió; el criterio no se relajó para pasar, se
+sustituyó por el correcto y la corrección queda registrada.
+
+**Excepción declarada.** La elegibilidad cuenta la edad de listado con un acumulado **dentro del
+panel**, así que no es invariante: 94.0% de acuerdo, 38.39 contra 35.99 elegibles/día al desplazar
+400 días. Dentro de TRAIN es autoconsistente y **conservador** (sólo puede excluir, nunca admitir
+antes de tiempo). El runtime forward deliberadamente **no** usa esa construcción: D-036 registra que
+un conteo relativo al panel nunca alcanza 90 días en una ventana forward corta y midió **0.00
+elegibles/día**, y por eso el sleeve lee el `onboardDate` del venue. Se reporta como **esperado**.
+
+## D-052 — Un timeout ambiguo es el único fallo que puede crear una posición fuera del ledger
+
+Autoridad: agente, MISSION-11, de ccxt (MIT `159e00a7`) y hummingbot (Apache-2.0 `2bfaccc4`).
+Estado: `ACTIVE`. **Restricción de diseño a imponer antes de habilitar cualquier ruta de órdenes.**
+
+Dos fuentes independientes convergen en la misma respuesta a un problema que este proyecto **no ha
+resuelto porque el envío de órdenes está deshabilitado** — y que se vuelve real en cuanto una
+persona ejecute el canary.
+
+**De ccxt, la taxonomía con la división correcta.** `BaseError` se bifurca en `ExchangeError` —el
+exchange **respondió**: `InvalidOrder`, `InsufficientFunds`, `DuplicateOrderId`— y `OperationFailed`
+—el resultado es **desconocido**—, con `NetworkError` y `RequestTimeout` **bajo el segundo**. Un
+timeout ambiguo es el único fallo capaz de crear una posición en el venue ausente de nuestro ledger;
+clasificarlo junto a «el exchange te rechazó» sería un error de categoría con consecuencia
+financiera. Nuestro `runtime/venue.py` separa `OrderSubmissionDisabled` de `VenueUnavailable`, pero
+**no** separa «rechazado con certeza» de «resultado desconocido».
+
+**De hummingbot, el orden correcto de las operaciones.** En `exchange_py_base.py`,
+`start_tracking_order` está en la línea **424** y la llamada real a la API en la **479**, con estado
+inicial `PENDING_CREATE`. **No existe ventana** en la que una orden exista en el venue y en ningún
+sitio local. Nosotros comprometemos el **libro** (`INTENT`) al ledger encadenado antes de que el día
+se resuelva —la misma disciplina un nivel más arriba— pero **no cada orden hija antes de su envío**.
+`reconcile_fills` ya calcula `unknown`, así que tenemos la mitad de **detección** y no la de
+**atribución**.
+
+**Dónde ya somos mejores.** El procedimiento de recuperación de ccxt tiene que **tantear**:
+`fetchOrders`/`fetchOpenOrders`/`fetchClosedOrders` y, si no está abierta, `fetchBalance` para
+detectar que se llenó entre intentos. Eso es necesario porque su API unificada no asume clave
+idempotente del llamante. Nuestro `client_order_id` es
+`sha256(candidate|trade_date|symbol|slice|reduceOnly)`, así que la recuperación es **una consulta
+idempotente por ese ID exacto**: existe o no existe. **El diseño nuestro es estrictamente superior;
+lo que falta es que el procedimiento esté escrito, porque no hay ninguno.**
+
+**Restricciones que quedan registradas para antes de habilitar órdenes:**
+
+1. dividir los errores de venue en **«respondió»** contra **«resultado desconocido»**;
+2. escribir los IDs de las órdenes hijas previstas a la cadena **antes** de enviarlas;
+3. añadir estados **`PENDING_CREATE`** y `PENDING_CANCEL` al modelo de órdenes;
+4. escribir el procedimiento de recuperación por consulta idempotente del `client_order_id`.
+
+Nada de esto se implementa ahora: el envío está deshabilitado y construirlo sin ruta de órdenes
+sería sobrearquitectura. Queda como **precondición del canary**, no como trabajo pendiente genérico.
+
+## D-053 — TradingAgents queda rechazado como fuente de señal, con una sola pieza conservada
+
+Autoridad: agente, MISSION-11, TradingAgents Apache-2.0 `a33fd4c0` v0.3.1. Estado: `ACTIVE`.
+
+**Medición que lo decide:** el repositorio completo tiene **cero** ocurrencias de `slippage`,
+`commission`, `transaction cost`, `sharpe` y `drawdown`. **No hay modelo de costes ni métrica de
+riesgo.** Bajo el floor de MISSION-09 —expectativa neta positiva tras costes completos, cola adversa
+cuantificada, riesgo de ruina controlado, probabilidad calibrada— **no puede producir un veredicto
+conforme ni en principio**. No es una crítica a su propósito declarado; es que su propósito no es el
+nuestro.
+
+**El proyecto se autodescalifica, y merece crédito por decirlo:** «Backtest results are not
+guaranteed to match any published figure. Returns depend on the model, the temperature, the date
+range, data quality, and the sampling above.» Un instrumento de investigación para este proyecto
+tiene que ser **determinista dado un seed**.
+
+**Objeciones estructurales sostenidas:**
+
+- **El look-ahead es estructural, no incidental.** El LLM base fue entrenado con texto **posterior**
+  a cualquier fecha histórica que se le pregunte. No se purga ni se embarga como un feature numérico.
+- **La diversidad es falsa.** Un agente alcista y otro bajista sobre el mismo backbone son dos
+  muestras de **una** distribución con distinto condicionamiento. Su desacuerdo mide sensibilidad al
+  prompt, no desacuerdo informativo, y debatirlos no crea independencia.
+- **Coste y latencia.** Nuestra rejilla es de 15 minutos sobre 206 símbolos; un debate multiagente
+  por símbolo es infeasible en dinero y en reloj a ese ancho.
+- **Forma de renta variable.** Sus roles giran en torno a estados financieros y valor intrínseco. No
+  hay emisor, ni beneficios, ni balance detrás de un perpetuo.
+- **La inyección de prompt es inherente**, no un bug: el sistema ingiere noticias y contenido social,
+  así que quien escribe lo que lee puede dirigirlo. Para un sistema cuya salida pudiera convertirse
+  en una orden, eso es una superficie de ataque financiera directa.
+
+**Lo que ya está superado aquí.** La crítica adversarial existe en este proyecto en forma **más
+fuerte y no-LLM**: contratos predeclarados con criterios de cierre escritos antes del primer número,
+nulls con signo invertido y barra aleatoria emparejada, bootstraps agrupados por día, BH-FDR y
+retractaciones registradas. Eso es estructura adversarial con **arbitraje reproducible**; un debate
+de LLM sustituye el arbitraje reproducible por retórica.
+
+**Lo único que se conserva:** la **salida estructurada** por esquema (`TraderProposal` vía
+`bind_structured`), porque impone exactamente la separación que esta misión exige entre **advisory** e
+**intención ejecutable**. Una propuesta ligada a esquema es auditable, comparable y rechazable; la
+prosa libre no. **Regla dura:** si algún día se usa un LLM en el bucle de investigación de este
+proyecto, su salida debe ir ligada a esquema y terminar en un paso con gate humano o de contrato,
+**nunca** en una intención que el runtime pueda consumir.

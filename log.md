@@ -1348,3 +1348,77 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   cerrada y no habrá cuarto intento** salvo instrucción humana que nombre otra clase de estimador.
 - **Lo que queda vivo:** la frecuencia ×14 es real y no depende de apalancamiento. Hace falta un
   mecanismo cuyo **bruto medio por evento supere 44bp**, no un multiplicador sobre uno que no lo hace.
+
+## 2026-08-05 — MISSION-11 creada y ejecutada: cuatro sistemas de produccion, y el pipeline no filtra futuro (Claude Code)
+
+- **Mision nueva y focal creada**, `MISSION_11_EXECUTION_STACK_AND_AGENT_ARCHITECTURE_SYNTHESIS.md`,
+  equivalente en estructura, profundidad, escepticismo y orientacion economica a MISSION-10, que
+  **no se modifico ni se reemplazo**. Criterio de valor declarado de antemano: por D-047 el coste es
+  el termino dominante, asi que solo cuenta lo que **reduce coste de forma verificable** o **evita
+  una perdida operativa**. «Mejor arquitectura» sin efecto sobre coste, perdida o validez puntua cero.
+- **Procedencia.** freqtrade `a765493e` v2026.8-dev **GPL-3.0**; ccxt `159e00a7` MIT; hummingbot
+  `2bfaccc4` Apache-2.0; tradingagents `a33fd4c0` v0.3.1 Apache-2.0. Clonados `--depth 1` **fuera**
+  del repo, nada vendorizado, sin dependencias, **sin ejecutar codigo externo**, y **sin tocar
+  claves, cuentas, Demo ni mainnet**.
+- **Gate de licencia respetado.** GPL-3.0 es copyleft fuerte: **nada de freqtrade se copio, enlazo ni
+  vendorizo**. Lo transferido son dos disenos de comparacion, que son ideas, reimplementadas de forma
+  independiente.
+- **Contenido dirigido a agentes tratado como dato.** `ccxt` trae `AGENTS.md` y `CLAUDE.md` en la
+  raiz: inspeccionados, **BENIGNO** (guia de arquitectura de su propio transpilador). `tradingagents`
+  **es** un corpus de prompts por construccion; se leyeron para auditar y **ninguno se obedecio**.
+  Riesgo residual registrado: todo sistema que ingiere noticias hereda inyeccion de sus fuentes.
+- **`RESULTADO MATERIAL` — el pipeline no filtra futuro, y es la primera vez que se comprueba
+  empiricamente.** Toda nuestra disciplina anti-leakage era **por construccion** mas razonamiento, y
+  el razonamiento no detecta los errores que comete el razonamiento. Test de **invarianza por
+  truncamiento** (concepto de `lookahead-analysis`): `INVARIANT` **bit-exacto** — 4,648,126 valores de
+  sigma y 4,639,489 de `jump_z` con `max|diff| = 0.000e+00`, y **conjunto de eventos identico**
+  (3,051 contra 3,051, cero diferencias). Registrado como D-050 y queda como test de regresion.
+- **Test de invarianza a longitud de historia: bitwise falla, decisiones no.** `max|Δσ| = 5.9e-05`,
+  `max|Δz| = 2.1e-03`, y **cero de 3,558 eventos cambian**. Causa verificada por tres vias: la ruta de
+  sumas acumuladas coincide con una desviacion tipica **directa por ventana** hasta **3.3e-15** al
+  mismo origen; recalcular al mismo origen es **bit-identico**; y las diferencias aparecen **solo** al
+  mover el origen del `cumsum`. Es **orden de acumulacion en punto flotante**, no informacion.
+- **`CORRECCION` de mi propia herramienta.** Su primera version califico eso `FAIL` diciendo «hay un
+  defecto; todo lo que dependa de esta cantidad es sospechoso». **Sobredimensionado**, y escrito antes
+  de establecer la causa. La suma en punto flotante no es asociativa, asi que exigir independencia
+  exacta del origen mantendria el test rojo para siempre por una razon sin contenido economico. El
+  estandar correcto —**tolerancia declarada mas cero cambios de decision**— es el que ahora aplica.
+  No se relajo un criterio para pasar: se sustituyo por el correcto y la correccion queda registrada
+  (D-051).
+- **Excepcion declarada:** la elegibilidad cuenta la edad de listado con un acumulado **dentro del
+  panel**, asi que no es invariante (94.0% de acuerdo; 38.39 contra 35.99 elegibles/dia). Dentro de
+  TRAIN es autoconsistente y **conservador**; el runtime forward deliberadamente usa el `onboardDate`
+  del venue por D-036. Se reporta como **esperado**, no disfrazado de aprobado.
+- **Dos fuentes independientes convergen en el unico fallo que puede crear una posicion fuera del
+  ledger** (D-052). De ccxt, la taxonomia cuya division superior es «el exchange **respondio**»
+  (`ExchangeError`) contra «resultado **desconocido**» (`OperationFailed`, con `RequestTimeout`
+  debajo). De hummingbot, el orden correcto: `start_tracking_order` en la linea **424** y la llamada a
+  la API en la **479**, con estado inicial `PENDING_CREATE`, de modo que **no existe ventana** en la
+  que una orden exista en el venue y en ningun sitio local. Nosotros comprometemos el **libro** al
+  ledger antes del dia pero **no cada orden hija antes de su envio**; `reconcile_fills` ya calcula
+  `unknown`, asi que tenemos deteccion y no atribucion.
+- **Y aqui ya somos mejores en diseno:** el procedimiento de ccxt tiene que **tantear** listas de
+  ordenes y diferenciar balances porque su API unificada no asume clave idempotente. Nuestro
+  `client_order_id` determinista hace la recuperacion **una sola consulta**. Lo que falta es tenerlo
+  **escrito**. Registrado como precondicion del canary, no como trabajo generico: implementarlo ahora,
+  con el envio deshabilitado, seria sobrearquitectura.
+- **TradingAgents `RECHAZADO` como fuente de senal** (D-053). El repositorio tiene **cero**
+  ocurrencias de `slippage`, `commission`, `transaction cost`, `sharpe` y `drawdown`: sin modelo de
+  costes ni metrica de riesgo, no puede producir un veredicto conforme al floor **ni en principio**.
+  El **look-ahead es estructural** —el LLM base se entreno con texto posterior a cualquier fecha
+  analizada— y la **diversidad es falsa**: alcista y bajista sobre el mismo backbone son dos muestras
+  de una distribucion. El propio proyecto admite que sus backtests no son reproducibles, y merece
+  credito por decirlo. **Se conserva una sola pieza:** la salida ligada a esquema, con la regla dura
+  de que **ninguna salida de LLM puede convertirse en intencion ejecutable**.
+- **Rechazos adicionales fundamentados:** ccxt como dependencia (1,118 ficheros y cientos de venues
+  que nunca tocaremos, por cero ganancia economica); market making, XEMM y arbitraje de hummingbot
+  (programa de infraestructura, no estrategia); FreqAI (baja de rigor frente a lo que L041/L043/L045
+  ya refutaron, mas dependencia GPL); `protections` de freqtrade (consuelo reactivo, y D-048 advierte
+  contra controles calibrados a un objetivo externo); pairlists por volumen (sin point-in-time).
+- **Correccion al enunciado de la mision:** este proyecto **no tiene ningun `PositionBook`** ni
+  equivalente. Existe `ChildOrder`, `client_order_id` determinista, `FillState`, `reconcile_fills` y
+  el ledger encadenado; el estado de posicion se **deriva** de la reconciliacion. **La ausencia es el
+  hallazgo**: el tracking previo al envio vale precisamente porque una orden en duda no tiene
+  domicilio local.
+- **Chequeos:** **340 tests PASS** incluidos 9 nuevos que fijan ambas invariantes como regresion;
+  wiki lint limpio; escaneo de secretos limpio; ningun clon externo commiteado.
