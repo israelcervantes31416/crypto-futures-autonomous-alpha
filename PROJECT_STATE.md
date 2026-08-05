@@ -94,9 +94,8 @@ siguiente commit. Se obtiene con `git rev-parse --short HEAD`.
 - Warmup **49 días** post-sello → primer día liquidable **~2026-08-21**.
 - Estado en el runtime: `OPERATING`, gross 0.50. Detalle en [[Lineage 035 - Leg Concentration]].
 
-Estado epistémico, sin adornos: **TRAIN-informed**, como todo candidato de este proyecto. La
-regla honesta de riesgo es «mayor gross cuyo p95 bootstrap de DD ≤ 10%»; los titulares sin
-esa corrección sobreestiman 30–37%.
+Estado epistémico: **TRAIN-informed**, como todo candidato aquí. La regla honesta de riesgo es
+«mayor gross cuyo p95 bootstrap de DD ≤ 10%»; sin esa corrección los titulares sobreestiman 30–37%.
 
 **Universo forward y delistings (MISSION-08, cerrada).** **7 de los 40 nombres congelados ya no
 cotizan** post-sello (EOS, FTM, LUNA, MKR, SRM, WAVES, XEM). El margen de diseño forward **iguala**
@@ -113,12 +112,10 @@ operable.
 libro (**r = +0.919**) con un piso mecánico en 2 × legs. Bajo el piso la retención cae a 0.323
 contra 0.898 por encima. El runtime registra la holgura en cada intent y en cada `HEALTH`.
 
-**Regla de universo del runtime: defecto material encontrado y corregido** (D-036). El 93.6% de
-acuerdo de celdas con el array congelado **no era equivalencia económica** —5.78% contra 7.49%—;
-faltaban ≥90 días de historia de listado y haber impreso toda la ventana de ranking. Recuperadas
-por ingeniería inversa contra el array como ground truth **sin consultar PnL**, cierran 98.1% del
-hueco. Forward el gate es **no-op** hoy; lo que arregla es la **fidelidad del backtest** y con ella
-la futura medición modelo-contra-shadow.
+**Regla de universo del runtime: defecto material corregido** (D-036). El 93.6% de acuerdo con el
+array congelado **no era equivalencia económica** —5.78% contra 7.49%—; faltaban ≥90 días de historia
+de listado y haber impreso toda la ventana de ranking, recuperadas contra el array como ground truth
+**sin consultar PnL**. Forward el gate es **no-op**; lo que arregla es la **fidelidad del backtest**.
 
 ## 6. Benchmark científico actual
 
@@ -133,28 +130,32 @@ L035 **no** bate a L028. Lo que entrega es el mejor libro que **sí puede operar
 ## 6bis. Mecanismo ortogonal nuevo — agotamiento de cascadas (MISSION-09)
 
 **Primer mecanismo del proyecto que no decide una vez al día y no es transversal.** Decide sobre un
-**evento** a 15 minutos, por símbolo, y pregunta por primer paso. Detalle en
-[[Cascade Exhaustion]]; decisiones durables en D-038…D-041.
+**evento** a 15 minutos, por símbolo, por primer paso. Detalle en [[Cascade Exhaustion]]; decisiones
+durables D-038…D-042.
 
-- **Lineage-041 `NO_PASS`** bajo contrato predeclarado: siete de ocho cláusulas de C1 fallan, alpha
-  t **−2.98**, p de bootstrap 0.9935 contra `FLAT`. **La causa fue el sizing, no el mercado.**
+- **Lineage-041 `NO_PASS`**: siete de ocho cláusulas de C1 fallan, alpha t **−2.98**, p 0.9935
+  contra `FLAT`. **La causa fue el sizing, no el mercado** (D-039).
 - **Lineage-042** corrige gate y sizing: **+9.41% anual**, Sharpe **1.119**, p95 bootstrap DD
-  **9.27%** dentro del presupuesto, DD realizado 5.50%, racha perdedora más larga **2 días**,
-  **1.574×** compuesto, **alpha +10.42%/año con t +2.78** contra el panel equiponderado y contra
-  BTC, `beta_panel −0.0115`. Positivo en ambas mitades walk-forward y en los cinco años.
-  Controles: `UNGATED` +0.25% (el gate es **37×** el resultado), `RISK_PARITY_GATED` +1.45%,
-  `SIGN_FLIPPED` **−12.14%**, y el evento bate los **200** sorteos de barra aleatoria con
-  geometría igualada. **Casi insensible al coste:** +5.6% todavía a **160bp** de ida y vuelta.
+  **9.27%** dentro del presupuesto, racha perdedora más larga **2 días**, **1.574×** compuesto,
+  **alpha +10.42%/año con t +2.78** contra el panel y contra BTC, `beta_panel −0.0115`. Positivo en
+  ambas mitades y en los cinco años. Controles: `UNGATED` +0.25% (el gate es **37×** el resultado),
+  `RISK_PARITY_GATED` +1.45%, `SIGN_FLIPPED` **−12.14%**, y el evento bate los **200** sorteos de
+  barra aleatoria. **Casi insensible al coste:** +5.6% todavía a **160bp**.
 - **`NO PROMOCIONA`**, y no se buscó un criterio más débil después de verlo. Falla la cláusula (h):
   **84 operaciones en cinco años no pagan una búsqueda de 289 estrategias.** p = 0.985 en medias
   crudas, 0.598 studentizado, y Bonferroni exige t ≈ 3.8 contra 2.31 observada. Veredicto
   predeclarado `ECONOMICALLY_PROMISING_STATISTICALLY_UNDERPOWERED`.
+- **`ATENUACIÓN OBLIGATORIA DEL TITULAR` — el edge decae de forma monótona** (D-042). El +9.41% es
+  un promedio de cinco años que **no** describe el régimen reciente: **2021 +26.9% (Sharpe 1.93),
+  2022 +12.8%, 2023 +2.2%, 2024 +1.8% (0.40)**; por mitades **+14.35%/1.387 contra +1.99%/0.498**.
+  En los dos últimos años vale ~2% anual, aproximadamente nada frente a fricción no modelada. Es lo
+  que una **prima por liquidez** debe hacer al mejorar el market making, así que la lectura honesta
+  es **mecanismo real y probablemente en vías de arbitraje**. **Refuerza** el no-promocionar.
 - El **espejo SQUEEZE es negativo** en las doce combinaciones. Predicho en el contrato y cerrado.
 
-**Riesgo abierto propio de esta familia:** es una **segunda pasada sobre TRAIN gastado**. El gate y
-la regla de tamaño se informaron con la misma ventana, así que ninguna cantidad de walk-forward
-interno lo convierte en evidencia fuera de muestra. El panel de 40 nombres además **excluye** los
-nombres delgados donde las cascadas son mayores, lo que probablemente **subestima la magnitud** y
+**Riesgo abierto propio de esta familia:** es una **segunda pasada sobre TRAIN gastado** —el gate y
+la regla de tamaño se informaron con la misma ventana— y el panel de 40 **excluye** los nombres
+delgados donde las cascadas son mayores, lo que probablemente **subestima la magnitud** y
 **sobrestima la operabilidad**.
 
 ## 7. Evidencia prospectiva disponible

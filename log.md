@@ -1119,3 +1119,20 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   interpretacion. Sin registry, sin plugins, sin capas comunes especulativas.
 - **Chequeos:** **293 tests PASS** mas 30 subtests, incluidos 34 nuevos; wiki lint sin errores;
   cadena del ledger verificada; escaneo de secretos limpio.
+
+## 2026-08-04 — MISSION-09, atenuacion del titular de L042 (Claude Code)
+
+- **Correccion de prominencia, no de numero.** El registro decia «positivo en ambas mitades y en
+  los cinco anos». Es cierto y engana por omision: el **+9.41% es un promedio de cinco anos que no
+  describe el regimen reciente**. Por ano: 2020 +3.39%, **2021 +26.93%**, 2022 +12.78%, 2023 +2.18%,
+  **2024 +1.80%**. Por mitades: **+14.35% con Sharpe 1.387 contra +1.99% con Sharpe 0.498**. En los
+  dos ultimos anos el mecanismo vale ~2% anual, que es aproximadamente nada frente a cualquier
+  friccion no modelada — y la friccion no modelada aqui incluye suponer que el stop se llena **al
+  precio de la barrera** dentro de una cascada.
+- **La decadencia es consistente con la hipotesis, no evidencia contra ella.** Una prima por
+  aportar liquidez se comprime a medida que el capital de market making y los motores de liquidacion
+  mejoran. Pero cambia la lectura honesta a **mecanismo real y probablemente en vias de arbitraje**
+  en vez de descubrimiento explotable, y **refuerza** la decision de no promocionar. Registrado como
+  D-042, que atenua D-041 sin derogarla.
+- Se detecto revisando el propio artefacto antes de cerrar, no despues de una pregunta. La cifra
+  estaba en el JSON desde la primera corrida; lo que fallaba era donde la habia puesto.

@@ -129,6 +129,35 @@ aritmética.
 
 Veredicto predeclarado que aplica: `ECONOMICALLY_PROMISING_STATISTICALLY_UNDERPOWERED`.
 
+### 4bis. El titular hay que atenuarlo: el edge decae de forma monótona
+
+El **+9.41%** es un promedio sobre cinco años y **no describe el régimen reciente**:
+
+| Año | Anualizado | Sharpe |
+| --- | --- | --- |
+| 2020 | +3.39% | 0.873 |
+| 2021 | **+26.93%** | 1.929 |
+| 2022 | +12.78% | 1.211 |
+| 2023 | +2.18% | 0.626 |
+| 2024 | **+1.80%** | 0.404 |
+
+Por mitades walk-forward: **+14.35% con Sharpe 1.387** contra **+1.99% con Sharpe 0.498**.
+
+Decir sólo «positivo en ambas mitades» es cierto y **engañoso por omisión**. En los dos años más
+recientes el mecanismo vale ~2% anual, que es aproximadamente nada frente a cualquier fricción no
+modelada — y la fricción no modelada aquí incluye el supuesto de que el stop se llena **al precio
+de la barrera** dentro de una cascada.
+
+**Y es exactamente lo que la propia hipótesis predice.** Si lo que se cobra es una **prima por
+aportar liquidez** cuando es más escasa, entonces a medida que el capital de market making y los
+motores de liquidación se vuelven mejores, la prima se comprime. La decadencia monótona es
+**consistente con el mecanismo, no evidencia contra él** — pero convierte la lectura honesta en
+**mecanismo real y probablemente en vías de arbitraje** en vez de descubrimiento explotable.
+
+Esto **refuerza** la decisión de no promocionar, y hace que la medición prospectiva sea la única
+prueba que importa: si la prima sigue comprimiéndose, forward lo mostrará antes que cualquier
+backtest, porque forward es el único régimen que todavía no se ha visto.
+
 ## 5. Coste de ejecución: medido, y el hallazgo va en contra de una suposición del proyecto
 
 Contra libros reales (bookTicker de Binance USD-M, 2023-06, 6 símbolos, media-horquilla

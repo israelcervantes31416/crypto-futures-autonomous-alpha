@@ -337,3 +337,34 @@ el resultado sea conocible**. Sin ruta de órdenes, con un test que lo fija. Ver
 **El espejo SQUEEZE es negativo en las doce combinaciones** (−0.19% a −0.95%), como el contrato
 predijo: un mercado apalancado es asimétrico porque los largos están más aglomerados que los
 cortos. Eso cierra el lado squeeze de esta familia por ahora en vez de dejarlo abierto.
+
+## D-042 — El edge de cascadas decae de forma monótona, y eso atenúa el titular de D-041
+
+Autoridad: agente, medición sobre el propio artefacto de Lineage-042. Estado: `ACTIVE`. **Atenúa
+D-041 sin derogarla.**
+
+D-041 registró «positivo en ambas mitades walk-forward y en los cinco años». Es cierto y es
+**engañoso por omisión**, así que se corrige la **prominencia**, no el número.
+
+| Año | Anualizado | Sharpe |
+| --- | --- | --- |
+| 2020 | +3.39% | 0.873 |
+| 2021 | **+26.93%** | 1.929 |
+| 2022 | +12.78% | 1.211 |
+| 2023 | +2.18% | 0.626 |
+| 2024 | **+1.80%** | 0.404 |
+
+Por mitades: **+14.35% con Sharpe 1.387** contra **+1.99% con Sharpe 0.498**. El +9.41% anual es un
+promedio de cinco años que **no describe el régimen reciente**: en los dos últimos años el mecanismo
+vale ~2% anual, que es aproximadamente nada frente a cualquier fricción no modelada — y aquí la
+fricción no modelada incluye el supuesto de que el stop se llena **al precio de la barrera** dentro
+de una cascada.
+
+**La decadencia es consistente con el mecanismo, no evidencia contra él.** Si lo que se cobra es una
+prima por aportar liquidez cuando es más escasa, la prima se comprime a medida que el capital de
+market making y los motores de liquidación mejoran. Pero convierte la lectura honesta en **mecanismo
+real y probablemente en vías de arbitraje** en lugar de descubrimiento explotable.
+
+Consecuencia: **refuerza** la decisión de no promocionar de D-041, y hace que la medición
+prospectiva sea la única prueba que importa, porque forward es el único régimen que todavía no se ha
+visto. Ver [[Cascade Exhaustion]] §4bis.
