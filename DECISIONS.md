@@ -640,3 +640,103 @@ gate sigue siendo todo el mecanismo. `SIGN_FLIPPED` pierde.
 **Conclusión honesta de la línea:** el mecanismo de agotamiento de cascadas **existe, es
 reproducible en 206 símbolos y no es promocionable**. Tres bloqueos independientes, ninguno
 removido: multiple testing, la decadencia de D-042 —ahora negativa en la segunda mitad— y F3.
+
+## D-047 — El apalancamiento no compra el floor: multiplica el signo que ya existe
+
+Autoridad: agente, Lineage-046 bajo contrato predeclarado (MISSION-10). Estado: `ACTIVE`.
+**Es una restricción permanente, no un resultado de una ronda.**
+
+MISSION-10 §1.4 ordenó probar si una oportunidad de ~2% del subyacente puede dar ~10% sobre margen
+a 5× después de costes. Medido: **no**, y la razón es álgebra ahora comprobada.
+
+**La aritmética del floor.** Con apalancamiento `L` y coste de ida y vuelta `c` sobre notional, un
+target de +10% neto sobre margen exige un movimiento de **m\*(L) = 0.10/L + c**, que tiende a **`c`**
+y no a cero. A 42bp: 3.75% a 3×, **2.42% a 5×**, 1.42% a 10×, 0.92% a 20×.
+
+**La ley medida.** El apalancamiento multiplica `(bruto medio − coste)`. El bruto medio por evento
+es **+13.2 bp en el mejor caso** contra un coste de **44.3 bp**, así que la cantidad multiplicada es
+negativa y **ningún** apalancamiento ayuda: la pérdida escala linealmente en `L`.
+
+| L | E[neto sobre margen] |
+| --- | --- |
+| 3 | −0.93% a −1.52% |
+| 5 | −2.75% a −3.47% |
+| 10 | −5.62% a −6.82% |
+| 20 | −11.86% a **−14.46%** |
+
+Cero de 32 celdas con expectativa positiva. **BH-FDR sobre 32 celdas: 0 supervivientes.**
+
+MISSION-10 §1.3 prohibía multiplicar apalancamiento para maquillar un edge débil **como conducta**.
+Esto lo convierte en **imposibilidad medida**: no es que esté prohibido, es que no funciona.
+
+**Lo que sí quedó demostrado: la premisa de frecuencia es real.** Quitando el gate de magnitud y
+usando un target absoluto derivado del floor, Z=4 da **19,718 eventos = 14.1×** los 1,399 con gate
+del padre. El conteo de oportunidades —cuello raíz de todos los bloqueos de este proyecto— **sí se
+multiplica por 14 sin tocar apalancamiento**. Lo que falta es un mecanismo cuyo **bruto medio por
+evento supere 44bp**, no un multiplicador sobre uno que no lo hace.
+
+**La trampa que este lineage expone, y que es su hallazgo más peligroso.** Contra un null de primer
+paso gaussiano por Monte-Carlo (20,000 trayectorias, volatilidad pre-evento del propio símbolo), la
+probabilidad observada de alcanzar el target bate al null de forma masiva: **0.279 contra 0.074, un
+edge de +20.5 puntos porcentuales y 3.8× el null** — y **pierde dinero**. Un informe que citara sólo
+ese edge describiría un mecanismo excelente. **La probabilidad de alcanzar un target no es la
+economía de alcanzarlo.**
+
+**Riesgo declarado que queda parcialmente retirado.** El contrato proponía **simular** la pérdida
+más allá del stop con saltos de Merton; las barras de 15m permiten **medirla**, y se midió: máximo
+**0.21 a 5.21 bp**, media ~0.0005 bp. A distancias de stop de 0.46% a 3.75%, las barras de 15
+minutos **prácticamente nunca saltan por encima del stop**. Se retira a esta resolución y a estas
+distancias; **no** en tiempo de tick ni con stops más estrechos. Medir lo que se planeaba simular es
+una mejora en la dirección honesta y se registra como tal.
+
+**Liquidación:** a L=20, 2.6% a 4.1% por operación, por encima del umbral declarado C6 de 1%. Aun
+con economía favorable, L=20 fallaría por riesgo.
+
+## D-048 — Tercera instancia: un control de riesgo calibrado a un objetivo externo destruye el mecanismo
+
+Autoridad: agente, Lineage-046. Estado: `ACTIVE`. **Generaliza D-039 y la explica.**
+
+Mismos eventos, misma ventana, mismo motor:
+
+- **L042**, target = 1.0× la dislocación (≈8%), mayoría timeouts → bruto medio **+0.85%**
+- **L046**, target = 2.42% con stop simétrico → bruto medio **−0.23%**
+
+Un stop simétrico y estrecho **trunca la cola derecha** que sostenía el mecanismo. Es la **tercera**
+vez que este proyecto encuentra la misma clase de error:
+
+1. **D-039** — paridad de riesgo: tamaño inverso a la magnitud, invirtió el alpha (+$107k → −$16k).
+2. **L042** — sin gate de magnitud, cuatro quintiles perdedores pagaban por el único que ganaba.
+3. **L046** — stop calibrado a un target externo, trunca la distribución que generaba el edge.
+
+**Regla durable:** un control de riesgo calibrado a un **objetivo externo** —un floor, un target de
+retorno, una paridad de riesgo— y no a la **forma del pago** del mecanismo, destruye el mecanismo.
+Antes de imponer cualquier control de riesgo nuevo, medir la contrafactual sin él; cuesta una línea
+y ya ha cambiado el signo del resultado tres veces.
+
+## D-049 — F3 sigue cerrada: el diagnóstico acertó y no bastó
+
+Autoridad: agente, Lineage-046b bajo contrato predeclarado. Estado: `ACTIVE`. **Confirma D-046.**
+
+D-046 cerró F3 y exigió decisión humana visible para reabrirla. **MISSION-10 §6.1 Ruta A es esa
+decisión** —nombra explícitamente calibración out-of-fold y cota conformal—, así que se honró
+**estrechamente**: un solo cambio declarado (el mapa se ajusta sobre residuos **out-of-sample
+previos** con embargo, en vez del último 30% de la ventana de entrenamiento), sobre un mecanismo
+**distinto**, y juzgado sobre un **bloque temporal final retenido** que no participó en ningún
+ajuste — una prueba **más dura** que la que F3 falló.
+
+**El diagnóstico era correcto:** la infraconfianza del bin superior baja de **2.78× (L045) a 1.72×**.
+Calibrar sobre un tramo adyacente al entrenamiento **sí** comprimía el extremo alto, tal como se
+había deducido.
+
+**Y no bastó.** Sobre el bloque retenido: **P1 `FAIL`** (Brier 0.1977 contra base 0.1919), **P2
+`FAIL`** (ECE 0.0918), **P3 `PASS`** (lift de deciles +0.1698, p=0.0005). El problema más profundo
+en esta etiqueta es la **discriminación**: AUC **0.5698**, contra 0.8677 en la cascada con gate de
+L045. **La calibración no arregla una discriminación débil.**
+
+**F3 sigue CERRADA y no habrá cuarto intento** salvo instrucción humana explícita que nombre otra
+clase de estimador. El contrato lo declaró antes de correr y se cumple.
+
+**Lo que se conserva como método, no como resultado:** la construcción de calibración sobre residuos
+OOS previos con embargo queda disponible y documentada para el siguiente mecanismo, junto con el
+segundo hueco que expuso — L043/L045 embargaban el entrenamiento contra el bloque de predicción pero
+**nunca el tramo de calibración**.

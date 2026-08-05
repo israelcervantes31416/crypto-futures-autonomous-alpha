@@ -1,0 +1,129 @@
+{
+  "F3_construction_works": false,
+  "L045_top_bin_ratio_for_comparison": 2.78,
+  "calibration_all_scored": {
+    "auc": 0.5459986756892703,
+    "base_rate": 0.22480294272201787,
+    "beats_base_rate": false,
+    "brier": 0.1771496090826758,
+    "brier_at_base_rate": 0.174266579665539,
+    "ece_within_limit": false,
+    "expected_calibration_error": 0.055346374825821255,
+    "n": 19030,
+    "positives": 4278,
+    "reliability": [
+      {
+        "bin": 1,
+        "mean_predicted": 0.14773547101832415,
+        "n": 1073,
+        "observed": 0.1435228331780056,
+        "positives": 154
+      },
+      {
+        "bin": 2,
+        "mean_predicted": 0.16336816367407217,
+        "n": 6416,
+        "observed": 0.20635910224438903,
+        "positives": 1324
+      },
+      {
+        "bin": 3,
+        "mean_predicted": 0.22689945256776684,
+        "n": 3790,
+        "observed": 0.24168865435356202,
+        "positives": 916
+      },
+      {
+        "bin": 4,
+        "mean_predicted": 0.2789141349453809,
+        "n": 3762,
+        "observed": 0.22700691121743755,
+        "positives": 854
+      },
+      {
+        "bin": 5,
+        "mean_predicted": 0.38896100281596313,
+        "n": 3989,
+        "observed": 0.2582100777137127,
+        "positives": 1030
+      }
+    ],
+    "reliability_monotone": false
+  },
+  "calibration_heldout": {
+    "auc": 0.5698154769281855,
+    "base_rate": 0.2589069526115531,
+    "beats_base_rate": false,
+    "brier": 0.1976993137935119,
+    "brier_at_base_rate": 0.19187414250095214,
+    "ece_within_limit": false,
+    "expected_calibration_error": 0.09179193153147149,
+    "n": 5782,
+    "positives": 1497,
+    "reliability": [
+      {
+        "bin": 1,
+        "mean_predicted": 0.15602836879432624,
+        "n": 3575,
+        "observed": 0.2220979020979021,
+        "positives": 794
+      },
+      {
+        "bin": 2,
+        "mean_predicted": 0.185073689825698,
+        "n": 2207,
+        "observed": 0.31853194381513367,
+        "positives": 703
+      }
+    ],
+    "reliability_monotone": true
+  },
+  "cell": {
+    "horizon": 8,
+    "leverage": 5,
+    "stop_ratio": 1.0,
+    "z": 4.0
+  },
+  "contract": "artifacts/freezes/m10_lineage_046_leverage_floor_frequency_development_contract.json",
+  "criteria": {
+    "P1": false,
+    "P2": false,
+    "P3": true
+  },
+  "decile_lift_heldout": {
+    "bottom_decile_rate": 0.2220979020979021,
+    "bottom_n": 3575,
+    "difference": 0.16983293363696822,
+    "n": 5782,
+    "p_value": 0.0004997501249375312,
+    "top_decile_rate": 0.3919308357348703,
+    "top_n": 694
+  },
+  "economic_caveat": "Lineage-046 measured this mechanism to be UNECONOMIC: mean gross return per event is at best +13.2bp against a 44.3bp round trip, so net expectancy on margin is negative at every leverage. A calibrated probability on an uneconomic mechanism promotes nothing. This sub-test answers whether the CONSTRUCTION works, for the benefit of the next mechanism, and it is reported as methodology rather than as an economic result.",
+  "embargo_bars": 8,
+  "external_provenance": {
+    "construction": "adapted from stefan-jansen/machine-learning-for-trading, MIT, sha a7519a591fbc5f191c910a883831b22f46c92bee, case_studies/utils/conformal.py. No code copied.",
+    "the_rule_taken": "calibrate on PRIOR out-of-sample residuals only; first block emits nothing; drop a trailing embargo of the label horizon."
+  },
+  "heldout_fraction": 0.2,
+  "if_it_failed": "F3 stays closed and no fourth attempt follows under any mandate short of an explicit new human instruction naming a different estimator class.",
+  "lineage": "M10-LINEAGE-046B-CONFORMAL-CALIBRATION",
+  "model": {
+    "blocks_calibrated": 70,
+    "prior_oos_pool_size": 13395,
+    "refits": 73
+  },
+  "sample": {
+    "base_rate": 0.22492139162186833,
+    "events": 19718,
+    "heldout_events": 5782,
+    "heldout_positives": 1497,
+    "heldout_scored": 5782,
+    "heldout_scored_positives": 1497,
+    "positives": 4435,
+    "positives_ratio_vs_L045": 44.7979797979798
+  },
+  "the_single_change": "recalibration map fitted on prior out-of-sample residuals with an embargo, instead of on the last 30 percent of each training window",
+  "top_bin_observed_over_predicted": 1.7211087330410193,
+  "why_this_is_not_a_forbidden_fourth_attempt": "D-046 closed F3 for the cascade family under the L043 estimator class and required a visible human decision to reopen. MISSION-10 section 6.1 Route A is that decision. The mandate is honoured with ONE declared change to the calibration data source, on a DIFFERENT mechanism, judged on a FINAL HELD-OUT BLOCK that L043 and L045 never had."
+}
