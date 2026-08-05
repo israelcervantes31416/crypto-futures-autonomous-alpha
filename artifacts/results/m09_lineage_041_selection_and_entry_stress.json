@@ -1,0 +1,255 @@
+{
+  "entry_stress_rejected_corner": {
+    "close_t+1": {
+      "breakeven_round_trip_bps": 186.35639714257547,
+      "distinct_days": 175,
+      "first_half_mean_pct": 3.218008439347812,
+      "mean_pct": 1.8635639714257548,
+      "median_pct": 0.8222152292733154,
+      "n": 1336,
+      "second_half_mean_pct": 0.6765227523479966,
+      "share_positive": 0.6714071856287425,
+      "t_clustered_by_day": 6.744395900513621
+    },
+    "open_t+1": {
+      "breakeven_round_trip_bps": 199.8785350032908,
+      "distinct_days": 175,
+      "first_half_mean_pct": 2.0388456485606445,
+      "mean_pct": 1.998785350032908,
+      "median_pct": 1.6839369093660017,
+      "n": 1336,
+      "second_half_mean_pct": 1.9636763243569146,
+      "share_positive": 0.7387724550898204,
+      "t_clustered_by_day": 6.282831162122305
+    },
+    "open_t+2": {
+      "breakeven_round_trip_bps": 186.37713334531125,
+      "distinct_days": 175,
+      "first_half_mean_pct": 3.216721409008501,
+      "mean_pct": 1.8637713334531125,
+      "median_pct": 0.8205817115292224,
+      "n": 1336,
+      "second_half_mean_pct": 0.6780398065618727,
+      "share_positive": 0.6699101796407185,
+      "t_clustered_by_day": 6.73256896165772
+    },
+    "open_t+3": {
+      "breakeven_round_trip_bps": 170.96228137892993,
+      "distinct_days": 175,
+      "first_half_mean_pct": 2.767366670104682,
+      "mean_pct": 1.7096228137892995,
+      "median_pct": 0.8152610180632514,
+      "n": 1336,
+      "second_half_mean_pct": 0.7826113442095257,
+      "share_positive": 0.6788922155688623,
+      "t_clustered_by_day": 7.182149831267142
+    },
+    "open_t+5": {
+      "breakeven_round_trip_bps": 89.01333152095764,
+      "distinct_days": 175,
+      "first_half_mean_pct": 0.9725716380043159,
+      "mean_pct": 0.8901333152095764,
+      "median_pct": 0.45056656050134203,
+      "n": 1336,
+      "second_half_mean_pct": 0.8178839986029508,
+      "share_positive": 0.6302395209580839,
+      "t_clustered_by_day": 3.4367980584167936
+    }
+  },
+  "entry_stress_selected": {
+    "close_t+1": {
+      "breakeven_round_trip_bps": 70.23756746759072,
+      "distinct_days": 333,
+      "first_half_mean_pct": 1.092314143825564,
+      "mean_pct": 0.7023756746759072,
+      "median_pct": 0.4085344974249061,
+      "n": 2525,
+      "second_half_mean_pct": 0.3065243316923766,
+      "share_positive": 0.5837623762376237,
+      "t_clustered_by_day": 1.9925472246614586
+    },
+    "open_t+1": {
+      "breakeven_round_trip_bps": 84.57802959252773,
+      "distinct_days": 333,
+      "first_half_mean_pct": 0.7912928626442047,
+      "mean_pct": 0.8457802959252773,
+      "median_pct": 0.841512252599963,
+      "n": 2525,
+      "second_half_mean_pct": 0.9010939552497185,
+      "share_positive": 0.6376237623762376,
+      "t_clustered_by_day": 2.194228334115476
+    },
+    "open_t+2": {
+      "breakeven_round_trip_bps": 70.48959614231647,
+      "distinct_days": 333,
+      "first_half_mean_pct": 1.0951049763995429,
+      "mean_pct": 0.7048959614231647,
+      "median_pct": 0.40225222114809167,
+      "n": 2525,
+      "second_half_mean_pct": 0.3087699701622284,
+      "share_positive": 0.5841584158415841,
+      "t_clustered_by_day": 1.9989816259129118
+    },
+    "open_t+3": {
+      "breakeven_round_trip_bps": 82.22850072440762,
+      "distinct_days": 333,
+      "first_half_mean_pct": 1.189206304953985,
+      "mean_pct": 0.8222850072440762,
+      "median_pct": 0.4436948266913543,
+      "n": 2525,
+      "second_half_mean_pct": 0.449799859050139,
+      "share_positive": 0.615049504950495,
+      "t_clustered_by_day": 2.2706857400038234
+    },
+    "open_t+5": {
+      "breakeven_round_trip_bps": 45.19867737041239,
+      "distinct_days": 333,
+      "first_half_mean_pct": 0.35722490370066284,
+      "mean_pct": 0.45198677370412393,
+      "median_pct": 0.2447813477505667,
+      "n": 2525,
+      "second_half_mean_pct": 0.5481855754953467,
+      "share_positive": 0.5584158415841585,
+      "t_clustered_by_day": 1.2502663915936003
+    }
+  },
+  "lineage": "M09-LINEAGE-041-CASCADE-REVERSION",
+  "selected_cell": {
+    "horizon": 8,
+    "k": 4,
+    "polarity": "CRASH",
+    "stop": 1.0,
+    "target": 1.0,
+    "trade_side": 1,
+    "z": 6.0
+  },
+  "selection": {
+    "eligible_cells": 264,
+    "rule_note": "STRICT is used. A missing neighbour at a grid corner counts as a failure, which deliberately penalises the extreme corner of the grid in favour of a cell whose neighbourhood confirms it.",
+    "selected_key": "K4_Z6_CRASH_REVERSION_T1_S1_H8",
+    "selected_proportional": {
+      "first_half_gross_pct": 2.0388456485606445,
+      "first_half_n": 624,
+      "key": "K4_Z8_CRASH_REVERSION_T1_S1_H8",
+      "neighbours_agreeing": 2,
+      "neighbours_existing": 2,
+      "passes_proportional": true,
+      "passes_strict_3_of_4": false,
+      "score_first_half_bps_per_day": 2829.163996557258
+    },
+    "selected_strict": {
+      "first_half_gross_pct": 0.7912928626442047,
+      "first_half_n": 1272,
+      "key": "K4_Z6_CRASH_REVERSION_T1_S1_H8",
+      "neighbours_agreeing": 3,
+      "neighbours_existing": 3,
+      "passes_proportional": true,
+      "passes_strict_3_of_4": true,
+      "score_first_half_bps_per_day": 1081.0735516134382
+    },
+    "top_10_by_first_half_score": [
+      {
+        "first_half_gross_pct": 2.0388456485606445,
+        "first_half_n": 624,
+        "key": "K4_Z8_CRASH_REVERSION_T1_S1_H8",
+        "neighbours_agreeing": 2,
+        "neighbours_existing": 2,
+        "passes_proportional": true,
+        "passes_strict_3_of_4": false,
+        "score_first_half_bps_per_day": 2829.163996557258
+      },
+      {
+        "first_half_gross_pct": 1.2385354729738212,
+        "first_half_n": 624,
+        "key": "K4_Z8_CRASH_REVERSION_T0.5_S1_H8",
+        "neighbours_agreeing": 2,
+        "neighbours_existing": 2,
+        "passes_proportional": true,
+        "passes_strict_3_of_4": false,
+        "score_first_half_bps_per_day": 2212.741693200829
+      },
+      {
+        "first_half_gross_pct": 0.7912928626442047,
+        "first_half_n": 1272,
+        "key": "K4_Z6_CRASH_REVERSION_T1_S1_H8",
+        "neighbours_agreeing": 3,
+        "neighbours_existing": 3,
+        "passes_proportional": true,
+        "passes_strict_3_of_4": true,
+        "score_first_half_bps_per_day": 1081.0735516134382
+      },
+      {
+        "first_half_gross_pct": 1.3547856720284246,
+        "first_half_n": 624,
+        "key": "K4_Z8_CRASH_REVERSION_T0.5_S1_H24",
+        "neighbours_agreeing": 3,
+        "neighbours_existing": 3,
+        "passes_proportional": true,
+        "passes_strict_3_of_4": true,
+        "score_first_half_bps_per_day": 1069.8270616555596
+      },
+      {
+        "first_half_gross_pct": 0.646498967472898,
+        "first_half_n": 624,
+        "key": "K4_Z8_CRASH_REVERSION_T1_S0.5_H8",
+        "neighbours_agreeing": 2,
+        "neighbours_existing": 2,
+        "passes_proportional": true,
+        "passes_strict_3_of_4": false,
+        "score_first_half_bps_per_day": 1033.5701667332928
+      },
+      {
+        "first_half_gross_pct": 1.9658347592451737,
+        "first_half_n": 624,
+        "key": "K4_Z8_CRASH_REVERSION_T1_S1_H24",
+        "neighbours_agreeing": 3,
+        "neighbours_existing": 3,
+        "passes_proportional": true,
+        "passes_strict_3_of_4": true,
+        "score_first_half_bps_per_day": 988.34549238626
+      },
+      {
+        "first_half_gross_pct": 0.4579094317062006,
+        "first_half_n": 1272,
+        "key": "K4_Z6_CRASH_REVERSION_T1_S0.5_H8",
+        "neighbours_agreeing": 3,
+        "neighbours_existing": 3,
+        "passes_proportional": true,
+        "passes_strict_3_of_4": true,
+        "score_first_half_bps_per_day": 702.6418261435983
+      },
+      {
+        "first_half_gross_pct": 0.3292422007871729,
+        "first_half_n": 1272,
+        "key": "K4_Z6_CRASH_REVERSION_T0.5_S1_H8",
+        "neighbours_agreeing": 3,
+        "neighbours_existing": 3,
+        "passes_proportional": true,
+        "passes_strict_3_of_4": true,
+        "score_first_half_bps_per_day": 552.9421485699803
+      },
+      {
+        "first_half_gross_pct": 1.779686147004212,
+        "first_half_n": 624,
+        "key": "K4_Z8_CRASH_REVERSION_T0.5_S1_H96",
+        "neighbours_agreeing": 2,
+        "neighbours_existing": 2,
+        "passes_proportional": true,
+        "passes_strict_3_of_4": false,
+        "score_first_half_bps_per_day": 551.3851510221895
+      },
+      {
+        "first_half_gross_pct": 0.2422468233123842,
+        "first_half_n": 1107,
+        "key": "K1_Z8_CRASH_CONTINUATION_T1_S0.5_H8",
+        "neighbours_agreeing": 1,
+        "neighbours_existing": 2,
+        "passes_proportional": false,
+        "passes_strict_3_of_4": false,
+        "score_first_half_bps_per_day": 536.1110871939544
+      }
+    ]
+  },
+  "stage": "1c_declared_selection_and_entry_realism",
+  "why_entry_stress_matters": "the stage-1 entry is the OPEN of the bar after the decision bar, which is the first trade of that bar. Being the first trade immediately after a violent move is not an assumption a real participant may make. If the edge survives a 15, 30 and 60 minute delay it is not the privilege of an unreachable instant; if it vanishes at +1 bar it was never tradable."
+}

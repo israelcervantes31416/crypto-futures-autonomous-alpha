@@ -1,0 +1,230 @@
+{
+  "declared_limitations": [
+    "three days in one quiet month. The largest bar move observed is 16.5x a typical move, and events of interest are 40x to 160x, so the charge applied to events is an extrapolated elasticity and not a measured cascade spread.",
+    "six symbols, of which BTCUSDT is far more liquid than the panel median. The pooled fit is therefore weighted toward names whose spread barely moves.",
+    "a quoted spread is not realised slippage. Depth is a snapshot with no consumption or replenishment, so it bounds feasibility and does not model a fill.",
+    "the engine is additionally run against a brute cost ladder that requires none of this, so the promotion decision never rests on this extrapolation alone."
+  ],
+  "lineage": "M09-LINEAGE-041-CASCADE-REVERSION",
+  "method": "quote-time-weighted relative half-spread per 15-minute bar, regressed in logs on the bar's price move expressed as a multiple of that symbol's own median absolute bar move",
+  "per_symbol": {
+    "BTCUSDT": {
+      "bars": 288,
+      "depth": {
+        "median_notional_within_1pct_usdt": 106037250.73811999,
+        "median_notional_within_2pct_usdt": 208070030.586485
+      },
+      "elasticity_fit": {
+        "elasticity": 0.007143898227107187,
+        "elasticity_se": 0.0019419002706520764,
+        "elasticity_t": 3.678818286949575,
+        "intercept": -13.189588997986244,
+        "n": 288,
+        "observed_move_max": 16.547029904214984,
+        "observed_move_p99": 8.43595671955931,
+        "r2": 0.04518257480939647
+      },
+      "half_spread_bps_at_or_below_typical_move": 0.01847965334000409,
+      "half_spread_bps_in_top_1pct_moves": 0.02104266251269711,
+      "median_half_spread_bps": 0.018521712796532384,
+      "median_half_spread_simple_mean_bps": 0.018643157974239277,
+      "typical_abs_bar_return_pct": 0.07138207709586064,
+      "widening_ratio_top1pct_over_typical": 1.1386935742536204
+    },
+    "FTMUSDT": {
+      "bars": 288,
+      "depth": {
+        "median_notional_within_1pct_usdt": 1173187.7947749998,
+        "median_notional_within_2pct_usdt": 1765429.8345249998
+      },
+      "elasticity_fit": {
+        "elasticity": 0.0022575114151891914,
+        "elasticity_se": 0.0010483538741244904,
+        "elasticity_t": 2.153386819955716,
+        "intercept": -8.757638948730197,
+        "n": 263,
+        "observed_move_max": 7.140869264395616,
+        "observed_move_p99": 5.4062526916193585,
+        "r2": 0.017456429227407533
+      },
+      "half_spread_bps_at_or_below_typical_move": 1.5620980189350777,
+      "half_spread_bps_in_top_1pct_moves": 1.6031665279207206,
+      "median_half_spread_bps": 1.5643023277145238,
+      "median_half_spread_simple_mean_bps": 1.5756935236245073,
+      "typical_abs_bar_return_pct": 0.15656809021714624,
+      "widening_ratio_top1pct_over_typical": 1.026290609480217
+    },
+    "KAVAUSDT": {
+      "bars": 288,
+      "depth": {
+        "median_notional_within_1pct_usdt": 335231.1135675,
+        "median_notional_within_2pct_usdt": 618440.9660324999
+      },
+      "elasticity_fit": {
+        "elasticity": 0.0017671325068902156,
+        "elasticity_se": 0.0008052477661949544,
+        "elasticity_t": 2.1945202223167475,
+        "intercept": -9.905723761617507,
+        "n": 283,
+        "observed_move_max": 8.04810659406226,
+        "observed_move_p99": 5.853755406899474,
+        "r2": 0.016849722796799083
+      },
+      "half_spread_bps_at_or_below_typical_move": 0.4976227725051484,
+      "half_spread_bps_in_top_1pct_moves": 0.512742837684759,
+      "median_half_spread_bps": 0.49798314185789105,
+      "median_half_spread_simple_mean_bps": 0.5224489139672518,
+      "typical_abs_bar_return_pct": 0.14945461128678117,
+      "widening_ratio_top1pct_over_typical": 1.030384592536818
+    },
+    "SOLUSDT": {
+      "bars": 288,
+      "depth": {
+        "median_notional_within_1pct_usdt": 2172047.63225,
+        "median_notional_within_2pct_usdt": 3861646.8875
+      },
+      "elasticity_fit": {
+        "elasticity": 0.004359154473356626,
+        "elasticity_se": 0.0013418965650390552,
+        "elasticity_t": 3.248502594706139,
+        "intercept": -10.638767411284276,
+        "n": 287,
+        "observed_move_max": 9.383418328502508,
+        "observed_move_p99": 6.145196902165252,
+        "r2": 0.03570519450611476
+      },
+      "half_spread_bps_at_or_below_typical_move": 0.23712064966405932,
+      "half_spread_bps_in_top_1pct_moves": 0.24834753259780204,
+      "median_half_spread_bps": 0.2375564092496291,
+      "median_half_spread_simple_mean_bps": 0.24373352444143104,
+      "typical_abs_bar_return_pct": 0.1159420939930711,
+      "widening_ratio_top1pct_over_typical": 1.047346711261328
+    },
+    "TRBUSDT": {
+      "bars": 288,
+      "depth": {
+        "median_notional_within_1pct_usdt": 134558.847,
+        "median_notional_within_2pct_usdt": 191966.72725
+      },
+      "elasticity_fit": {
+        "elasticity": 0.0005821750405796636,
+        "elasticity_se": 0.0015491463178980375,
+        "elasticity_t": 0.3758037790578679,
+        "intercept": -7.7556966969072585,
+        "n": 243,
+        "observed_move_max": 6.6699346405221345,
+        "observed_move_p99": 5.023542106436121,
+        "r2": 0.000585667084982866
+      },
+      "half_spread_bps_at_or_below_typical_move": 4.265318708780626,
+      "half_spread_bps_in_top_1pct_moves": 4.315200964611924,
+      "median_half_spread_bps": 4.279218222646488,
+      "median_half_spread_simple_mean_bps": 4.296230464885154,
+      "typical_abs_bar_return_pct": 0.169851380042485,
+      "widening_ratio_top1pct_over_typical": 1.011694848436205
+    },
+    "WAVESUSDT": {
+      "bars": 288,
+      "depth": {
+        "median_notional_within_1pct_usdt": 393565.0678675,
+        "median_notional_within_2pct_usdt": 595983.1581949999
+      },
+      "elasticity_fit": {
+        "elasticity": 0.022649076401368026,
+        "elasticity_se": 0.005612921085306022,
+        "elasticity_t": 4.035167439047146,
+        "intercept": -10.37702150162583,
+        "n": 286,
+        "observed_move_max": 8.408579670774996,
+        "observed_move_p99": 4.504874336813618,
+        "r2": 0.05422417931763723
+      },
+      "half_spread_bps_at_or_below_typical_move": 0.3006935793181265,
+      "half_spread_bps_in_top_1pct_moves": 0.40305936467064735,
+      "median_half_spread_bps": 0.30245548506718534,
+      "median_half_spread_simple_mean_bps": 0.41786642335908064,
+      "typical_abs_bar_return_pct": 0.14018799505947643,
+      "widening_ratio_top1pct_over_typical": 1.3404322286649835
+    }
+  },
+  "pooled_elasticity_fit": {
+    "elasticity": 0.17615630697660173,
+    "elasticity_se": 0.04174556601992837,
+    "elasticity_t": 4.2197608937080595,
+    "intercept": -10.173670568746008,
+    "n": 1650,
+    "observed_move_max": 16.547029904214984,
+    "observed_move_p99": 5.870347618498053,
+    "r2": 0.010689346728692484
+  },
+  "predicted_half_spread_ladder": {
+    "move_x1": {
+      "inside_observed_range": true,
+      "multiple_of_median_half_spread": 0.7823205010645617,
+      "predicted_half_spread_bps": 0.3816198981494961
+    },
+    "move_x10": {
+      "inside_observed_range": true,
+      "multiple_of_median_half_spread": 1.1736565267979462,
+      "predicted_half_spread_bps": 0.5725155912565827
+    },
+    "move_x160": {
+      "inside_observed_range": false,
+      "multiple_of_median_half_spread": 1.912732986036696,
+      "predicted_half_spread_bps": 0.9330408270334549
+    },
+    "move_x20": {
+      "inside_observed_range": false,
+      "multiple_of_median_half_spread": 1.3260788565723385,
+      "predicted_half_spread_bps": 0.6468679748194062
+    },
+    "move_x40": {
+      "inside_observed_range": false,
+      "multiple_of_median_half_spread": 1.4982962167354268,
+      "predicted_half_spread_bps": 0.7308764743481551
+    },
+    "move_x5": {
+      "inside_observed_range": true,
+      "multiple_of_median_half_spread": 1.0387539444342795,
+      "predicted_half_spread_bps": 0.5067094291124592
+    },
+    "move_x80": {
+      "inside_observed_range": false,
+      "multiple_of_median_half_spread": 1.692879380406009,
+      "predicted_half_spread_bps": 0.8257951259756243
+    }
+  },
+  "round_trip_charges_bps": {
+    "ADVERSE": 22.0,
+    "BASELINE": 16.0,
+    "EVENT_CONDITIONAL": 42.0,
+    "EVENT_CONDITIONAL_source": "DECLARED_FALLBACK",
+    "FITTED_FROM_QUOTES_NOT_USED": 15.38525884608893,
+    "fit_usable": false,
+    "measured_finding_that_stands": "quoted half-spreads on Binance USD-M perpetuals are far tighter than this project has been assuming (0.02bp on BTCUSDT, 0.24bp on SOLUSDT, 4.3bp on the thinnest name measured) and they widen by only 1 to 34 percent in the top one percent of bar moves. The flat 1.0bp charge is therefore conservative for the TOUCH. What remains unmeasured, and what the fallback stands in for, is the IMPACT of a taker order walking a book that is being consumed by a cascade.",
+    "why": "the fit is NOT used as the decision charge. It extrapolates 2.5x to 10x past the largest observed move; the within-symbol widening elasticity is about 0.02, so the pooled slope is a cross-section between a 0.02bp book and a 4.3bp book rather than a widening law; and it lands BELOW the 1.0bp half-spread this project already assumes, which cannot be the conservative scenario for a strategy that trades into dislocations. The contract's declared fallback -- ADVERSE with half-spread and slippage tripled -- is invoked instead."
+  },
+  "source": {
+    "access": "public, read-only, unauthenticated, already on disk; no network in this run, no credentials, no mainnet",
+    "dataset": "data/microstructure bookTicker and bookDepth",
+    "symbols": [
+      "BTCUSDT",
+      "FTMUSDT",
+      "KAVAUSDT",
+      "SOLUSDT",
+      "TRBUSDT",
+      "WAVESUSDT"
+    ],
+    "venue": "Binance USD-M futures, public archive, checksum verified",
+    "window": "2023-06-01..2023-06-03"
+  },
+  "stage": "1d_event_conditional_execution_cost_measured_not_assumed",
+  "why_time_weighted": "quote updates arrive fastest when the book is tight, so an unweighted mean over updates understates the spread a taker actually meets. The simple mean is reported beside it.",
+  "within_symbol_elasticity_fit": {
+    "elasticity": 0.007414266859751151,
+    "elasticity_se": 0.0011292807690101653,
+    "elasticity_t": 6.565476950652306,
+    "interpretation": "symbol fixed effects. This is the widening elasticity; the pooled slope above is mostly the cross-section between a 0.02bp book and a 4.3bp book and must not be read as widening.",
+    "n": 1650
+  }
+}
