@@ -91,7 +91,7 @@ Router: [[Missions]].
 | Campo | Valor |
 | --- | --- |
 | Rama activa | `mission-09/thin-name-cascade-universe` |
-| PR activo | ninguno todavía en esta rama; el trabajo de L044 vive aquí por delante de `main` |
+| PR activo | [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) — L044 hacia `main`, `OPEN` |
 | PR [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) | **`MERGED`** 2026-08-05 — reset de paradigma, floor económico, L041–L043 y sleeve prospectivo |
 | `main` | **contiene íntegramente** MISSION-01…MISSION-09 hasta L043, **incluido el floor**. Es la base correcta y está disponible para Codex |
 | PR [#4](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/4) | `MERGED` 2026-08-04 (`codex/mission-03-profitable-operation` → `mission/m02-…`) |
