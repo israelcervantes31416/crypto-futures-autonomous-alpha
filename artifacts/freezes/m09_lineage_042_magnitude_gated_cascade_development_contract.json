@@ -1,0 +1,110 @@
+{
+  "lineage": "M09-LINEAGE-042-MAGNITUDE-GATED-CASCADE",
+  "declared_at_utc": "2026-08-04",
+  "declared_before_computing_any_number": true,
+  "mission": "MISSION-09 Track D, second vertical slice",
+  "parent": "M09-LINEAGE-041-CASCADE-REVERSION",
+  "parent_verdict": "NO_PASS on C1, CLOSURE triggered on C3, with C4 MECHANISM_PRESENT recorded",
+
+  "question": "Lineage-041 established that the overshoot after a forced-liquidation cascade is real -- it beats 200 random-bar draws at matched barrier geometry, responds monotonically to event size, and survives a 30-minute entry delay -- and that the contracted decision layer destroyed it. Two specific choices did the destroying: risk-parity sizing, which put the largest positions on the smallest dislocations, and the absence of a magnitude gate, which spent four losing quintiles to reach the one that pays. Does the same mechanism, traded by a rule that aims at where the expectancy actually lives, clear realistic costs and survive walk-forward?",
+
+  "what_changes_from_the_parent": {
+    "magnitude_gate": "an event is traded only if its dislocation is at or above the p-th percentile of the dislocations of all events observed STRICTLY BEFORE it, computed on an expanding window with a minimum of 200 prior events. This is causal: no full-sample quantile appears anywhere. The parent's quintile boundary of 10.81 percent was a full-sample number and is deliberately not used.",
+    "sizing": "fixed notional fraction of equity per position, not risk parity. The parent measured that risk parity alone flips the sign of the result on identical trades and costs, because the payoff scales with the dislocation while risk parity sizes inversely to it.",
+    "loss_bound_without_reinverting_the_alpha": "the stop is min(1.0 x dislocation, MAX_STOP). At a fixed notional fraction f the worst case per trade is f x MAX_STOP of equity, so the loss is bounded by tightening the STOP rather than by shrinking the position, which is what preserves the magnitude weighting.",
+    "no_conditional_model": "deliberately a rule, not a model. The parent's walk-forward L2 logistic and ridge on 19 dimensionless features reached AUC 0.528 and a Brier score WORSE than the base rate, and the ridge target's skew -- a maximum single outcome of +105 percent -- makes least squares a poor estimator of it. A model that has been measured to add nothing is not carried forward because it looks sophisticated.",
+    "entry": "primary entry is the OPEN OF BAR t+2, a full 15 minutes after the decision bar, which is stricter than the parent's t+1. The parent's t+1 is the first print of the bar immediately after a violent move and is therefore optimistic; the parent measured that the edge survives the delay, so the conservative entry is adopted rather than merely reported."
+  },
+
+  "mechanism": "unchanged from the parent: forced-liquidation cascade exhaustion. Price-insensitive liquidation market orders overshoot the information content of the initiating move; the overshoot partially retraces once liquidatable inventory near the touch is exhausted. The counterparty is the exchange risk engine and the compensation is a risk-transfer premium for supplying liquidity when it is scarcest.",
+
+  "substrate": {
+    "panel": "data/derived/intraday/train_15m_panel.npz, 1827 days x 40 symbols x 96 bars",
+    "window": "2020-01-01..2025-01-01, TRAIN_DEVELOPMENT, access ALLOWED",
+    "sealed_windows_touched": "none. No network, no credentials, no 2025 SELECTION, no 2026H1 seal, no mainnet, no orders.",
+    "eligibility": "identical to the parent: 90 days of listing history strictly before the decision day, 48 of 96 bars printed on the prior day, trailing 30-day median daily quote volume at least 5,000,000 USDT, pre-event sigma finite and at least 2bp per bar"
+  },
+
+  "configuration_inherited_from_the_parent_and_not_re_searched": {
+    "K_bars": 4,
+    "Z_threshold": 6.0,
+    "polarity": "CRASH, traded LONG",
+    "target": "1.0 x dislocation",
+    "stop": "1.0 x dislocation, capped by MAX_STOP",
+    "horizon_bars": 8,
+    "why_not_re_searched": "these came from the parent's declared first-half-only selection rule. Re-opening them now, after seeing the parent's full-sample surface, would be exactly the retuning the predeclaration exists to prevent. They are frozen."
+  },
+
+  "grid": {
+    "gate_percentile": [0.70, 0.80, 0.90],
+    "primary_gate_percentile": 0.80,
+    "notional_fraction_ladder": [0.02, 0.04, 0.06, 0.08, 0.10, 0.15, 0.20, 0.30],
+    "MAX_STOP": 0.20,
+    "entry_offsets_reported": [0, 1, 2, 4],
+    "primary_entry_offset": 1,
+    "cells": "3 gate percentiles x 4 entry offsets = 12 reported combinations, ONE primary",
+    "operating_point_rule": "the largest notional fraction whose stationary-bootstrap p95 drawdown stays inside the 10 percent budget. The project's standing rule since Lineage-024, applied unchanged."
+  },
+
+  "risk_and_portfolio_caps": {
+    "max_concurrent_positions": 6,
+    "one_position_per_symbol": true,
+    "max_gross_fraction_of_equity": 1.0,
+    "participation_cap_fraction_of_entry_bar_quote_volume": 0.02,
+    "correlation_control": "decline if the repaired breadth measure -- the fraction of eligible peers also beyond 2 sigma in the same direction -- exceeds 0.7 while 2 positions are already open in that direction. Threshold as declared in the parent; measure as repaired in the parent.",
+    "worst_case_per_trade": "notional_fraction x MAX_STOP of equity, so at f=0.10 a stopped trade costs 2.0 percent of equity",
+    "risk_of_ruin_reported": "consecutive-loss distribution, Expected Shortfall at 5 percent, longest losing run and the bootstrap p95 drawdown are all reported; no leverage is applied beyond the gross cap"
+  },
+
+  "costs": {
+    "BASELINE_round_trip_bps": 16.0,
+    "ADVERSE_round_trip_bps": 22.0,
+    "EVENT_CONDITIONAL_round_trip_bps": 42.0,
+    "decision_scenario": "EVENT_CONDITIONAL at 42bp, the parent's declared fallback, invoked because the quote-fitted charge came out CHEAPER than baseline and a scenario built to be conservative may not do that",
+    "cost_ladder_reported_to": "160bp, so the breakeven round-trip cost is read off the curve rather than asserted",
+    "funding": "not charged. The horizon is 2 hours, so at most one 8-hourly settlement can land inside it. The omission is declared and funding is reported separately for resolved campaigns."
+  },
+
+  "controls": [
+    "FLAT, the null",
+    "UNGATED: every event at the same fixed-notional sizing, which isolates what the magnitude gate contributes and is the control the parent lacked",
+    "RISK_PARITY_GATED: the gate with the parent's risk-parity sizing, which isolates what the sizing change contributes",
+    "SIGN_FLIPPED: the same gated policy traded the other way, which must lose",
+    "RANDOM_BAR: entries at random eligible bars, matched in count and in dislocation distribution to the GATED set, 200 draws",
+    "BUY_AND_HOLD_PANEL: equal-weight eligible panel",
+    "MARKET_REGRESSION: daily PnL on the equal-weight panel return and on BTC return",
+    "SQUEEZE_MIRROR: the same rule on SQUEEZE events traded SHORT, reported as a separate sleeve and not pooled"
+  ],
+
+  "predeclared_criteria": {
+    "C1_PROMOTION": "promotion to candidate sleeve requires ALL of, at the primary configuration under EVENT_CONDITIONAL costs: (a) positive net annualised return; (b) positive net PnL in BOTH walk-forward halves, 2020-2022 and 2023-2024; (c) positive in at least 4 of the 5 calendar years; (d) alpha t-statistic above 2.0 after regressing daily PnL on both the equal-weight panel return and BTC return; (e) no single symbol above 35 percent and no single calendar month above 25 percent of gross positive PnL; (f) stationary-bootstrap p95 drawdown inside the 10 percent budget at the operating point; (g) the GATED policy beats UNGATED, otherwise the gate is decoration; (h) the stationary-bootstrap p-value against FLAT below 0.05 AFTER multiple-testing accounting that includes the parent's 288-cell grid and this lineage's 12 combinations; (i) the result must hold at the primary entry offset of t+2, not only at t+1. Partial satisfaction is declared here, in advance, to be FAILURE.",
+    "C2_DIAGNOSTIC": "the full 3 x 4 surface, the cost ladder to 160bp, the per-year table and the capacity bound are reported whichever way C1 falls.",
+    "C3_CLOSURE": "the event-driven cascade line is CLOSED if: the gated policy is negative at BASELINE cost; or the gate fails to beat UNGATED; or the sign flips between halves; or SIGN_FLIPPED does not lose; or the alpha t-statistic is below 1.0; or the entire result requires entry at t+1 and dies at t+2.",
+    "C4_PARTIAL": "if C1 fails only on the statistical clause (h) while the economics and the stability clauses pass, the verdict is ECONOMICALLY_PROMISING_STATISTICALLY_UNDERPOWERED, the lineage does not promote, and the named next step is prospective shadow measurement rather than more TRAIN work, because TRAIN cannot resolve what TRAIN has already been spent on."
+  },
+
+  "selection_accounting_stated_plainly": {
+    "this_is_not_independent_evidence": "the magnitude gate and the sizing change were both informed by the parent's measurements on the SAME spent TRAIN window. This is a second pass on data already seen, and no amount of walk-forward inside it converts that into out-of-sample evidence.",
+    "what_partially_defends_it": [
+      "the direction of the refinement was predicted in the parent's contract BEFORE any number existed: it stated the expectation that larger dislocations and larger Z would survive better than small ones, and named convex or asymmetric mechanisms as the target. The monotone gradient across five quintiles and three Z levels confirmed a prediction rather than discovering a cell.",
+      "the gate threshold is applied as a CAUSAL expanding quantile, never a full-sample one, so the operating rule could have been run in 2020 with no knowledge of 2024",
+      "three gate percentiles are reported so a single lucky threshold is visible rather than hidden",
+      "the random-bar control already established that the event and not the barrier geometry carries the result"
+    ],
+    "multiple_testing": "the bootstrap p-value in C1(h) is computed against a maximum statistic over the parent's declared grid plus this lineage's combinations. The count is 288 + 12 and it is stated rather than minimised.",
+    "the_honest_residual": "even a clean pass here is TRAIN-informed and cannot be the basis for risking capital. The only thing that can settle it is forward evidence, which is why C4 names prospective shadow as the next step rather than another backtest."
+  },
+
+  "declared_prediction_before_running": "I expect the gate plus fixed-notional sizing to turn the parent's negative result positive, because the parent's own counterfactual already showed +$107,510 against -$16,090 from the sizing change alone on ungated trades, and gating should improve on that by removing four quintiles whose gross expectancy sits below the 42bp cost. I expect the primary configuration to land somewhere in the region of 10 to 40 percent annualised at an operating point inside the 10 percent drawdown budget, with a Sharpe between 0.6 and 1.4 -- lower than the cross-sectional lineages' Sharpe because the return will be lumpy and concentrated in few events, and that lumpiness is the honest cost of a convex mechanism. I expect the 0.90 gate to have the best expectancy per trade and the WORST total, because it will not have enough events. I expect the squeeze mirror to be materially weaker than the crash side, because a forced-liquidation cascade in a leveraged market is asymmetric: longs are more crowded and more levered than shorts across this sample. I expect C1(h), the statistical clause, to be the one most at risk, because the gate leaves few hundred trades clustered on few hundred days and the multiple-testing count is 300.",
+
+  "declared_limitations": [
+    "TRAIN is spent and this is a second pass on it. Walk-forward inside a spent window is the strongest available standard and it is not the same as a clean holdout.",
+    "the 40-name panel excludes the small and thin names where cascades are largest, so the measured opportunity is most likely UNDERSTATED in magnitude and OVERSTATED in tradability.",
+    "no liquidation stream exists anywhere in this project. Forced flow is a fingerprint inferred from price, volume, trade count and taker imbalance, never an observation.",
+    "15-minute OHLC cannot resolve intra-bar path; same-bar barrier ambiguity resolves adversely, which is conservative but not exact.",
+    "the stop is assumed to fill at the barrier price. During a cascade that is optimistic, and the cost ladder to 160bp is the crude instrument that stands in for it.",
+    "quote volume is not depth. The participation cap bounds feasibility and does not model a fill; the archived book depth says the thinnest measured name holds about 134,000 USDT within one percent of mid, which bounds capacity directly."
+  ],
+
+  "what_would_make_this_lineage_wasted": "nothing that is currently plausible. A pass gives the project its first non-daily, non-cross-sectional candidate and a mechanism that is orthogonal to every lineage from 001 to 040, with a named prospective route. A failure at the primary entry offset while passing at t+1 would localise the whole thing to execution latency, which is a measurable engineering target rather than a dead end. A failure at BASELINE cost would close the line outright and free the event machinery for continuation, squeeze and volatility-expansion mechanisms at zero marginal cost, since the events, labels, universe and replay are already built."
+}

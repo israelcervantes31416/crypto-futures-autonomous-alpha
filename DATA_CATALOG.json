@@ -3,7 +3,7 @@
   "catalog_role": "MASTER",
   "authority": "pointer_and_checksum_only",
   "note": "Master catalog of every active dataset. Its role changed, its filename did not: EXPERIMENT_PROTOCOL.md and immutable historical missions reference DATA_CATALOG.json for the B33 ten-symbol inventory, which is preserved verbatim as the first entry. Raw values, credentials, fills, large logs and ledgers stay outside the wiki and, except for the two forward artifacts flagged in_git, outside Git. Current project state lives in PROJECT_STATE.md, never here.",
-  "updated": "2026-08-03",
+  "updated": "2026-08-04",
   "datasets_in_git": false,
   "confirmation_opened": false,
   "sealed_windows_never_to_acquire": [
@@ -301,8 +301,8 @@
       "path": "data/forward",
       "in_git": false,
       "cached_objects": {
-        "1d": 111,
-        "15m": 111
+        "1d": 148,
+        "15m": 148
       },
       "seal_floor": "2026-07-01",
       "seal_compliance": "marketdata.guard raises SealViolation for any date before the floor; enforced in code, not by convention",
@@ -323,18 +323,48 @@
     },
     {
       "dataset_id": "forward_runtime_ledger",
-      "purpose": "hash-chained append-only record of every runtime tick: intents, settlements, reconciliations, health",
+      "purpose": "hash-chained append-only record of every runtime tick: intents, settlements, reconciliations, health, and the Lineage-042 cascade sleeve's decisions",
       "path": "artifacts/forward/runtime_ledger.jsonl",
       "in_git": true,
-      "entries": 4,
+      "entries": 15,
       "by_kind": {
-        "RECONCILIATION": 2,
-        "HEALTH": 2
+        "RECONCILIATION": 6,
+        "HEALTH": 6,
+        "CASCADE_DECISION": 3
       },
-      "chain_head": "c206ba13e99a8754058005481bfbac997965f226c61032841bc4f55be2e4233f",
-      "file_sha256": "9b7ef2a01a474af30abf629fcb9a3065b26562b4dbb672d4d4af9307c381d74d",
+      "chain_head": "4e959c6169b8cbc03b9630c768342b0c076a4c06c2ee7890fb04db0144b84f61",
+      "file_sha256": "b76f1f738ed2b58c59d8a101e4e0935a28bc82e4d7db645f8baaee533bf35eee",
       "chain_verified": true,
-      "status": "LIVE. No settled forward PnL yet: no candidate has reached warmup."
+      "status": "LIVE. No settled forward PnL yet: the daily candidates have not reached warmup and the cascade sleeve's first three events all fell below the magnitude gate.",
+      "verify_with": "python tools/claude_runtime_tick.py --verify",
+      "known_limitations": [
+        "entries and hashes recorded here go stale on the next tick by design. The chain is the authority and the command above is how to read it; these fields are a snapshot for provenance, not a value to trust."
+      ]
+    },
+    {
+      "dataset_id": "m09_cascade_opportunity_objects",
+      "purpose": "every decision the cascade route made on TRAIN, taken or FLAT, with its features, costs, sizing and stop -- the auditable record behind Lineage-041's NO_PASS and Lineage-042's verdict",
+      "path": "artifacts/results",
+      "in_git": true,
+      "files": {
+        "m09_lineage_041_opportunities.jsonl": {
+          "objects": 2525,
+          "taken": 378,
+          "sha256": "728e59fbdb153a768521dc34def14b5587fa8b296ce6ed8f6cbf316c5becb36e"
+        },
+        "m09_lineage_042_opportunities.jsonl": {
+          "objects": 2525,
+          "taken": 84,
+          "sha256": "0e4b0efb9d21dd06d2b501dc4c7287364b202368ec7d77c4b58180f009662245"
+        }
+      },
+      "schema": "alpha_engine/opportunity.py, which refuses by construction an entry timestamp that is not strictly after the decision timestamp",
+      "window": "2020-01-01..2025-01-01, TRAIN only",
+      "access": "derived from the checksum-verified 15-minute TRAIN panel; no network, no credentials",
+      "known_limitations": [
+        "research artifacts, not hash-chained. Chaining belongs to the runtime ledger, which is the authority for anything prospective.",
+        "FLAT decisions are the large majority and are deliberately retained: a declined opportunity is evidence about the gate."
+      ]
     },
     {
       "dataset_id": "tradfi_perpetual_screen_2026_07",

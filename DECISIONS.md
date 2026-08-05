@@ -215,3 +215,275 @@ Autoridad: agente, Lineage-040 bajo contrato predeclarado. Estado: `ACTIVE`.
 `POINT_IN_TIME_SIZE = 20` y `legs_per_side = 8` eran enteros heredados; el segundo lo examinó L035 y el primero **nunca** se había variado, pese a que desde 2021 el pool imprimía 37–40 nombres al día y sólo 20 se usaban. Nueve celdas de cap × legs, cada una en su propio gross honesto por presupuesto de drawdown: **ninguna satisface el criterio predeclarado** (las mejores llegan a 2 de 4 orígenes donde se exigían 3). El par heredado queda validado por un test que podía tumbarlo, y no se buscó un criterio más débil después de verlo.
 
 Diagnóstico predeclarado que **no promueve nada**: dentro de la familia construida por regla, **10 legs es el mejor conteo a todo cap**. Eso no contradice el acantilado de L035 sino que lo explica — L035 probó 10 legs contra 18.17 nombres, ratio de demanda 1.10, infeasible; a N=25 los mismos 10 legs quedan en ratio 0.85. **El invariante es el ratio de demanda, no el entero.** Cualquier explotación de esto exigiría un contrato nuevo y un comparador apples-to-apples, porque el sustrato construido por regla estaba 23% por debajo del array congelado mientras se corrió L040.
+
+## D-038 — Reset de paradigma: el proyecto deja de ser un fondo transversal diario
+
+Autoridad: **mandato humano explícito** (MISSION-09). Estado: `ACTIVE`. No deroga evidencia previa.
+
+Queda sustituido como **centro** del proyecto el enfoque de una sola familia transversal diaria
+optimizando retorno anual moderado sobre un universo casi fijo. La pregunta central pasa a ser
+dónde existe **ahora** una distribución de retornos suficientemente asimétrica para asumir
+riesgo, qué mecanismo la genera, cuánto dura y cómo se explota neta de costes.
+
+**Nada de la evidencia acumulada se invalida.** L035 queda preservado como candidato operativo
+vigente y como **control económico** contra el cual toda arquitectura nueva debe demostrar
+valor; L028 sigue siendo el benchmark científico; L024 la referencia forward. Lo que cambia es
+que ninguno define el techo ni la arquitectura futura.
+
+Consecuencia medible y no retórica: **la frecuencia de decisión deja de ser diaria**. El panel
+de 15 minutos existía desde MISSION-03 pero sólo se usaba para resolver barreras y construir
+features diarias; nunca para **decidir**. Decidir por evento a 15 minutos multiplica el tamaño
+muestral efectivo de un mecanismo condicionado por dos órdenes de magnitud frente a 1,827
+observaciones diarias, y eso es un cambio de poder estadístico, no de estética. Ver
+[[Cascade Exhaustion]].
+
+## D-039 — Para un mecanismo convexo, la paridad de riesgo es ponderación anti-alpha
+
+Autoridad: agente, Lineage-041 bajo contrato predeclarado. Estado: `ACTIVE`. **Es la decisión
+más transferible de MISSION-09** y aplica a cualquier mecanismo cuyo pago escale con la
+magnitud del evento.
+
+Lineage-041 dio `NO_PASS`: falló siete de ocho cláusulas de C1, alpha t **−2.98**, p de
+bootstrap 0.9935 contra `FLAT`, y ningún escalón de la escalera de riesgo entró en el
+presupuesto de drawdown. Se registra como `NO_PASS`, no como casi-acierto.
+
+**La causa no fue el mercado, fueron dos decisiones del propio contrato.**
+
+`notional = riesgo × equity / distancia al stop`, y la distancia al stop **es** la dislocación.
+Así que la dislocación más pequeña recibe la posición más grande, exactamente donde la
+expectativa bruta es +0.07% contra el +3.70% del quintil superior. Mismas operaciones, mismos
+costes, mismos resultados: **notional igual de $10k da +$107,510; paridad de riesgo da
+−$16,090.** La regla de tamaño, sola, cambia el signo.
+
+**Regla durable:** cuando la expectativa escala con la magnitud del evento, el límite de
+pérdida se impone **estrechando el stop**, no encogiendo la posición. Encoger la posición
+invierte la ponderación respecto de donde vive la expectativa.
+
+Segunda causa, del mismo tipo: **sin gate de magnitud**, cuatro de cinco quintiles tienen
+expectativa bruta por debajo del coste de decisión, así que la política paga cuatro cubos
+perdedores para llegar al que paga.
+
+**Lo que el mecanismo sí demostró**, y sobrevive a Lineage-041 como hallazgo independiente:
+gradiente monótono en Z (+0.11% / +0.85% / +2.00%) y en quintil de dislocación; mediana ≈ media;
+supervivencia al recorte del 5% mejor; positivo en los cinco años; ningún símbolo sobre 4.4%
+del PnL positivo; t agrupada por día **+6.28** sobre 175 días distintos; y **bate los 200
+sorteos de barra aleatoria** con geometría y distribución de dislocación igualadas — el mejor
+sorteo da +0.089% contra +0.846%. Sobrevive además retardos de entrada de 15, 30 y 60 minutos,
+así que no es el privilegio de la primera impresión tras una barra violenta.
+
+**Dos defectos declarados, no corregidos en silencio.** (a) La feature `breadth` del contrato
+—fracción de pares moviéndose igual— vale ≥0.9 en 2,455 de 2,494 eventos de crash: sin varianza,
+incapaz de separar idiosincrático de sistemático, y el cap de correlación anclado en ella actuaba
+como un límite ciego de dos posiciones. Se conserva el **umbral** declarado de 0.7 y se repara la
+**medida** (pares más allá de 2 sigma en sus propias unidades). (b) El máximo estadístico sobre
+medias crudas está dominado por las celdas más ruidosas de la rejilla y es **ininformativo**, no
+conservador; se añade la versión studentizada al lado y ambas se reportan.
+
+## D-040 — Las horquillas cotizadas del venue son mucho más estrechas de lo que el proyecto asumía
+
+Autoridad: agente, medición contra libros archivados. Estado: `ACTIVE`. Complementa el hallazgo
+de MISSION-03 sobre subcobro en dos nombres, sin sustituirlo.
+
+Media-horquilla relativa **ponderada por tiempo de vigencia de la cotización** por barra de 15
+minutos, sobre bookTicker de Binance USD-M de 2023-06: BTCUSDT **0.02bp**, SOLUSDT 0.24bp,
+WAVESUSDT 0.30bp, KAVAUSDT 0.50bp, FTMUSDT 1.56bp, TRBUSDT 4.28bp. **El proyecto cargaba 1.0bp
+planos.** La ponderación importa: las actualizaciones llegan más rápido cuando el libro está
+estrecho, así que una media simple sobre actualizaciones subestima lo que un taker encuentra.
+
+El ensanchamiento en el 1% de barras más movidas es de **×1.01 a ×1.34**. La elasticidad
+**intra-símbolo** es **0.007**; la agrupada de 0.176 es una **sección cruzada** entre un libro de
+0.02bp y uno de 4.3bp y no debe leerse como ley de ensanchamiento. Reportarla como tal habría
+sido una falacia de agregación con consecuencia económica.
+
+**Decisión de gobernanza aplicada:** como el ajuste habría hecho el escenario «conservador» **más
+barato** que el baseline, se invocó el **fallback declarado** del contrato —42bp de ida y vuelta—
+en lugar del ajuste. Un escenario construido para ser conservador no puede salir más barato que
+el cargo plano al que iba a desafiar, y la regla se declaró antes de ver el resultado
+precisamente para que esta elección no se hiciera después.
+
+Profundidad, que no necesita extrapolación: el nombre más delgado medido sostiene ≈134,558 USDT
+dentro del 1% del mid. **Más allá de ~$1M de equity el límite lo pone la participación, no el
+alpha.**
+
+## D-041 — Lineage-042 no promociona, y la razón es aritmética de potencia, no de economía
+
+Autoridad: agente, Lineage-042 bajo contrato predeclarado. Estado: `ACTIVE`.
+
+Ocho de nueve cláusulas de C1 pasan: **+9.41% anual**, Sharpe 1.119, p95 bootstrap DD 9.27%
+dentro del presupuesto, DD realizado 5.50%, racha perdedora más larga 2 días, 1.574× compuesto;
+**alpha +10.42%/año con t +2.78** contra el panel equiponderado **y** contra BTC, con
+`beta_panel −0.0115` — neutral al mercado, no exposición disfrazada; positivo en ambas mitades
+walk-forward y en los cinco años; concentración dentro de límites. Los controles aíslan cada
+afirmación: `UNGATED` +0.25% (el gate es **37×** el resultado), `RISK_PARITY_GATED` +1.45%
+(confirma D-039), `SIGN_FLIPPED` **−12.14%**. Y es **casi insensible al coste**: +10.8% a coste
+cero, +9.4% a 42bp, todavía **+5.6% a 160bp** — lo contrario de todo lineage anterior de este
+proyecto.
+
+**Falla la cláusula (h).** Máximo estadístico sobre las 289 estrategias buscadas: p = 0.985 en
+medias crudas, p = 0.598 studentizado, y una Bonferroni cruda exige t ≈ 3.8 contra la t observada
+de 2.31. **Los tres coinciden, así que el veredicto no depende del instrumento.** Ochenta y
+cuatro operaciones en cinco años no pagan la búsqueda que las encontró.
+
+Veredicto predeclarado que aplica: `ECONOMICALLY_PROMISING_STATISTICALLY_UNDERPOWERED`. **No
+promociona y no se busca un criterio más débil después de verlo.**
+
+Consecuencia aplicada, no propuesta: el paso siguiente que el contrato nombró de antemano era
+medición **prospectiva**, no otro backtest, porque ningún trabajo adicional sobre un TRAIN
+gastado cambia esa aritmética. `runtime/cascade_sleeve.py` ya corre en el mismo tick programado y
+escribe al mismo ledger encadenado, comprometiendo cada decisión —tomada o `FLAT`— **antes de que
+el resultado sea conocible**. Sin ruta de órdenes, con un test que lo fija. Ver
+[[Cascade Exhaustion]] y [[Prospective Runtime]].
+
+**El espejo SQUEEZE es negativo en las doce combinaciones** (−0.19% a −0.95%), como el contrato
+predijo: un mercado apalancado es asimétrico porque los largos están más aglomerados que los
+cortos. Eso cierra el lado squeeze de esta familia por ahora en vez de dejarlo abierto.
+
+## D-042 — El edge de cascadas decae de forma monótona, y eso atenúa el titular de D-041
+
+Autoridad: agente, medición sobre el propio artefacto de Lineage-042. Estado: `ACTIVE`. **Atenúa
+D-041 sin derogarla.**
+
+D-041 registró «positivo en ambas mitades walk-forward y en los cinco años». Es cierto y es
+**engañoso por omisión**, así que se corrige la **prominencia**, no el número.
+
+| Año | Anualizado | Sharpe |
+| --- | --- | --- |
+| 2020 | +3.39% | 0.873 |
+| 2021 | **+26.93%** | 1.929 |
+| 2022 | +12.78% | 1.211 |
+| 2023 | +2.18% | 0.626 |
+| 2024 | **+1.80%** | 0.404 |
+
+Por mitades: **+14.35% con Sharpe 1.387** contra **+1.99% con Sharpe 0.498**. El +9.41% anual es un
+promedio de cinco años que **no describe el régimen reciente**: en los dos últimos años el mecanismo
+vale ~2% anual, que es aproximadamente nada frente a cualquier fricción no modelada — y aquí la
+fricción no modelada incluye el supuesto de que el stop se llena **al precio de la barrera** dentro
+de una cascada.
+
+**La decadencia es consistente con el mecanismo, no evidencia contra él.** Si lo que se cobra es una
+prima por aportar liquidez cuando es más escasa, la prima se comprime a medida que el capital de
+market making y los motores de liquidación mejoran. Pero convierte la lectura honesta en **mecanismo
+real y probablemente en vías de arbitraje** en lugar de descubrimiento explotable.
+
+Consecuencia: **refuerza** la decisión de no promocionar de D-041, y hace que la medición
+prospectiva sea la única prueba que importa, porque forward es el único régimen que todavía no se ha
+visto. Ver [[Cascade Exhaustion]] §4bis.
+
+## D-043 — Floor económico vinculante para toda oportunidad agresiva promovida
+
+Autoridad: **mandato humano explícito** del usuario, incorporado a MISSION-09 §2.3 en la revisión 3.
+Estado: `ACTIVE`. **Es un gate de promoción, no una métrica.** No deroga ningún criterio previo: se
+suma a §14 de la misión, que pasa a ser necesario y no suficiente para una oportunidad agresiva.
+
+Cinco cláusulas simultáneas:
+
+- **F1 — target base mínimo de +10% neto sobre margen.** Requisito sobre el **target**, no sobre la
+  media realizada. `retorno sobre margen = retorno sobre notional × apalancamiento aplicado`, con
+  margen inicial `= notional / apalancamiento`; a 1× coinciden, que es el caso de todos los libros
+  que este proyecto opera, porque la exposición se expresa como fracción del equity y no se aplica
+  apalancamiento encima.
+- **F2 — expectativa matemática neta positiva** después de todos los cargos.
+- **F3 — probabilidad calibrada suficiente de alcanzar el target antes del stop.** Una regla sin
+  modelo de probabilidad **falla por definición**, no por un número.
+- **F4 — pérdidas, drawdown y riesgo de ruina controlados y medidos**, no afirmados.
+- **F5 — prohibido usar apalancamiento para maquillar una señal débil**: debe cumplir F1 y F2 al
+  apalancamiento aplicado **y también a 1×**.
+
+**Exentos:** L035, L024, L026, L028, coberturas, cierres y sleeves defensivos. **La exención no es
+cumplimiento:** su comportamiento no cuenta como que el motor oportunista alcanzó el floor.
+
+**Stretch:** 1,000% anual sigue siendo aspiracional para el sistema completo, nunca floor ni
+criterio de promoción. La distancia entre un resultado real y esa cifra **no es un defecto que se
+cierre con apalancamiento**.
+
+### Lo que el floor cambia, medido y no supuesto
+
+El floor existe como código en `tools/claude_economic_floor_audit.py`, que devuelve veredicto por
+cláusula. Aplicado a Lineage-042, el único candidato agresivo que existe:
+
+| Cláusula | Veredicto | Medida |
+| --- | --- | --- |
+| F1 target ≥ +10% neto sobre margen | `PASS` | **100%** de las operaciones tomadas lo cumplen; mediana **14.91%**, mínimo **10.22%**, máximo 104.72% |
+| F2 expectativa neta positiva | `PASS` | +2.853% neto por operación sobre 84 operaciones |
+| F3 probabilidad calibrada | **`FAIL`** | **no emite probabilidad alguna**; P(target) 0.143 contra P(stop) 0.060, timeout 0.798 |
+| F4 pérdidas y ruina | `PASS` | p95 bootstrap 9.27% ≤ 10%; peor caso por operación acotado por construcción en 0.20 × 0.20 = **4.0%** del equity |
+| F5 sin maquillaje por apalancamiento | `PASS` | apalancamiento aplicado 1×; cumple F1 sin ayuda |
+
+**Convergencia que no se diseñó y merece registro.** F1 pasa al 100% porque el gate de magnitud de
+L042 admite dislocaciones en o por encima del percentil 80 causal —que se sitúa cerca de 10.8%— y el
+target es 1.0× la dislocación. **El gate de magnitud y el floor de +10% son la misma restricción
+alcanzada por dos vías independientes:** una desde el mecanismo económico, otra desde el mandato del
+usuario. Que coincidan dentro de décimas es evidencia débil pero real de que el umbral no es
+arbitrario.
+
+**Lo que el floor añade es una segunda razón independiente para no promover.** L042 ya no era
+promocionable por la cláusula (h) de su contrato —84 operaciones no pagan una búsqueda de 289
+estrategias— y ahora tampoco lo es por **F3**: es deliberadamente una **regla** y no lleva modelo de
+probabilidad, porque su predecesor midió que un modelo lineal no aportaba nada (AUC 0.528, Brier peor
+que la tasa base). El floor **no rescata nada y no se esperaba que lo hiciera**.
+
+**Consecuencia dirigida, no cosmética.** La cláusula F3 convierte el trabajo de probabilidad de
+«cerrado por inútil» en **requisito de entrada** para cualquier promoción agresiva futura. Reabrirlo
+exige un estimador adecuado a un objetivo sesgado y condicionado a evento —el ridge de mínimos
+cuadrados sobre un objetivo cuyo máximo es +105% era el instrumento equivocado, no la pregunta
+equivocada— y calibración explícita medida contra la tasa base. Eso, y no otro backtest de la misma
+regla, es lo que el floor pide a continuación.
+
+## D-044 — F3 sigue sin cumplirse, pero por tolerancia de calibración y no por imposibilidad
+
+Autoridad: agente, Lineage-043 bajo contrato predeclarado. Estado: `ACTIVE`.
+
+F3 del floor (D-043) es un gate duro sobre **todo** el motor oportunista: sin probabilidad
+calibrada no se promueve nada agresivo, por buena que sea la economía. L043 midió si tal
+probabilidad **puede** existir aquí.
+
+| Criterio | Veredicto | Medida sobre el subconjunto con gate |
+| --- | --- | --- |
+| P1 calibración bate la tasa base | `PASS` | Brier **0.08094** contra base **0.08804** |
+| P2 ECE ≤ 0.05 y tabla monótona | **`FAIL`** | ECE **0.0622**; la tabla **sí** es monótona |
+| P3 lift de deciles, p < 0.05 | `PASS` | decil superior **31.25%** contra inferior **0.00%**, p = **0.0165** |
+
+**F3 no se cumple.** Falla **sólo** en P2, y por 0.012 de ECE.
+
+**La clausura predeclarada NO se dispara.** El contrato la ató a que fallara P1, y P1 pasó. Por
+tanto **no** está medido que esta familia nunca pueda cumplir F3; lo medido es que la
+**tolerancia** de calibración no se alcanza con esta muestra. La distinción importa porque una
+cosa cierra la línea y la otra no.
+
+**No se retoca nada para pasar.** El contrato declaró un estimador, un conjunto de seis features
+y un número de bins. Ajustar cualquiera de ellos ahora, habiendo visto que el ECE se quedó a
+0.012, es exactamente el retuning que la predeclaración existe para impedir. Cualquier intento
+adicional exige **contrato nuevo**.
+
+### Corrección de un número propio del contrato
+
+El contrato de L043 declaró «~14% de tasa de acierto del target, o sea ~350 positivos en total».
+**Falso.** Medido: la tasa base sobre todos los eventos es **3.84%**, con **97** positivos en
+total, **41** dentro del set con gate y sólo **12** dentro del set con gate y puntuado. El 14%
+era la tasa sobre las **84 operaciones tomadas** del padre —después del gate y de los caps de
+portafolio— y usarlo como tasa base de muestra completa fue error mío. La corrección hace el test
+**más duro** que el que diseñé, no más fácil.
+
+### Retractación parcial de una afirmación propia de L041
+
+L041 cerró la línea de modelado con «el modelo no aporta nada». **La decisión era correcta y el
+razonamiento estaba mal.** Con objetivo **binario** de primer paso en vez de un retorno continuo
+cuyo máximo es +105%, seis features en vez de diecinueve, y un mapa de recalibración monótono
+ajustado sobre una porción **retenida** de cada ventana de entrenamiento, el AUC pasa de **0.528**
+a **0.648** sobre todos los eventos y a **0.886** sobre el subconjunto con gate.
+
+**El estimador era el problema, no la pregunta.** Dicho con la fragilidad que corresponde: ese
+0.886 descansa sobre **12 positivos** y no soporta ningún peso; lo que está medido es la
+dirección, no la magnitud. Y la calibración sigue siendo el punto débil — sobre todos los eventos
+el bin superior predice 0.126 contra 0.046 observado, sobreconfianza clara en la cola.
+
+**Predicción propia, fallada en una dirección informativa.** Predije que la calibración se vería
+bien en el set completo y se rompería en el subconjunto con gate. Ocurrió **lo contrario**: sobre
+todos los eventos el Brier **no** bate la tasa base (0.03024 contra 0.02853) y sobre el
+subconjunto con gate **sí**. Predije correctamente que P2 fallaría, por la razón equivocada.
+
+**Consecuencia:** la familia de cascadas sigue bloqueada bajo el floor por **tres** razones
+independientes —cláusula (h) de multiple testing, la decadencia monótona de D-042, y F3— y la
+tercera es ahora **cuantificada y direccionable** en vez de definicional. El cuello de botella
+medido es el **número de positivos**, que la acumulación prospectiva y los universos de nombres
+delgados sí pueden aumentar y más trabajo sobre los mismos 2,525 eventos no.

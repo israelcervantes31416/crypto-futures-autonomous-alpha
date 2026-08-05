@@ -1,0 +1,1274 @@
+{
+  "contract": "artifacts/freezes/m09_lineage_041_cascade_reversion_development_contract.json",
+  "decision_cost_source": "DECLARED_FALLBACK",
+  "entries": {
+    "contract_open_t+1": {
+      "any_rung_within_drawdown_budget": false,
+      "bootstrap_p_value_vs_flat": 0.993503248375812,
+      "calibration_favourable": {
+        "auc": 0.5278441927506728,
+        "base_rate": 0.6195603409600717,
+        "beats_base_rate": false,
+        "brier": 0.25486117221963106,
+        "brier_at_base_rate": 0.23570532486951135,
+        "n": 2229,
+        "reliability": [
+          {
+            "bin": 1,
+            "mean_predicted": 0.40097126961455487,
+            "n": 446,
+            "observed": 0.6053811659192825
+          },
+          {
+            "bin": 2,
+            "mean_predicted": 0.5429833769019776,
+            "n": 446,
+            "observed": 0.6188340807174888
+          },
+          {
+            "bin": 3,
+            "mean_predicted": 0.6413762197777396,
+            "n": 445,
+            "observed": 0.6
+          },
+          {
+            "bin": 4,
+            "mean_predicted": 0.7337852378801646,
+            "n": 446,
+            "observed": 0.5560538116591929
+          },
+          {
+            "bin": 5,
+            "mean_predicted": 0.8627215296384099,
+            "n": 446,
+            "observed": 0.7174887892376681
+          }
+        ]
+      },
+      "calibration_target_first": {
+        "auc": 0.7717995169082126,
+        "base_rate": 0.03095558546433378,
+        "beats_base_rate": false,
+        "brier": 0.03614555347094234,
+        "brier_at_base_rate": 0.029997337192894106,
+        "n": 2229,
+        "reliability": [
+          {
+            "bin": 1,
+            "mean_predicted": 0.006922119121730245,
+            "n": 446,
+            "observed": 0.0
+          },
+          {
+            "bin": 2,
+            "mean_predicted": 0.01579257012734254,
+            "n": 446,
+            "observed": 0.004484304932735426
+          },
+          {
+            "bin": 3,
+            "mean_predicted": 0.0293997771677844,
+            "n": 445,
+            "observed": 0.011235955056179775
+          },
+          {
+            "bin": 4,
+            "mean_predicted": 0.05427142498346974,
+            "n": 446,
+            "observed": 0.07174887892376682
+          },
+          {
+            "bin": 5,
+            "mean_predicted": 0.19205087000867835,
+            "n": 446,
+            "observed": 0.06726457399103139
+          }
+        ]
+      },
+      "concentration": {
+        "by_year": {
+          "2021": {
+            "pnl": -871.0821233922795,
+            "trades": 68
+          },
+          "2022": {
+            "pnl": -2851.8353609571977,
+            "trades": 118
+          },
+          "2023": {
+            "pnl": -565.7781909286863,
+            "trades": 114
+          },
+          "2024": {
+            "pnl": -3199.5634961607707,
+            "trades": 78
+          }
+        },
+        "max_month": "2021-05",
+        "max_month_share_of_gross_positive": 0.09211013749564849,
+        "max_symbol": "AAVEUSDT",
+        "max_symbol_share_of_gross_positive": 0.12170115460380843,
+        "top_5_months": {
+          "2021-04": 0.05158580750639624,
+          "2021-05": 0.09211013749564849,
+          "2022-05": 0.07628993860226364,
+          "2022-10": 0.04538942172596119,
+          "2022-12": 0.04892225919251909
+        },
+        "top_5_symbols": {
+          "AAVEUSDT": 0.12170115460380843,
+          "ADAUSDT": 0.09880276419942308,
+          "AVAXUSDT": 0.0593701612270968,
+          "BNBUSDT": 0.07498161990698732,
+          "FILUSDT": 0.060689096380233745
+        },
+        "trades": 378
+      },
+      "controls": {
+        "BUY_AND_HOLD_PANEL": {
+          "annualised_return_unscaled": 0.9201839879533796,
+          "daily_sharpe": 1.1311997099697428,
+          "note": "equal-weight eligible panel, Sharpe is scale-free so risk-matching does not change it"
+        },
+        "FLAT": {
+          "annualised_return": 0.0,
+          "daily_sharpe": 0.0,
+          "total_pnl": 0.0
+        },
+        "SIGN_FLIPPED": {
+          "active_days": 332,
+          "annualised_return": -0.03380094474740362,
+          "best_day": 989.0370569989338,
+          "compounded_final_equity_multiple": 0.8437689949438056,
+          "daily_sharpe": -1.8957696406416162,
+          "days": 1827,
+          "declines": {
+            "CORRELATION_CAP": 1873,
+            "TOO_SMALL_AFTER_CAPS": 1
+          },
+          "expected_shortfall_5pct_daily": -276.368416130732,
+          "longest_losing_run_days": 4,
+          "mean_loss_day": -158.32793902059768,
+          "realised_max_drawdown": 0.17056781513995592,
+          "total_pnl": -16907.413019440497,
+          "trades": 651,
+          "worst_day": -777.5798974740137
+        },
+        "UNCONDITIONAL_EVENT": {
+          "active_days": 332,
+          "annualised_return": -0.020635060794944447,
+          "best_day": 427.66581351409275,
+          "compounded_final_equity_multiple": 0.9011531286280047,
+          "daily_sharpe": -1.1144314803706252,
+          "days": 1827,
+          "declines": {
+            "CORRELATION_CAP": 1873,
+            "TOO_SMALL_AFTER_CAPS": 1
+          },
+          "expected_shortfall_5pct_daily": -303.74829715067375,
+          "longest_losing_run_days": 3,
+          "mean_loss_day": -191.71510673102992,
+          "realised_max_drawdown": 0.1344253845311934,
+          "total_pnl": -10321.767576280221,
+          "trades": 651,
+          "worst_day": -1245.5945254636083
+        }
+      },
+      "cost_ladder_bps": {
+        "0bp": {
+          "annualised_return": 0.006582941976229586,
+          "total_pnl": 3292.8227215801376
+        },
+        "100bp": {
+          "annualised_return": -0.05822182652656575,
+          "total_pnl": -29122.868463801675
+        },
+        "140bp": {
+          "annualised_return": -0.08414373392768386,
+          "total_pnl": -42089.14493795439
+        },
+        "16bp": {
+          "annualised_return": -0.003785820984217671,
+          "total_pnl": -1893.687868080954
+        },
+        "22bp": {
+          "annualised_return": -0.007674107094385387,
+          "total_pnl": -3838.6293392038606
+        },
+        "32bp": {
+          "annualised_return": -0.014154583944664916,
+          "total_pnl": -7080.198457742041
+        },
+        "42bp": {
+          "annualised_return": -0.020635060794944447,
+          "total_pnl": -10321.767576280221
+        },
+        "60bp": {
+          "annualised_return": -0.03229991912544761,
+          "total_pnl": -16156.591989648949
+        },
+        "80bp": {
+          "annualised_return": -0.04526087282600668,
+          "total_pnl": -22639.730226725314
+        },
+        "8bp": {
+          "annualised_return": 0.0013985604960059603,
+          "total_pnl": 699.5674267495933
+        }
+      },
+      "declines": {
+        "CORRELATION_CAP": 931,
+        "NEGATIVE_NET_EXPECTANCY": 920,
+        "NO_MODEL_YET": 296
+      },
+      "entry_offset_bars": 0,
+      "events_scored": 2229,
+      "ladder": [
+        {
+          "active_days": 206,
+          "annualised_return": -0.014970370346842203,
+          "best_day": 455.3493980653612,
+          "boot_p50": 0.08258045931544672,
+          "boot_p95": 0.13630119395251522,
+          "boot_p99": 0.16002331266844222,
+          "compounded_final_equity_multiple": 0.9273951907443062,
+          "daily_sharpe": -1.0693326891732233,
+          "days": 1827,
+          "expected_shortfall_5pct_daily": -203.538752652486,
+          "longest_losing_run_days": 3,
+          "mean_loss_day": -180.06204052931068,
+          "prob_breach_budget": 0.28955,
+          "realised_max_drawdown": 0.08702634568382464,
+          "risk_fraction": 0.0025,
+          "total_pnl": -7488.259171438935,
+          "trades": 378,
+          "within_budget": false,
+          "worst_day": -1222.1486686028647
+        },
+        {
+          "active_days": 206,
+          "annualised_return": -0.02971788388231065,
+          "best_day": 853.2835978085363,
+          "boot_p50": 0.16441506138196715,
+          "boot_p95": 0.26986833607470856,
+          "boot_p99": 0.32126311159827825,
+          "compounded_final_equity_multiple": 0.8601779142006563,
+          "daily_sharpe": -1.0645932667878153,
+          "days": 1827,
+          "expected_shortfall_5pct_daily": -405.15870770519155,
+          "longest_losing_run_days": 3,
+          "mean_loss_day": -358.3962375636356,
+          "prob_breach_budget": 0.87585,
+          "realised_max_drawdown": 0.1707116985233898,
+          "risk_fraction": 0.005,
+          "total_pnl": -14865.044176038755,
+          "trades": 378,
+          "within_budget": false,
+          "worst_day": -2444.2973372057295
+        },
+        {
+          "active_days": 206,
+          "annualised_return": -0.05479894251945253,
+          "best_day": 1611.8481582359236,
+          "boot_p50": 0.3051711303805674,
+          "boot_p95": 0.5100032324432129,
+          "boot_p99": 0.599918562622728,
+          "compounded_final_equity_multiple": 0.7551030378633992,
+          "daily_sharpe": -1.05831670027891,
+          "days": 1827,
+          "expected_shortfall_5pct_daily": -751.0319107574796,
+          "longest_losing_run_days": 3,
+          "mean_loss_day": -664.4628351949502,
+          "prob_breach_budget": 0.9865,
+          "realised_max_drawdown": 0.3107775093984454,
+          "risk_fraction": 0.01,
+          "total_pnl": -27410.723609319582,
+          "trades": 378,
+          "within_budget": false,
+          "worst_day": -4022.00315204717
+        },
+        {
+          "active_days": 206,
+          "annualised_return": -0.06614116569636685,
+          "best_day": 3223.6963164718472,
+          "boot_p50": 0.4033429586907209,
+          "boot_p95": 0.7457728027792082,
+          "boot_p99": 0.9076589075115774,
+          "compounded_final_equity_multiple": 0.7056379423854058,
+          "daily_sharpe": -0.7907906817331011,
+          "days": 1827,
+          "expected_shortfall_5pct_daily": -1111.6505665142586,
+          "longest_losing_run_days": 3,
+          "mean_loss_day": -989.5697736195635,
+          "prob_breach_budget": 0.995,
+          "realised_max_drawdown": 0.39233082584308776,
+          "risk_fraction": 0.02,
+          "total_pnl": -33084.1641963757,
+          "trades": 378,
+          "within_budget": false,
+          "worst_day": -6979.204759621888
+        },
+        {
+          "active_days": 206,
+          "annualised_return": -0.05516904177567469,
+          "best_day": 4835.54447470777,
+          "boot_p50": 0.39653283563996555,
+          "boot_p95": 0.7817276134765216,
+          "boot_p99": 0.9628719031261849,
+          "compounded_final_equity_multiple": 0.7394380779546662,
+          "daily_sharpe": -0.547832712446463,
+          "days": 1827,
+          "expected_shortfall_5pct_daily": -1215.724158452601,
+          "longest_losing_run_days": 3,
+          "mean_loss_day": -1090.8928097009923,
+          "prob_breach_budget": 0.99455,
+          "realised_max_drawdown": 0.35433755418724755,
+          "risk_fraction": 0.03,
+          "total_pnl": -27595.84923317116,
+          "trades": 378,
+          "within_budget": false,
+          "worst_day": -9172.511135375953
+        },
+        {
+          "active_days": 206,
+          "annualised_return": -0.04153349049912249,
+          "best_day": 7900.142218063204,
+          "boot_p50": 0.3918999125194173,
+          "boot_p95": 0.8201310758672247,
+          "boot_p99": 1.0331452122170997,
+          "compounded_final_equity_multiple": 0.7847525335234867,
+          "daily_sharpe": -0.35603229921365476,
+          "days": 1827,
+          "expected_shortfall_5pct_daily": -1287.9473977279297,
+          "longest_losing_run_days": 3,
+          "mean_loss_day": -1155.402887500315,
+          "prob_breach_budget": 0.9951,
+          "realised_max_drawdown": 0.3068889639497309,
+          "risk_fraction": 0.05,
+          "total_pnl": -20775.2736870354,
+          "trades": 378,
+          "within_budget": false,
+          "worst_day": -10757.110554050236
+        },
+        {
+          "active_days": 206,
+          "annualised_return": -0.030607311494281152,
+          "best_day": 10265.176416271588,
+          "boot_p50": 0.3844515487311383,
+          "boot_p95": 0.8275947494331284,
+          "boot_p99": 1.0639703148331248,
+          "compounded_final_equity_multiple": 0.8253764773284216,
+          "daily_sharpe": -0.24674355637366102,
+          "days": 1827,
+          "expected_shortfall_5pct_daily": -1291.784076102401,
+          "longest_losing_run_days": 3,
+          "mean_loss_day": -1158.8298235241145,
+          "prob_breach_budget": 0.99515,
+          "realised_max_drawdown": 0.27658167733822636,
+          "risk_fraction": 0.075,
+          "total_pnl": -15309.940616030572,
+          "trades": 378,
+          "within_budget": false,
+          "worst_day": -10149.259360130289
+        },
+        {
+          "active_days": 206,
+          "annualised_return": -0.030519443032588984,
+          "best_day": 10265.176416271588,
+          "boot_p50": 0.3839128981019454,
+          "boot_p95": 0.8324686903950115,
+          "boot_p99": 1.0668996573316203,
+          "compounded_final_equity_multiple": 0.8257034808978513,
+          "daily_sharpe": -0.24588522965814502,
+          "days": 1827,
+          "expected_shortfall_5pct_daily": -1291.784076102401,
+          "longest_losing_run_days": 3,
+          "mean_loss_day": -1158.8298235241145,
+          "prob_breach_budget": 0.99485,
+          "realised_max_drawdown": 0.2764778769927531,
+          "risk_fraction": 0.1,
+          "total_pnl": -15265.98834237921,
+          "trades": 378,
+          "within_budget": false,
+          "worst_day": -10149.259360130289
+        }
+      ],
+      "market_regression": {
+        "alpha_annualised": -0.01831600865334783,
+        "alpha_daily": -5.014649870868673e-05,
+        "alpha_t_stat": -2.9827354020256807,
+        "beta_btc": 0.000478565186914274,
+        "beta_btc_t": 0.6575825443120027,
+        "beta_panel": 0.003255485211651031,
+        "beta_panel_t": 5.572555479016206
+      },
+      "operating_point": {
+        "active_days": 206,
+        "annualised_return": -0.014970370346842203,
+        "best_day": 455.3493980653612,
+        "boot_p50": 0.0824357590386548,
+        "boot_p95": 0.13617453335966628,
+        "boot_p99": 0.16154361182368118,
+        "compounded_final_equity_multiple": 0.9273951907443062,
+        "daily_sharpe": -1.0693326891732233,
+        "days": 1827,
+        "expected_shortfall_5pct_daily": -203.538752652486,
+        "longest_losing_run_days": 3,
+        "mean_loss_day": -180.06204052931068,
+        "prob_breach_budget": 0.28425,
+        "realised_max_drawdown": 0.08702634568382464,
+        "risk_fraction": 0.0025,
+        "total_pnl": -7488.259171438935,
+        "trades": 378,
+        "within_budget": false,
+        "worst_day": -1222.1486686028647
+      },
+      "refits": 66,
+      "rolling_origins": {
+        "2020": {
+          "active_days": 0,
+          "annualised_return": 0.0,
+          "best_day": 0.0,
+          "compounded_final_equity_multiple": 1.0,
+          "daily_sharpe": NaN,
+          "days": 366,
+          "expected_shortfall_5pct_daily": 0.0,
+          "longest_losing_run_days": 0,
+          "mean_loss_day": 0.0,
+          "realised_max_drawdown": 0.0,
+          "total_pnl": 0.0,
+          "worst_day": 0.0
+        },
+        "2021": {
+          "active_days": 35,
+          "annualised_return": -0.008716787549836439,
+          "best_day": 337.0953950084501,
+          "compounded_final_equity_multiple": 0.9912318457563098,
+          "daily_sharpe": -0.629105494246341,
+          "days": 365,
+          "expected_shortfall_5pct_daily": -9.653423052530341,
+          "longest_losing_run_days": 1,
+          "mean_loss_day": -208.7552735109686,
+          "realised_max_drawdown": 0.022305599310704288,
+          "total_pnl": -871.0821233922793,
+          "worst_day": -780.161345623965
+        },
+        "2022": {
+          "active_days": 62,
+          "annualised_return": -0.028537886728482644,
+          "best_day": 455.3493980653612,
+          "compounded_final_equity_multiple": 0.9717258334736703,
+          "daily_sharpe": -1.5840811869090392,
+          "days": 365,
+          "expected_shortfall_5pct_daily": -281.3159125476459,
+          "longest_losing_run_days": 2,
+          "mean_loss_day": -173.26048376565205,
+          "realised_max_drawdown": 0.03446319683798033,
+          "total_pnl": -2851.8353609571977,
+          "worst_day": -1009.1245315763564
+        },
+        "2023": {
+          "active_days": 65,
+          "annualised_return": -0.005661657102375413,
+          "best_day": 382.53191066210314,
+          "compounded_final_equity_multiple": 0.9942220208913611,
+          "daily_sharpe": -0.3423256559494563,
+          "days": 365,
+          "expected_shortfall_5pct_daily": -212.06380763547145,
+          "longest_losing_run_days": 2,
+          "mean_loss_day": -166.14626787004923,
+          "realised_max_drawdown": 0.024409737715017837,
+          "total_pnl": -565.7781909286861,
+          "worst_day": -1222.1486686028647
+        },
+        "2024": {
+          "active_days": 44,
+          "annualised_return": -0.03193007013586671,
+          "best_day": 237.16656259949946,
+          "compounded_final_equity_multiple": 0.9684171376184142,
+          "daily_sharpe": -2.314387411929634,
+          "days": 366,
+          "expected_shortfall_5pct_daily": -247.59166363683318,
+          "longest_losing_run_days": 3,
+          "mean_loss_day": -185.26426975265815,
+          "realised_max_drawdown": 0.03258670508771465,
+          "total_pnl": -3199.563496160771,
+          "worst_day": -619.5724469610403
+        }
+      },
+      "sizing_diagnostic": {
+        "by_dislocation_quintile": [
+          {
+            "dislocation_from_pct": 1.0901738388828508,
+            "dislocation_to_pct": 4.267869611895837,
+            "mean_gross_pct": 0.07343335817809785,
+            "median_gross_pct": 0.29244049594285837,
+            "n": 505,
+            "net_of_decision_cost_pct": -0.3465666418219021,
+            "quintile": 1,
+            "risk_parity_mean_notional": 15945.358957357817,
+            "risk_parity_net_contribution": -28350.83607472058,
+            "share_positive": 0.6039603960396039
+          },
+          {
+            "dislocation_from_pct": 4.267869611895837,
+            "dislocation_to_pct": 5.719848424464242,
+            "mean_gross_pct": 0.026775524739552355,
+            "median_gross_pct": 0.5464484751169119,
+            "n": 505,
+            "net_of_decision_cost_pct": -0.39322447526044757,
+            "quintile": 2,
+            "risk_parity_mean_notional": 10063.619413937975,
+            "risk_parity_net_contribution": -19435.862945100387,
+            "share_positive": 0.6039603960396039
+          },
+          {
+            "dislocation_from_pct": 5.719848424464242,
+            "dislocation_to_pct": 7.505399310988121,
+            "mean_gross_pct": 0.17514102412941387,
+            "median_gross_pct": 0.6531207390976235,
+            "n": 505,
+            "net_of_decision_cost_pct": -0.24485897587058608,
+            "quintile": 3,
+            "risk_parity_mean_notional": 7639.042277839523,
+            "risk_parity_net_contribution": -9564.101057156917,
+            "share_positive": 0.596039603960396
+          },
+          {
+            "dislocation_from_pct": 7.505399310988121,
+            "dislocation_to_pct": 10.814172863597829,
+            "mean_gross_pct": 0.250500841291511,
+            "median_gross_pct": 1.0333095050005792,
+            "n": 505,
+            "net_of_decision_cost_pct": -0.16949915870848897,
+            "quintile": 4,
+            "risk_parity_mean_notional": 5616.702037700089,
+            "risk_parity_net_contribution": -5691.416479702423,
+            "share_positive": 0.594059405940594
+          },
+          {
+            "dislocation_from_pct": 10.814172863597829,
+            "dislocation_to_pct": 105.13722257621379,
+            "mean_gross_pct": 3.703050731287812,
+            "median_gross_pct": 4.68882806041091,
+            "n": 505,
+            "net_of_decision_cost_pct": 3.2830507312878114,
+            "quintile": 5,
+            "risk_parity_mean_notional": 3350.908133801909,
+            "risk_parity_net_contribution": 46951.80191340447,
+            "share_positive": 0.7900990099009901
+          }
+        ],
+        "counterfactual_no_caps_no_concurrency": {
+          "equal_notional_10k_total_net": 107509.52472113256,
+          "equal_notional_weighted_mean_gross_pct": 0.8457802959252773,
+          "risk_parity_total_net": -16090.414643275848,
+          "risk_parity_weighted_mean_gross_pct": 0.3452335197183616
+        },
+        "reading": "the two columns use the SAME trades, the SAME costs and the SAME outcomes. Only the sizing rule differs, and it changes the sign of the result. For a mechanism whose payoff scales with the dislocation, risk parity is not risk management, it is inverse-alpha weighting."
+      },
+      "walk_forward_halves": {
+        "first_2020_2022": {
+          "active_days": 97,
+          "annualised_return": -0.012406894262396408,
+          "best_day": 455.3493980653612,
+          "compounded_final_equity_multiple": 0.9632055914831941,
+          "daily_sharpe": -0.945744814880953,
+          "days": 1096,
+          "expected_shortfall_5pct_daily": -9.268747410175497,
+          "longest_losing_run_days": 2,
+          "mean_loss_day": -183.97589199065328,
+          "realised_max_drawdown": 0.05214931291438306,
+          "total_pnl": -3722.917484349477,
+          "worst_day": -1009.1245315763564
+        },
+        "second_2023_2024": {
+          "active_days": 109,
+          "annualised_return": -0.018813831069896363,
+          "best_day": 382.53191066210314,
+          "compounded_final_equity_multiple": 0.9628216436288073,
+          "daily_sharpe": -1.2350987224651258,
+          "days": 731,
+          "expected_shortfall_5pct_daily": -236.44068392390142,
+          "longest_losing_run_days": 3,
+          "mean_loss_day": -176.07292269371152,
+          "realised_max_drawdown": 0.04455092222618234,
+          "total_pnl": -3765.341687089457,
+          "worst_day": -1222.1486686028647
+        }
+      }
+    },
+    "reachable_open_t+2": {
+      "any_rung_within_drawdown_budget": false,
+      "bootstrap_p_value_vs_flat": 0.9995002498750625,
+      "calibration_favourable": {
+        "auc": 0.4199949448031592,
+        "base_rate": 0.5688649618663078,
+        "beats_base_rate": false,
+        "brier": 0.28189386078354783,
+        "brier_at_base_rate": 0.24525761702715204,
+        "n": 2229,
+        "reliability": [
+          {
+            "bin": 1,
+            "mean_predicted": 0.39276896761269847,
+            "n": 446,
+            "observed": 0.6591928251121076
+          },
+          {
+            "bin": 2,
+            "mean_predicted": 0.5099693059200022,
+            "n": 446,
+            "observed": 0.5896860986547086
+          },
+          {
+            "bin": 3,
+            "mean_predicted": 0.5868008672686607,
+            "n": 445,
+            "observed": 0.6089887640449438
+          },
+          {
+            "bin": 4,
+            "mean_predicted": 0.650390805158617,
+            "n": 446,
+            "observed": 0.5426008968609866
+          },
+          {
+            "bin": 5,
+            "mean_predicted": 0.7762960253525469,
+            "n": 446,
+            "observed": 0.4439461883408072
+          }
+        ]
+      },
+      "calibration_target_first": {
+        "auc": 0.5513513226614581,
+        "base_rate": 0.03947958725886048,
+        "beats_base_rate": false,
+        "brier": 0.04265373892835316,
+        "brier_at_base_rate": 0.03792094944873049,
+        "n": 2229,
+        "reliability": [
+          {
+            "bin": 1,
+            "mean_predicted": 0.010431686702327756,
+            "n": 446,
+            "observed": 0.042600896860986545
+          },
+          {
+            "bin": 2,
+            "mean_predicted": 0.022997224273976345,
+            "n": 446,
+            "observed": 0.033632286995515695
+          },
+          {
+            "bin": 3,
+            "mean_predicted": 0.035755976764353936,
+            "n": 445,
+            "observed": 0.024719101123595506
+          },
+          {
+            "bin": 4,
+            "mean_predicted": 0.057548369150759136,
+            "n": 446,
+            "observed": 0.033632286995515695
+          },
+          {
+            "bin": 5,
+            "mean_predicted": 0.16001090627090434,
+            "n": 446,
+            "observed": 0.06278026905829596
+          }
+        ]
+      },
+      "concentration": {
+        "by_year": {
+          "2021": {
+            "pnl": -1495.4847577373887,
+            "trades": 57
+          },
+          "2022": {
+            "pnl": -2480.8371796913084,
+            "trades": 115
+          },
+          "2023": {
+            "pnl": -2684.825173555811,
+            "trades": 107
+          },
+          "2024": {
+            "pnl": -2663.5163600153132,
+            "trades": 91
+          }
+        },
+        "max_month": "2021-05",
+        "max_month_share_of_gross_positive": 0.0952107199573684,
+        "max_symbol": "AAVEUSDT",
+        "max_symbol_share_of_gross_positive": 0.14662382263072174,
+        "top_5_months": {
+          "2021-05": 0.0952107199573684,
+          "2021-09": 0.05080543267060635,
+          "2022-05": 0.0765769612515438,
+          "2022-06": 0.05041086395432634,
+          "2024-07": 0.05032644591975192
+        },
+        "top_5_symbols": {
+          "AAVEUSDT": 0.14662382263072174,
+          "ADAUSDT": 0.06672132139173086,
+          "ALGOUSDT": 0.052912708719391695,
+          "BNBUSDT": 0.10040187556991181,
+          "SOLUSDT": 0.060373787708096295
+        },
+        "trades": 370
+      },
+      "controls": {
+        "BUY_AND_HOLD_PANEL": {
+          "annualised_return_unscaled": 0.9201839879533796,
+          "daily_sharpe": 1.1311997099697428,
+          "note": "equal-weight eligible panel, Sharpe is scale-free so risk-matching does not change it"
+        },
+        "FLAT": {
+          "annualised_return": 0.0,
+          "daily_sharpe": 0.0,
+          "total_pnl": 0.0
+        },
+        "SIGN_FLIPPED": {
+          "active_days": 332,
+          "annualised_return": -0.03702705757058803,
+          "best_day": 934.4507143724079,
+          "compounded_final_equity_multiple": 0.830436088692772,
+          "daily_sharpe": -2.4242626134783065,
+          "days": 1827,
+          "declines": {
+            "CORRELATION_CAP": 1899,
+            "TOO_SMALL_AFTER_CAPS": 1
+          },
+          "expected_shortfall_5pct_daily": -256.52445178881135,
+          "longest_losing_run_days": 4,
+          "mean_loss_day": -141.05913585886452,
+          "realised_max_drawdown": 0.18521131877197652,
+          "total_pnl": -18521.13187719763,
+          "trades": 625,
+          "worst_day": -889.8270314080014
+        },
+        "UNCONDITIONAL_EVENT": {
+          "active_days": 332,
+          "annualised_return": -0.015788744345623367,
+          "best_day": 798.8754427487418,
+          "compounded_final_equity_multiple": 0.9234990205319389,
+          "daily_sharpe": -1.0135434490259982,
+          "days": 1827,
+          "declines": {
+            "CORRELATION_CAP": 1899,
+            "TOO_SMALL_AFTER_CAPS": 1
+          },
+          "expected_shortfall_5pct_daily": -235.52906798591945,
+          "longest_losing_run_days": 4,
+          "mean_loss_day": -137.0189717720969,
+          "realised_max_drawdown": 0.11577709058483744,
+          "total_pnl": -7897.614214771771,
+          "trades": 625,
+          "worst_day": -1310.2032165141934
+        }
+      },
+      "cost_ladder_bps": {
+        "0bp": {
+          "annualised_return": 0.010619156612482326,
+          "total_pnl": 5311.758831212926
+        },
+        "100bp": {
+          "annualised_return": -0.052256798049674105,
+          "total_pnl": -26139.12937351255
+        },
+        "140bp": {
+          "annualised_return": -0.07740717991453669,
+          "total_pnl": -38719.484655402746
+        },
+        "16bp": {
+          "annualised_return": 0.0005590038665373012,
+          "total_pnl": 279.61671845685123
+        },
+        "22bp": {
+          "annualised_return": -0.0032135534131920848,
+          "total_pnl": -1607.4365738266774
+        },
+        "32bp": {
+          "annualised_return": -0.009501148879407728,
+          "total_pnl": -4752.525394299225
+        },
+        "42bp": {
+          "annualised_return": -0.015788744345623367,
+          "total_pnl": -7897.614214771771
+        },
+        "60bp": {
+          "annualised_return": -0.02710641618481153,
+          "total_pnl": -13558.77409162236
+        },
+        "80bp": {
+          "annualised_return": -0.03968160711724282,
+          "total_pnl": -19848.951732567453
+        },
+        "8bp": {
+          "annualised_return": 0.0055890802395098145,
+          "total_pnl": 2795.687774834889
+        }
+      },
+      "declines": {
+        "CORRELATION_CAP": 968,
+        "NEGATIVE_NET_EXPECTANCY": 890,
+        "NO_MODEL_YET": 296,
+        "TOO_SMALL_AFTER_CAPS": 1
+      },
+      "entry_offset_bars": 1,
+      "events_scored": 2229,
+      "ladder": [
+        {
+          "active_days": 202,
+          "annualised_return": -0.018641671224864174,
+          "best_day": 468.25741781535805,
+          "boot_p50": 0.09762201241910431,
+          "boot_p95": 0.14648602247075293,
+          "boot_p99": 0.16821531361811767,
+          "compounded_final_equity_multiple": 0.9106042907726741,
+          "daily_sharpe": -1.4799613084708139,
+          "days": 1827,
+          "expected_shortfall_5pct_daily": -189.27727270555107,
+          "longest_losing_run_days": 4,
+          "mean_loss_day": -149.5958272726155,
+          "prob_breach_budget": 0.46755,
+          "realised_max_drawdown": 0.10534413711144971,
+          "risk_fraction": 0.0025,
+          "total_pnl": -9324.663470999822,
+          "trades": 370,
+          "within_budget": false,
+          "worst_day": -1310.2032165141934
+        },
+        {
+          "active_days": 202,
+          "annualised_return": -0.03667193699653123,
+          "best_day": 936.5148356307161,
+          "boot_p50": 0.19174929437219881,
+          "boot_p95": 0.29140125277318113,
+          "boot_p99": 0.3352580543766628,
+          "compounded_final_equity_multiple": 0.8310837131432535,
+          "daily_sharpe": -1.4629739744930528,
+          "days": 1827,
+          "expected_shortfall_5pct_daily": -373.6136411527008,
+          "longest_losing_run_days": 4,
+          "mean_loss_day": -294.9236003055122,
+          "prob_breach_budget": 0.9611,
+          "realised_max_drawdown": 0.2052592958346785,
+          "risk_fraction": 0.005,
+          "total_pnl": -18343.498670133486,
+          "trades": 370,
+          "within_budget": false,
+          "worst_day": -2620.406433028387
+        },
+        {
+          "active_days": 203,
+          "annualised_return": -0.06182143162288014,
+          "best_day": 1873.0296712614322,
+          "boot_p50": 0.3281296073414234,
+          "boot_p95": 0.503915460624322,
+          "boot_p99": 0.5818776717060372,
+          "compounded_final_equity_multiple": 0.7301475971610545,
+          "daily_sharpe": -1.3555458560949483,
+          "days": 1827,
+          "expected_shortfall_5pct_daily": -672.3665701152274,
+          "longest_losing_run_days": 4,
+          "mean_loss_day": -529.4526045327063,
+          "prob_breach_budget": 0.99595,
+          "realised_max_drawdown": 0.3461947444542638,
+          "risk_fraction": 0.01,
+          "total_pnl": -30923.41015058234,
+          "trades": 371,
+          "within_budget": false,
+          "worst_day": -4027.9343525847407
+        },
+        {
+          "active_days": 203,
+          "annualised_return": -0.07332121812961834,
+          "best_day": 3204.423915081823,
+          "boot_p50": 0.417076956427666,
+          "boot_p95": 0.6798201852775957,
+          "boot_p99": 0.7903339882771699,
+          "compounded_final_equity_multiple": 0.6845167221782669,
+          "daily_sharpe": -1.0526771295464357,
+          "days": 1827,
+          "expected_shortfall_5pct_daily": -955.7106327241432,
+          "longest_losing_run_days": 4,
+          "mean_loss_day": -750.2878108158153,
+          "prob_breach_budget": 0.9989,
+          "realised_max_drawdown": 0.43453273820773547,
+          "risk_fraction": 0.02,
+          "total_pnl": -36675.66475641689,
+          "trades": 371,
+          "within_budget": false,
+          "worst_day": -4408.14963864939
+        },
+        {
+          "active_days": 203,
+          "annualised_return": -0.05852625031286999,
+          "best_day": 4624.936071009099,
+          "boot_p50": 0.3848546902359534,
+          "boot_p95": 0.6658818288520332,
+          "boot_p99": 0.7847203666605981,
+          "compounded_final_equity_multiple": 0.7339247958192309,
+          "daily_sharpe": -0.7216477365629811,
+          "days": 1827,
+          "expected_shortfall_5pct_daily": -1004.165145236467,
+          "longest_losing_run_days": 4,
+          "mean_loss_day": -793.0624865308831,
+          "prob_breach_budget": 0.99815,
+          "realised_max_drawdown": 0.39157180496124083,
+          "risk_fraction": 0.03,
+          "total_pnl": -29275.142866971517,
+          "trades": 371,
+          "within_budget": false,
+          "worst_day": -6264.273911364287
+        },
+        {
+          "active_days": 203,
+          "annualised_return": -0.03567332762024007,
+          "best_day": 6584.2982982835365,
+          "boot_p50": 0.34120017944057013,
+          "boot_p95": 0.630068942505184,
+          "boot_p99": 0.7603879222770464,
+          "compounded_final_equity_multiple": 0.8185667549871148,
+          "daily_sharpe": -0.3822557034636129,
+          "days": 1827,
+          "expected_shortfall_5pct_daily": -1024.2704178065535,
+          "longest_losing_run_days": 4,
+          "mean_loss_day": -808.7667740210471,
+          "prob_breach_budget": 0.99805,
+          "realised_max_drawdown": 0.321479021138811,
+          "risk_fraction": 0.05,
+          "total_pnl": -17843.98892872789,
+          "trades": 371,
+          "within_budget": false,
+          "worst_day": -7091.234418670187
+        },
+        {
+          "active_days": 203,
+          "annualised_return": -0.02220853633015348,
+          "best_day": 8047.479691260553,
+          "boot_p50": 0.3220566777315262,
+          "boot_p95": 0.6067927312367001,
+          "boot_p99": 0.7372153917379309,
+          "compounded_final_equity_multiple": 0.8737703116522392,
+          "daily_sharpe": -0.22606509564417734,
+          "days": 1827,
+          "expected_shortfall_5pct_daily": -1008.9882686879287,
+          "longest_losing_run_days": 4,
+          "mean_loss_day": -796.9520032738751,
+          "prob_breach_budget": 0.9974,
+          "realised_max_drawdown": 0.26883926932022684,
+          "risk_fraction": 0.075,
+          "total_pnl": -11108.828439477182,
+          "trades": 371,
+          "within_budget": false,
+          "worst_day": -5685.276699756721
+        },
+        {
+          "active_days": 203,
+          "annualised_return": -0.0159565716064869,
+          "best_day": 9960.052207038707,
+          "boot_p50": 0.32038861436250266,
+          "boot_p95": 0.6021092518210603,
+          "boot_p99": 0.7265008133639655,
+          "compounded_final_equity_multiple": 0.8992878288404619,
+          "daily_sharpe": -0.15402003090250962,
+          "days": 1827,
+          "expected_shortfall_5pct_daily": -1008.9882686879287,
+          "longest_losing_run_days": 4,
+          "mean_loss_day": -796.9520032738751,
+          "prob_breach_budget": 0.99765,
+          "realised_max_drawdown": 0.2427151819084619,
+          "risk_fraction": 0.1,
+          "total_pnl": -7981.562306653408,
+          "trades": 371,
+          "within_budget": false,
+          "worst_day": -5685.276699756721
+        }
+      ],
+      "market_regression": {
+        "alpha_annualised": -0.02165946667270351,
+        "alpha_daily": -5.930038787872282e-05,
+        "alpha_t_stat": -3.9229931915498675,
+        "beta_btc": 0.000193819200770646,
+        "beta_btc_t": 0.2962046545445086,
+        "beta_panel": 0.0031255141630799565,
+        "beta_panel_t": 5.950398508572628
+      },
+      "operating_point": {
+        "active_days": 202,
+        "annualised_return": -0.018641671224864174,
+        "best_day": 468.25741781535805,
+        "boot_p50": 0.09780941712529362,
+        "boot_p95": 0.1472084608905762,
+        "boot_p99": 0.16992549278122973,
+        "compounded_final_equity_multiple": 0.9106042907726741,
+        "daily_sharpe": -1.4799613084708139,
+        "days": 1827,
+        "expected_shortfall_5pct_daily": -189.27727270555107,
+        "longest_losing_run_days": 4,
+        "mean_loss_day": -149.5958272726155,
+        "prob_breach_budget": 0.46915,
+        "realised_max_drawdown": 0.10534413711144971,
+        "risk_fraction": 0.0025,
+        "total_pnl": -9324.663470999822,
+        "trades": 370,
+        "within_budget": false,
+        "worst_day": -1310.2032165141934
+      },
+      "refits": 66,
+      "rolling_origins": {
+        "2020": {
+          "active_days": 0,
+          "annualised_return": 0.0,
+          "best_day": 0.0,
+          "compounded_final_equity_multiple": 1.0,
+          "daily_sharpe": NaN,
+          "days": 366,
+          "expected_shortfall_5pct_daily": 0.0,
+          "longest_losing_run_days": 0,
+          "mean_loss_day": 0.0,
+          "realised_max_drawdown": 0.0,
+          "total_pnl": 0.0,
+          "worst_day": 0.0
+        },
+        "2021": {
+          "active_days": 28,
+          "annualised_return": -0.01496509062365976,
+          "best_day": 400.5529893852279,
+          "compounded_final_equity_multiple": 0.9850808054269732,
+          "daily_sharpe": -1.209232501536815,
+          "days": 365,
+          "expected_shortfall_5pct_daily": -9.4843625990888,
+          "longest_losing_run_days": 1,
+          "mean_loss_day": -237.78651944858353,
+          "realised_max_drawdown": 0.026503960221180414,
+          "total_pnl": -1495.484757737389,
+          "worst_day": -581.4049408312579
+        },
+        "2022": {
+          "active_days": 57,
+          "annualised_return": -0.02482536383239042,
+          "best_day": 468.25741781535805,
+          "compounded_final_equity_multiple": 0.9753857863437511,
+          "daily_sharpe": -1.6497164310975376,
+          "days": 365,
+          "expected_shortfall_5pct_daily": -237.46305296375732,
+          "longest_losing_run_days": 4,
+          "mean_loss_day": -138.3425011965168,
+          "realised_max_drawdown": 0.03009227596101482,
+          "total_pnl": -2480.8371796913084,
+          "worst_day": -586.8024311850769
+        },
+        "2023": {
+          "active_days": 61,
+          "annualised_return": -0.02686664094907562,
+          "best_day": 243.13262226409248,
+          "compounded_final_equity_multiple": 0.9733746812134496,
+          "daily_sharpe": -1.62534094181357,
+          "days": 365,
+          "expected_shortfall_5pct_daily": -231.235933188695,
+          "longest_losing_run_days": 2,
+          "mean_loss_day": -138.76339141843346,
+          "realised_max_drawdown": 0.03558719896715563,
+          "total_pnl": -2684.8251735558115,
+          "worst_day": -1310.2032165141934
+        },
+        "2024": {
+          "active_days": 56,
+          "annualised_return": -0.026580583346874125,
+          "best_day": 246.1052497036692,
+          "compounded_final_equity_multiple": 0.9736466355706848,
+          "daily_sharpe": -2.236679624474152,
+          "days": 366,
+          "expected_shortfall_5pct_daily": -207.39330690180185,
+          "longest_losing_run_days": 2,
+          "mean_loss_day": -136.62891682790558,
+          "realised_max_drawdown": 0.02834161935914975,
+          "total_pnl": -2663.516360015313,
+          "worst_day": -543.8480150105772
+        }
+      },
+      "sizing_diagnostic": {
+        "by_dislocation_quintile": [
+          {
+            "dislocation_from_pct": 1.0901738388828508,
+            "dislocation_to_pct": 4.267869611895837,
+            "mean_gross_pct": 0.1686100031072317,
+            "median_gross_pct": 0.24873404585477044,
+            "n": 505,
+            "net_of_decision_cost_pct": -0.2513899968927683,
+            "quintile": 1,
+            "risk_parity_mean_notional": 15945.358957357817,
+            "risk_parity_net_contribution": -21035.502086639877,
+            "share_positive": 0.594059405940594
+          },
+          {
+            "dislocation_from_pct": 4.267869611895837,
+            "dislocation_to_pct": 5.719848424464242,
+            "mean_gross_pct": 0.09345081827982976,
+            "median_gross_pct": 0.26785902450894294,
+            "n": 505,
+            "net_of_decision_cost_pct": -0.3265491817201702,
+            "quintile": 2,
+            "risk_parity_mean_notional": 10063.619413937975,
+            "risk_parity_net_contribution": -15581.510234868208,
+            "share_positive": 0.5564356435643565
+          },
+          {
+            "dislocation_from_pct": 5.719848424464242,
+            "dislocation_to_pct": 7.505399310988121,
+            "mean_gross_pct": 0.03101957750341915,
+            "median_gross_pct": 0.16846512746615527,
+            "n": 505,
+            "net_of_decision_cost_pct": -0.3889804224965808,
+            "quintile": 3,
+            "risk_parity_mean_notional": 7639.042277839523,
+            "risk_parity_net_contribution": -15361.311911787872,
+            "share_positive": 0.5386138613861386
+          },
+          {
+            "dislocation_from_pct": 7.505399310988121,
+            "dislocation_to_pct": 10.814172863597829,
+            "mean_gross_pct": 0.14601022155021282,
+            "median_gross_pct": 0.2429442698748785,
+            "n": 505,
+            "net_of_decision_cost_pct": -0.27398977844978717,
+            "quintile": 4,
+            "risk_parity_mean_notional": 5616.702037700089,
+            "risk_parity_net_contribution": -9270.827674690658,
+            "share_positive": 0.5306930693069307
+          },
+          {
+            "dislocation_from_pct": 10.814172863597829,
+            "dislocation_to_pct": 105.13722257621379,
+            "mean_gross_pct": 3.0853891866751297,
+            "median_gross_pct": 1.825844272152799,
+            "n": 505,
+            "net_of_decision_cost_pct": 2.66538918667513,
+            "quintile": 5,
+            "risk_parity_mean_notional": 3350.908133801909,
+            "risk_parity_net_contribution": 37300.09267799006,
+            "share_positive": 0.700990099009901
+          }
+        ],
+        "counterfactual_no_caps_no_concurrency": {
+          "equal_notional_10k_total_net": 71936.23025934906,
+          "equal_notional_weighted_mean_gross_pct": 0.7048959614231647,
+          "risk_parity_total_net": -23949.05922999655,
+          "risk_parity_weighted_mean_gross_pct": 0.30871717078890737
+        },
+        "reading": "the two columns use the SAME trades, the SAME costs and the SAME outcomes. Only the sizing rule differs, and it changes the sign of the result. For a mechanism whose payoff scales with the dislocation, risk parity is not risk management, it is inverse-alpha weighting."
+      },
+      "walk_forward_halves": {
+        "first_2020_2022": {
+          "active_days": 85,
+          "annualised_return": -0.01325138309895832,
+          "best_day": 468.25741781535805,
+          "compounded_final_equity_multiple": 0.9608338160135231,
+          "daily_sharpe": -1.1783084067518226,
+          "days": 1096,
+          "expected_shortfall_5pct_daily": -8.077164927326255,
+          "longest_losing_run_days": 4,
+          "mean_loss_day": -165.11589072591943,
+          "realised_max_drawdown": 0.056243420797106,
+          "total_pnl": -3976.3219374286978,
+          "worst_day": -586.8024311850769
+        },
+        "second_2023_2024": {
+          "active_days": 117,
+          "annualised_return": -0.02672341648614026,
+          "best_day": 246.1052497036692,
+          "compounded_final_equity_multiple": 0.947722983513163,
+          "daily_sharpe": -1.858044037791611,
+          "days": 731,
+          "expected_shortfall_5pct_daily": -223.54247501260943,
+          "longest_losing_run_days": 2,
+          "mean_loss_day": -137.72754345538314,
+          "realised_max_drawdown": 0.05958526948770728,
+          "total_pnl": -5348.341533571124,
+          "worst_day": -1310.2032165141934
+        }
+      }
+    }
+  },
+  "lineage": "M09-LINEAGE-041-CASCADE-REVERSION",
+  "model": {
+    "declared_deviation": "the contract's expectancy decomposition is kept but E[timeout return] is estimated CONDITIONALLY by ridge rather than as a training constant, because the barriers bind in about 3 percent of events at this cell and a constant timeout term makes the expectancy nearly invariant across events and unable to discriminate. The two barrier probabilities are still fitted and reported.",
+    "features": [
+      "jump_z",
+      "abs_jump_z",
+      "ofi_event",
+      "ofi_trail",
+      "ofi_diff",
+      "volume_shock",
+      "count_shock",
+      "ticket_shock",
+      "breadth_extreme",
+      "breadth_same_sign",
+      "xs_rank",
+      "ret_96_z",
+      "ret_672_z",
+      "rv_expansion",
+      "close_loc",
+      "tod_sin",
+      "tod_cos",
+      "dow_sin",
+      "dow_cos"
+    ],
+    "logistic_l2": 5.0,
+    "min_train_events": 250,
+    "refit_every_days": 21,
+    "ridge_l2": 10.0,
+    "train_gap_bars": 96,
+    "version": "ridge-l2-10.0+logistic-l2-5.0/wf21d"
+  },
+  "opportunity_artifact": {
+    "objects": 2525,
+    "path": "artifacts/results/m09_lineage_041_opportunities.jsonl",
+    "sha256": "ab89e5aacbb74aa031d908197ceb4142541c1d7e4305e75c1228e7a14325a930",
+    "taken": 378
+  },
+  "random_bar_control": {
+    "draws": 200,
+    "observed_event_mean_pct": 0.8457802959252773,
+    "percentile_of_observed": 1.0,
+    "random_max_pct": 0.08933808217340582,
+    "random_mean_pct": 0.007178994010785324,
+    "random_p95_pct": 0.06632390337661394,
+    "verdict": "event beats every random draw"
+  },
+  "risk_caps": {
+    "breadth_correlation_threshold": 0.7,
+    "max_concurrent": 6,
+    "max_gross_fraction": 1.0,
+    "max_same_direction_when_broad": 2,
+    "max_symbol_fraction": 0.25,
+    "participation_cap": 0.02
+  },
+  "round_trip_charges_bps": {
+    "ADVERSE": 22.0,
+    "BASELINE": 16.0,
+    "EVENT_CONDITIONAL": 42.0
+  },
+  "selected_cell": {
+    "direction": "REVERSION",
+    "horizon": 8,
+    "k": 4,
+    "polarity": "CRASH",
+    "stop": 1.0,
+    "target": 1.0,
+    "trade_side": 1,
+    "z": 6.0
+  },
+  "selection_provenance": "chosen by the contract's rule on the FIRST walk-forward half only; see m09_lineage_041_selection_and_entry_stress.json",
+  "stage": "2_vertical_route_signal_to_attribution",
+  "universe_health": {
+    "days_below_10_eligible": 119,
+    "eligible_symbols_per_day_mean": 33.18226600985221
+  }
+}

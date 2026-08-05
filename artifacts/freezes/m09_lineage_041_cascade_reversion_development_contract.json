@@ -1,0 +1,171 @@
+{
+  "lineage": "M09-LINEAGE-041-CASCADE-REVERSION",
+  "declared_at_utc": "2026-08-04",
+  "declared_before_computing_any_number": true,
+  "mission": "MISSION-09 Track D, first vertical economic slice",
+  "paradigm_note": "this is the first lineage in the project whose DECISION frequency is not daily and whose unit of analysis is an EVENT rather than a calendar bar. Lineages 001-040 all decided once per day on the 00:30 UTC grid and were cross-sectional. Nothing here retunes, extends or re-ranks that family.",
+
+  "question": "Perpetual futures are liquidated by an exchange risk engine that submits price-insensitive market orders. When a crowded leveraged side is forced out, the marginal counterparty is not expressing a view, so price should overshoot beyond the information content of the initiating move, and should partially retrace once the liquidatable inventory near the touch is exhausted. Does that overshoot exist on Binance USD-M perpetuals at 15-minute resolution, is it large enough to matter, and does it survive the cost of trading into the exact moment when liquidity is scarcest?",
+
+  "mechanism": {
+    "name": "forced-liquidation cascade exhaustion",
+    "who_pays": "the exchange liquidation engine and the leveraged positions it closes. They must transact at any price; we choose whether to transact at all.",
+    "why_it_could_persist": "supplying liquidity during a cascade is capacity-constrained, requires taking the opposite side of a violent move, and is psychologically adverse. This is a risk-transfer premium, not a superior forecast of information.",
+    "why_it_could_be_absent": "the competing explanation is INFORMATION: a sharp move is news, the quote reprices efficiently, and post-event drift is zero or continues. The equity jump literature supports continuation for information-driven jumps. Crypto plainly contains both kinds of jump and this lineage does not assume which dominates.",
+    "declared_discriminants": [
+      "taker aggression asymmetry: liquidations are taker orders on one side by construction, so extreme one-sided taker imbalance during the move is a cascade fingerprint rather than an information fingerprint",
+      "idiosyncratic versus systematic: if the whole panel moves together the move is macro information or a market-wide cascade; if one symbol dislocates while the panel is flat, forced idiosyncratic flow is more likely and reversion should be stronger. This is a hypothesis with an economic reason, declared before measurement.",
+      "volume and trade-count shock separate a real liquidity event from a quiet drift that happens to be large in volatility units"
+    ]
+  },
+
+  "substrate": {
+    "panel": "data/derived/intraday/train_15m_panel.npz",
+    "shape": "1827 days x 40 symbols x 96 bars of 15 minutes; open, high, low, close, quote_volume, trades, taker_buy_quote",
+    "window": "2020-01-01..2025-01-01, TRAIN_DEVELOPMENT, access ALLOWED",
+    "sealed_windows_touched": "none. No network, no credentials, no 2025 SELECTION, no 2026H1 seal, no mainnet.",
+    "declared_substrate_limitation": "the 40-symbol composition carries the project's documented and still-open composition/selection bias. It matters DIFFERENTLY here than for a cross-sectional book: this mechanism is per-symbol and time-series, so the bias does not select which symbols score well against each other, it restricts the sample to events in large established majors. Events in the small, thin, newly listed names -- where cascades are largest -- are therefore ABSENT from this sample, which biases the measured opportunity DOWNWARD in magnitude and upward in tradability. 33 of the 40 still print post-seal.",
+    "second_limitation": "no liquidation stream exists. Binance does not archive liquidationSnapshot (404 on every date probed, recorded in DATA_CATALOG). The cascade is therefore INFERRED from price, volume, trade count and taker imbalance, never observed. Every claim about forced flow in this lineage is a claim about a fingerprint, not about a liquidation."
+  },
+
+  "point_in_time_eligibility": {
+    "rule": "a symbol-bar t is eligible only if ALL hold, using data available at or before bar t",
+    "conditions": [
+      "the symbol has printed bars on at least 90 distinct days strictly before the decision day (matches the listing-age condition recovered from the frozen membership rule; causal)",
+      "the decision day and the prior day each printed at least 48 of 96 bars (no outage)",
+      "the trailing 30-day median of daily quote volume is at least 5,000,000 USDT (liquidity observable then, not now)",
+      "the pre-event volatility estimator is finite and at least 0.02 percent per 15-minute bar",
+      "close, high, low and open are finite and positive across the lookback and the entry bar"
+    ],
+    "health_metric": "eligible symbols per day is recorded for every day of the sample and reported. A day with fewer than 10 eligible symbols is flagged."
+  },
+
+  "event_definition": {
+    "pre_event_volatility": "sigma is the standard deviation of 15-minute log returns over the 672 bars (7 days) ending at bar t-K-1, that is STRICTLY BEFORE the event window. Excluding the event window is deliberate: including it would let the dislocation normalise itself away and would understate every event.",
+    "dislocation": "d = the log return accumulated over bars (t-K, t]",
+    "jump_z": "d / (sigma * sqrt(K))",
+    "K_bars": [1, 4],
+    "Z_thresholds": [4.0, 6.0, 8.0],
+    "polarity": "an event fires when jump_z <= -Z (a CRASH) or jump_z >= +Z (a SQUEEZE). Both polarities are measured separately and never pooled.",
+    "decision_and_entry": "the decision is taken at the close of bar t using only information through bar t. Entry is the OPEN of bar t+1. One bar of latency, matching the project's execution convention. No same-bar entry anywhere.",
+    "cooldown": "after an event fires for a symbol, that symbol cannot fire again until its position is closed, and in the label measurement no overlapping event for the same symbol is counted. Overlapping events across DIFFERENT symbols are allowed and their correlation is priced in the portfolio layer."
+  },
+
+  "labels": {
+    "family": "first passage with barriers proportional to the dislocation itself",
+    "why_proportional_to_d": "the economic claim is that a FRACTION of the overshoot retraces. A barrier in trailing-volatility units would mean something different at every Z and would confound event size with barrier size.",
+    "target_stop_pairs": [[0.5, 0.5], [1.0, 1.0], [0.5, 1.0], [1.0, 0.5]],
+    "horizons_bars": [8, 24, 96],
+    "horizons_meaning": "2 hours, 6 hours, 24 hours",
+    "resolution": "bar by bar on the 15-minute path from the entry bar. When one bar spans both barriers the outcome is unknowable from OHLC and resolves ADVERSELY. Declared, not silently favourable.",
+    "recorded_per_event": ["label +1 target first / -1 stop first / 0 timeout", "bars to resolution", "realised return", "MFE over the horizon", "MAE over the horizon", "realised return at each horizon regardless of barriers"],
+    "grid_size": "2 K x 3 Z x 4 (target,stop) x 3 horizons = 72 cells, measured separately for CRASH and SQUEEZE polarity."
+  },
+
+  "direction_is_not_predeclared_and_here_is_why": {
+    "statement": "this contract does NOT declare that the trade is contrarian. It declares that an exploitable asymmetry may exist at cascade events and that the sign is an empirical question.",
+    "why_this_is_not_a_free_parameter": "the economic decision in stage 2 is produced by a walk-forward model fitted only on events fully resolved before the decision bar. The sign it chooses at any moment is therefore learned causally and the replay is out-of-sample by construction. The unconditional sign structure is reported for the record but is not what promotion rests on.",
+    "additional_guard": "the sign chosen by the model must be stable: the same dominant sign in BOTH walk-forward halves and in at least 3 of 4 rolling one-year origins. A mechanism that reverts in one half and continues in the other is closed, not averaged."
+  },
+
+  "conditioning_features_for_stage_2": {
+    "principle": "every feature dimensionless by construction, so no external standardising window exists and warmup is the longest lookback. Inherited from Lineage-033.",
+    "features": [
+      "jump_z, and its absolute value",
+      "order flow imbalance over the event window: (2*taker_buy_quote - quote_volume)/quote_volume, in [-1,1]",
+      "order flow imbalance over the trailing 96 bars, and the difference between the two",
+      "volume shock: event-window quote volume divided by the trailing median of same-length windows",
+      "trade-count shock, same construction",
+      "mean ticket size (quote volume / trades) during the event, divided by its trailing median",
+      "breadth: the fraction of eligible symbols whose same-window return has the same sign as the event, which separates idiosyncratic from systematic",
+      "cross-sectional rank of the event return among eligible symbols that bar",
+      "the symbol's return over the trailing 96 and 672 bars in volatility units (was the dislocation with or against the standing trend)",
+      "realised-volatility expansion: event-window realised vol divided by trailing realised vol",
+      "time of day and day of week as cyclical encodings",
+      "distance of the close from the event-window extreme, as a fraction of the event range: whether the bar closed at its low or already bounced"
+    ],
+    "model": "L2-penalised logistic regression fitted by IRLS, refitted every 21 days on events resolved strictly before the refit date, with a gap of one horizon so no training label overlaps the prediction window. Calibrated by construction. A complex model is not used because no simple model has yet demonstrated anything here to improve on."
+  },
+
+  "economic_decision": {
+    "expectancy": "E = P(target first)*target - P(stop first)*stop + P(timeout)*E[timeout return] - round_trip_cost, all in return-on-notional units",
+    "trade_iff": "E > 0 AND E per day of capital committed exceeds 2 basis points, evaluated under the DECISION cost scenario",
+    "flat_is_a_decision": "abstention is recorded with the same status as a trade, and the utility of staying FLAT is reported",
+    "sizing": "notional = risk_budget_per_campaign * equity / (stop distance), so the loss at a stop-out is bounded by design rather than by hope",
+    "risk_budget_per_campaign": 0.005,
+    "caps": {
+      "max_notional_per_symbol_fraction_of_equity": 0.25,
+      "max_total_gross_fraction_of_equity": 1.0,
+      "max_leverage": 10.0,
+      "participation_cap_fraction_of_bar_quote_volume": 0.02,
+      "max_concurrent_positions": 6,
+      "max_concurrent_same_direction_when_breadth_above": {"breadth": 0.7, "positions": 2}
+    },
+    "exposure_ladder_and_operating_point": "the project's standing rule: the largest exposure multiplier whose stationary-bootstrap p95 drawdown stays inside the 10 percent budget. Not chosen after seeing returns."
+  },
+
+  "costs": {
+    "BASELINE": {"fee_bps_per_side": 5.5, "half_spread_bps": 1.0, "slippage_bps_per_side": 1.5, "round_trip_bps": 16.0},
+    "ADVERSE": {"fee_bps_per_side": 6.0, "half_spread_bps": 2.0, "slippage_bps_per_side": 3.0, "round_trip_bps": 22.0},
+    "EVENT_CONDITIONAL": {
+      "definition": "the half-spread and slippage components are multiplied by a factor measured from real quoted books rather than assumed. The factor is estimated from data/microstructure bookTicker (Binance USD-M, 2023-06, 6 symbols, 3 days each) by regressing the quoted relative half-spread of a 15-minute bar on that bar's realised volatility in the same units the event definition uses, then evaluating the fit at the event's own jump_z.",
+      "why_this_is_the_decision_scenario": "this strategy trades INTO the moment when liquidity is scarcest. A flat half-spread charge is not a conservative simplification here, it is the single most likely way to manufacture a false positive. Promotion is therefore judged on EVENT_CONDITIONAL, and BASELINE is reported only for continuity with prior lineages.",
+      "declared_limitation": "3 days x 6 symbols in one month is enough to estimate a spread-volatility elasticity and nowhere near enough to characterise the tail. The estimate is an elasticity applied out of its sample, and it is declared as such. If the fit is not usable, the fallback is the ADVERSE scenario with the half-spread and slippage tripled, and that fallback is named here so it cannot be chosen after seeing results."
+    },
+    "PRIMARY_HONEST_METRIC": "breakeven round-trip cost in basis points -- the round-trip charge at which the out-of-sample net expectancy reaches zero. This number is scenario-free and is the headline of this lineage whichever way the promotion decision falls.",
+    "funding": "not charged. Horizons are 2 to 24 hours and funding settles every 8 hours, so at most 3 settlements can land inside the longest horizon. The omission is DECLARED and its sign is NOT uniformly favourable: it flatters whichever side happens to be paid, so funding is measured for the resolved campaigns and reported as a separate line rather than folded into the headline."
+  },
+
+  "controls": {
+    "mandatory": [
+      "FLAT: zero exposure, the null this must beat",
+      "UNCONDITIONAL_EVENT: trade every event in the model's dominant direction with no probability filter. If the conditional model does not beat this, the model adds nothing and is closed.",
+      "RANDOM_BAR: entries drawn uniformly at random from eligible bars at the same count and the same barrier geometry, 200 draws, which prices the barrier geometry itself rather than the event",
+      "SIGN_FLIPPED: the same policy with the direction reversed, which must lose if the mechanism is real",
+      "BUY_AND_HOLD_PANEL: equal-weight the eligible panel, risk-scaled to the same bootstrap drawdown budget",
+      "MARKET_REGRESSION: regress the strategy's daily PnL on the equal-weight panel return and on BTC return; alpha must survive"
+    ]
+  },
+
+  "metrics_reported": [
+    "net expectancy per campaign and per day of capital committed",
+    "breakeven round-trip cost in bp",
+    "return on margin and return on capital",
+    "hit rate conditioned on dislocation size",
+    "payoff ratio and profit factor",
+    "captured fraction of available MFE, and MAE endured",
+    "calibration: Brier score against the base-rate Brier, reliability bins, AUC",
+    "bars to resolution, predicted against realised",
+    "annualised return, daily Sharpe, stationary-bootstrap p95 drawdown, Expected Shortfall at 5 percent, longest losing run",
+    "concentration by symbol, by month, by year, by regime",
+    "eligible symbols per day (universe health)",
+    "count of events, of trades taken, and of events deliberately declined"
+  ],
+
+  "predeclared_criteria": {
+    "C1_PROMOTION": "the mechanism becomes a candidate sleeve only if ALL hold, every one evaluated on the walk-forward out-of-sample replay under EVENT_CONDITIONAL costs: (a) net expectancy per campaign strictly positive; (b) positive net PnL in BOTH walk-forward halves 2020-2022 and 2023-2024; (c) positive in at least 3 of 4 rolling one-year origins; (d) alpha t-statistic above 2.0 after regressing daily PnL on both the equal-weight panel return and BTC return, so the result is not disguised market exposure; (e) no single symbol above 35 percent of gross positive PnL and no single calendar month above 25 percent; (f) out-of-sample Brier score below the base-rate Brier, so the probabilities are useful and not decoration; (g) stationary-bootstrap p95 drawdown inside the 10 percent budget at the chosen exposure; (h) the stationary-bootstrap p-value of the DIFFERENCE against FLAT below 0.05 after multiple-testing accounting across the declared grid. Partial improvement is declared here, before running, to be FAILURE.",
+    "C2_DIAGNOSTIC": "the full 72-cell unconditional label surface is reported for both polarities regardless of the promotion outcome, including the sign structure across Z, K, barrier geometry and horizon. This is diagnostic and promotes nothing. A single winning cell whose neighbours in the grid fail is declared, in advance, to be noise rather than a mechanism.",
+    "C3_CLOSURE": "the mechanism is CLOSED, not parked, if any of: the dominant sign flips between walk-forward halves; net expectancy is negative at BASELINE cost, since it can only be worse at EVENT_CONDITIONAL; the breakeven round-trip cost is below 16 bp; the conditional model fails to beat UNCONDITIONAL_EVENT; SIGN_FLIPPED does not lose; RANDOM_BAR matches the event policy, which would mean the barrier geometry and not the event is producing the number; or the alpha t-statistic against panel and BTC returns is below 1.0.",
+    "C4_PARTIAL": "if the mechanism is real gross but dies on cost, that is a specific and useful outcome and is recorded as MECHANISM_PRESENT_ECONOMICS_INSUFFICIENT with the breakeven cost as the quantity of interest. It does not promote and it does not close the broader event-driven paradigm; it redirects toward larger dislocations, thinner venues or maker execution, and the redirection is named rather than left implicit."
+  },
+
+  "selection_accounting": {
+    "declared_search": "72 label cells x 2 polarities in stage 1 measurement, then ONE configuration carried into stage 2, chosen by the rule below and by nothing else.",
+    "stage_2_configuration_rule": "among cells with at least 300 resolved events in the FIRST walk-forward half only, take the cell with the highest gross expectancy per day of capital committed measured on that FIRST HALF ONLY, and require that at least 3 of its 4 immediate neighbours in the (Z, horizon) grid share the sign of its expectancy. The second half is never consulted in choosing the configuration. If no cell satisfies the neighbour condition the lineage reports NO_STABLE_CELL and stage 2 is not run.",
+    "multiple_testing": "the stationary-bootstrap p-value in C1(h) is computed on the maximum statistic across the declared grid, not on the selected cell in isolation. This lineage spends testing budget and says so.",
+    "what_is_not_claimed": "no claim that this is a small search or a free parameter. The defence is the acceptance standard, the first-half-only configuration choice and the walk-forward construction, not the size of the grid."
+  },
+
+  "declared_prediction_before_running": "I expect the reversion sign to dominate at the SHORT horizon and to weaken or invert by 24 hours, because exhaustion is a minutes-to-hours phenomenon and information is not. I expect idiosyncratic events to revert more strongly than systematic ones. I expect the gross edge to be real and the net edge to be tight or negative, because a 4-to-8 sigma 15-minute move in a large established major is typically only 1 to 3 percent, a 0.5*d target on a 1 percent dislocation is 50 bp, and a round trip of 22 to 60 bp consumes most or all of it. Concretely I predict the breakeven round-trip cost lands between 20 and 60 bp, that the larger target (1.0*d) and the larger Z survive better than the small ones, and that the most likely verdict of this lineage is C4 MECHANISM_PRESENT_ECONOMICS_INSUFFICIENT rather than a clean C1 pass. I record that prediction so that a clean pass would be a genuine surprise and a clean failure would not be retrofitted as expected.",
+
+  "declared_limitations": [
+    "TRAIN is spent. Nothing here is clean out-of-sample evidence in the split sense. Walk-forward with a resolved-label gap is the strongest standard available without a human gate, and it is the one applied.",
+    "15-minute OHLC cannot resolve intra-bar path. Barrier ambiguity inside one bar resolves adversely, which is conservative but not exact.",
+    "no bid/ask on the research panel. Execution is modelled, and the whole point of the EVENT_CONDITIONAL scenario is to stop pretending that model is innocent at exactly the moments this strategy trades.",
+    "no liquidation data anywhere in the project, so forced flow is a fingerprint and never an observation.",
+    "quote volume is not depth. The participation cap is a bound, not a fill model.",
+    "the composition bias of the 40-name panel restricts the event sample to majors, which most likely UNDERSTATES the raw opportunity and OVERSTATES its tradability."
+  ],
+
+  "what_would_make_this_lineage_wasted": "very little, and the reason is that the paradigm and the mechanism fail separately. If the mechanism is absent the project learns that event-driven intraday reversion in majors is not the door, and the same machinery immediately serves continuation, volatility expansion and squeeze mechanisms at zero marginal cost. If the mechanism is present but uneconomic, the breakeven cost tells the project exactly how much execution improvement or how much larger a dislocation would be required, which is an actionable number rather than a verdict. The one way to waste it is to build the engine and not run the falsification, and the controls above are named before any number exists precisely to stop that."
+}

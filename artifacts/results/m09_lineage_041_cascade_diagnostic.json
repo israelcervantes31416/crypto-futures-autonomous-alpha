@@ -1,0 +1,632 @@
+{
+  "cells": {
+    "K1_Z6_CRASH_T0.5_S0.5_H8": {
+      "attack": {
+        "by_year": {
+          "2020": {
+            "mean_pct": 0.4488155012480802,
+            "n": 331
+          },
+          "2021": {
+            "mean_pct": 0.030949228729678833,
+            "n": 675
+          },
+          "2022": {
+            "mean_pct": -0.020138174417443405,
+            "n": 995
+          },
+          "2023": {
+            "mean_pct": 0.39228669707206487,
+            "n": 1225
+          },
+          "2024": {
+            "mean_pct": 0.49126759422735405,
+            "n": 746
+          }
+        },
+        "events_per_distinct_day": 6.907826086956522,
+        "mean_mae_pct": -3.37818026247,
+        "mean_mfe_pct": 2.718885801476709,
+        "mean_pct": 0.25086807803806066,
+        "mean_trimmed_top1pct": 0.1588360371571425,
+        "mean_trimmed_top5pct": -0.05620755389088562,
+        "median_pct": 0.4452108687208689,
+        "n_distinct_days": 575,
+        "n_events": 3972,
+        "share_positive": 0.5443101711983888,
+        "std_pct": 2.4736230659417946,
+        "t_stat_clustered_by_day": 3.09381080782972,
+        "t_stat_naive_iid": 6.39089708756744,
+        "top_month_shares_of_gross_positive": {
+          "2021-11": 0.04972986598774602,
+          "2023-08": 0.08470926817437353,
+          "2023-12": 0.05202234993562536,
+          "2024-01": 0.04790942991575457,
+          "2024-06": 0.04626889839199013
+        },
+        "top_symbol_shares_of_gross_positive": {
+          "COMPUSDT": 0.03202159529643354,
+          "EOSUSDT": 0.03603966114618654,
+          "TRBUSDT": 0.03300580299365448,
+          "XRPUSDT": 0.0345474918867754,
+          "ZECUSDT": 0.033291226542183854
+        },
+        "worst_events": [
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 26.135011565495713,
+            "jump_z": -16.69595067873452,
+            "outcome_pct": -13.067505782747856,
+            "symbol": "CRVUSDT"
+          },
+          {
+            "date": "2024-06-03",
+            "dislocation_pct": 20.999910527010655,
+            "jump_z": -61.72927913018451,
+            "outcome_pct": -10.499955263505328,
+            "symbol": "XEMUSDT"
+          },
+          {
+            "date": "2021-09-07",
+            "dislocation_pct": 20.92616790462355,
+            "jump_z": -22.874005761597026,
+            "outcome_pct": -10.463083952311775,
+            "symbol": "AVAXUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 20.86003792628024,
+            "jump_z": -20.357152330157604,
+            "outcome_pct": -10.43001896314012,
+            "symbol": "LTCUSDT"
+          },
+          {
+            "date": "2022-05-11",
+            "dislocation_pct": 20.558828822474204,
+            "jump_z": -18.695481265075475,
+            "outcome_pct": -10.279414411237102,
+            "symbol": "NEARUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 19.066341365024947,
+            "jump_z": -15.790198380480483,
+            "outcome_pct": -9.533170682512473,
+            "symbol": "ATOMUSDT"
+          },
+          {
+            "date": "2021-09-07",
+            "dislocation_pct": 18.782618128863167,
+            "jump_z": -21.67563433869776,
+            "outcome_pct": -9.391309064431583,
+            "symbol": "NEARUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 18.489752969442357,
+            "jump_z": -16.581262223072233,
+            "outcome_pct": -9.244876484721178,
+            "symbol": "BCHUSDT"
+          }
+        ],
+        "worst_leave_one_month_out_mean_pct": {
+          "2023-08": 0.17642689726077015
+        },
+        "worst_leave_one_symbol_out_mean_pct": {
+          "ALGOUSDT": 0.24100309384037996
+        }
+      },
+      "cell": {
+        "horizon": 8,
+        "k": 1,
+        "polarity": "CRASH",
+        "stop": 0.5,
+        "target": 0.5,
+        "z": 6.0
+      }
+    },
+    "K4_Z4_CRASH_T0.5_S1_H8": {
+      "attack": {
+        "by_year": {
+          "2020": {
+            "mean_pct": 0.6424895487485623,
+            "n": 476
+          },
+          "2021": {
+            "mean_pct": 0.26748841312705535,
+            "n": 1173
+          },
+          "2022": {
+            "mean_pct": -0.1580618092654254,
+            "n": 1589
+          },
+          "2023": {
+            "mean_pct": 0.4590733813896263,
+            "n": 1528
+          },
+          "2024": {
+            "mean_pct": -0.29587160823807085,
+            "n": 1349
+          }
+        },
+        "events_per_distinct_day": 8.285907859078591,
+        "mean_mae_pct": -2.981212677673926,
+        "mean_mfe_pct": 2.312018997113341,
+        "mean_pct": 0.10969125856578613,
+        "mean_trimmed_top1pct": 0.008919756666661088,
+        "mean_trimmed_top5pct": -0.2371663221821776,
+        "median_pct": 0.46904271136947173,
+        "n_distinct_days": 738,
+        "n_events": 6115,
+        "share_positive": 0.592477514309076,
+        "std_pct": 3.251246305008605,
+        "t_stat_clustered_by_day": 1.3010841540681928,
+        "t_stat_naive_iid": 2.6380611913654497,
+        "top_month_shares_of_gross_positive": {
+          "2021-01": 0.05164904813287103,
+          "2021-02": 0.06749594602813071,
+          "2021-05": 0.04775116712348443,
+          "2022-05": 0.038955166370067476,
+          "2023-08": 0.051815055424770905
+        },
+        "top_symbol_shares_of_gross_positive": {
+          "EOSUSDT": 0.033507572522920956,
+          "FTMUSDT": 0.03139830922969528,
+          "KAVAUSDT": 0.030698082934090536,
+          "XRPUSDT": 0.030855894387128394,
+          "ZECUSDT": 0.03188984957232114
+        },
+        "worst_events": [
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 27.44173484806361,
+            "jump_z": -8.76774452015144,
+            "outcome_pct": -27.44173484806361,
+            "symbol": "CRVUSDT"
+          },
+          {
+            "date": "2022-11-13",
+            "dislocation_pct": 22.927482735000805,
+            "jump_z": -5.378647032349564,
+            "outcome_pct": -22.927482735000805,
+            "symbol": "SRMUSDT"
+          },
+          {
+            "date": "2021-04-18",
+            "dislocation_pct": 20.820840837685573,
+            "jump_z": -14.03119604262266,
+            "outcome_pct": -20.820840837685573,
+            "symbol": "EGLDUSDT"
+          },
+          {
+            "date": "2021-04-18",
+            "dislocation_pct": 20.670424180791986,
+            "jump_z": -13.657867928246537,
+            "outcome_pct": -20.670424180791986,
+            "symbol": "AAVEUSDT"
+          },
+          {
+            "date": "2022-05-10",
+            "dislocation_pct": 19.913210037761463,
+            "jump_z": -4.435932312552416,
+            "outcome_pct": -19.913210037761463,
+            "symbol": "LUNAUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 18.76620892839291,
+            "jump_z": -6.734325822409495,
+            "outcome_pct": -18.76620892839291,
+            "symbol": "NEARUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 17.045457937680624,
+            "jump_z": -8.922476811897525,
+            "outcome_pct": -17.045457937680624,
+            "symbol": "LUNAUSDT"
+          },
+          {
+            "date": "2021-04-18",
+            "dislocation_pct": 16.84714449361418,
+            "jump_z": -9.799924037368148,
+            "outcome_pct": -16.84714449361418,
+            "symbol": "AVAXUSDT"
+          }
+        ],
+        "worst_leave_one_month_out_mean_pct": {
+          "2021-02": 0.05651056538163922
+        },
+        "worst_leave_one_symbol_out_mean_pct": {
+          "FTMUSDT": 0.09928267769036808
+        }
+      },
+      "cell": {
+        "horizon": 8,
+        "k": 4,
+        "polarity": "CRASH",
+        "stop": 1.0,
+        "target": 0.5,
+        "z": 4.0
+      }
+    },
+    "K4_Z6_CRASH_T0.5_S1_H8": {
+      "attack": {
+        "by_year": {
+          "2020": {
+            "mean_pct": 1.8449355436750206,
+            "n": 214
+          },
+          "2021": {
+            "mean_pct": -0.35842963041179404,
+            "n": 485
+          },
+          "2022": {
+            "mean_pct": 0.3452325371807149,
+            "n": 573
+          },
+          "2023": {
+            "mean_pct": 1.1606513105506007,
+            "n": 700
+          },
+          "2024": {
+            "mean_pct": 0.5476043110817284,
+            "n": 553
+          }
+        },
+        "events_per_distinct_day": 7.5825825825825826,
+        "mean_mae_pct": -3.7181111339560826,
+        "mean_mfe_pct": 3.8373794519566857,
+        "mean_pct": 0.6075553191346139,
+        "mean_trimmed_top1pct": 0.44466803769443825,
+        "mean_trimmed_top5pct": 0.08518324335427058,
+        "median_pct": 0.9050316177673157,
+        "n_distinct_days": 333,
+        "n_events": 2525,
+        "share_positive": 0.6443564356435644,
+        "std_pct": 5.0880654223728286,
+        "t_stat_clustered_by_day": 2.369469845890134,
+        "t_stat_naive_iid": 5.998985550972376,
+        "top_month_shares_of_gross_positive": {
+          "2021-02": 0.062119480008150346,
+          "2021-05": 0.060884220111889896,
+          "2022-05": 0.08157661765705794,
+          "2023-08": 0.07427084522307624,
+          "2024-06": 0.06945300363832926
+        },
+        "top_symbol_shares_of_gross_positive": {
+          "ADAUSDT": 0.03245792106097192,
+          "DOTUSDT": 0.03667435516500521,
+          "EOSUSDT": 0.03325488649211596,
+          "KAVAUSDT": 0.03205022938394768,
+          "XRPUSDT": 0.03988783671088297
+        },
+        "worst_events": [
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 34.36234968288676,
+            "jump_z": -12.53176083792168,
+            "outcome_pct": -34.36234968288676,
+            "symbol": "YFIUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 29.007698009507692,
+            "jump_z": -9.48166813905342,
+            "outcome_pct": -29.007698009507692,
+            "symbol": "FTMUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 27.44173484806361,
+            "jump_z": -8.76774452015144,
+            "outcome_pct": -27.44173484806361,
+            "symbol": "CRVUSDT"
+          },
+          {
+            "date": "2022-11-13",
+            "dislocation_pct": 27.368675572791386,
+            "jump_z": -6.419293707422926,
+            "outcome_pct": -27.368675572791386,
+            "symbol": "SRMUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 25.706581168752297,
+            "jump_z": -10.159350445135791,
+            "outcome_pct": -25.706581168752297,
+            "symbol": "XLMUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 23.97516076715677,
+            "jump_z": -10.950749706053788,
+            "outcome_pct": -23.97516076715677,
+            "symbol": "THETAUSDT"
+          },
+          {
+            "date": "2021-02-01",
+            "dislocation_pct": 23.933759747512884,
+            "jump_z": -6.935570932146683,
+            "outcome_pct": -23.933759747512884,
+            "symbol": "XRPUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 21.956176763991685,
+            "jump_z": -9.927684556278416,
+            "outcome_pct": -21.956176763991685,
+            "symbol": "LINKUSDT"
+          }
+        ],
+        "worst_leave_one_month_out_mean_pct": {
+          "2022-05": 0.480257292830846
+        },
+        "worst_leave_one_symbol_out_mean_pct": {
+          "DOTUSDT": 0.5735436089827237
+        }
+      },
+      "cell": {
+        "horizon": 8,
+        "k": 4,
+        "polarity": "CRASH",
+        "stop": 1.0,
+        "target": 0.5,
+        "z": 6.0
+      }
+    },
+    "K4_Z8_CRASH_T0.5_S1_H8": {
+      "attack": {
+        "by_year": {
+          "2020": {
+            "mean_pct": 2.702275878712107,
+            "n": 125
+          },
+          "2021": {
+            "mean_pct": 0.5774379288918998,
+            "n": 275
+          },
+          "2022": {
+            "mean_pct": 1.233331338622226,
+            "n": 224
+          },
+          "2023": {
+            "mean_pct": 2.045922513525407,
+            "n": 392
+          },
+          "2024": {
+            "mean_pct": 1.8022507086013995,
+            "n": 320
+          }
+        },
+        "events_per_distinct_day": 7.634285714285714,
+        "mean_mae_pct": -4.218952888571445,
+        "mean_mfe_pct": 5.309474221138126,
+        "mean_pct": 1.6104550802320896,
+        "mean_trimmed_top1pct": 1.4326349593662735,
+        "mean_trimmed_top5pct": 0.9974744433813052,
+        "median_pct": 1.755893251101126,
+        "n_distinct_days": 175,
+        "n_events": 1336,
+        "share_positive": 0.7425149700598802,
+        "std_pct": 6.0523067569818,
+        "t_stat_clustered_by_day": 5.946451443312012,
+        "t_stat_naive_iid": 9.722284303243757,
+        "top_month_shares_of_gross_positive": {
+          "2021-05": 0.1023953537605653,
+          "2021-09": 0.06650548947904009,
+          "2022-05": 0.06788679907114202,
+          "2023-08": 0.08760657666373092,
+          "2024-06": 0.08439788820085349
+        },
+        "top_symbol_shares_of_gross_positive": {
+          "DOTUSDT": 0.033142537893028935,
+          "EOSUSDT": 0.0434822957538858,
+          "FILUSDT": 0.036017984187481776,
+          "SOLUSDT": 0.0343175875001328,
+          "SUSHIUSDT": 0.03528651120793993
+        },
+        "worst_events": [
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 34.36234968288676,
+            "jump_z": -12.53176083792168,
+            "outcome_pct": -34.36234968288676,
+            "symbol": "YFIUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 29.007698009507692,
+            "jump_z": -9.48166813905342,
+            "outcome_pct": -29.007698009507692,
+            "symbol": "FTMUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 27.660400121097783,
+            "jump_z": -13.774691085570668,
+            "outcome_pct": -27.660400121097783,
+            "symbol": "UNIUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 27.44173484806361,
+            "jump_z": -8.76774452015144,
+            "outcome_pct": -27.44173484806361,
+            "symbol": "CRVUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 25.706581168752297,
+            "jump_z": -10.159350445135791,
+            "outcome_pct": -25.706581168752297,
+            "symbol": "XLMUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 23.97516076715677,
+            "jump_z": -10.950749706053788,
+            "outcome_pct": -23.97516076715677,
+            "symbol": "THETAUSDT"
+          },
+          {
+            "date": "2021-12-04",
+            "dislocation_pct": 22.90238521309519,
+            "jump_z": -19.492880158202286,
+            "outcome_pct": -22.90238521309519,
+            "symbol": "THETAUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 21.956176763991685,
+            "jump_z": -9.927684556278416,
+            "outcome_pct": -21.956176763991685,
+            "symbol": "LINKUSDT"
+          }
+        ],
+        "worst_leave_one_month_out_mean_pct": {
+          "2023-08": 1.4367136536283678
+        },
+        "worst_leave_one_symbol_out_mean_pct": {
+          "COMPUSDT": 1.5551299398098968
+        }
+      },
+      "cell": {
+        "horizon": 8,
+        "k": 4,
+        "polarity": "CRASH",
+        "stop": 1.0,
+        "target": 0.5,
+        "z": 8.0
+      }
+    },
+    "K4_Z8_CRASH_T1_S1_H8": {
+      "attack": {
+        "by_year": {
+          "2020": {
+            "mean_pct": 2.5411151137113266,
+            "n": 125
+          },
+          "2021": {
+            "mean_pct": 1.6121925651953806,
+            "n": 275
+          },
+          "2022": {
+            "mean_pct": 2.282354196692841,
+            "n": 224
+          },
+          "2023": {
+            "mean_pct": 2.1619612966289328,
+            "n": 392
+          },
+          "2024": {
+            "mean_pct": 1.7207772333236928,
+            "n": 320
+          }
+        },
+        "events_per_distinct_day": 7.634285714285714,
+        "mean_mae_pct": -4.218952888571445,
+        "mean_mfe_pct": 5.309474221138126,
+        "mean_pct": 1.998785350032908,
+        "mean_trimmed_top1pct": 1.7012212725184284,
+        "mean_trimmed_top5pct": 1.0663136390663763,
+        "median_pct": 1.6839369093660017,
+        "n_distinct_days": 175,
+        "n_events": 1336,
+        "share_positive": 0.7387724550898204,
+        "std_pct": 7.176255803129942,
+        "t_stat_clustered_by_day": 6.282831162122305,
+        "t_stat_naive_iid": 10.176744694128054,
+        "top_month_shares_of_gross_positive": {
+          "2021-05": 0.12520622803790196,
+          "2021-09": 0.08160197873403076,
+          "2022-05": 0.10450626524114283,
+          "2023-08": 0.09316275720861575,
+          "2024-06": 0.07699803230810147
+        },
+        "top_symbol_shares_of_gross_positive": {
+          "AVAXUSDT": 0.032759705636050934,
+          "EOSUSDT": 0.03858160787395234,
+          "FILUSDT": 0.03414223615104713,
+          "SOLUSDT": 0.03946131411612325,
+          "SUSHIUSDT": 0.04326232168101258
+        },
+        "worst_events": [
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 34.36234968288676,
+            "jump_z": -12.53176083792168,
+            "outcome_pct": -34.36234968288676,
+            "symbol": "YFIUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 29.007698009507692,
+            "jump_z": -9.48166813905342,
+            "outcome_pct": -29.007698009507692,
+            "symbol": "FTMUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 27.660400121097783,
+            "jump_z": -13.774691085570668,
+            "outcome_pct": -27.660400121097783,
+            "symbol": "UNIUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 27.44173484806361,
+            "jump_z": -8.76774452015144,
+            "outcome_pct": -27.44173484806361,
+            "symbol": "CRVUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 25.706581168752297,
+            "jump_z": -10.159350445135791,
+            "outcome_pct": -25.706581168752297,
+            "symbol": "XLMUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 23.97516076715677,
+            "jump_z": -10.950749706053788,
+            "outcome_pct": -23.97516076715677,
+            "symbol": "THETAUSDT"
+          },
+          {
+            "date": "2021-12-04",
+            "dislocation_pct": 22.90238521309519,
+            "jump_z": -19.492880158202286,
+            "outcome_pct": -22.90238521309519,
+            "symbol": "THETAUSDT"
+          },
+          {
+            "date": "2021-05-19",
+            "dislocation_pct": 21.956176763991685,
+            "jump_z": -9.927684556278416,
+            "outcome_pct": -21.956176763991685,
+            "symbol": "LINKUSDT"
+          }
+        ],
+        "worst_leave_one_month_out_mean_pct": {
+          "2022-05": 1.718732876419392
+        },
+        "worst_leave_one_symbol_out_mean_pct": {
+          "SOLUSDT": 1.9268658140454902
+        }
+      },
+      "cell": {
+        "horizon": 8,
+        "k": 4,
+        "polarity": "CRASH",
+        "stop": 1.0,
+        "target": 1.0,
+        "z": 8.0
+      }
+    }
+  },
+  "lineage": "M09-LINEAGE-041-CASCADE-REVERSION",
+  "purpose": "the stage-1 headline is a mean over a violently skewed distribution. This attacks it with the median, trimming, symbol and month concentration, leave-one-out and a day-clustered t-statistic, before any model exists.",
+  "stage": "1b_robustness_attack_on_the_unconditional_mean"
+}
