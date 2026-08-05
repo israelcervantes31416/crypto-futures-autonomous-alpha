@@ -1,15 +1,15 @@
 ---
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
-status: PARADIGM_RESET_APPLIED_CASCADE_MECHANISM_IN_PROSPECTIVE_SHADOW
-updated: 2026-08-04
+status: CASCADE_MECHANISM_REPLICATED_BUT_PROMOTION_ROUTE_CLOSED_BY_F3
+updated: 2026-08-05
 authority: sole-authority-for-current-state
 canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
 canonical_vault_id: d9259a688e9cf941
 operational_candidate: LINEAGE_035_LEG_CONCENTRATION
 scientific_benchmark: LINEAGE_028_STATE_DEPENDENT_HOLD
 orthogonal_mechanism_in_shadow: LINEAGE_042_MAGNITUDE_GATED_CASCADE
-active_branch: mission-09/crypto-opportunity-engine
+active_branch: mission-09/thin-name-cascade-universe
 active_pr: see-section-4
 history_archive: docs/archive/PROJECT_STATE.20260803.superseded.md
 tags: [crypto-futures, mission-09, development, operation, llm-wiki]
@@ -22,10 +22,9 @@ sources:
 
 # Estado vigente — Crypto Futures Autonomous Alpha
 
-**Esta es la única autoridad del estado actual.** Los contratos (`CLAUDE.md`, `AGENTS.md`)
-son permanentes y no contienen estado. `index.md` sólo enruta. La historia detallada vive en
-[[log]], en las páginas de `wiki/` y en los artefactos; la versión previa de este archivo
-—293 líneas, 123 KB— se conserva verbatim en
+**Esta es la única autoridad del estado actual.** Los contratos (`CLAUDE.md`, `AGENTS.md`) son
+permanentes y no contienen estado. `index.md` sólo enruta. La historia detallada vive en [[log]], en
+`wiki/` y en los artefactos; la versión previa de este archivo se conserva verbatim en
 `docs/archive/PROJECT_STATE.20260803.superseded.md`, marcada no canónica.
 
 ## 1. Objetivo actual
@@ -43,9 +42,8 @@ demostrar valor.
 Sobre la familia transversal el cuello de botella sigue sin ser científico —38 lineages la fijaron en
 7–9% anual a riesgo honesto— y lo que falta es **evidencia prospectiva** y **tamaño de cuenta**.
 
-Sobre la familia **nueva** el cuello de botella sí es estadístico y está cuantificado: 84 operaciones
-en cinco años no pagan una búsqueda de 289 estrategias. Sólo evidencia forward lo resuelve, y ya se
-acumula.
+Sobre la familia **nueva** el cuello de botella es estadístico y está cuantificado: 84 operaciones en
+cinco años no pagan una búsqueda de 289 estrategias. Sólo evidencia forward lo resuelve.
 
 ## 1bis. Floor económico vinculante (gate de promoción)
 
@@ -64,11 +62,14 @@ Ejecutable: `python tools/claude_economic_floor_audit.py`. **Auditoría vigente 
 → **`FLOOR_NOT_MET`**. Segunda razón independiente para no promover L042, con la cláusula (h) y la
 decadencia de D-042 — **tres**, no una.
 
-**L043 atacó F3 y no lo cumplió, por tolerancia y no por imposibilidad** (D-044): con gate, P1 y P3
-`PASS`, **P2 `FAIL` con ECE 0.0622 contra 0.05**. La clausura estaba atada a P1 y **no se dispara**;
-nada se retoca y cualquier intento exige contrato nuevo. **El cuello de botella medido es el número de
-positivos, no el estimador.** Incluye **retractación parcial de L041**. Ver
-[[Calibrated Event Probability]].
+**`F3 CERRADA` — L045 la falló con potencia suficiente** (D-046). Los positivos con gate pasaron de 12
+(L043) y 1 (L044) a **99**, contra un umbral declarado de 40: **`POWER_CHECK` pasa**, así que el fallo
+ya no se atribuye a la muestra. P1 `PASS`, **P2 `FAIL` (ECE 0.0516 contra 0.05, tabla no monótona)**,
+P3 `PASS` (p=0.0005). Consecuencia predeclarada, sin suavizar: **F3 fuera de alcance para este
+mecanismo con esta clase de estimador y, siendo gate duro, cierra la ruta de promoción de toda la
+familia de cascadas.** El modelo **discrimina** (AUC 0.8677, lift 41×) y falla en la **escala** —bin
+superior predice 0.1308, observa 0.3636—: señal mal calibrada, no ausencia de señal. **No se intenta
+un tercer mapa** y **reabrirlo exige decisión humana** (§12.1). Ver [[Calibrated Event Probability]] §6.
 
 ## 2. Raíz y bóveda canónicas
 
@@ -155,18 +156,18 @@ durables D-038…D-042.
   —2021 +26.9%, 2024 +1.8%— así que la lectura honesta es **mecanismo real y probablemente en vías de
   arbitraje** (D-042).
 
-**L044: el mecanismo REPLICA en 166 símbolos nunca vistos** (D-045, [[Thin Stratum Replication]]).
-Selección point-in-time por volumen rezagado, 20 deslistados conservados, sin filtro de supervivencia;
-regla de L042 congelada. Gradiente Z **+0.094 / +0.811 / +2.503%** contra +0.11 / +0.85 / +2.00;
-barra aleatoria +2.218% contra máximo de 200 sorteos +0.342%. Era la vía por la que L042 podía
-refutarse y **no se refutó**. Y **la decadencia de D-042 está ausente aquí** (plano 2021→2024).
-**Pero la adquisición falló su propósito** por mi elección de estrato: A1 dio 0.61× los positivos
-contra 3× declarado, porque los rangos 21–60 aportan **45% menos symbol-days** que los cuarenta
-congelados y **no son delgados** ($70M/día medianos). Los positivos escalan con **symbol-days**, no
-con delgadez.
+**L044/L045: REPLICA en 166 símbolos nunca vistos y en el universo causal completo de 206** (D-045,
+D-046, [[Thin Stratum Replication]]). Selección point-in-time por volumen rezagado, 20 deslistados
+conservados, **sin filtro de supervivencia**; regla de L042 congelada. Gradiente Z L045 +0.086 / +0.608
+/ +1.834% con t por día hasta **+7.98**; barra aleatoria +2.724% contra un **máximo** de 200 sorteos de
++0.161%; `UNGATED` −5.19%. Era la vía por la que L042 podía refutarse y **no se refutó**.
 
-**Riesgo abierto:** **segunda pasada sobre TRAIN gastado**, y la exclusión de nombres realmente
-delgados **sigue abierta** — L044 midió que los rangos 21–60 no son ese estrato.
+**La economía empeora al ampliar.** Con coste que **por primera vez varía por símbolo** (21.7% de
+eventos sobre el suelo de 42bp, hasta 70.9bp): +2.29% anual, Sharpe 0.565, **mitades +5.21% / −2.08%
+— la segunda NEGATIVA**, 2024 **−4.7%**. Sobre 3× la muestra la decadencia de D-042 **se endurece**.
+
+**Conclusión: el mecanismo existe, replica en 206 símbolos y NO es promocionable** — tres bloqueos,
+ninguno removido. **Riesgo abierto:** cuarta pasada sobre TRAIN gastado.
 
 ## 7. Evidencia prospectiva disponible
 
@@ -277,15 +278,13 @@ explícita.
 - **Todos los candidatos son TRAIN-informed.** Ninguno tiene validación fuera de muestra
   limpia. El reality check honesto sobre la búsqueda de horizontes da p=0.030, y 0.083
   cargando también el mapa de scouting.
-- **El modelo de costes subcobra en dos nombres** —FTMUSDT y TRBUSDT— que además han sido
-  principales contribuyentes de PnL. Un cargo plano no aplica ese haircut. **Matizado por D-040,
-  no derogado:** medido contra libros reales, la media-horquilla *cotizada* es mucho más estrecha
-  de lo que el proyecto asume (0.02bp en BTCUSDT contra 1.0bp asumidos) y se ensancha sólo ×1.01
-  a ×1.34 en el 1% de barras más movidas. Lo que sigue sin medir, y lo que el fallback de 42bp
-  suple, es el **impacto** de una orden taker recorriendo un libro que una cascada está consumiendo.
-- **Nada de la familia de cascadas es evidencia fuera de muestra en sentido de split.** L042 es una
-  segunda pasada sobre TRAIN gastado y su gate y su regla de tamaño se informaron con esa misma
-  ventana. Está registrado en su contrato y no se presenta de otra manera.
+- **El modelo de costes subcobra en dos nombres** —FTMUSDT y TRBUSDT—, ambos principales
+  contribuyentes de PnL. **Matizado por D-040, no derogado:** la media-horquilla *cotizada* es mucho
+  más estrecha de lo asumido (0.02bp en BTCUSDT contra 1.0bp) y se ensancha sólo ×1.01–×1.34 en el 1%
+  de barras más movidas. Lo que sigue sin medir, y lo que el suelo de 42bp suple, es el **impacto** de
+  una taker recorriendo un libro que una cascada consume. Desde L045 el cargo **varía por símbolo**.
+- **Nada de la familia de cascadas es evidencia fuera de muestra en sentido de split**: cuatro pasadas
+  sobre el mismo TRAIN gastado, registrado en cada contrato.
 - **Significancia estadística convencional exige ~6 años de datos limpios.** Shadow no resolverá la
   pregunta estadística en plazo útil; sí resuelve ruta de datos, fills, participación, funding,
   reconciliación, outages y pertenencia distribucional.
@@ -295,36 +294,31 @@ explícita.
 
 ## 12. Siguiente prioridad exacta
 
-1. **Subir el número de positivos, el cuello de botella medido de F3** (D-044). La vía «nombres
-   delgados» **se probó y falló por elección de estrato** (D-045): los positivos escalan con
-   **symbol-days elegibles**, no con delgadez, y los rangos 21–60 aportan 45% menos symbol-days que
-   los cuarenta congelados. Queda una **banda más ancha** —los 166 símbolos ya están adquiridos y el
-   tool parametriza los rangos, así que sólo faltan los nombres nuevos— o **tiempo prospectivo**.
-   Ensanchar **exige contrato nuevo**: el de L044 lo prohíbe expresamente después de verlo fallar.
-2. **Acumular evidencia prospectiva de cascadas.** Corre solo en el tick programado y no requiere
-   intervención. Es lo único que puede resolver la cláusula (h) que L042 falló, porque el problema es
-   de potencia y TRAIN está gastado. Lo primero que responde —antes de cualquier PnL— es si los
-   eventos **disparan al ritmo** que el backtest implica y si la **distribución de dislocaciones**
-   coincide. Ritmo forward: 3 eventos en 4 días decidibles (0.75/día) contra 1.38/día en TRAIN;
-   demasiado corto para leer, se lee a ~30 días decidibles.
-3. **Warmup del runtime diario el ~2026-08-21**: L035 y L024 empiezan a liquidar en paralelo y dan la
+1. **`GATE HUMANO` — ¿se reabre F3?** L045 la falló **con potencia suficiente** (99 positivos contra 40
+   declarados) y la consecuencia predeclarada cerró la ruta de promoción de cascadas. Pero **hay señal
+   mal calibrada**, no ausencia de señal: AUC 0.8677, lift 41×, bin superior 0.1308 predicho contra
+   0.3636 observado. Un mapa mejor lo arreglaría casi con seguridad — y **por eso el agente no lo
+   intenta**: van dos contratos en F3 y un tercer intento tras ver el resultado es minería.
+   **Decisión del usuario.**
+2. **Con F3 cerrada, cascadas deja de ser la vía principal.** Queda sin gate humano: **continuación y
+   expansión de volatilidad** sobre la misma maquinaria, ya con **206 símbolos**, a un contrato y una
+   corrida por mecanismo.
+3. **Acumular evidencia prospectiva de cascadas.** Corre solo en el tick programado. Lo primero que
+   responde —antes de cualquier PnL— es si los eventos **disparan al ritmo** del backtest y si la
+   **distribución de dislocaciones** coincide. Ritmo forward: 3 eventos en 5 días decidibles contra
+   1.38/día en TRAIN; se lee a ~30 días decidibles.
+4. **Warmup del runtime diario el ~2026-08-21**: L035 y L024 empiezan a liquidar en paralelo y dan la
    primera comparación forward entre candidatos. Después, **medir la divergencia acumulada
    modelo-contra-shadow**; a 60–90 días responde si el PnL shadow pertenece a la distribución del
    backtest.
-4. **Vigilar la holgura de elegibilidad** en cada `HEALTH`. Es la variable dominante (r = +0.919), ya
+5. **Vigilar la holgura de elegibilidad** en cada `HEALTH`. Es la variable dominante (r = +0.919), ya
    instrumentada; forward hay ~4 nombres de margen y 13 delistings de colchón.
-5. Trabajo reversible bajo MISSION-09 Track D; cada ronda se registra en [[log]]. **Vías abiertas
-   con prior real y sin gate humano, en orden de valor esperado:**
-   - **Continuación y expansión de volatilidad sobre la misma maquinaria de eventos.** El universo,
-     la detección, las etiquetas, el replay y el objeto de oportunidad ya existen, así que cada
-     mecanismo nuevo cuesta un contrato y una corrida.
-   - **Aplicar D-039 a los libros existentes.** Si la paridad de riesgo invierte el alpha en un
-     mecanismo convexo, conviene comprobar si alguna decisión de tamaño de la familia transversal
-     sufre una versión más leve del mismo defecto. Contrato nuevo obligatorio.
-   - **El ratio de demanda como invariante, no el entero** (herencia de MISSION-08): L040 mostró que 10
-     legs es el mejor conteo a todo cap por regla, y L035 lo descartó por ratio 1.10 y no por el
-     conteo. Exige un comparador apples-to-apples sobre la regla recuperada.
-   - Ningún backtest adicional cambia la decisión de operar; eso lo decide el registro forward.
+6. Otras vías reversibles con prior real y sin gate humano, cada ronda registrada en [[log]]:
+   **aplicar D-039 a los libros existentes** —si la paridad de riesgo invierte el alpha en un mecanismo
+   convexo, comprobar si alguna decisión de tamaño de la familia transversal sufre una versión más
+   leve—; y **el ratio de demanda como invariante, no el entero** (herencia de MISSION-08, exige un
+   comparador apples-to-apples sobre la regla recuperada). Ambas con contrato nuevo obligatorio.
+   Ningún backtest adicional cambia la decisión de operar; eso lo decide el registro forward.
 
 Reanudación en dos comandos:
 

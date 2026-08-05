@@ -568,3 +568,75 @@ por multiple testing y por D-042 con independencia de esto.
   shock de volumen, así que el 2% de la barra de entrada es generoso justo cuando se opera. **La
   capacidad de este mecanismo debe medirse en barras de evento, no en barras medias**, y medirla en
   barras medias la habría subestimado. El mecanismo que invalidó mi predicción es en sí un hallazgo.
+
+## D-046 — F3 falla con potencia suficiente: la ruta de promoción de la familia de cascadas queda CERRADA
+
+Autoridad: agente, Lineage-045 bajo contrato predeclarado. Estado: `ACTIVE`. **Es la consecuencia
+predeclarada y no se suaviza aquí.**
+
+L045 quitó **mi propio** cap de rangos: elegibilidad por las condiciones causales solas —90 días de
+historia, día previo con ≥48 barras, mediana rezagada de 30 días ≥ $5M/día—, sin ranking y sin
+estrato. **No adquirió nada**: los 206 símbolos ya en disco cubren el 87% de los symbol-days que la
+regla admite, así que quitar el cap compró **3.09×** los symbol-days de los cuarenta congelados
+gratis. Regla de L042 y estimador de L043 **congelados** en todo, para que el efecto del tamaño de
+muestra fuera separable.
+
+### El `POWER_CHECK` pasa, y eso es lo que hace decisivo el fallo
+
+| | positivos con gate |
+| --- | --- |
+| L043 (majors) | 12 |
+| L044 (rangos 21–60) | 1 |
+| **L045 (universo causal completo)** | **99** |
+
+Umbral declarado: 40. **Pasa.** Ya no hay excusa de muestra.
+
+### F3 falla, y sólo en P2
+
+- **P1 `PASS`** — Brier con gate **0.06761** contra tasa base **0.07535**.
+- **P2 `FAIL`** — ECE **0.0516** contra el límite declarado de 0.05, **y la tabla de fiabilidad no
+  es monótona**.
+- **P3 `PASS`** — decil superior **0.3885** contra inferior **0.0094**, p = **0.0005**.
+
+**Consecuencia predeclarada, aplicada:** con potencia suficiente el fallo ya no es atribuible al
+tamaño de muestra, así que la cláusula **F3 queda medida como fuera de alcance** para este mecanismo
+con esta clase de estimador. Y como F3 es un **gate duro** del floor, esto **cierra la ruta de
+promoción de toda la familia de cascadas**.
+
+### El diagnóstico, que no cambia el veredicto
+
+El modelo **discrimina muy bien** —AUC con gate **0.8677** sobre 99 positivos, lift de deciles 41×
+con p=0.0005— y lo que falla es la **escala** de sus probabilidades. El bin superior predice
+**0.1308** y observa **0.3636**: infraconfianza de 2.8×. La no-monotonía viene de los bins bajos,
+con 2–4 positivos cada uno.
+
+Es decir: **hay señal y está mal calibrada**, no «no hay señal». Eso es información real y se
+registra. **Lo que no se va a hacer es ajustar un tercer mapa de calibración y declarar F3
+cumplida.** El patrón «falla, cambio el instrumento, pasa» es exactamente lo que la predeclaración
+existe para impedir, ya se han gastado **dos** contratos en F3, y reabrirlo por tercera vez en la
+misma sesión sería indistinguible de minería. **Reabrir F3 requiere decisión humana visible**, no
+otro contrato escrito por el agente.
+
+### Convergencia con D-042, ahora sobre 3.09× la muestra
+
+Sobre el universo causal completo, con coste que **por primera vez varía por símbolo** (21.7% de los
+eventos cargados por encima del suelo de 42bp, hasta 70.9bp):
+
+- **+2.29% anual**, Sharpe 0.565, en f=0.08 —muy por debajo del 0.20 de L042—.
+- **Mitades +5.21% / −2.08%: la segunda es NEGATIVA.**
+- Por año: 2020 +3.6%, 2021 +9.9%, 2022 +2.2%, 2023 +0.5%, **2024 −4.7%**.
+
+D-042 registró la decadencia sobre los majors. Aquí, sobre 3× la muestra y con costes por símbolo,
+**la segunda mitad walk-forward es directamente negativa**. La lectura «mecanismo real y
+probablemente en vías de arbitraje» **se refuerza y se endurece**.
+
+### Lo que sigue en pie
+
+La **replicación** vuelve a pasar y con más fuerza: gradiente Z monótono +0.086 / +0.608 / +1.834%,
+t por día +1.35 / +4.20 / **+7.98**, y la barra aleatoria queda pulverizada — observado con gate
+**+2.724%** contra un **máximo** de 200 sorteos de **+0.161%**. `UNGATED` da **−5.19%**, así que el
+gate sigue siendo todo el mecanismo. `SIGN_FLIPPED` pierde.
+
+**Conclusión honesta de la línea:** el mecanismo de agotamiento de cascadas **existe, es
+reproducible en 206 símbolos y no es promocionable**. Tres bloqueos independientes, ninguno
+removido: multiple testing, la decadencia de D-042 —ahora negativa en la segunda mitad— y F3.

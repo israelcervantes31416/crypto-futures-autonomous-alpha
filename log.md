@@ -1248,3 +1248,41 @@ fusionar de forma autonoma antes de abrir MISSION-09.
 - **Consecuencia:** los positivos escalan con **symbol-days elegibles**, no con delgadez. Comprarlos
   exige una banda **mas ancha** o tiempo prospectivo, y el contrato de L044 **prohibe** ensanchar
   despues, asi que eso exige contrato nuevo. Registrado como D-045.
+
+## 2026-08-05 — L045: F3 falla con potencia suficiente; ruta de promocion de cascadas CERRADA (Claude Code)
+
+- **L045 no adquirio nada y compro 3.09x la muestra.** L044 midio que la tasa de eventos por
+  symbol-day es practicamente **constante** entre estratos (0.0387 majors, 0.0383 rangos 21-60), asi
+  que los positivos escalan con **symbol-days** y con nada mas. Los 206 simbolos ya en disco cubren
+  el **87%** de los symbol-days que la regla admite; los 108 que faltan costaban 6,480 descargas por
+  un 13% mas. Asi que la accion correcta era **quitar mi propio cap de rangos**, no descargar mas.
+  Elegibilidad por condiciones causales solas, sin ranking ni estrato: **201,797 symbol-days, 3.09x**
+  los cuarenta congelados.
+- **`POWER_CHECK` PASA: 99 positivos con gate** contra un umbral declarado de 40. L043 tenia 12,
+  L044 tenia 1. **La excusa de muestra desaparece**, y eso es lo que hace decisivo el fallo.
+- **F3 falla, y solo en P2.** P1 `PASS` (Brier con gate 0.06761 contra base 0.07535); **P2 `FAIL`**
+  (ECE **0.0516** contra limite 0.05, y tabla **no monotona**); P3 `PASS` (decil superior 0.3885
+  contra inferior 0.0094, p=**0.0005**).
+- **`CIERRE` predeclarado, aplicado sin suavizar.** Con potencia suficiente el fallo ya no se atribuye
+  al tamano de muestra, asi que **F3 queda medida fuera de alcance** para este mecanismo con esta
+  clase de estimador — y como F3 es **gate duro** del floor, **cierra la ruta de promocion de toda la
+  familia de cascadas**. Registrado como D-046.
+- **El diagnostico, que no cambia el veredicto.** El modelo **discrimina bien**: AUC con gate
+  **0.8677** sobre 99 positivos, lift de deciles 41x con p=0.0005. Lo que falla es la **escala**: el
+  bin superior predice 0.1308 y observa **0.3636**, infraconfianza de 2.8x. **Hay senal y esta mal
+  calibrada**, no «no hay senal».
+- **Y aun asi no se ajusta un tercer mapa.** El patron «falla, cambio el instrumento, pasa» es
+  exactamente lo que la predeclaracion existe para impedir; ya van **dos** contratos en F3 y
+  reabrirlo por tercera vez en la misma sesion seria indistinguible de mineria. **Reabrir F3 exige
+  decision humana visible**, no otro contrato del agente.
+- **Convergencia con D-042, ahora sobre 3x la muestra y con coste por simbolo** (21.7% de eventos por
+  encima del suelo de 42bp, hasta 70.9bp): **+2.29% anual**, Sharpe 0.565 en f=0.08, y **mitades
+  +5.21% / −2.08% — la segunda NEGATIVA**. Por ano 2021 +9.9%, 2022 +2.2%, 2023 +0.5%, **2024
+  −4.7%**. La lectura «real y probablemente en vias de arbitraje» **se endurece**.
+- **La replicacion vuelve a pasar, mas fuerte.** Gradiente Z +0.086 / +0.608 / +1.834%, t por dia
+  +1.35 / +4.20 / **+7.98**; barra aleatoria observado con gate **+2.724%** contra **maximo** de 200
+  sorteos **+0.161%**. `UNGATED` **−5.19%**: el gate sigue siendo todo el mecanismo.
+  `SIGN_FLIPPED` pierde.
+- **Conclusion de la linea:** el mecanismo **existe, replica en 206 simbolos y no es
+  promocionable**. Tres bloqueos independientes, **ninguno** removido: multiple testing, la
+  decadencia de D-042 —ahora negativa en la segunda mitad— y F3.
