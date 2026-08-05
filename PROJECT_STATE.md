@@ -56,9 +56,8 @@ apalancamiento que maquille una señal débil, comprobado también a 1×.
 cumplimiento**. **1,000% anual** sigue siendo stretch aspiracional, **nunca** floor ni criterio.
 
 Ejecutable: `python tools/claude_economic_floor_audit.py`. **Auditoría vigente de L042:** F1 `PASS` al
-**100%** (mediana 14.91% neto sobre margen, mínimo 10.22%), F2 `PASS`, **F3 `FAIL`**, F4 y F5 `PASS`
-→ **`FLOOR_NOT_MET`**. Segunda razón independiente para no promover L042, con la cláusula (h) y la
-decadencia de D-042 — **tres**, no una.
+**100%** (mediana 14.91%, mínimo 10.22%), F2 `PASS`, **F3 `FAIL`**, F4 y F5 `PASS` →
+**`FLOOR_NOT_MET`**. Con la cláusula (h) y la decadencia de D-042 son **tres** razones, no una.
 
 **`F3 CERRADA` dos veces.** L045 la falló **con potencia suficiente** (positivos con gate 12 → 1 →
 **99** contra 40 declarados) con P1 `PASS`, **P2 `FAIL` (ECE 0.0516)**, P3 `PASS`. Consecuencia
@@ -101,8 +100,8 @@ eventos del padre) pero el **apalancamiento es falso**: multiplica `(bruto − c
 
 | Campo | Valor |
 | --- | --- |
-| Rama activa | **`main`** — no hay rama de trabajo abierta ni PR abierto |
-| PRs abiertos | **ninguno** |
+| Rama activa | `mission-09/impact-at-size` — D-054 y D-055, el coste medido en vez de asumido |
+| PR activo | [#11](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/11) — hacia `main`, `OPEN` |
 | PR [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) | **`MERGED`** 2026-08-05 — L044/L045, universo causal de 206 símbolos |
 | PR [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) | **`MERGED`** 2026-08-05 — MISSION-10 y L046, la ley del apalancamiento |
 | PR [#10](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/10) | **`MERGED`** 2026-08-05 — MISSION-11 y el primer test empírico de leakage |
@@ -124,21 +123,20 @@ siguiente commit. Se obtiene con `git rev-parse --short HEAD`.
 (`legs_per_side` 4→8) más el gross que ese cambio permite (0.30→0.50).
 
 - **7.49% anual a riesgo honesto**, Sharpe **1.367**, p95 DD de bootstrap **8.64%**; 20/20 floors.
-  Contra L024: +22.1% de retorno con *menos* riesgo. Bate al incumbente en **4/4 orígenes rodantes** y
-  el Sharpe walk-forward mejora en **ambas** mitades (1.231 / 1.544).
+  Contra L024: +22.1% de retorno con *menos* riesgo; bate al incumbente en **4/4 orígenes rodantes** y
+  mejora el Sharpe walk-forward en **ambas** mitades (1.231 / 1.544).
 - Warmup **49 días** post-sello → primer día liquidable **~2026-08-21**. Runtime: `OPERATING`, gross
   0.50. Detalle en [[Lineage 035 - Leg Concentration]].
 
-Estado epistémico: **TRAIN-informed**, como todo candidato aquí. La regla honesta de riesgo es «mayor
-gross cuyo p95 bootstrap de DD ≤ 10%»; sin ella los titulares sobreestiman 30–37%.
+**TRAIN-informed**, como todo candidato aquí. La regla honesta de riesgo es «mayor gross cuyo p95
+bootstrap de DD ≤ 10%»; sin ella los titulares sobreestiman 30–37%.
 
-**Universo forward y delistings (MISSION-08, cerrada).** **7 de los 40 congelados ya no cotizan.**
-Protege el **pool**: 33 imprimiendo contra un cap de 20, así que caben **13 delistings más**. FTMUSDT y
-TRBUSDT —donde el modelo de costes subcobra— **no entran en el libro forward**. **Riesgo de primer
-orden:** los nombres elegibles/día gobiernan esta economía (**r = +0.919**) con piso en 2 × legs; el
-runtime registra la holgura en cada intent y `HEALTH`. La regla de universo tuvo un **defecto material
-ya corregido** (D-036). Detalle y las dos retractaciones en [[Forward Universe Operability]],
-[[Universe Composition]], D-035 y D-036.
+**Universo forward y delistings (MISSION-08, cerrada).** **7 de los 40 congelados ya no cotizan**; 33
+imprimiendo contra un cap de 20, así que caben **13 delistings más**. FTMUSDT y TRBUSDT quedan **fuera
+del libro forward**. **Riesgo de primer orden:** los nombres elegibles/día gobiernan esta economía
+(**r = +0.919**) con piso en 2 × legs, registrado en cada intent y `HEALTH`. La regla de universo tuvo
+un **defecto material ya corregido** (D-036). Detalle y las dos retractaciones en
+[[Forward Universe Operability]], [[Universe Composition]], D-035 y D-036.
 
 ## 6. Benchmark científico actual
 
@@ -162,9 +160,8 @@ durables D-038…D-042.
   (+5.6% a 160bp). El espejo SQUEEZE es negativo y queda cerrado.
 - **L044/L045: REPLICA** en 166 símbolos nunca vistos y en el universo causal de 206 (D-045, D-046,
   [[Thin Stratum Replication]]): selección point-in-time por volumen rezagado, 20 deslistados
-  conservados, **sin filtro de supervivencia**, regla congelada; barra aleatoria +2.724% contra un
-  **máximo** de 200 sorteos de +0.161%. **Pero la economía empeora al ampliar**: +2.29% anual,
-  **mitades +5.21% / −2.08%**, así que la decadencia de D-042 **se endurece** sobre 3× la muestra.
+  conservados, **sin filtro de supervivencia**, regla congelada. **Pero la economía empeora al
+  ampliar**: +2.29% anual, **mitades +5.21% / −2.08%**, endureciendo la decadencia de D-042.
 - **`NO PROMOCIONA`, por tres razones independientes:** (a) 84 operaciones no pagan una búsqueda de
   289 estrategias; (b) **F3 del floor** (§1bis); (c) **el edge decae** (2021 +26.9% → 2024 +1.8%), así
   que la lectura honesta es **mecanismo real y probablemente en vías de arbitraje** (D-042).
@@ -178,15 +175,14 @@ durables D-038…D-042.
 - Store post-sello verificado, sello mínimo `2026-07-01`.
 - **Sleeve prospectivo de cascadas activo** (`runtime/cascade_sleeve.py`), en el **mismo** tick
   programado y el **mismo** ledger. Cada decisión —tomada o `FLAT`— se compromete **antes de que el
-  resultado sea conocible** y las liquidaciones llegan en entradas posteriores, así que la cadena hace
-  **detectable** el back-dating. Umbral **congelado** en el valor terminal de TRAIN (percentil 80 =
-  10.8142%). Warmup 30 días, primer día decidible **2026-07-31**; 3 decisiones registradas, las tres
-  bajo el gate — un `FLAT` declarado de antemano también es evidencia. **Sin ruta de órdenes**, con test.
+  resultado sea conocible**, así que la cadena hace **detectable** el back-dating. Umbral **congelado**
+  en el terminal de TRAIN (percentil 80 = 10.8142%). Warmup 30 días, primer día decidible
+  **2026-07-31**; 3 decisiones, las tres bajo el gate — un `FLAT` predeclarado también es evidencia.
+  **Sin ruta de órdenes**, con test.
 - `artifacts/forward/prediction_log.jsonl` intacto como evidencia previa; el ledger lo sustituye.
 - **PnL prospectivo liquidado: ninguno todavía.** Ningún candidato ha alcanzado warmup. Los
-  **−$180.17** de dos días que este archivo reportó una vez están **RETRACTADOS**: se
-  produjeron con la regla de universo permisiva y una serie de volatilidad calculada sobre
-  el universo equivocado.
+  **−$180.17** de dos días que este archivo reportó una vez están **RETRACTADOS**: regla de universo
+  permisiva y volatilidad calculada sobre el universo equivocado.
 
 ## 8. Runtime y canary
 
@@ -195,16 +191,16 @@ durables D-038…D-042.
   `CryptoFuturesShadowRuntime`, diaria 07:00; se retira con
   `Unregister-ScheduledTask -TaskName CryptoFuturesShadowRuntime`.
 - Invariantes en código: guard del sello levanta `SealViolation` antes de `2026-07-01`;
-  `ORDER_SUBMISSION_ENABLED = False` y `submit_order` levanta siempre; sólo GET de una
-  allowlist explícita; mainnet ausente por construcción; secretos nunca salen a log,
-  artefacto, ledger, excepción ni stdout. Kill switch disponible y hoy en `false`.
-- Ruta de órdenes verificada: a **$100,000 son 128/128 órdenes hijas enviables**; al saldo real de Demo
-  (**$4,996.30**) son **0/128**. Permisos **`canTrade: true`**, `feeTier 0`, one-way; la afirmación de
-  que el venue rehusaba operar quedó **retirada** (D-029).
-- **$80,000 es el requisito del routing completo de 16 slices, no un piso de validación.** El canary
-  mínimo —un símbolo, ~$100, cap duro de $200, allowlist de tres símbolos, cierre `reduceOnly`— pasa
-  los filtros al saldo actual y está listo. El agente **no lo ejecuta**: enviar órdenes es acción
-  humana. Comando: `python tools/claude_canary_execute.py --i-authorize-demo-orders`.
+  `ORDER_SUBMISSION_ENABLED = False` y `submit_order` levanta siempre; sólo GET de una allowlist
+  explícita; mainnet ausente por construcción; secretos nunca salen a log, artefacto, ledger,
+  excepción ni stdout. Kill switch disponible y hoy en `false`.
+- Ruta verificada: a **$100,000 son 128/128 órdenes hijas enviables**; al saldo real de Demo
+  (**$4,996.30**) son **0/128**. **`canTrade: true`**, `feeTier 0`, one-way; la afirmación de que el
+  venue rehusaba operar quedó **retirada** (D-029).
+- **$80,000 es el requisito del routing de 16 slices, no un piso de validación.** El canary mínimo
+  —un símbolo, ~$100, cap duro de $200, allowlist de tres, cierre `reduceOnly`— pasa los filtros al
+  saldo actual y está listo. El agente **no lo ejecuta**: enviar órdenes es acción humana. Comando:
+  `python tools/claude_canary_execute.py --i-authorize-demo-orders`.
 - **Demo valida plumbing y ejecución, no rentabilidad.** Su PnL no es evidencia económica. Detalle
   en [[Prospective Runtime]].
 
@@ -232,40 +228,34 @@ posterior. Gastarlo sigue **desaconsejado**: su poder medido es 13.6–13.7%, as
 2. **Sello 2026H1 y excepción TradFi.** Cerrados por el usuario el 2026-08-02, no se re-preguntan.
    Los 151 `TRADIFI_PERPETUAL` del mismo venue quedan documentados y bloqueados hasta ~2027.
 3. **Reformular cualquier floor congelado** o redirigir un freeze.
-4. **Proteger `main` — bloqueado por el PLAN del repositorio, no por permisos.** Fusionar ya está
-   hecho (PR #4 y #3 `MERGED`). La protección **no** es un gate de permisos: el token tiene
-   `admin: true`. Es un límite de facturación — el repo es **privado** y tanto
-   `branches/main/protection` como la API de `rulesets` devuelven **HTTP 403: «Upgrade to GitHub
-   Pro or make this repository public»**. Probadas ambas vías, las dos rechazadas.
+4. **Proteger `main` — bloqueado por el PLAN del repositorio, no por permisos.** El token tiene
+   `admin: true`; es un límite de facturación. El repo es **privado** y tanto
+   `branches/main/protection` como `rulesets` devuelven **HTTP 403: «Upgrade to GitHub Pro or make
+   this repository public»**. Probadas ambas vías, ambas rechazadas.
 
-   Requiere decisión humana entre dos opciones, y el agente **no toma ninguna**: hacer público el
-   repositorio publicaría todo el registro de investigación, que es irreversible en la práctica.
-   **Opción A** — subir a GitHub Pro y ejecutar `gh api -X PUT
-   repos/israelcervantes31416/crypto-futures-autonomous-alpha/branches/main/protection --input
-   .github/main-protection.json`. **Opción B** — hacer público el repositorio.
+   Requiere decisión humana y el agente **no toma ninguna**: hacer público el repositorio publicaría
+   todo el registro de investigación, irreversible en la práctica. **Opción A** — GitHub Pro y
+   `gh api -X PUT repos/israelcervantes31416/crypto-futures-autonomous-alpha/branches/main/protection
+   --input .github/main-protection.json`. **Opción B** — hacerlo público.
 
-   **No hay CI** y exigir un check inexistente dejaría `main` permanentemente no fusionable, así que
-   la verificación la llevan los chequeos focales locales. Detalle y lo probado en [[log]].
+   **No hay CI**, y exigir un check inexistente dejaría `main` no fusionable, así que la verificación
+   la llevan los chequeos focales locales. Detalle en [[log]].
 
 Mainnet, capital real y cualquier acción irreversible siguen requiriendo autorización humana
 explícita.
 
 ## 11. Riesgos y limitaciones vigentes
 
-- **Ventaja de composición del universo: explicada en gran parte como efecto de TAMAÑO, y aún
-  abierta en la configuración operativa** (riesgo durable). Lineage-039 encontró que una regla
-  causal —rank promedio de *ticket medio* (volumen/número de operaciones) e *inverso de Amihud*
-  (volumen por unidad de movimiento de precio), con 200 días de historia exigidos— **reproduce y
-  supera ligeramente** al panel congelado a igual número de legs: Sharpe **1.05×** a N=20 con
-  **78.4%** de tenencias dentro de los 40, y 1.10× a N=30 — lo contrario de hindsight, porque es
-  una propiedad medible en el momento. **Lo que queda abierto:** a **8 legs** —la configuración que
-  opera— toda regla pierde (mejor 0.83×) y la dirección se invierte, así que **la ganancia de +22%
-  por legs parece propiedad de la composición congelada, no del mecanismo**. El sesgo queda
-  **reducido y acotado, no eliminado**: la lista sigue habiendo sido fijada con conocimiento del
-  período. La otra mitad de la explicación es el requisito de **≥90 días de historia de listado**
-  que la regla congelada contenía — el panel es **majors de alta capitalización con listado
-  establecido**. Detalle, la corrección del «78%» a 89.2% y ambas rutas en
-  [[Universe Composition]] y D-034.
+- **Ventaja de composición del universo: en gran parte efecto de TAMAÑO, y aún abierta en la
+  configuración operativa** (riesgo durable). L039 halló que una regla causal —rank promedio de
+  *ticket medio* e *inverso de Amihud*, con 200 días exigidos— **reproduce y supera ligeramente** al
+  panel congelado a igual número de legs: Sharpe **1.05×** a N=20 con **78.4%** de tenencias dentro de
+  los 40, y 1.10× a N=30; lo contrario de hindsight, porque es medible en el momento. **Abierto:** a
+  **8 legs** —la configuración que opera— toda regla pierde (mejor 0.83×) y la dirección se invierte,
+  así que **el +22% por legs parece propiedad de la composición congelada, no del mecanismo**. El sesgo
+  queda **reducido y acotado, no eliminado**. La otra mitad es el requisito de **≥90 días de listado**
+  que la regla contenía: el panel es **majors establecidos**. Detalle y la corrección del «78%» a
+  89.2% en [[Universe Composition]] y D-034.
 - **El cap de universo (top-20) y el número de legs quedan VALIDADOS** por L040, un test que podía
   tumbarlos: 9 celdas de cap × legs, ninguna pasa el criterio predeclarado. Diagnóstico que no
   promueve nada: dentro de la familia por regla **10 legs es lo mejor a todo cap**, lo que no
@@ -276,30 +266,38 @@ explícita.
   `maximum_drawdown_fraction` prueba una trayectoria, no una distribución. No se modifican:
   reformularlos es gobernanza humana. **Ninguno mide sensibilidad a especificación**: L028 recorre
   Sharpe 0.980–1.532 sobre la ventana de percentil de su propio estado.
-- **Todos los candidatos son TRAIN-informed.** Ninguno tiene validación fuera de muestra
-  limpia. El reality check honesto sobre la búsqueda de horizontes da p=0.030, y 0.083
-  cargando también el mapa de scouting.
-- **El modelo de costes subcobra en dos nombres** —FTMUSDT y TRBUSDT—, ambos principales
-  contribuyentes de PnL. **Matizado por D-040, no derogado:** la media-horquilla *cotizada* es mucho
-  más estrecha de lo asumido (0.02bp en BTCUSDT contra 1.0bp) y se ensancha sólo ×1.01–×1.34 en el 1%
-  de barras más movidas. Lo que sigue sin medir, y lo que el suelo de 42bp suple, es el **impacto** de
-  una taker recorriendo un libro que una cascada consume. Desde L045 el cargo **varía por símbolo**.
+- **Todos los candidatos son TRAIN-informed**, ninguno con validación fuera de muestra limpia. El
+  reality check honesto sobre horizontes da p=0.030, y 0.083 cargando el mapa de scouting.
+- **El coste estaba sobreestimado ×1.6–2.7, y aun así la familia de cascadas pierde** (D-054,
+  [[Execution Cost At Size]]). El impacto ya está **medido** sobre 168 ficheros `bookDepth`: a $500
+  el round trip conservador de los 10 operables es **26bp** contra los 42bp heredados, con suelo de
+  **13.0bp casi todo fees** e impacto **0.0bp** en BTC y ETH. Los libros **no se evaporan**:
+  elasticidad de profundidad al movimiento **−0.02…−0.07**, así que el ×3 de slippage no tiene apoyo.
+  Contra un bruto de **+13.2bp** sigue siendo pérdida —−2.4bp en vez de −29bp—: **ningún veredicto se
+  recalcula** y F3 sigue cerrada. Vale para la banda de liquidez medida (banda 1 ≥ ~$690k), **no** para
+  nombres más delgados sin sus datos. FTMUSDT y TRBUSDT siguen fuera del libro forward.
+- **`RIESGO NUEVO` — la capacidad es el muro y va contra la intuición** (D-055). Bajo 26bp el máximo
+  operable es BTC $3.39M, ETH $1.06M, XRP $28.3k, DOGE $11.4k, ADA/LINK/SOL $7.8k, KAVA $1.9k,
+  WAVES $861, SNX $756. A $500/operación no muerde en 8 de 10; a **$10,000** —$100k al 10%— sólo lo
+  soportan **4 nombres**. Multiplicar la cuenta ×20 **divide el universo operable por 2.5**, justo en
+  los nombres delgados. §1 asumía que más capital ayuda; para mecanismos de nombre delgado, encarece.
 - **Nada de la familia de cascadas es evidencia fuera de muestra en sentido de split**: cuatro pasadas
   sobre el mismo TRAIN gastado, registrado en cada contrato.
-- **Significancia estadística convencional exige ~6 años de datos limpios.** Shadow no resolverá la
-  pregunta estadística en plazo útil; sí resuelve ruta de datos, fills, participación, funding,
-  reconciliación, outages y pertenencia distribucional.
+- **Significancia convencional exige ~6 años limpios.** Shadow no resuelve la pregunta estadística en
+  plazo útil; sí resuelve ruta de datos, fills, participación, funding, reconciliación y outages.
 - **Riesgos operativos no demostrados**: cola de libro, ADL, outages y reconciliación real no los
-  prueba un backtest de barras. Venue, custodia, liquidación y capacidad: [[Risks]],
-  [[Liquidation Risk]], [[Capacity and Execution]].
+  prueba un backtest de barras. Ver [[Risks]], [[Liquidation Risk]], [[Capacity and Execution]].
 
 ## 12. Siguiente prioridad exacta
 
-1. **Buscar un mecanismo cuyo bruto medio por evento supere 44bp.** Es la consecuencia directa de
-   D-047: la frecuencia ×14 ya está disponible sin apalancamiento, y el apalancamiento no rescata un
-   bruto por debajo del coste. Sin ese umbral no hay ruta agresiva, con o sin floor. La maquinaria de
-   eventos cubre **206 símbolos** y cada mecanismo nuevo cuesta un contrato y una corrida:
-   **continuación** y **expansión de volatilidad** son los siguientes candidatos.
+1. **Buscar un mecanismo cuyo bruto medio por evento supere 26bp** —no 44bp: D-054 midió el impacto
+   y el listón bajó ×1.7–2.7. Sigue siendo consecuencia de D-047 (el apalancamiento no rescata un
+   bruto por debajo del coste), pero el umbral honesto es **26bp conservador / 16bp central**, y el
+   mejor bruto medido, +13.2bp, está a **factor 2** en vez de a factor 3.4. La maquinaria cubre **206
+   símbolos** y cada mecanismo cuesta un contrato y una corrida: **continuación** y **expansión de
+   volatilidad** siguen siendo los candidatos, ahora contra un umbral alcanzable.
+   **Restricción de D-055:** declarar el notional por operación y comprobarlo contra la tabla de
+   capacidad antes de reclamar cualquier neto.
 2. **`GATE HUMANO` — F3 quedó cerrada dos veces.** MISSION-10 §6.1 reabrió el asunto y el intento
    honró el mandato estrechamente: un solo cambio, mecanismo distinto, bloque final retenido. El
    diagnóstico acertó (infraconfianza 2.78× → 1.72×) y **no bastó** (D-049). **No habrá cuarto
