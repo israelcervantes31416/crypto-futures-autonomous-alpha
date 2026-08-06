@@ -60,11 +60,10 @@ Ejecutable: `python tools/claude_economic_floor_audit.py`. **Auditoría vigente 
 **`FLOOR_NOT_MET`**. Con la cláusula (h) y la decadencia de D-042 son **tres** razones, no una.
 
 **`F3 CERRADA` dos veces.** L045 la falló **con potencia suficiente** (positivos con gate 12 → 1 →
-**99** contra 40 declarados) con P1 `PASS`, **P2 `FAIL` (ECE 0.0516)**, P3 `PASS`. Consecuencia
-predeclarada sin suavizar (D-046): **F3 fuera de alcance con esta clase de estimador y, siendo gate
-duro, cierra la promoción de la familia de cascadas.** MISSION-10 §6.1 reabrió el asunto y el intento
-honró el mandato estrechamente; el diagnóstico **acertó** (infraconfianza 2.78× → 1.72×) y **no
-bastó** (AUC 0.5698, D-049). **No habrá cuarto intento.** Ver [[Calibrated Event Probability]].
+**99** contra 40 declarados): P1 `PASS`, **P2 `FAIL` (ECE 0.0516)**, P3 `PASS`. Consecuencia
+predeclarada (D-046): **F3 fuera de alcance con esa clase de estimador y cierra la promoción de la
+familia de cascadas.** MISSION-10 §6.1 reintentó estrechamente; el diagnóstico acertó y **no bastó**
+(D-049). **No habrá cuarto intento.** Ver [[Calibrated Event Probability]].
 
 ## 2. Raíz y bóveda canónicas
 
@@ -75,45 +74,46 @@ bastó** (AUC 0.5698, D-049). **No habrá cuarto intento.** Ver [[Calibrated Eve
 
 ## 3. Misiones vigentes
 
-Activa: `docs/missions/MISSION_09_CRYPTO_OPPORTUNITY_ENGINE_PARADIGM_RESET.md` — el motor
-oportunista y el floor económico siguen siendo el marco vigente, y §12.1 es su delta abierto.
-**MISSION-10 y MISSION-11: `PASS`, ejecutadas, fusionadas y verificadas en `main`**; no se reabren y
-ninguna sustituyó a la otra. Complementarias: MISSION-08 (**cerrada y en `main`**), MISSION-07,
-MISSION-06 (§7 Demo/shadow), MISSION-03, MISSION-04, MISSION-05. Router: [[Missions]].
+Activa: **`docs/missions/MISSION_12_GREENFIELD_PROFITABLE_CRYPTO_FUTURES_BOT.md`** — mandato directo
+del usuario, `mode: GREENFIELD_ECONOMIC_RESET`. Construcción económica desde primeros principios: sin
+quedar atada a L035, cascadas, reversión ni ranking transversal; reutilización **sólo** tras un REUSE
+GATE explícito; evidencia y negativos **preservados** como memoria adversarial. **No se declara
+completa mientras `profitable_strategy_demonstrated=false`.** MISSION-09 pasa a antecedente: su floor
+(§1bis) **sigue vigente** como gate. MISSION-10 y MISSION-11 `PASS`, fusionadas, no se reabren.
+Complementarias: MISSION-08 (cerrada), MISSION-07, MISSION-06 (§7 Demo/shadow), MISSION-03…05.
+Router: [[Missions]].
 
-**MISSION-11, resultado material** (D-050…D-053, [[Execution Stack Sources]]): nuestra disciplina
-anti-leakage era **por construcción** más razonamiento, nunca un test empírico del pipeline completo.
-El test de **invarianza por truncamiento** —de freqtrade, GPL, sólo conceptos— pasa **bit-exacto**:
-4.6M valores con `max|diff| = 0` y conjunto de eventos idéntico. **No hay leakage.** El de
-**longitud de historia** falla bitwise y es **decision-invariante** (cero de 3,558 eventos cambian),
-por acumulación en punto flotante, no por información. **Precondición del canary** (D-052): dividir
-errores de venue en «respondió» contra «desconocido» y escribir los IDs de órdenes hijas a la cadena
-**antes** de enviarlas. TradingAgents **rechazado** como señal (D-053).
+**Lo que MISSION-12 hereda como memoria adversarial**, no como arquitectura:
 
-**MISSION-10, resultado material** (D-047, [[Leverage Cannot Buy The Floor]]): el floor exige
-**m\*(L) = 0.10/L + c**, que tiende al **coste**, no a cero. La **frecuencia es real** (**14.1×** los
-eventos del padre) pero el **apalancamiento es falso**: multiplica `(bruto − coste)`, y el bruto es
-**+13.2bp** contra **44.3bp** de coste, así que la pérdida escala en `L` (−0.9% a 3×, **−14.5% a
-20×**). **0 de 32 celdas positivas.** Fuentes y P-contra-Q en [[External Quant Sources]].
+- **No hay leakage, comprobado empíricamente** (D-050…D-053, [[Execution Stack Sources]]): invarianza
+  por truncamiento **bit-exacta** sobre 4.6M valores; la de longitud de historia falla bitwise y es
+  **decision-invariante** por punto flotante. **Precondición del canary** (D-052): separar «respondió»
+  de «resultado desconocido» y persistir los IDs de órdenes hijas **antes** de enviarlas. TradingAgents
+  **rechazado** como señal (D-053).
+- **El apalancamiento multiplica `(bruto − coste)`, no el edge** (D-047,
+  [[Leverage Cannot Buy The Floor]]): el floor exige **m\*(L) = 0.10/L + c**, que tiende al **coste**.
+  **0 de 32 celdas positivas.** Ninguna estrategia se rescata subiendo `L`.
 
 ## 4. Rama, commit y PR autoritativos
 
 | Campo | Valor |
 | --- | --- |
-| Rama activa | `mission-09/impact-at-size` — D-054/D-055, coste medido en vez de asumido |
-| PR activo | [#11](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/11) hacia `main`, `OPEN` |
-| PRs `MERGED` 2026-08-05 | [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) paradigma, floor, L041–L043 y sleeve · [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) L044/L045 · [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) MISSION-10 y L046 · [#10](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/10) MISSION-11 |
-| `main` | **contiene íntegramente** MISSION-01…MISSION-11: floor, L041–L046, sleeve e invariantes de leakage. Base correcta, disponible para Codex |
+| Rama activa | `mission-12/greenfield-build` — rama neutral de MISSION-12 |
+| PRs abiertos | ninguno al abrir MISSION-12 |
+| PRs `MERGED` 2026-08-05 | [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) paradigma, floor, L041–L043 y sleeve · [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) L044/L045 · [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) MISSION-10 y L046 · [#10](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/10) MISSION-11 · [#11](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/11) coste medido, D-054/D-055 |
+| `main` | **contiene íntegramente** MISSION-01…MISSION-11: floor, L041–L046, sleeve, invariantes de leakage y el coste medido. Base correcta y única |
 
-**`main` es la autoridad y está al día.** Fusionado en orden **#8 → #9 → #10** con autorización del
-usuario, revalidando contra `main` entre uno y otro y sin que ninguna actualización intermedia
-cambiara contenido. **Empieza desde `main`**, y del remoto: el local se queda obsoleto.
+**`main` es la autoridad y está al día.** #8 → #9 → #10 y después #11, todos con autorización
+explícita del usuario y revalidando contra `main` antes de cada merge. **Empieza desde `main`.**
 
-**Ramas: sólo quedan dos.** Por mandato del usuario (2026-08-05) las **seis** fusionadas se borraron
-en local y en `origin`; **la política previa de conservarlas como punteros queda SUSTITUIDA**. Se
-retienen `main` y `mission-09/impact-at-size` (PR #11 abierto, 2 commits fuera de `main`, worktree).
-**Cero commits perdidos**: los 7 tips siguen alcanzables desde `main`, con SHA y restauración en
-`artifacts/branch_provenance.json`.
+**Ramas: `main` más la rama de trabajo vigente.** Por mandato del usuario las **siete** ramas
+fusionadas se borraron en local y en `origin`; **la política previa de conservarlas como punteros
+queda SUSTITUIDA**. **Cero commits perdidos**: los 8 tips siguen alcanzables desde `main`, con SHA y
+comando de restauración en `artifacts/branch_provenance.json`.
+
+**Autoría Git (D-057, mandato del usuario).** Todo commit, merge, PR, rama, título, cuerpo, log y
+metadato se atribuye **exclusivamente al usuario**, con su identidad configurada. El #11 se fusionó
+**en local** con `--no-ff` para que autor y committer fueran esa identidad, no la del servidor.
 
 El commit **no se fija aquí** a propósito: un hash a mano caduca al siguiente commit. Se lee con
 `git rev-parse --short HEAD`.
@@ -270,13 +270,15 @@ explícita.
 - **Todos los candidatos son TRAIN-informed**, ninguno con validación fuera de muestra limpia. El
   reality check honesto sobre horizontes da p=0.030, y 0.083 cargando el mapa de scouting.
 - **El coste estaba sobreestimado ×1.6–2.7, y aun así la familia de cascadas pierde** (D-054,
-  [[Execution Cost At Size]]). El impacto ya está **medido** sobre 168 ficheros `bookDepth`: a $500
-  el round trip conservador de los 10 operables es **26bp** contra los 42bp heredados, con suelo de
-  **13.0bp casi todo fees** e impacto **0.0bp** en BTC y ETH. Los libros **no se evaporan**:
-  elasticidad de profundidad al movimiento **−0.02…−0.07**, así que el ×3 de slippage no tiene apoyo.
-  Contra un bruto de **+13.2bp** sigue siendo pérdida —−2.4bp en vez de −29bp—: **ningún veredicto se
-  recalcula** y F3 sigue cerrada. Vale para la banda de liquidez medida (banda 1 ≥ ~$690k), **no** para
-  nombres más delgados sin sus datos. FTMUSDT y TRBUSDT siguen fuera del libro forward.
+  [[Execution Cost At Size]]). Impacto **medido** sobre 168 ficheros `bookDepth`: a $500 el round trip
+  conservador de los 10 operables es **26bp** contra 42bp heredados, con suelo de **13.0bp casi todo
+  fees**. Los libros **no se evaporan** (elasticidad **−0.02…−0.07**), así que el ×3 de slippage no
+  tiene apoyo. Contra un bruto de **+13.2bp** sigue siendo pérdida: **ningún veredicto se recalcula**.
+- **`REGLA VINCULANTE` — los 26bp son evidencia condicionada, no una constante universal** (D-056,
+  mandato del usuario). Se usan **sólo** para los símbolos, tamaños y condiciones de profundidad que la
+  medición respalda; **no se extrapolan** a los 206. Donde haya datos se usa **coste por símbolo y por
+  tamaño**; donde falten, **supuesto conservador** (42bp). Y se conserva la conclusión: **bajar el
+  hurdle no rescató ninguna estrategia anterior**.
 - **`RIESGO NUEVO` — la capacidad es el muro y va contra la intuición** (D-055). Bajo 26bp el máximo
   operable es BTC $3.39M, ETH $1.06M, XRP $28.3k, DOGE $11.4k, ADA/LINK/SOL $7.8k, KAVA $1.9k,
   WAVES $861, SNX $756. A $500/operación no muerde en 8 de 10; a **$10,000** —$100k al 10%— sólo lo

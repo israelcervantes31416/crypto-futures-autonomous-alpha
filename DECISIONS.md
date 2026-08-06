@@ -981,3 +981,55 @@ de botella de la familia transversal, dando por hecho que **más capital ayuda**
 mecanismo que dependa de nombres delgados, más capital **encarece**, y el stretch de 1,000% anual
 choca con esta tabla antes de chocar con cualquier estadístico. No es un veredicto sobre ningún
 candidato: es una restricción de diseño que toda propuesta agresiva futura debe declarar y respetar.
+
+## D-056 — Los 26bp son evidencia condicionada, no una constante universal
+
+Autoridad: **mandato explícito del usuario**, 2026-08-05, cualificando D-054. Estado: `ACTIVE`.
+**Vinculante para toda campaña futura.**
+
+D-054 midió el término de impacto y bajó el round trip conservador de 42bp a **26bp** a $500 de
+notional. Ese número **no es una constante del proyecto**. La medición cubre **12 símbolos**
+—mayormente majors, el más delgado con banda 1 de ~$690k— durante **14 días de junio de 2023**, con
+snapshots cada ~43s y sin reposición, cola ni selección adversa. Cuatro reglas de uso:
+
+1. **Usar ~26bp sólo** para los símbolos, tamaños y condiciones de profundidad que la medición
+   respalda. Fuera de esa banda el número no aplica.
+2. **No extrapolarlo automáticamente a los 206 símbolos.** El universo de eventos es mucho más
+   delgado que el panel medido, y el coste crece con `Q/N` sin cota superior útil.
+3. **Usar coste por símbolo y por tamaño cuando existan datos**, con la forma
+   `round_trip_bp ≈ 13.0 + 100 × Q/N_ask + 100 × Q/N_bid` dentro de la banda 1, y no un escalar.
+4. **Mantener supuestos conservadores donde falten datos** — el fallback declarado sigue siendo
+   **42bp**, no 26bp.
+
+Y la conclusión que **se conserva intacta**: **bajar el hurdle no rescató ninguna estrategia
+anterior.** El bruto medio por evento de la familia de cascadas es **+13.2bp**, por debajo incluso del
+estadístico más generoso (15.6bp). L042, L045 y L046 siguen cerradas, F3 sigue cerrada por gate
+humano, y ningún veredicto consumido se recalcula con el coste revisado. Un coste menor amplía el
+espacio de búsqueda **futuro**; no reabre el pasado.
+
+## D-057 — Autoría Git exclusiva del usuario
+
+Autoridad: **mandato explícito del usuario**, 2026-08-05. Estado: `ACTIVE`. **Obligatoria para toda
+acción futura.**
+
+Toda acción Git se atribuye **exclusivamente al usuario** y usa únicamente su identidad configurada,
+verificada antes de crear commits:
+`Israel Cervantes Juárez <israelcervantes31416@users.noreply.github.com>`, coincidente con la cuenta
+GitHub `israelcervantes31416`. La identidad global **no se modifica** salvo necesidad.
+
+**Prohibido** en commits, merges, pull requests, ramas, títulos, cuerpos, logs, changelogs, trailers y
+metadatos: nombres de herramientas o proveedores de IA, nombres de modelos, la palabra «agent», firmas
+automáticas y líneas `Co-Authored-By` de terceros. El historial se redacta como trabajo realizado
+exclusivamente por el usuario.
+
+**Consecuencias operativas ya aplicadas:**
+
+- el PR #11 se fusionó **en local** con `git merge --no-ff`, no vía el servidor, porque un merge
+  server-side registra `GitHub <noreply@github.com>` como committer;
+- el cuerpo del PR #11 se limpió antes de fusionar;
+- las entradas nuevas de `log.md` y `DECISIONS.md` se redactan sin atribución de terceros, y la
+  autoridad se cita como **usuario** o como **contrato predeclarado**, nunca como «agente».
+
+**Límite declarado:** los commits históricos **ya fusionados** conservan sus trailers previos. El
+usuario prohibió expresamente reescribirlos sólo para retirar atribuciones, y reescribir historia
+fusionada exigiría force-push, que el contrato prohíbe. La regla rige de aquí en adelante.

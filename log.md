@@ -1543,3 +1543,39 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   alcanzables desde `main` y sus objetos existen — **`ZERO_COMMITS_LOST: True`**; y los **2 commits**
   propios del PR #11 intactos.
 - **No se fusiono el PR #11 ni se abrio mision nueva**, como pedia el mandato.
+
+
+## 2026-08-06 — PR #11 fusionado con autoria propia, main canonico, y MISSION-12 abierta
+
+- **PR #11 fusionado con autorizacion explicita del usuario.** Verificado antes: `MERGEABLE`/`CLEAN`,
+  base `main` con merge-base **igual al tip de `main`** (lineal, sin rebase), 3 commits unicos, 14
+  ficheros sin ningun blob de datos ni credencial, **360 tests + 30 subtests**, lint sin errores ni
+  avisos, cadena del ledger `verified` (17 entradas), auditoria del floor economico devolviendo el
+  `FLOOR_NOT_MET` esperado en F3 —sin regresion— y escaneo de secretos limpio sobre 17 ficheros.
+- **Fusionado en LOCAL con `git merge --no-ff`, no por el servidor.** Un merge server-side registra
+  `GitHub <noreply@github.com>` como committer; en local **autor y committer** son la identidad
+  configurada del usuario. Identidad verificada antes de commitear: `user.name` y `user.email`
+  coincidian ya con la cuenta GitHub, asi que **no se modifico** nada global.
+- **Rama de #11 borrada** en local y en `origin` tras comprobar: `MERGED`, **0 commits unicos**,
+  contenida en `main`, sin worktree —el worktree quedo en `main`—, ningun PR abierto que la use de
+  base, y `git branch -d` sin necesitar forzado. El commit de merge **`8543440` la nombra**, esta vez
+  con el asunto por defecto: se aplico la leccion de que un `--subject` propio saca el nombre de rama
+  del grafo. Tip `edd5212` sigue alcanzable desde `main`.
+- **`D-056` — los 26bp son evidencia condicionada, no una constante.** Mandato del usuario que
+  cualifica D-054: usar ~26bp **solo** para simbolos, tamanos y condiciones de profundidad medidos;
+  **no extrapolar** a los 206; usar coste **por simbolo y por tamano** donde haya datos, con la forma
+  `13.0 + 100 × Q/N_ask + 100 × Q/N_bid`; **fallback conservador de 42bp** donde falten. Y se conserva
+  intacta la conclusion: **bajar el hurdle no rescato ninguna estrategia anterior** —el bruto de la
+  familia de cascadas, +13.2bp, queda por debajo incluso del estadistico mas generoso.
+- **`D-057` — autoria Git exclusiva del usuario.** Nada de nombres de herramientas, proveedores ni
+  modelos de IA, ni «agent», ni firmas automaticas, ni `Co-Authored-By` de terceros en commits, merges,
+  PRs, ramas, titulos, cuerpos, logs, changelogs, trailers o metadatos. El cuerpo del PR #11 se limpio
+  antes de fusionar. **Limite declarado:** los commits historicos ya fusionados conservan sus trailers;
+  el usuario prohibio reescribirlos solo para retirar atribuciones, y hacerlo exigiria force-push.
+- **Estado posterior verificado:** `main` = `origin/main` (`0 0`) en `8543440`, arbol limpio, **cero
+  commits faltantes**, **ningun PR abierto**, **un worktree** sobre `main`, y los tips borrados
+  alcanzables con SHA y restauracion en `artifacts/branch_provenance.json`.
+- **`MISSION-12` abierta y registrada**, `mode: GREENFIELD_ECONOMIC_RESET`. Construccion economica
+  desde primeros principios, no otra auditoria ni fase fundacional. MISSION-09 pasa a antecedente con
+  su floor **todavia vigente** como gate. Rama neutral `mission-12/greenfield-build`. La mision **no se
+  declara completa mientras `profitable_strategy_demonstrated=false`**.
