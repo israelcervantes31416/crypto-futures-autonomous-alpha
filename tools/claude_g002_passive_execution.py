@@ -136,11 +136,19 @@ def main() -> int:
             print(f"  {name:24s} net/signal {r['net_bp_per_signal']:>+8.3f}")
 
     rnd = primary["RANDOM"]
-    verdict = ("C1_PASSIVE_CANNOT_RESCUE_A_WEAK_EDGE" if rnd["net_bp_per_signal"] <= 0 else
-               "C2_ECONOMY_IS_LIQUIDITY_PROVISION_NOT_SIGNAL"
-               if all(primary[s]["net_bp_per_signal"] <= base
-                      for s in primary if s != "RANDOM") else
-               "SIGNAL_BEATS_THE_BOUNCE_PROCEED")
+    # A non-finite statistic is a broken run, not a pass. The first version of this logic
+    # let NaN fall through to "proceed", because NaN <= base is False -- exactly the way a
+    # verdict should never be reached.
+    finite = [np.isfinite(r.get("net_bp_per_signal", np.nan))
+              for r in primary.values() if r.get("signals")]
+    if not finite or not all(finite):
+        verdict = "VOID_NON_FINITE_STATISTIC"
+    elif rnd["net_bp_per_signal"] <= 0:
+        verdict = "C1_PASSIVE_CANNOT_RESCUE_A_WEAK_EDGE"
+    elif all(primary[s]["net_bp_per_signal"] <= base for s in primary if s != "RANDOM"):
+        verdict = "C2_ECONOMY_IS_LIQUIDITY_PROVISION_NOT_SIGNAL"
+    else:
+        verdict = "SIGNAL_BEATS_THE_BOUNCE_PROCEED"
     print(f"\nRANDOM net bp per signal {rnd['net_bp_per_signal']:+.3f}   "
           f"fill rate {rnd['fill_rate']:.3f}")
     print(f"VERDICT {verdict}")

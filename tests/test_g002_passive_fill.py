@@ -101,6 +101,40 @@ def test_fill_only_inside_the_declared_window():
 
 # --- lie 2: dropping the misses ---------------------------------------------------------
 
+def test_a_missing_exit_price_is_excluded_and_counted_never_zeroed():
+    """A symbol that stops trading mid-position cannot be scored.
+
+    The first run of this study returned NaN everywhere because such trades were scored
+    anyway, and the NaN poisoned every mean. Zeroing them would be worse than excluding
+    them: it would assert a flat outcome for a delisting. So they are dropped from both
+    numerator and denominator, and counted.
+    """
+    entry = 100.0 * np.exp(-K * SIG)
+    o = np.full(T, 100.0)
+    h = np.full(T, 99.0)                        # target never reached -> forced close
+    l = np.full(T, 100.0)
+    c = np.full(T, 100.0)
+    l[1] = entry - 0.5                          # fills
+    c[3] = np.nan                               # the forced-exit bar has no price
+    sides = np.zeros(T)
+    sides[0] = +1
+    r = simulate_symbol(o, h, l, c, np.full(T, SIG), sides, K, M, 1, 2,
+                        HALF_SPREAD_FLOOR_BP)
+    assert r["unevaluable"][0], "a trade with no exit price was scored anyway"
+    assert not r["filled"][0]
+    agg = aggregate([r], np.zeros(T, dtype=int))
+    assert agg["signals"] == 0 and agg["unevaluable"] == 1
+
+
+def test_aggregate_refuses_to_report_a_non_finite_mean():
+    """The guard that would have caught the first broken run."""
+    bad = {"active": np.array([True]), "filled": np.array([True]),
+           "net_bp": np.array([np.nan]), "forced": np.array([False]),
+           "unevaluable": np.array([False])}
+    with pytest.raises(ValueError, match="non-finite"):
+        aggregate([bad], np.zeros(1, dtype=int))
+
+
 def test_misses_are_counted_as_zero_not_dropped():
     """A signal that never filled is a real outcome and must dilute the expectancy."""
     win = run_one(l_over={1: 100.0 * np.exp(-K * SIG) - 0.5},
@@ -195,6 +229,10 @@ def test_contract_makes_the_null_the_primary_object():
 def test_result_reports_the_increment_over_random():
     d = json.loads(RESULT.read_text(encoding="utf-8"))
     assert "RANDOM" in d["primary"]
+    assert d["verdict"] != "VOID_NON_FINITE_STATISTIC", "the study is broken, not negative"
+    for name, r in d["primary"].items():
+        if r.get("signals"):
+            assert np.isfinite(r["net_bp_per_signal"]), f"{name} reported a non-finite mean"
     assert d["random_baseline_net_bp_per_signal"] == \
         pytest.approx(d["primary"]["RANDOM"]["net_bp_per_signal"])
     assert d["split"].startswith("TRAIN")

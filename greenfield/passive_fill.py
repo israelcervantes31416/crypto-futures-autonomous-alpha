@@ -76,8 +76,10 @@ def simulate_symbol(o: np.ndarray, h: np.ndarray, l: np.ndarray, c: np.ndarray,
     net_bp = np.zeros(T)
     filled = np.zeros(T, dtype=bool)
     forced = np.zeros(T, dtype=bool)
+    blank = {"active": active, "filled": filled, "net_bp": net_bp, "forced": forced,
+             "unevaluable": np.zeros(T, dtype=bool)}
     if not active.any():
-        return {"active": active, "filled": filled, "net_bp": net_bp, "forced": forced}
+        return blank
 
     long_ = side > 0
     # Entry posted on the passive side: below for a long, above for a short.
@@ -89,7 +91,7 @@ def simulate_symbol(o: np.ndarray, h: np.ndarray, l: np.ndarray, c: np.ndarray,
     fill_bar = np.where(long_, hit_lo, hit_hi)
     got = active & (fill_bar > 0)
     if not got.any():
-        return {"active": active, "filled": filled, "net_bp": net_bp, "forced": forced}
+        return blank
 
     # Target posted from the entry price, on the favourable side.
     target = np.where(long_, entry * np.exp(+m * sigma), entry * np.exp(-m * sigma))
@@ -99,7 +101,7 @@ def simulate_symbol(o: np.ndarray, h: np.ndarray, l: np.ndarray, c: np.ndarray,
     keep = fb + hold_bars < T
     idx, fb = idx[keep], fb[keep]
     if idx.size == 0:
-        return {"active": active, "filled": filled, "net_bp": net_bp, "forced": forced}
+        return blank
 
     # Exit search starts at fb+1: a favourable same-bar exit is refused, which is adverse.
     fwd_max = _forward_extreme(h, hold_bars, "max")
@@ -110,6 +112,19 @@ def simulate_symbol(o: np.ndarray, h: np.ndarray, l: np.ndarray, c: np.ndarray,
         reach = np.zeros_like(reach)
 
     exit_px = np.where(reach, target[idx], c[fb + hold_bars])
+
+    # A trade whose exit price does not exist -- the symbol stopped trading mid-position --
+    # cannot be evaluated. It is excluded and COUNTED, never silently zeroed: zeroing it
+    # would treat a delisting as a flat outcome, and letting the NaN through poisons every
+    # mean downstream. The count is reported so the size of the exclusion is visible.
+    ok = np.isfinite(exit_px) & np.isfinite(entry[idx]) & (exit_px > 0)
+    unevaluable = np.zeros(T, dtype=bool)
+    unevaluable[idx[~ok]] = True
+    idx, exit_px, reach = idx[ok], exit_px[ok], reach[ok]
+    if idx.size == 0:
+        return {"active": active, "filled": filled, "net_bp": net_bp, "forced": forced,
+                "unevaluable": unevaluable}
+
     gross = np.where(long_[idx],
                      np.log(exit_px / entry[idx]),
                      np.log(entry[idx] / exit_px)) * 1e4
@@ -120,24 +135,33 @@ def simulate_symbol(o: np.ndarray, h: np.ndarray, l: np.ndarray, c: np.ndarray,
     net_bp[idx] = gross - cost
     filled[idx] = True
     forced[idx] = ~reach
-    return {"active": active, "filled": filled, "net_bp": net_bp, "forced": forced}
+    return {"active": active, "filled": filled, "net_bp": net_bp, "forced": forced,
+            "unevaluable": unevaluable}
 
 
 def aggregate(per_symbol: list, day_index: np.ndarray) -> dict:
     """Collapse per-symbol outcomes into the metrics the contract asks for."""
     act = np.concatenate([np.flatnonzero(p["active"]) * 0 + i
                           for i, p in enumerate(per_symbol)]) if per_symbol else np.array([])
-    n_signals = int(sum(p["active"].sum() for p in per_symbol))
+    # Unevaluable signals are removed from the denominator too: they are not misses, they
+    # are observations we cannot score, and counting them as zero would be a claim.
+    n_uneval = int(sum(p["unevaluable"].sum() for p in per_symbol))
+    n_signals = int(sum((p["active"] & ~p["unevaluable"]).sum() for p in per_symbol))
     if n_signals == 0:
-        return {"signals": 0}
+        return {"signals": 0, "unevaluable": n_uneval}
     n_filled = int(sum(p["filled"].sum() for p in per_symbol))
-    net_all = np.concatenate([p["net_bp"][p["active"]] for p in per_symbol])
+    net_all = np.concatenate([p["net_bp"][p["active"] & ~p["unevaluable"]]
+                              for p in per_symbol])
     net_fill = np.concatenate([p["net_bp"][p["filled"]] for p in per_symbol])
     forced = int(sum(p["forced"].sum() for p in per_symbol))
     per_sym_pnl = np.array([p["net_bp"][p["filled"]].sum() for p in per_symbol])
     total = per_sym_pnl.sum()
+    if not np.isfinite(net_all).all():
+        raise ValueError("non-finite net basis points reached the aggregate; a trade was "
+                         "scored without a usable exit price")
     return {
         "signals": n_signals,
+        "unevaluable": n_uneval,
         "filled": n_filled,
         "fill_rate": n_filled / n_signals,
         "net_bp_per_signal": float(net_all.mean()),
