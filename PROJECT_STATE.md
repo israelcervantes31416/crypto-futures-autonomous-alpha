@@ -270,20 +270,18 @@ explícita.
 - **Todos los candidatos son TRAIN-informed**, ninguno con validación fuera de muestra limpia. El
   reality check honesto sobre horizontes da p=0.030, y 0.083 cargando el mapa de scouting.
 - **El coste estaba sobreestimado ×1.6–2.7, y aun así la familia de cascadas pierde** (D-054,
-  [[Execution Cost At Size]]). Impacto **medido** sobre 168 ficheros `bookDepth`: a $500 el round trip
-  conservador de los 10 operables es **26bp** contra 42bp heredados, con suelo de **13.0bp casi todo
-  fees**. Los libros **no se evaporan** (elasticidad **−0.02…−0.07**), así que el ×3 de slippage no
-  tiene apoyo. Contra un bruto de **+13.2bp** sigue siendo pérdida: **ningún veredicto se recalcula**.
+  [[Execution Cost At Size]]). Impacto **medido**: a $500 el round trip conservador de los 10 operables
+  es **26bp** contra 42bp heredados, con suelo de **13.0bp casi todo fees**, y los libros **no se
+  evaporan** (elasticidad **−0.02…−0.07**). Contra **+13.2bp** de bruto sigue siendo pérdida.
 - **`REGLA VINCULANTE` — los 26bp son evidencia condicionada, no una constante universal** (D-056,
   mandato del usuario). Se usan **sólo** para los símbolos, tamaños y condiciones de profundidad que la
   medición respalda; **no se extrapolan** a los 206. Donde haya datos se usa **coste por símbolo y por
   tamaño**; donde falten, **supuesto conservador** (42bp). Y se conserva la conclusión: **bajar el
   hurdle no rescató ninguna estrategia anterior**.
-- **`RIESGO NUEVO` — la capacidad es el muro y va contra la intuición** (D-055). Bajo 26bp el máximo
-  operable es BTC $3.39M, ETH $1.06M, XRP $28.3k, DOGE $11.4k, ADA/LINK/SOL $7.8k, KAVA $1.9k,
-  WAVES $861, SNX $756. A $500/operación no muerde en 8 de 10; a **$10,000** —$100k al 10%— sólo lo
-  soportan **4 nombres**. Multiplicar la cuenta ×20 **divide el universo operable por 2.5**, justo en
-  los nombres delgados. §1 asumía que más capital ayuda; para mecanismos de nombre delgado, encarece.
+- **`RIESGO` — la capacidad es un muro y va contra la intuición** (D-055). Bajo 26bp el máximo operable
+  es BTC $3.39M, ETH $1.06M, XRP $28.3k, DOGE $11.4k, ADA/LINK/SOL $7.8k, KAVA $1.9k, WAVES $861,
+  SNX $756. A $500 no muerde en 8 de 10; a **$10,000** sólo lo soportan **4 nombres**. Multiplicar la
+  cuenta ×20 **divide el universo operable por 2.5**. §1 asumía que más capital ayuda; aquí encarece.
 - **Nada de la familia de cascadas es evidencia fuera de muestra en sentido de split**: cuatro pasadas
   sobre el mismo TRAIN gastado, registrado en cada contrato.
 - **Significancia convencional exige ~6 años limpios.** Shadow no resuelve la pregunta estadística en
@@ -293,19 +291,21 @@ explícita.
 
 ## 12. Siguiente prioridad exacta
 
-1. **Medir si la ejecución PASIVA convierte alguna ventaja medida en neto positivo** (D-059). Dos
-   familias mueren contra la misma pared y **no es el alpha, es el coste**: cascadas **+13.2bp** y
-   flujo agresivo **+1.54bp** máximo, ambas contra **42bp**. Todo lo medido asume **cruzar en las dos
-   patas**; maker en tier 0 es **2bp** contra 5bp y **no paga horquilla**, así que un round trip
-   maker-maker ronda **4bp**: **~10× menos hurdle**. Y G001 apunta ahí: la reversión tras agresión es
-   **el retorno de quien provee**. **Obligatorio:** fill conservador —llenar sólo si el precio negoció
-   el nivel, que sólo pasa cuando el mercado fue en contra— y **selección adversa medida, no asumida**.
-   No reabre nada.
-2. **G001 `NO_PASS`** (D-058, [[Order Flow Has No Tradeable Drift]]): `C1` y `C4`. ~2M operaciones por
-   celda sobre 1,792 días → veredicto de **magnitud, no de potencia**; `OFI_SHUFFLED` lo reprodujo,
-   luego era **volatilidad, no flujo**. El par se conserva como **estado**, con contrato propio.
-3. **Si se busca un mecanismo direccional, el umbral honesto es 26bp conservador / 16bp central**
-   (D-054), no 44bp, con la **restricción de D-055**: declarar el notional y comprobarlo contra la
+1. **Subir el Sharpe de la familia MULTIDÍA por AMPLITUD, no el retorno por operación** (D-061). Tres
+   estudios convergen y corrigen a D-059: la pared **no es el coste**, es el **cociente
+   coste/magnitud**, y a 15 minutos es adverso por construcción —la pasiva **sí** bajó el coste de 42bp
+   a ~21bp y **siguió sin bastar**—. A horizonte diario el movimiento típico de un alt ronda **400bp**,
+   así que el coste deja de morder, y **la única economía neta positiva en 46 lineages es la diaria**
+   (L035, 7.49% anual, Sharpe 1.367). Por IR ≈ IC × √amplitud, el proyecto nunca ha probado esa clase
+   de señal sobre el **universo causal point-in-time de 206 símbolos** con construcción neutral al
+   mercado: **cero de 46 lineages**. Eso multiplica amplitud sin exigir más IC.
+2. **G001 y G002 cerradas** (D-058, D-060; [[Order Flow Has No Tradeable Drift]],
+   [[Passive Execution Does Not Pay]]). G001: `C1` y `C4`, y `OFI_SHUFFLED` lo reprodujo → era
+   volatilidad, no flujo. G002: `RANDOM` pierde en **las nueve celdas**, la selección adversa vale
+   **~17bp por fill** y es **plana en la distancia** —alejar la orden compra menos fills, no mejores—.
+   Las señales **sí** baten al control (+2.73bp) y eso es **un cuarto** de lo necesario.
+3. **Si se busca un mecanismo direccional intradía, el umbral honesto es 26bp conservador / 16bp
+   central** (D-054), con la **restricción de D-055**: declarar el notional y comprobarlo contra la
    tabla de capacidad antes de reclamar neto.
 4. **`GATE HUMANO` — F3 cerrada dos veces.** MISSION-10 §6.1 reintentó estrechamente; el diagnóstico
    acertó y **no bastó** (D-049). **No habrá cuarto intento** salvo instrucción humana que nombre otra

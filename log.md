@@ -1624,3 +1624,53 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   asumida**. No reabre nada: L042, L045, L046 y G001 quedan cerradas con coste taker. Es una pregunta
   nueva sobre el **metodo de ejecucion**.
 - **Chequeos:** 374 tests + 30 subtests `PASS`, 1 skip; lint sin errores ni avisos.
+
+
+## 2026-08-06 — G002 cerrada `C1`: la pasiva baja el coste, sigue perdiendo, y el cuello real es coste/magnitud
+
+- **El control era el objeto del estudio.** Publicar por debajo del mercado y llenarse solo cuando el
+  precio baja mejora la entrada para **cualquier** senal, incluida ninguna: eso es rebote de horquilla,
+  no alpha. Cuatro conservadurismos declarados antes del primer numero: penetracion estricta como
+  sustituto de la cola, toda salida no llenada forzada a cierre taker, ambiguedad intrabarra resuelta en
+  contra, y los no-fills contados como cero en vez de descartados.
+- **`C1` — `RANDOM` pierde en las nueve celdas** de la rejilla (k, m): de **−17.56** a **−3.71bp por
+  senal**, con el primario en **−10.15bp**. Tasa de fill 0.776 / 0.594 / 0.315 al alejar la orden 0.25σ,
+  0.5σ, 1σ.
+- **La cifra que importa: la seleccion adversa vale ~17bp por fill.** `RANDOM` da **−17.08bp por
+  operacion llenada** con fees de solo 4–8.5bp, asi que el bruto de un fill pasivo aleatorio es de
+  **−9 a −13bp**. Eso es lo que cuesta conseguir un fill pasivo.
+- **Y es PLANA en la distancia, que es lo que cierra la ruta.** El neto por senal mejora al alejar la
+  orden e invita a extrapolar, pero el neto **por fill** apenas se mueve: **−17.71, −17.08, −16.52** con
+  m=0.5 al pasar k de 0.25 a 1.0, mientras el fill cae de 0.776 a 0.315. La mejora es **dilucion por no
+  operar**, no economia. Alejar la orden compra **menos** fills, no mejores.
+- **Las senales baten al control, y por eso no basta.** `VACUUM_REVERSION` **+2.73bp** y
+  `DISLOCATION_REVERSION` **+0.77bp** sobre `RANDOM`: la senal de G001 es real y **reaparece de forma
+  independiente** en un diseno distinto. Pero +2.7bp contra ~17bp es **un cuarto** de lo necesario: no
+  falta precision, falta un **orden de magnitud**.
+- **Hallazgo lateral: el target apretado destruye valor.** La clausula P5, que fuerza **todas** las
+  salidas a cierre taker, sale **mejor** que el primario: **−6.34** contra **−10.15**. El target de 0.5σ
+  corta la cola favorable y eso cuesta mas que los 4.5bp extra de fee; tras un fill pasivo el precio
+  **sigue revirtiendo mas alla**. Confirma **D-048** desde otro angulo.
+- **Sesgo del modelo de fill: declarado y SIN signo.** La penetracion estricta **sobre-selecciona**
+  fills adversos (pesimista), pero la posicion en cola implica que penetrar **no garantiza** fill
+  (optimista). Estos datos no resuelven cual domina, asi que la ruta se cierra **con esta evidencia** y
+  reabrirla exige **datos de libro**, no un supuesto mas amable.
+- **`CORRECCION` — dos defectos mios.** La primera corrida devolvio **NaN en todo**: las operaciones
+  cuya barra de salida no tenia precio —simbolo deslistado a media posicion— se puntuaban igual. Ahora
+  se **excluyen y se cuentan**; ponerlas a cero afirmaria un resultado plano para un deslistado. Y peor:
+  **la logica de veredicto leyo ese NaN como aprobado**, porque `NaN <= base` es falso y la cadena caia
+  en «la senal bate al bounce» sobre un estudio que no habia calculado nada. Ahora un estadistico no
+  finito es `VOID`, `aggregate()` levanta excepcion, y un test construye la entrada exacta que lo habria
+  cazado. Sin mirar los numeros habria reportado un hallazgo positivo de una corrida vacia.
+- **`D-061` — el cuello no es el coste: es el cociente coste/magnitud.** D-059 dijo «la pared es el
+  coste» y eso era **incompleto**. La pasiva **si** bajo el coste —de 42bp de cruce a ~21bp entre
+  seleccion adversa y fees— y **siguio sin bastar**, que es la prueba. A 15 minutos la senal disponible
+  mide 1–13bp y el cociente es adverso por construccion. **A horizonte diario** el movimiento tipico de
+  un alt ronda **400bp**, el coste deja de morder, y **la unica economia neta positiva en 46 lineages es
+  la diaria** (L035, 7.49% anual, Sharpe 1.367). Corolario incomodo: el giro de MISSION-09 al intradia
+  movio el proyecto **hacia el horizonte donde el coste domina**.
+- **Siguiente prioridad:** subir el **Sharpe** por **amplitud**, no el retorno por operacion. Por
+  IR ≈ IC × √amplitud, el proyecto nunca ha probado su clase de senal diaria sobre el **universo causal
+  point-in-time de 206 simbolos** con construccion neutral al mercado: **cero de 46 lineages**. Multiplica
+  amplitud sin exigir mas IC, y a ese horizonte el coste no es vinculante.
+- **Chequeos:** 390 tests + 30 subtests `PASS`; lint sin errores ni avisos.

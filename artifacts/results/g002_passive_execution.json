@@ -1,0 +1,193 @@
+{
+  "contract": "artifacts/freezes/g002_passive_execution_contract.json",
+  "declared_before_first_number": true,
+  "id": "G002-PASSIVE-EXECUTION-ECONOMICS",
+  "limitations": [
+    "15-minute OHLC cannot model queue position. Strict penetration is a proxy, not proof a resting order would have traded.",
+    "no latency, no cancel/replace, no partial fills, no order-book depth at the posted level.",
+    "the path inside a bar is unknown, so same-bar ambiguity is resolved adversely rather than modelled.",
+    "a resting order is exposed to being filled and then run over. That IS captured, because the position is held to its exit.",
+    "TRAIN and consumed: nothing here can promote."
+  ],
+  "mission": "MISSION-12",
+  "p5_forced_taker_exit": {
+    "DISLOCATION_REVERSION": {
+      "fill_rate": 0.5654764461682583,
+      "filled": 3975529,
+      "forced_taker_exit_share": 1.0,
+      "net_bp_per_filled": -9.301236165932828,
+      "net_bp_per_signal": -5.2596299720833715,
+      "signals": 7030406,
+      "symbol_concentration_max_share": 0.012849393176682124,
+      "symbols_contributing": 206,
+      "unevaluable": 374
+    },
+    "RANDOM": {
+      "fill_rate": 0.5939640168616199,
+      "filled": 4175807,
+      "forced_taker_exit_share": 1.0,
+      "net_bp_per_filled": -10.670384753616087,
+      "net_bp_per_signal": -6.337824589716797,
+      "signals": 7030404,
+      "symbol_concentration_max_share": 0.011657645440221394,
+      "symbols_contributing": 206,
+      "unevaluable": 376
+    },
+    "VACUUM_REVERSION": {
+      "fill_rate": 0.5324070845763007,
+      "filled": 1458304,
+      "forced_taker_exit_share": 1.0,
+      "net_bp_per_filled": -9.171217638652504,
+      "net_bp_per_signal": -4.882821245009724,
+      "signals": 2739077,
+      "symbol_concentration_max_share": 0.016563256463413816,
+      "symbols_contributing": 206,
+      "unevaluable": 167
+    }
+  },
+  "primary": {
+    "DISLOCATION_REVERSION": {
+      "fill_rate": 0.5654916499920634,
+      "filled": 3975775,
+      "forced_taker_exit_share": 0.12678685287774083,
+      "net_bp_per_filled": -16.575325168636425,
+      "net_bp_per_signal": -9.373207978767189,
+      "signals": 7030652,
+      "symbol_concentration_max_share": 0.01043122690348896,
+      "symbols_contributing": 206,
+      "unevaluable": 128
+    },
+    "RANDOM": {
+      "fill_rate": 0.5939792056713823,
+      "filled": 4176070,
+      "forced_taker_exit_share": 0.13673908722794398,
+      "net_bp_per_filled": -17.080643021581427,
+      "net_bp_per_signal": -10.145546774315374,
+      "signals": 7030667,
+      "symbol_concentration_max_share": 0.00937412184053711,
+      "symbols_contributing": 206,
+      "unevaluable": 113
+    },
+    "VACUUM_REVERSION": {
+      "fill_rate": 0.5324244965371011,
+      "filled": 1458406,
+      "forced_taker_exit_share": 0.1293460120158584,
+      "net_bp_per_filled": -13.92054367731111,
+      "net_bp_per_signal": -7.411638458915094,
+      "signals": 2739179,
+      "symbol_concentration_max_share": 0.013132870848829277,
+      "symbols_contributing": 206,
+      "unevaluable": 65
+    }
+  },
+  "primary_parameters": {
+    "fill_window_bars": 1,
+    "hold_bars": 16,
+    "k": 0.5,
+    "m": 0.5
+  },
+  "random_baseline_net_bp_per_signal": -10.145546774315374,
+  "random_grid": {
+    "k0.25_m0.25": {
+      "fill_rate": 0.7763766114972852,
+      "filled": 5458433,
+      "forced_taker_exit_share": 0.10840400532533788,
+      "net_bp_per_filled": -22.619723468872753,
+      "net_bp_per_signal": -17.561424259769044,
+      "signals": 7030651,
+      "symbol_concentration_max_share": 0.009030316697701952,
+      "symbols_contributing": 206,
+      "unevaluable": 129
+    },
+    "k0.25_m0.5": {
+      "fill_rate": 0.7763760071640786,
+      "filled": 5458414,
+      "forced_taker_exit_share": 0.14256980141117914,
+      "net_bp_per_filled": -17.70863299932486,
+      "net_bp_per_signal": -13.748557780349875,
+      "signals": 7030632,
+      "symbol_concentration_max_share": 0.008963702388390126,
+      "symbols_contributing": 206,
+      "unevaluable": 148
+    },
+    "k0.25_m1.0": {
+      "fill_rate": 0.7763740669143374,
+      "filled": 5458353,
+      "forced_taker_exit_share": 0.2278894384441607,
+      "net_bp_per_filled": -12.199320883339615,
+      "net_bp_per_signal": -9.471236367791382,
+      "signals": 7030571,
+      "symbol_concentration_max_share": 0.009860592885667138,
+      "symbols_contributing": 206,
+      "unevaluable": 209
+    },
+    "k0.5_m0.25": {
+      "fill_rate": 0.5939803606674569,
+      "filled": 4176090,
+      "forced_taker_exit_share": 0.0974301320134384,
+      "net_bp_per_filled": -20.93200185796082,
+      "net_bp_per_signal": -12.433198013083445,
+      "signals": 7030687,
+      "symbol_concentration_max_share": 0.009376050021827707,
+      "symbols_contributing": 206,
+      "unevaluable": 93
+    },
+    "k0.5_m0.5": {
+      "fill_rate": 0.5939792056713823,
+      "filled": 4176070,
+      "forced_taker_exit_share": 0.13673908722794398,
+      "net_bp_per_filled": -17.080643021581427,
+      "net_bp_per_signal": -10.145546774315374,
+      "signals": 7030667,
+      "symbol_concentration_max_share": 0.00937412184053711,
+      "symbols_contributing": 206,
+      "unevaluable": 113
+    },
+    "k0.5_m1.0": {
+      "fill_rate": 0.5939770689113208,
+      "filled": 4176033,
+      "forced_taker_exit_share": 0.2170413883223624,
+      "net_bp_per_filled": -11.124732548910998,
+      "net_bp_per_signal": -6.607836031824523,
+      "signals": 7030630,
+      "symbol_concentration_max_share": 0.010462481365380749,
+      "symbols_contributing": 206,
+      "unevaluable": 150
+    },
+    "k1.0_m0.25": {
+      "fill_rate": 0.315117035383346,
+      "filled": 2215505,
+      "forced_taker_exit_share": 0.08828957731984356,
+      "net_bp_per_filled": -20.996726890989713,
+      "net_bp_per_signal": -6.616426330642459,
+      "signals": 7030737,
+      "symbol_concentration_max_share": 0.009401268700548455,
+      "symbols_contributing": 206,
+      "unevaluable": 43
+    },
+    "k1.0_m0.5": {
+      "fill_rate": 0.3151162560809839,
+      "filled": 2215497,
+      "forced_taker_exit_share": 0.12097872396126017,
+      "net_bp_per_filled": -16.51795214685293,
+      "net_bp_per_signal": -5.205075238641146,
+      "signals": 7030729,
+      "symbol_concentration_max_share": 0.010114571226494031,
+      "symbols_contributing": 206,
+      "unevaluable": 51
+    },
+    "k1.0_m1.0": {
+      "fill_rate": 0.315113333681331,
+      "filled": 2215467,
+      "forced_taker_exit_share": 0.20229685208581305,
+      "net_bp_per_filled": -11.77491362301242,
+      "net_bp_per_signal": -3.7104322855571628,
+      "signals": 7030699,
+      "symbol_concentration_max_share": 0.011301162295459867,
+      "symbols_contributing": 206,
+      "unevaluable": 81
+    }
+  },
+  "split": "TRAIN, consumed. Can refute, cannot promote.",
+  "verdict": "C1_PASSIVE_CANNOT_RESCUE_A_WEAK_EDGE"
+}
