@@ -1033,3 +1033,72 @@ exclusivamente por el usuario.
 **Límite declarado:** los commits históricos **ya fusionados** conservan sus trailers previos. El
 usuario prohibió expresamente reescribirlos sólo para retirar atribuciones, y reescribir historia
 fusionada exigiría force-push, que el contrato prohíbe. La regla rige de aquí en adelante.
+
+## D-058 — G001 `NO_PASS`: el flujo agresivo no deja deriva operable, y el control que lo cerró no fue el que yo creía
+
+Autoridad: contrato predeclarado `artifacts/freezes/g001_absorption_impact_contract.json`,
+MISSION-12. Estado: `ACTIVE`. Primera lineage greenfield, **cerrada**.
+
+**Hipótesis.** El par (flujo agresivo firmado, movimiento realizado) separa dos estados que una
+señal sólo-precio no distingue: agresión contra libro delgado, y **absorción** —agresión que no
+mueve el precio porque hay tamaño pasivo al otro lado que no ha terminado—. El flujo con
+resolución de barra nunca se había usado aquí: sólo existía colapsado a un agregado diario.
+
+**Resultado `C1`.** Con **~2 millones de operaciones por celda** sobre **1,792 días**, el mejor de
+los 12 estadísticos declarados es **+1.54bp** bruto (MOVE_WITHOUT_FLOW, h=16) contra un coste de
+**42bp**: falta por **40.5bp**, y su IC bootstrap 95% **incluye el cero**. Es un veredicto de
+**magnitud, no de potencia**: la muestra es enorme y mide con precisión que el efecto es ~0.
+
+**Y `C4` a la vez, que es el hallazgo real.** Permutar el flujo entre símbolos dentro del mismo
+timestamp —conservando volatilidad y estructura temporal, destruyendo sólo el emparejamiento—
+reproduce los resultados: la parte **atribuible al flujo** queda entre **−1.31bp y +1.92bp**, y en
+la celda mejor son **+0.44bp**. Lo poco que había era **estructura de volatilidad, no flujo**.
+
+**Conocimiento que se conserva.** `VACUUM` es negativa y **estable en ambas mitades**: ir **con** el
+agresor hacia un libro delgado pierde ~2bp. Es reversión tras agresión, con el signo correcto, y
+**ese es el retorno que cobra quien provee liquidez, no quien la consume**.
+
+**`CORRECCIÓN` a mi propio diseño de controles.** `SIGN_FLIPPED` **no es un control informativo**
+para una media de retorno por operación: invertir el lado **niega la media por construcción** y no
+puede fallar. Comprueba consistencia de código, no realidad de la señal. El contrato lo listó como
+control real y no lo era aquí; sí lo sería con salidas o stops asimétricos. `OFI_SHUFFLED` fue el
+control decisivo. Queda registrado.
+
+**Consecuencia declarada.** El par flujo-movimiento **se conserva como variable de estado** para
+condicionar otros mecanismos, y ese reuso exige contrato propio. No se intenta una segunda
+calibración de esta familia. Detalle en [[Order Flow Has No Tradeable Drift]].
+
+## D-059 — Dos familias independientes mueren contra la misma pared, y la pared es cruzar la horquilla
+
+Autoridad: síntesis de D-047, D-054 y D-058, MISSION-12. Estado: `ACTIVE`.
+**Reorienta la siguiente prioridad.**
+
+Dos familias medidas sobre el mismo universo, con mecanismos y resoluciones distintas:
+
+| Familia | Bruto medio por evento | Coste | Neto |
+| --- | --- | --- | --- |
+| Agotamiento de cascadas (L041–L046) | **+13.2bp** | 42bp | **−29bp** |
+| Estado de flujo agresivo (G001) | **+1.54bp** máx | 42bp | **−40bp** |
+
+**Las dos mueren por el mismo término, y no es el alpha: es el coste.** Y todo lo medido hasta
+ahora asume **cruzar la horquilla en las dos patas**. En Binance USD-M tier 0 el fee **maker es
+2bp** contra **5bp taker**, y una orden pasiva **no paga horquilla**. Un round trip maker-maker es
+del orden de **4bp de fees** frente a **42bp**: una reducción del hurdle de **~10×**, mucho mayor
+que cualquier mejora plausible del bruto.
+
+**Y el propio G001 apunta ahí.** La celda `VACUUM` dice que la reversión tras agresión es real y
+estable. Cobrar esa reversión es exactamente lo que gana **quien provee** liquidez. El mecanismo
+está diciendo que el lado correcto de la operación es el pasivo.
+
+**La parte difícil, declarada antes de medir:** los fills maker están **adversamente
+seleccionados**. Te llenan cuando el precio viene hacia ti y no te llenan cuando se va. Cualquier
+backtest maker que asuma fill al precio publicado es fraudulento. La siguiente lineage debe usar
+una **regla de fill conservadora** que cobre la selección adversa en vez de suponerla ausente:
+llenar sólo si el precio **negoció realmente** en el nivel, lo que por construcción sólo ocurre
+cuando el mercado se movió en tu contra.
+
+**Siguiente prioridad exacta:** medir si la ejecución pasiva convierte alguna de estas ventajas
+medidas en neto positivo, bajo fill conservador y con la selección adversa **medida, no asumida**.
+Esto **no reabre** ningún veredicto: L042, L045, L046 y G001 quedan cerradas con coste taker. Es una
+pregunta nueva sobre el **método de ejecución**, y por el criterio de valor de MISSION-11 —sólo
+cuenta una reducción verificable de coste— es lo de mayor valor esperado disponible.

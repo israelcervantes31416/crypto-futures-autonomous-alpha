@@ -293,33 +293,33 @@ explícita.
 
 ## 12. Siguiente prioridad exacta
 
-1. **Buscar un mecanismo cuyo bruto medio por evento supere 26bp** —no 44bp: D-054 midió el impacto
-   y el listón bajó ×1.7–2.7. Sigue siendo consecuencia de D-047 (el apalancamiento no rescata un
-   bruto por debajo del coste), pero el umbral honesto es **26bp conservador / 16bp central**, y el
-   mejor bruto medido, +13.2bp, está a **factor 2** en vez de a factor 3.4. La maquinaria cubre **206
-   símbolos** y cada mecanismo cuesta un contrato y una corrida: **continuación** y **expansión de
-   volatilidad** siguen siendo los candidatos, ahora contra un umbral alcanzable.
-   **Restricción de D-055:** declarar el notional por operación y comprobarlo contra la tabla de
-   capacidad antes de reclamar cualquier neto.
-2. **`GATE HUMANO` — F3 quedó cerrada dos veces.** MISSION-10 §6.1 reabrió el asunto y el intento
-   honró el mandato estrechamente: un solo cambio, mecanismo distinto, bloque final retenido. El
-   diagnóstico acertó (infraconfianza 2.78× → 1.72×) y **no bastó** (D-049). **No habrá cuarto
-   intento** salvo instrucción humana explícita que nombre otra clase de estimador.
-3. **Acumular evidencia prospectiva de cascadas.** Corre solo en el tick programado. Responde primero
-   si los eventos **disparan al ritmo** del backtest y si la **distribución de dislocaciones** coincide;
-   se lee a ~30 días decidibles.
-4. **Warmup del runtime diario el ~2026-08-21**: L035 y L024 empiezan a liquidar en paralelo y dan la
-   primera comparación forward entre candidatos. Después, **medir la divergencia acumulada
-   modelo-contra-shadow**; a 60–90 días responde si el PnL shadow pertenece a la distribución del
-   backtest.
-5. **Vigilar la holgura de elegibilidad** en cada `HEALTH`. Es la variable dominante (r = +0.919), ya
+1. **Medir si la ejecución PASIVA convierte alguna ventaja medida en neto positivo** (D-059). Dos
+   familias mueren contra la misma pared y **no es el alpha, es el coste**: cascadas **+13.2bp** y
+   flujo agresivo **+1.54bp** máximo, ambas contra **42bp**. Todo lo medido asume **cruzar en las dos
+   patas**; maker en tier 0 es **2bp** contra 5bp y **no paga horquilla**, así que un round trip
+   maker-maker ronda **4bp**: **~10× menos hurdle**. Y G001 apunta ahí: la reversión tras agresión es
+   **el retorno de quien provee**. **Obligatorio:** fill conservador —llenar sólo si el precio negoció
+   el nivel, que sólo pasa cuando el mercado fue en contra— y **selección adversa medida, no asumida**.
+   No reabre nada.
+2. **G001 `NO_PASS`** (D-058, [[Order Flow Has No Tradeable Drift]]): `C1` y `C4`. ~2M operaciones por
+   celda sobre 1,792 días → veredicto de **magnitud, no de potencia**; `OFI_SHUFFLED` lo reprodujo,
+   luego era **volatilidad, no flujo**. El par se conserva como **estado**, con contrato propio.
+3. **Si se busca un mecanismo direccional, el umbral honesto es 26bp conservador / 16bp central**
+   (D-054), no 44bp, con la **restricción de D-055**: declarar el notional y comprobarlo contra la
+   tabla de capacidad antes de reclamar neto.
+4. **`GATE HUMANO` — F3 cerrada dos veces.** MISSION-10 §6.1 reintentó estrechamente; el diagnóstico
+   acertó y **no bastó** (D-049). **No habrá cuarto intento** salvo instrucción humana que nombre otra
+   clase de estimador.
+5. **Acumular evidencia prospectiva de cascadas.** Corre en el tick programado; se lee a ~30 días
+   decidibles.
+6. **Warmup del runtime diario el ~2026-08-21**: L035 y L024 liquidan en paralelo y dan la primera
+   comparación forward entre candidatos. Después, **medir la divergencia acumulada
+   modelo-contra-shadow**; a 60–90 días responde si el PnL shadow pertenece a la distribución.
+7. **Vigilar la holgura de elegibilidad** en cada `HEALTH`: variable dominante (r = +0.919), ya
    instrumentada; forward hay ~4 nombres de margen y 13 delistings de colchón.
-6. Otras vías reversibles con prior real y sin gate humano, cada ronda registrada en [[log]]:
-   **aplicar D-039 a los libros existentes** —si la paridad de riesgo invierte el alpha en un mecanismo
-   convexo, comprobar si alguna decisión de tamaño de la familia transversal sufre una versión más
-   leve—; y **el ratio de demanda como invariante, no el entero** (herencia de MISSION-08, exige un
-   comparador apples-to-apples sobre la regla recuperada). Ambas con contrato nuevo obligatorio.
-   Ningún backtest adicional cambia la decisión de operar; eso lo decide el registro forward.
+8. Otras vías reversibles sin gate humano, cada ronda en [[log]]: **aplicar D-039 a los libros
+   existentes** y **el ratio de demanda como invariante, no el entero** (herencia de MISSION-08).
+   Ambas con contrato nuevo obligatorio. Ningún backtest adicional cambia la decisión de operar.
 
 Reanudación en dos comandos:
 
