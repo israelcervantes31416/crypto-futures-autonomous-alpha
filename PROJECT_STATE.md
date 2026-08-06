@@ -291,27 +291,27 @@ explícita.
 
 ## 12. Siguiente prioridad exacta
 
-1. **Subir el Sharpe de la familia MULTIDÍA por AMPLITUD, no el retorno por operación** (D-061). Tres
-   estudios convergen y corrigen a D-059: la pared **no es el coste**, es el **cociente
-   coste/magnitud**, y a 15 minutos es adverso por construcción —la pasiva **sí** bajó el coste de 42bp
-   a ~21bp y **siguió sin bastar**—. A horizonte diario el movimiento típico de un alt ronda **400bp**,
-   así que el coste deja de morder, y **la única economía neta positiva en 46 lineages es la diaria**
-   (L035, 7.49% anual, Sharpe 1.367). Por IR ≈ IC × √amplitud, el proyecto nunca ha probado esa clase
-   de señal sobre el **universo causal point-in-time de 206 símbolos** con construcción neutral al
-   mercado: **cero de 46 lineages**. Eso multiplica amplitud sin exigir más IC.
-2. **G001 y G002 cerradas** (D-058, D-060; [[Order Flow Has No Tradeable Drift]],
-   [[Passive Execution Does Not Pay]]). G001: `C1` y `C4`, y `OFI_SHUFFLED` lo reprodujo → era
-   volatilidad, no flujo. G002: `RANDOM` pierde en **las nueve celdas**, la selección adversa vale
-   **~17bp por fill** y es **plana en la distancia** —alejar la orden compra menos fills, no mejores—.
-   Las señales **sí** baten al control (+2.73bp) y eso es **un cuarto** de lo necesario.
-3. **Si se busca un mecanismo direccional intradía, el umbral honesto es 26bp conservador / 16bp
-   central** (D-054), con la **restricción de D-055**: declarar el notional y comprobarlo contra la
-   tabla de capacidad antes de reclamar neto.
-4. **`GATE HUMANO` — F3 cerrada dos veces.** MISSION-10 §6.1 reintentó estrechamente; el diagnóstico
-   acertó y **no bastó** (D-049). **No habrá cuarto intento** salvo instrucción humana que nombre otra
-   clase de estimador.
-5. **Acumular evidencia prospectiva de cascadas.** Corre en el tick programado; se lee a ~30 días
-   decidibles.
+1. **`SELECCIÓN GLOBAL HECHA` (G008): la ruta de mayor valor esperado es L035, y ya existe.** Torneo
+   exploratorio **detenido** por mandato. Reconstruirla tiene valor esperado **negativo**: momentum
+   20d a 8 legs rinde **−1.51% anual** contra **+7.49%**, así que su economía viene de su
+   configuración congelada, **no** de la concentración de legs. MOM+CARRY se **rechaza**: correlación
+   −0.118 y mejor cola (ES95 −2.8 → −1.8) pero **ambos negativos**, y eso es diversificación falsa.
+   **Acción siguiente: llevar L035 a evidencia prospectiva**, no más backtests. Runtime `OPERATING`,
+   gross 0.50, primer día liquidable **~2026-08-21**; ledger `verified`. Canary: D-052.
+2. **Descubrimiento de alpha: una sola línea paralela y compacta.** Filtro aritmético antes de
+   cualquier backtest (G007): estimar autocorrelación → turnover implícito → coste; descartar si el
+   coste supera el mejor bruto diario medido (~40% anual, es decir turnover > 0.52/día).
+3. **El cuello es el cociente coste/magnitud, y el turnover lo reintroduce** (D-061 + G003/G006).
+   A 15 minutos la señal disponible es 1–13bp contra 13–42bp: adverso por construcción, y la pasiva
+   bajó el coste a ~21bp y **siguió sin bastar**. A horizonte diario el coste por operación no muerde,
+   pero un libro que rebalancea a diario paga **51–106% anual** en turnover: los placebos de G006 son
+   el **suelo de coste**, no un benchmark. Sólo la persistencia lo hace asequible.
+4. **Cerradas y no reabribles:** G001 (`C1`+`C4`, era volatilidad y no flujo), G002 (`RANDOM` pierde
+   en las nueve celdas; selección adversa **~17bp/fill**, plana en la distancia), G003, G004 (carry:
+   Sharpe 0.447, DD 53%, 2022 −32.1%), G006 y G007. Detalle en
+   [[Order Flow Has No Tradeable Drift]] y [[Passive Execution Does Not Pay]].
+5. **`GATE HUMANO` — F3 cerrada dos veces** (D-049), sin cuarto intento salvo instrucción humana que
+   nombre otra clase de estimador.
 6. **Warmup del runtime diario el ~2026-08-21**: L035 y L024 liquidan en paralelo y dan la primera
    comparación forward entre candidatos. Después, **medir la divergencia acumulada
    modelo-contra-shadow**; a 60–90 días responde si el PnL shadow pertenece a la distribución.
