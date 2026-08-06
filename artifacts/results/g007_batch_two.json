@@ -1,0 +1,82 @@
+{
+  "id": "G007-BATCH-TWO",
+  "measured_vs_interpretation": "all numbers are measured associations on TRAIN; none is a demonstrated cause and nothing is promoted",
+  "mission": "MISSION-12",
+  "new_information": "premium index, 40 symbols, monthly archives, 77,962 daily rows",
+  "phase": "screening batch",
+  "prefilter": {
+    "best_gross_ever_annual_pct": 40.0,
+    "max_turnover_per_day": 0.5218525766470973,
+    "rule": "reject before pricing if turnover implies cost above the best daily-horizon gross this project has measured"
+  },
+  "results": {
+    "BASIS_CHANGE": {
+      "autocorr": 0.24092269581489476,
+      "implied_cost_annual_pct": 93.68228138202792,
+      "prefilter": "REJECTED_ON_ARITHMETIC",
+      "turnover": 1.2222084981347414
+    },
+    "BASIS_LEVEL_7D": {
+      "autocorr": 0.9398055012197903,
+      "days": 1825,
+      "first_half_annual_pct": -58.25967894095936,
+      "implied_cost_annual_pct": 26.873747377693398,
+      "max_dd_pct": 93.09638378656528,
+      "net_annual_pct": -51.17777931427445,
+      "placebo_annual_pct": -85.1135758315937,
+      "prefilter": "PRICED",
+      "second_half_annual_pct": -44.10363642321571,
+      "sharpe": -2.4166501736748365,
+      "top_symbol_share": 0.07844935889041743,
+      "turnover": 0.33872083831689354,
+      "verdict": "AUTO_CLOSED"
+    },
+    "CLAMP_GAP_7D": {
+      "autocorr": 0.8993330040034299,
+      "days": 1825,
+      "first_half_annual_pct": -63.990126470482025,
+      "implied_cost_annual_pct": 33.23319313921518,
+      "max_dd_pct": 95.72534252509193,
+      "net_annual_pct": -60.75065853771752,
+      "placebo_annual_pct": -105.69810047569138,
+      "prefilter": "PRICED",
+      "second_half_annual_pct": -57.51473876260119,
+      "sharpe": -2.886707015938195,
+      "top_symbol_share": 0.08745287143003935,
+      "turnover": 0.4190059357789205,
+      "verdict": "AUTO_CLOSED"
+    },
+    "TICKET_SIZE_21D": {
+      "autocorr": 0.9913379834872742,
+      "days": 1825,
+      "first_half_annual_pct": -3.8111379072321405,
+      "implied_cost_annual_pct": 8.091291344793486,
+      "max_dd_pct": 37.86035427074346,
+      "net_annual_pct": -4.2298756320104545,
+      "placebo_annual_pct": -107.81640159535417,
+      "prefilter": "PRICED",
+      "second_half_annual_pct": -4.6481547174407085,
+      "sharpe": -0.26367272089070093,
+      "top_symbol_share": 0.04353293551760759,
+      "turnover": 0.10148522769189759,
+      "verdict": "AUTO_CLOSED"
+    },
+    "VOLUME_SHOCK_21D": {
+      "autocorr": 0.9836720508714318,
+      "days": 1825,
+      "first_half_annual_pct": -20.003171957747114,
+      "implied_cost_annual_pct": 8.426021656348027,
+      "max_dd_pct": 66.74397190639685,
+      "net_annual_pct": -13.971411242821045,
+      "placebo_annual_pct": -98.35227066488879,
+      "prefilter": "PRICED",
+      "second_half_annual_pct": -7.9462570566079265,
+      "sharpe": -0.6627852323152347,
+      "top_symbol_share": 0.03295099733829908,
+      "turnover": 0.10570625920558968,
+      "verdict": "AUTO_CLOSED"
+    }
+  },
+  "split": "TRAIN-equivalent, screening. Cannot promote.",
+  "survivors": []
+}
