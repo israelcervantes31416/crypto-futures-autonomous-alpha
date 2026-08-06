@@ -1,0 +1,82 @@
+{
+  "id": "M09-EXECUTION-IMPACT-AT-SIZE",
+  "stage": "predeclared_contract",
+  "authority": "agent, MISSION-09 section 12.1, under CLAUDE.md section 4 and section 5",
+  "declared_before_first_number": true,
+  "declared_utc": "2026-08-05",
+  "what_this_is_not": [
+    "not a strategy, not a lineage, not a candidate, not a promotion",
+    "not a reopening of any consumed split: LINEAGE-042, LINEAGE-045 and LINEAGE-046 verdicts stand as recorded and are NOT recomputed under any number produced here",
+    "not a route around clause F3, which stays closed by human gate"
+  ],
+
+  "question": "The 42bp round-trip charge that every cascade-family verdict was measured against is 2 x (6.0bp fee + 3 x 2.0bp half-spread + 3 x 3.0bp slippage). Its own source tool records the half-spread as MEASURED and far tighter than assumed, and the slippage term as an explicitly DECLARED FALLBACK standing in for one unmeasured quantity: the impact of a taker order walking a book. This measures that quantity from book depth, at declared order sizes, and asks whether the 42bp constant is conservative, correct, or wrong at the size this account actually trades.",
+
+  "why_now_stated_before_the_answer": "Motive declared so it cannot be reconstructed favourably later. D-047 established that leverage multiplies (mean gross - cost), so cost is the dominant term; MISSION-11 declared that only a verifiable cost reduction or an avoided operational loss counts as value. Repeated failures identified WHICH parameter dominates. Learning that from failure is legitimate; what would not be legitimate is lowering a cost after seeing a mechanism fail against it, and rule R2 below is written to forbid exactly that.",
+
+  "data": {
+    "dataset": "data/microstructure/bookDepth",
+    "provenance": "Binance USD-M futures public daily archive, https://data.binance.vision/data/futures/um/daily",
+    "access": "public, read-only, unauthenticated, already on disk; NO network in this run, no credentials, no account, no orders, no mainnet",
+    "checksum": "185 files recorded checksum_verified MATCH in data/microstructure/manifest.json",
+    "window": "2023-06-01..2023-06-14",
+    "symbols_expected": 12,
+    "split": "DEVELOPMENT, not sealed. June 2023 is inside TRAIN and is not a holdout.",
+    "schema": "timestamp, percentage in {-5,-4,-3,-2,-1,1,2,3,4,5}, depth (base units), notional (USDT). notional is CUMULATIVE within the band. Negative percentage is the bid side, positive the ask side."
+  },
+
+  "method": {
+    "book_walk": "For bands b=1..5 with cumulative notional N_b (N_0=0), incremental notional dN_b = N_b - N_(b-1) occupies price offsets [(b-1)%, b%]. An order of Q USDT consumes bands in order.",
+    "interpolation_uniform": "notional uniformly distributed in price inside each band. Filling q from the bottom of band b reaches offset (b-1) + q/dN_b and contributes q * [(b-1) + (q/dN_b)/2]. VWAP impact = sum(contributions)/Q.",
+    "interpolation_marginal": "the WHOLE order is charged at the deepest offset reached. Strictly more expensive than uniform.",
+    "decision_interpolation": "marginal. Declared now, not after comparing them.",
+    "why_both_are_conservative": "bookDepth cannot see inside the 1% band. Real books are densest at the touch, so spreading liquidity uniformly out to 1% OVERSTATES the cost of a small order. Both regimes therefore bound the true impact from above.",
+    "infeasible": "if Q > N_5 the order cannot fill within 5% of mid. That is reported as a hard capacity ceiling at that size, not as a large number.",
+    "round_trip": "entry is a taker fill on one side and exit a taker fill on the other, so round-trip impact = ask-side impact + bid-side impact at the same size.",
+    "implied_mid": "notional_b / depth_b is the average price of resting liquidity in band b. Band 1 gives an implied mid to within about 0.5%, which is enough to compute snapshot-to-snapshot moves. Declared as an approximation.",
+    "event_conditioning": "within each symbol, rank snapshots by absolute implied-mid move against the previous snapshot; the top decile is the stressed set. The decision statistic is the p99 of impact WITHIN that stressed set - pessimistic on both axes."
+  },
+
+  "declared_order_size_ladder_usdt": [100, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000],
+  "operative_sizes_declared_in_advance": {
+    "canary": {"notional_usdt": 100, "basis": "the minimum canary is ~$100 with a $200 hard cap"},
+    "current_account": {"notional_usdt": 500, "basis": "Demo balance $4,996.30 at a 10% risk fraction, 1x"},
+    "current_account_full_risk": {"notional_usdt": 1000, "basis": "$4,996.30 at a 20% risk fraction, 1x"},
+    "full_routing": {"notional_usdt": 10000, "basis": "$100,000 equity at a 10% risk fraction, 1x"},
+    "note": "the whole ladder is reported so no single size can be picked after seeing which one flatters the result"
+  },
+
+  "cost_terms_not_revised_here": {
+    "fee_bps_per_side": 5.5,
+    "why_unchanged": "the account reports feeTier 0, whose USD-M taker fee is 5.0bp per side. 5.5bp is already conservative and is left alone.",
+    "half_spread_bps_per_side": "per-symbol MEASURED value from m09_lineage_041_event_conditional_spread.json, floored at 1.0bp so the revision can only ever be conservative relative to the project's legacy assumption",
+    "funding": "out of scope here, accounted separately"
+  },
+
+  "revised_cost_definition": "revised_round_trip_bp(symbol, Q) = 2 * 5.5 + 2 * max(measured_half_spread_bp(symbol), 1.0) + impact_marginal_p99_stressed_bp(symbol, Q, ask) + impact_marginal_p99_stressed_bp(symbol, Q, bid)",
+
+  "universe_level_numbers_both_reported": {
+    "worst_of_all_12": "max over every symbol measured, including FTMUSDT and TRBUSDT",
+    "worst_of_forward_tradeable": "max excluding FTMUSDT and TRBUSDT, which PROJECT_STATE already excludes from the forward book because the cost model undercharges them"
+  },
+
+  "declared_outcome_rules": {
+    "R1": "if revised_round_trip at the current-account operative size ($500) is >= 42bp, the 42bp floor STANDS or RISES. Report it, confirm priority 1's 44bp bar, and change nothing.",
+    "R2": "if it is < 42bp, the revised cost FUNCTION replaces the constant for FUTURE contracts only. No consumed verdict is recomputed, no closed lineage is reopened, and nothing is promoted. The number carried forward must be the pessimistic one defined above - marginal interpolation, p99 within the stressed set - never the median.",
+    "R3": "any size at which the book is INFEASIBLE within 5% is reported as a hard capacity ceiling.",
+    "R4": "if depth INCREASES in high-move snapshots, contrary to the expectation that books thin out under stress, that is reported as measured and not suppressed.",
+    "R5": "this changes a cost parameter, never a verdict. Clause F3 remains closed by human gate and no result here bears on it.",
+    "R6": "if the data does not support the measurement - too few snapshots, malformed bands, non-monotone cumulative notional - the run is declared VOID and the 42bp constant stands. A failed measurement is not a licence to guess."
+  },
+
+  "declared_limitations": [
+    "12 symbols, 14 days, one quiet month (June 2023). The cross-section spans BTCUSDT to TRBUSDT but is not the 206-symbol universe.",
+    "snapshots of resting liquidity, not fills. No replenishment, no queue position, no cancellation, no adverse selection, no partial-fill dynamics.",
+    "cannot see inside the 1% band, so small orders are charged as if liquidity were uniform out to 1%. This overstates their cost.",
+    "a real cascade may clear a book faster than a snapshot cadence of about 43 seconds can capture. The p99-within-stressed-decile statistic is a pessimistic proxy, not a cascade fill simulation.",
+    "implied mid from notional/depth is an approximation good to roughly the band width.",
+    "this measures the cost of CROSSING. It says nothing about whether any mechanism has gross edge."
+  ],
+
+  "deliverable": "a cost function c(symbol_depth, notional) usable by future contracts, plus the per-symbol table and the two universe-level numbers, written to artifacts/results/m09_execution_impact_at_size.json"
+}

@@ -889,3 +889,95 @@ de LLM sustituye el arbitraje reproducible por retórica.
 prosa libre no. **Regla dura:** si algún día se usa un LLM en el bucle de investigación de este
 proyecto, su salida debe ir ligada a esquema y terminar en un paso con gate humano o de contrato,
 **nunca** en una intención que el runtime pueda consumir.
+
+## D-054 — El coste que mató a la familia de cascadas estaba sobreestimado ×1.6–2.7, y aun así la familia sigue en negativo
+
+Autoridad: agente, MISSION-09 §12.1, contrato
+`artifacts/freezes/m09_execution_impact_at_size_contract.json` commiteado **antes del primer
+número**. Estado: `ACTIVE`.
+
+**Qué era el 42bp.** Todo veredicto de la familia de cascadas se midió contra un round trip de
+`2 × (6.0 fee + 3 × 2.0 half-spread + 3 × 3.0 slippage) = 42bp`. La propia herramienta que lo
+produjo registra el half-spread como **medido** —0.019bp en BTCUSDT, 0.238 en SOLUSDT, 4.279 en el
+nombre más delgado— y el término de slippage como **fallback declarado** que hacía de sustituto de
+una única cantidad no medida: el impacto de una orden taker recorriendo el libro. Unos **30 de los
+42bp eran un placeholder**, y por D-047 el coste es el término dominante de todo veredicto.
+
+**Medición.** 168 ficheros `bookDepth` con checksum verificado, 12 símbolos, 2023-06-01..14,
+39,169 snapshots por símbolo. `bookDepth` da el notional acumulado en cada banda de ±1%..5%, así
+que para una orden de Q USDT responde directamente hasta dónde llega. Dos interpolaciones, ambas
+cotas superiores porque `bookDepth` **no ve dentro del 1%** y los libros son más densos en el touch.
+Estadístico de decisión declarado de antemano: el **marginal**, en el p99 del decil tensionado.
+
+**Resultado al tamaño que esta cuenta opera realmente ($500 = $4,996.30 al 10%, 1×):**
+
+| Condicionamiento | Round trip, peores 10 operables |
+| --- | --- |
+| p99 del decil tensionado (estadístico declarado) | **15.6bp** |
+| p99 del 1% de libros más delgados | **25.6bp** |
+| peor snapshot único, tras cribado | **37.0bp** |
+| constante heredada | 42.0bp |
+
+El **suelo es 13.0bp y es casi todo fees**: `2 × 5.5 + 2 × 1.0`. A $500 el impacto en BTC y ETH es
+**0.0bp**. Se arrastra hacia delante **26bp**, el número conservador, no el declarado — y conviene
+notar que 42bp supera incluso al **peor snapshot único observado** en cualquier nombre operable.
+
+**Los libros no se evaporan bajo tensión, y esto refuta el multiplicador ×3.** La elasticidad de la
+profundidad al movimiento absoluto es **−0.02 a −0.07** (t entre −35 y −95): en el decil superior de
+movimientos la profundidad es el **80–94%** de lo normal, y el 1% de libros más delgados conserva el
+**32–67%** de la mediana. Ninguna observación sostiene triplicar half-spread y slippage.
+
+**Y NO rescata nada.** El bruto medio por evento de la familia es **+13.2bp**, por debajo de 15.6bp
+y muy por debajo de 26bp: **sigue siendo negativa**, ahora por −2.4bp en vez de por −29bp.
+**Ningún veredicto se recalcula**; L042, L045 y L046 quedan como están y F3 sigue cerrada por gate
+humano. Lo que cambia es **el listón de los mecanismos futuros: de 44bp a 26bp conservador y 16bp
+central**, es decir la §12.1 de `PROJECT_STATE` estaba pidiendo un umbral 1.7–2.7× demasiado alto.
+
+**Por qué esto no es relajar un floor tras verlo fallar.** El motivo se declaró **dentro del
+contrato**: los fallos repetidos identificaron **qué parámetro domina**, y aprender eso de un fallo
+es legítimo. La regla R2 prohíbe la versión ilegítima —recalcular un veredicto consumido— y un test
+la fija: si el coste revisado cayera alguna vez por debajo de los 13.2bp de bruto, ese test rompe.
+Además el placeholder era conservador **por declaración propia**; sustituir un placeholder por una
+medición es hacer el trabajo que el placeholder aplazaba, no rebajar un criterio.
+
+**Corrección propia, dentro de esta misma decisión.** El primer cribado de artefactos sumaba los dos
+lados del libro, así que un snapshot medio escrito podía **esconderse detrás del lado sano**: por eso
+ETHUSDT llegó a marcar 113bp de round trip sobre un libro de $106M. Cribado **por lado**, ETHUSDT
+son 13.0bp y el culpable era **1 snapshot de 39,169**. Y los máximos de movimiento que primero leí
+como 7.4% eran **aritmética sobre huecos** de la serie: sólo con snapshots contiguos el mayor
+movimiento real es **3.776%**, es decir **0.472× la escala de evento**. Ambas correcciones quedan
+registradas, no editadas.
+
+**Límite que manda sobre la transferencia.** Los 12 símbolos son mayormente majors; el más delgado
+medido tiene un libro de banda 1 de ~$690k. **El número revisado vale para esa banda de liquidez**, y
+para nombres más delgados que eso la constante **no se baja** sin sus propios datos de profundidad.
+La cadencia de snapshot es de ~43s, no un fill, y el condicionamiento llega a 0.472× la escala de
+evento: la extrapolación de la elasticidad a un 8% dice que el coste apenas sube, y **precisamente
+por ser extrapolación no se usa como número de decisión**, igual que L041 rehusó usar su ajuste
+extrapolado de spread.
+
+## D-055 — La capacidad, no el edge, es el muro del escalado: crecer la cuenta ×20 reduce el universo operable de 10 nombres a 4
+
+Autoridad: agente, MISSION-09 §12.1, mismo contrato y misma medición que D-054.
+Estado: `ACTIVE`.
+
+El coste no es una constante: es **una función del tamaño contra la profundidad**. Para una orden
+dentro de la banda 1, `round_trip_bp ≈ 13.0 + 100 × Q/N_ask + 100 × Q/N_bid`, con `N` el notional
+en reposo de ese lado. Eso convierte el coste en una **tabla de capacidad**: el mayor notional cuyo
+round trip aún cabe bajo un listón, evaluado en el 1% de libros más delgados.
+
+**Notional máximo bajo 26bp:** BTCUSDT $3.39M · ETHUSDT $1.06M · XRPUSDT $28,300 · DOGEUSDT $11,442
+· ADAUSDT/LINKUSDT/SOLUSDT $7,762 · KAVAUSDT $1,871 · WAVESUSDT $861 · SNXUSDT $756. La **mediana de
+los 10 operables aguanta $7,762** y el más delgado $756.
+
+**La consecuencia que nadie había cuantificado.** A la cuenta actual —$4,996.30 al 10%, es decir
+$500 por operación— la capacidad **no muerde en 8 de 10 nombres**. A $100,000 con la misma fracción
+son $10,000 por operación, y bajo 26bp sólo **BTCUSDT, ETHUSDT, XRPUSDT y DOGEUSDT** lo soportan.
+**Multiplicar la cuenta por 20 divide el universo operable por 2.5**, y lo hace precisamente sobre
+los nombres delgados donde la familia de cascadas encuentra sus dislocaciones.
+
+Esto reordena una creencia del proyecto: `PROJECT_STATE` §1 nombraba «tamaño de cuenta» como cuello
+de botella de la familia transversal, dando por hecho que **más capital ayuda**. Para cualquier
+mecanismo que dependa de nombres delgados, más capital **encarece**, y el stretch de 1,000% anual
+choca con esta tabla antes de chocar con cualquier estadístico. No es un veredicto sobre ningún
+candidato: es una restricción de diseño que toda propuesta agresiva futura debe declarar y respetar.

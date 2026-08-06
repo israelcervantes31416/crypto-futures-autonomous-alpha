@@ -1,0 +1,75 @@
+{
+  "id": "BRANCH-PROVENANCE-AFTER-CLEANUP",
+  "purpose": "Keep the evidence trail of deleted branch refs inside the repository, so it does not depend on GitHub PR records or on a branch name surviving. Every SHA below is reachable from main; restoring any ref is one command.",
+  "authority": "explicit user mandate 2026-08-05: audit and safely clean obsolete local and remote branches",
+  "supersedes": "the agent-authored note in log.md (2026-08-04) and PROJECT_STATE section 4 that old branches are kept as provenance pointers and never deleted. CLAUDE.md section 2 puts an explicit user mandate above both, and the most recent human mandate prevails.",
+  "why_this_is_not_destructive_deletion": "CLAUDE.md section 8 forbids destructive deletion, force-push and history rewriting. None applies: every deleted ref pointed at a commit that is an ancestor of main, so no object became unreachable, no history was rewritten and nothing was force-pushed. Only the name was dropped, and the name is recorded here.",
+
+  "verification_applied_to_every_deleted_ref": [
+    "associated PR state is MERGED",
+    "git rev-list --count main..ref returned 0 unique commits, for the local AND the origin ref",
+    "git merge-base --is-ancestor ref main succeeded, for the local AND the origin ref",
+    "not bound to any worktree (the only worktree is on mission-09/impact-at-size)",
+    "not the base of any open PR (the only open PR is #11, whose base is main)",
+    "no commits ahead of upstream anywhere, and no stashes",
+    "git branch -d was used rather than -D, so git itself re-verified mergedness"
+  ],
+
+  "retained": {
+    "main": "default branch and the single canonical base",
+    "mission-09/impact-at-size": "PR #11 is OPEN, it carries 2 commits not reachable from main, and it is the branch bound to the active worktree. Three independent reasons to retain."
+  },
+
+  "deleted": {
+    "codex/mission-03-profitable-operation": {
+      "tip": "8cc8f7bc8f44a8ddcb4adf0722ec251b507287b8",
+      "prs": ["#4 MERGED into mission/m02-autonomous-multi-horizon-alpha"],
+      "merge_commit_in_main": "a187ebf Merge pull request #4 from israelcervantes31416/codex/mission-03-profitable-operation",
+      "note": "the peer agent's branch. Fully contained in main, and PROJECT_STATE directs both agents to start from main, so no work is stranded.",
+      "restore": "git branch codex/mission-03-profitable-operation 8cc8f7bc8f44a8ddcb4adf0722ec251b507287b8"
+    },
+    "mission-09/crypto-opportunity-engine": {
+      "tip": "68fbc527c0b97201be75e9165cfff56c41003ae9",
+      "prs": ["#5 MERGED", "#6 MERGED", "#7 MERGED"],
+      "merge_commit_in_main": "f5ed0b8, 355f685, 7de791f Merge pull request #7/#6/#5 from israelcervantes31416/mission-09/crypto-opportunity-engine",
+      "restore": "git branch mission-09/crypto-opportunity-engine 68fbc527c0b97201be75e9165cfff56c41003ae9"
+    },
+    "mission-09/thin-name-cascade-universe": {
+      "tip": "e2ef25871bd269b311b3c90b538c89f229fdde60",
+      "prs": ["#8 MERGED"],
+      "merge_commit_in_main": "d6a70b14 Merge PR #8: L044/L045 - the cascade rule on 206 causal symbols",
+      "note": "no merge commit NAMES this branch: the merge used a custom --subject, which replaced GitHub's default 'Merge pull request #8 from .../branch'. The name is preserved here and in the PR record; the merge commit's second parent is the tip SHA above.",
+      "restore": "git branch mission-09/thin-name-cascade-universe e2ef25871bd269b311b3c90b538c89f229fdde60"
+    },
+    "mission-10/external-quant-synthesis": {
+      "tip": "fa51346716dfc046af917ec8e6dc4cf43386bef4",
+      "prs": ["#9 MERGED"],
+      "merge_commit_in_main": "4504ec8f Merge PR #9: MISSION-10 external quant synthesis and L046 - leverage cannot buy the floor",
+      "note": "same custom-subject caveat as #8",
+      "restore": "git branch mission-10/external-quant-synthesis fa51346716dfc046af917ec8e6dc4cf43386bef4"
+    },
+    "mission-11/execution-stack-synthesis": {
+      "tip": "370b3840b486f591c1dc7592c2f073d4772edaed",
+      "prs": ["#10 MERGED"],
+      "merge_commit_in_main": "7b4e347a Merge PR #10: MISSION-11 execution stack synthesis and the first empirical leakage test",
+      "note": "same custom-subject caveat as #8",
+      "restore": "git branch mission-11/execution-stack-synthesis 370b3840b486f591c1dc7592c2f073d4772edaed"
+    },
+    "mission/m02-autonomous-multi-horizon-alpha": {
+      "tip_local": "127dc574dc418a7b8d5c8e805e7981f0466c0ae6",
+      "tip_origin": "a187ebf19",
+      "prs": ["#3 MERGED into main", "was the BASE of #4, which is MERGED and therefore not active"],
+      "merge_commit_in_main": "3c95675 Merge pull request #3 from israelcervantes31416/mission/m02-autonomous-multi-horizon-alpha",
+      "note": "the local ref was 93 commits BEHIND origin, so both tips were recorded and both were verified as ancestors of main independently.",
+      "restore_local": "git branch mission/m02-autonomous-multi-horizon-alpha 127dc574dc418a7b8d5c8e805e7981f0466c0ae6",
+      "restore_origin_tip": "git branch mission/m02-autonomous-multi-horizon-alpha a187ebf19"
+    }
+  },
+
+  "already_absent_before_this_cleanup": {
+    "mission/m01-autonomous-alpha-build": "#2 MERGED; ref no longer present, deleted before this session",
+    "foundation/f00-b33-preflight-economic-spec": "#1 MERGED; ref no longer present, deleted before this session"
+  },
+
+  "lesson_recorded": "merging with a custom --subject drops the branch name from main's commit graph. Prefer GitHub's default merge subject, or include the branch name in the custom one, so the graph alone carries the trail."
+}

@@ -1,0 +1,1290 @@
+{
+  "conditioning_reaches_event_scale": false,
+  "event_scale_abs_move": 0.08,
+  "id": "M09-IMPACT-STRESS-REACH",
+  "largest_observed_as_fraction_of_event_scale_max": 0.9225470942557035,
+  "note": "the extrapolated column applies an elasticity fitted on moves far smaller than event scale and is labelled EXTRAPOLATED for the same reason LINEAGE-041 refused to use its extrapolated spread fit as a decision charge",
+  "operative_size_usdt": 500,
+  "per_symbol": {
+    "ADAUSDT": {
+      "depth_elasticity_t": -95.41077104937519,
+      "depth_elasticity_to_move": -0.05344822261904958,
+      "event_scale_abs_move": 0.08,
+      "extrapolation_to_event_scale": {
+        "depth_ratio_event_over_typical": 0.7359877845696263,
+        "impact_under_extrapolated_depth": {
+          "100": {
+            "impact_p99_bp": 0.028051267977112916,
+            "infeasible_fraction": 0.0
+          },
+          "1000": {
+            "impact_p99_bp": 0.28051267977112915,
+            "infeasible_fraction": 0.0
+          },
+          "10000": {
+            "impact_p99_bp": 2.8051267977112913,
+            "infeasible_fraction": 0.0
+          },
+          "100000": {
+            "impact_p99_bp": 28.051267977112914,
+            "infeasible_fraction": 0.0
+          },
+          "2500": {
+            "impact_p99_bp": 0.7012816994278228,
+            "infeasible_fraction": 0.0
+          },
+          "25000": {
+            "impact_p99_bp": 7.012816994278229,
+            "infeasible_fraction": 0.0
+          },
+          "500": {
+            "impact_p99_bp": 0.14025633988556457,
+            "infeasible_fraction": 0.0
+          },
+          "5000": {
+            "impact_p99_bp": 1.4025633988556456,
+            "infeasible_fraction": 0.0
+          },
+          "50000": {
+            "impact_p99_bp": 14.025633988556457,
+            "infeasible_fraction": 0.0
+          }
+        },
+        "in_observed_range": false,
+        "predicted_band1_notional_at_event_move": 2970397.6525750947,
+        "predicted_band1_notional_at_typical_move": 4035933.3603777867
+      },
+      "largest_abs_move_observed": 0.05404699704275693,
+      "largest_observed_as_fraction_of_event_scale": 0.6755874630344616,
+      "median_band1_notional": 4220739.3056,
+      "per_size": {
+        "100": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.1920440753443752,
+          "impact_worst_snapshot_bp": 1.430493567967717,
+          "n_thin": 392
+        },
+        "1000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 1.9204407534437522,
+          "impact_worst_snapshot_bp": 14.304935679677168,
+          "n_thin": 392
+        },
+        "10000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 19.20440753443752,
+          "impact_worst_snapshot_bp": 145.80430411170562,
+          "n_thin": 392
+        },
+        "100000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 177.85359753079186,
+          "impact_worst_snapshot_bp": 356.47463181306256,
+          "n_thin": 392
+        },
+        "2500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 4.80110188360938,
+          "impact_worst_snapshot_bp": 35.76233919919292,
+          "n_thin": 392
+        },
+        "25000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 48.011018836093804,
+          "impact_worst_snapshot_bp": 246.32052681163765,
+          "n_thin": 392
+        },
+        "500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.9602203767218761,
+          "impact_worst_snapshot_bp": 7.152467839838584,
+          "n_thin": 392
+        },
+        "5000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 9.60220376721876,
+          "impact_worst_snapshot_bp": 71.52467839838584,
+          "n_thin": 392
+        },
+        "50000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 96.02203767218761,
+          "impact_worst_snapshot_bp": 299.2053470437595,
+          "n_thin": 392
+        }
+      },
+      "stress_cut_abs_move_p90": 0.001255871491855934,
+      "thinnest_1pct_band1_notional": 1963105.6260560001
+    },
+    "BTCUSDT": {
+      "depth_elasticity_t": -56.714467249509255,
+      "depth_elasticity_to_move": -0.037422221659562036,
+      "event_scale_abs_move": 0.08,
+      "extrapolation_to_event_scale": {
+        "depth_ratio_event_over_typical": 0.7782536362275745,
+        "impact_under_extrapolated_depth": {
+          "100": {
+            "impact_p99_bp": 0.00038162452578025625,
+            "infeasible_fraction": 0.0
+          },
+          "1000": {
+            "impact_p99_bp": 0.0038162452578025616,
+            "infeasible_fraction": 0.0
+          },
+          "10000": {
+            "impact_p99_bp": 0.03816245257802562,
+            "infeasible_fraction": 0.0
+          },
+          "100000": {
+            "impact_p99_bp": 0.3816245257802562,
+            "infeasible_fraction": 0.0
+          },
+          "2500": {
+            "impact_p99_bp": 0.009540613144506405,
+            "infeasible_fraction": 0.0
+          },
+          "25000": {
+            "impact_p99_bp": 0.09540613144506405,
+            "infeasible_fraction": 0.0
+          },
+          "500": {
+            "impact_p99_bp": 0.0019081226289012808,
+            "infeasible_fraction": 0.0
+          },
+          "5000": {
+            "impact_p99_bp": 0.01908122628901281,
+            "infeasible_fraction": 0.0
+          },
+          "50000": {
+            "impact_p99_bp": 0.1908122628901281,
+            "infeasible_fraction": 0.0
+          }
+        },
+        "in_observed_range": false,
+        "predicted_band1_notional_at_event_move": 163865162.43845245,
+        "predicted_band1_notional_at_typical_move": 210554958.96267873
+      },
+      "largest_abs_move_observed": 0.007966645596208263,
+      "largest_observed_as_fraction_of_event_scale": 0.09958306995260328,
+      "median_band1_notional": 211923358.14866,
+      "per_size": {
+        "100": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.00037895438787861126,
+          "impact_worst_snapshot_bp": 0.0006069623112724066,
+          "n_thin": 392
+        },
+        "1000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.0037895438787861127,
+          "impact_worst_snapshot_bp": 0.006069623112724066,
+          "n_thin": 392
+        },
+        "10000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.037895438787861134,
+          "impact_worst_snapshot_bp": 0.060696231127240666,
+          "n_thin": 392
+        },
+        "100000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.37895438787861124,
+          "impact_worst_snapshot_bp": 0.6069623112724067,
+          "n_thin": 392
+        },
+        "2500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.009473859696965284,
+          "impact_worst_snapshot_bp": 0.015174057781810166,
+          "n_thin": 392
+        },
+        "25000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.09473859696965281,
+          "impact_worst_snapshot_bp": 0.15174057781810169,
+          "n_thin": 392
+        },
+        "500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.0018947719393930564,
+          "impact_worst_snapshot_bp": 0.003034811556362033,
+          "n_thin": 392
+        },
+        "5000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.018947719393930567,
+          "impact_worst_snapshot_bp": 0.030348115563620333,
+          "n_thin": 392
+        },
+        "50000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.18947719393930562,
+          "impact_worst_snapshot_bp": 0.30348115563620337,
+          "n_thin": 392
+        }
+      },
+      "stress_cut_abs_move_p90": 0.0004626742732057936,
+      "thinnest_1pct_band1_notional": 136416534.6555484
+    },
+    "DOGEUSDT": {
+      "depth_elasticity_t": -85.83793463670777,
+      "depth_elasticity_to_move": -0.05669077225558222,
+      "event_scale_abs_move": 0.08,
+      "extrapolation_to_event_scale": {
+        "depth_ratio_event_over_typical": 0.7021729829916675,
+        "impact_under_extrapolated_depth": {
+          "100": {
+            "impact_p99_bp": 0.01583775975115978,
+            "infeasible_fraction": 0.0
+          },
+          "1000": {
+            "impact_p99_bp": 0.1583775975115978,
+            "infeasible_fraction": 0.0
+          },
+          "10000": {
+            "impact_p99_bp": 1.583775975115978,
+            "infeasible_fraction": 0.0
+          },
+          "100000": {
+            "impact_p99_bp": 15.83775975115978,
+            "infeasible_fraction": 0.0
+          },
+          "2500": {
+            "impact_p99_bp": 0.3959439937789945,
+            "infeasible_fraction": 0.0
+          },
+          "25000": {
+            "impact_p99_bp": 3.959439937789945,
+            "infeasible_fraction": 0.0
+          },
+          "500": {
+            "impact_p99_bp": 0.0791887987557989,
+            "infeasible_fraction": 0.0
+          },
+          "5000": {
+            "impact_p99_bp": 0.791887987557989,
+            "infeasible_fraction": 0.0
+          },
+          "50000": {
+            "impact_p99_bp": 7.91887987557989,
+            "infeasible_fraction": 0.0
+          }
+        },
+        "in_observed_range": false,
+        "predicted_band1_notional_at_event_move": 4391838.052448001,
+        "predicted_band1_notional_at_typical_move": 6254638.328202549
+      },
+      "largest_abs_move_observed": 0.0580127363129521,
+      "largest_observed_as_fraction_of_event_scale": 0.7251592039119013,
+      "median_band1_notional": 6014746.89564,
+      "per_size": {
+        "100": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.11811725919894775,
+          "impact_worst_snapshot_bp": 7.6284176629678395,
+          "n_thin": 392
+        },
+        "1000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 1.1811725919894775,
+          "impact_worst_snapshot_bp": 76.2841766296784,
+          "n_thin": 392
+        },
+        "10000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 11.811725919894775,
+          "impact_worst_snapshot_bp": 127.17181015333978,
+          "n_thin": 392
+        },
+        "100000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 118.11725919894774,
+          "impact_worst_snapshot_bp": 276.33688317264455,
+          "n_thin": 392
+        },
+        "2500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 2.9529314799736937,
+          "impact_worst_snapshot_bp": 106.15273761007089,
+          "n_thin": 392
+        },
+        "25000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 29.529314799736934,
+          "impact_worst_snapshot_bp": 169.20995523987756,
+          "n_thin": 392
+        },
+        "500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.5905862959947388,
+          "impact_worst_snapshot_bp": 38.1420883148392,
+          "n_thin": 392
+        },
+        "5000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 5.905862959947387,
+          "impact_worst_snapshot_bp": 113.15909512449383,
+          "n_thin": 392
+        },
+        "50000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 59.05862959947387,
+          "impact_worst_snapshot_bp": 231.7901801019905,
+          "n_thin": 392
+        }
+      },
+      "stress_cut_abs_move_p90": 0.0007500469238818797,
+      "thinnest_1pct_band1_notional": 3635742.3233896
+    },
+    "ETHUSDT": {
+      "depth_elasticity_t": -53.58227584302384,
+      "depth_elasticity_to_move": -0.027080038646883763,
+      "event_scale_abs_move": 0.08,
+      "extrapolation_to_event_scale": {
+        "depth_ratio_event_over_typical": 0.8348960293929838,
+        "impact_under_extrapolated_depth": {
+          "100": {
+            "impact_p99_bp": 0.0006628464427720903,
+            "infeasible_fraction": 0.0
+          },
+          "1000": {
+            "impact_p99_bp": 0.0066284644277209035,
+            "infeasible_fraction": 0.0
+          },
+          "10000": {
+            "impact_p99_bp": 0.06628464427720904,
+            "infeasible_fraction": 0.0
+          },
+          "100000": {
+            "impact_p99_bp": 0.6628464427720903,
+            "infeasible_fraction": 0.0
+          },
+          "2500": {
+            "impact_p99_bp": 0.01657116106930226,
+            "infeasible_fraction": 0.0
+          },
+          "25000": {
+            "impact_p99_bp": 0.16571161069302257,
+            "infeasible_fraction": 0.0
+          },
+          "500": {
+            "impact_p99_bp": 0.0033142322138604518,
+            "infeasible_fraction": 0.0
+          },
+          "5000": {
+            "impact_p99_bp": 0.03314232213860452,
+            "infeasible_fraction": 0.0
+          },
+          "50000": {
+            "impact_p99_bp": 0.33142322138604513,
+            "infeasible_fraction": 0.0
+          }
+        },
+        "in_observed_range": false,
+        "predicted_band1_notional_at_event_move": 87048180.83526649,
+        "predicted_band1_notional_at_typical_move": 104262300.65862858
+      },
+      "largest_abs_move_observed": 0.015686817378003617,
+      "largest_observed_as_fraction_of_event_scale": 0.1960852172250452,
+      "median_band1_notional": 106122664.23552,
+      "per_size": {
+        "100": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.0011716504039097388,
+          "impact_worst_snapshot_bp": 20.725486015034697,
+          "n_thin": 392
+        },
+        "1000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.011716504039097388,
+          "impact_worst_snapshot_bp": 100.00191904091344,
+          "n_thin": 392
+        },
+        "10000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.11716504039097388,
+          "impact_worst_snapshot_bp": 100.02711936040951,
+          "n_thin": 392
+        },
+        "100000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 1.1716504039097386,
+          "impact_worst_snapshot_bp": 100.27912255537021,
+          "n_thin": 392
+        },
+        "2500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.02929126009774347,
+          "impact_worst_snapshot_bp": 100.00611909416278,
+          "n_thin": 392
+        },
+        "25000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.29291260097743466,
+          "impact_worst_snapshot_bp": 100.06911989290295,
+          "n_thin": 392
+        },
+        "500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.005858252019548694,
+          "impact_worst_snapshot_bp": 100.00051902316366,
+          "n_thin": 392
+        },
+        "5000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.05858252019548694,
+          "impact_worst_snapshot_bp": 100.0131191829117,
+          "n_thin": 392
+        },
+        "50000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.5858252019548693,
+          "impact_worst_snapshot_bp": 100.13912078039205,
+          "n_thin": 392
+        }
+      },
+      "stress_cut_abs_move_p90": 0.00047197919536832707,
+      "thinnest_1pct_band1_notional": 73439203.0140364
+    },
+    "FTMUSDT": {
+      "depth_elasticity_t": -57.58320920880527,
+      "depth_elasticity_to_move": -0.036192121931146834,
+      "event_scale_abs_move": 0.08,
+      "extrapolation_to_event_scale": {
+        "depth_ratio_event_over_typical": 0.8190336480220591,
+        "impact_under_extrapolated_depth": {
+          "100": {
+            "impact_p99_bp": 0.04367238210518211,
+            "infeasible_fraction": 0.0
+          },
+          "1000": {
+            "impact_p99_bp": 0.43672382105182106,
+            "infeasible_fraction": 0.0
+          },
+          "10000": {
+            "impact_p99_bp": 4.367238210518211,
+            "infeasible_fraction": 0.0
+          },
+          "100000": {
+            "impact_p99_bp": 43.6723821051821,
+            "infeasible_fraction": 0.0
+          },
+          "2500": {
+            "impact_p99_bp": 1.0918095526295528,
+            "infeasible_fraction": 0.0
+          },
+          "25000": {
+            "impact_p99_bp": 10.918095526295525,
+            "infeasible_fraction": 0.0
+          },
+          "500": {
+            "impact_p99_bp": 0.21836191052591053,
+            "infeasible_fraction": 0.0
+          },
+          "5000": {
+            "impact_p99_bp": 2.1836191052591056,
+            "infeasible_fraction": 0.0
+          },
+          "50000": {
+            "impact_p99_bp": 21.83619105259105,
+            "infeasible_fraction": 0.0
+          }
+        },
+        "in_observed_range": false,
+        "predicted_band1_notional_at_event_move": 1783303.9330189738,
+        "predicted_band1_notional_at_typical_move": 2177326.8257361557
+      },
+      "largest_abs_move_observed": 0.07364475185487702,
+      "largest_observed_as_fraction_of_event_scale": 0.9205593981859628,
+      "median_band1_notional": 2285597.1138000004,
+      "per_size": {
+        "100": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.2555911234988379,
+          "impact_worst_snapshot_bp": 0.7749525281231601,
+          "n_thin": 392
+        },
+        "1000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 2.555911234988379,
+          "impact_worst_snapshot_bp": 7.7495252812316,
+          "n_thin": 392
+        },
+        "10000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 25.55911234988379,
+          "impact_worst_snapshot_bp": 77.495252812316,
+          "n_thin": 392
+        },
+        "100000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 232.19430947295163,
+          "impact_worst_snapshot_bp": 316.5784115352252,
+          "n_thin": 392
+        },
+        "2500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 6.3897780874709476,
+          "impact_worst_snapshot_bp": 19.373813203079,
+          "n_thin": 392
+        },
+        "25000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 63.897780874709476,
+          "impact_worst_snapshot_bp": 156.90689292914143,
+          "n_thin": 392
+        },
+        "500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 1.2779556174941895,
+          "impact_worst_snapshot_bp": 3.8747626406158,
+          "n_thin": 392
+        },
+        "5000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 12.779556174941895,
+          "impact_worst_snapshot_bp": 38.747626406158,
+          "n_thin": 392
+        },
+        "50000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 127.79556174941895,
+          "impact_worst_snapshot_bp": 221.7864985639281,
+          "n_thin": 392
+        }
+      },
+      "stress_cut_abs_move_p90": 0.0012147757167388763,
+      "thinnest_1pct_band1_notional": 1136658.889692
+    },
+    "KAVAUSDT": {
+      "depth_elasticity_t": -34.80453637868518,
+      "depth_elasticity_to_move": -0.020584401507958476,
+      "event_scale_abs_move": 0.08,
+      "extrapolation_to_event_scale": {
+        "depth_ratio_event_over_typical": 0.8921147681030164,
+        "impact_under_extrapolated_depth": {
+          "100": {
+            "impact_p99_bp": 0.125761382415941,
+            "infeasible_fraction": 0.0
+          },
+          "1000": {
+            "impact_p99_bp": 1.2576138241594101,
+            "infeasible_fraction": 0.0
+          },
+          "10000": {
+            "impact_p99_bp": 12.576138241594101,
+            "infeasible_fraction": 0.0
+          },
+          "100000": {
+            "impact_p99_bp": 125.76138241594103,
+            "infeasible_fraction": 0.0
+          },
+          "2500": {
+            "impact_p99_bp": 3.1440345603985254,
+            "infeasible_fraction": 0.0
+          },
+          "25000": {
+            "impact_p99_bp": 31.440345603985257,
+            "infeasible_fraction": 0.0
+          },
+          "500": {
+            "impact_p99_bp": 0.6288069120797051,
+            "infeasible_fraction": 0.0
+          },
+          "5000": {
+            "impact_p99_bp": 6.288069120797051,
+            "infeasible_fraction": 0.0
+          },
+          "50000": {
+            "impact_p99_bp": 62.880691207970514,
+            "infeasible_fraction": 0.0
+          }
+        },
+        "in_observed_range": false,
+        "predicted_band1_notional_at_event_move": 602303.2375970407,
+        "predicted_band1_notional_at_typical_move": 675140.9786408672
+      },
+      "largest_abs_move_observed": 0.03775629902651007,
+      "largest_observed_as_fraction_of_event_scale": 0.4719537378313759,
+      "median_band1_notional": 689291.82072,
+      "per_size": {
+        "100": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.631685742281696,
+          "impact_worst_snapshot_bp": 5.148256753939303,
+          "n_thin": 392
+        },
+        "1000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 6.316857422816961,
+          "impact_worst_snapshot_bp": 51.48256753939303,
+          "n_thin": 392
+        },
+        "10000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 63.168574228169604,
+          "impact_worst_snapshot_bp": 138.7687899936103,
+          "n_thin": 392
+        },
+        "100000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 359.34282923100017,
+          "impact_worst_snapshot_bp": 451.9909960269005,
+          "n_thin": 392
+        },
+        "2500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 15.792143557042401,
+          "impact_worst_snapshot_bp": 100.68846390339009,
+          "n_thin": 392
+        },
+        "25000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 149.23050400096528,
+          "impact_worst_snapshot_bp": 246.50711687107508,
+          "n_thin": 392
+        },
+        "500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 3.1584287114084804,
+          "impact_worst_snapshot_bp": 25.741283769696516,
+          "n_thin": 392
+        },
+        "5000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 31.584287114084802,
+          "impact_worst_snapshot_bp": 102.28325596590794,
+          "n_thin": 392
+        },
+        "50000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 242.68977756699644,
+          "impact_worst_snapshot_bp": 334.7433724638821,
+          "n_thin": 392
+        }
+      },
+      "stress_cut_abs_move_p90": 0.0014231079368092461,
+      "thinnest_1pct_band1_notional": 368051.87131879997
+    },
+    "LINKUSDT": {
+      "depth_elasticity_t": -70.00679389403587,
+      "depth_elasticity_to_move": -0.04011368420472379,
+      "event_scale_abs_move": 0.08,
+      "extrapolation_to_event_scale": {
+        "depth_ratio_event_over_typical": 0.7829950194296761,
+        "impact_under_extrapolated_depth": {
+          "100": {
+            "impact_p99_bp": 0.0308039684721022,
+            "infeasible_fraction": 0.0
+          },
+          "1000": {
+            "impact_p99_bp": 0.308039684721022,
+            "infeasible_fraction": 0.0
+          },
+          "10000": {
+            "impact_p99_bp": 3.08039684721022,
+            "infeasible_fraction": 0.0
+          },
+          "100000": {
+            "impact_p99_bp": 30.8039684721022,
+            "infeasible_fraction": 0.0
+          },
+          "2500": {
+            "impact_p99_bp": 0.770099211802555,
+            "infeasible_fraction": 0.0
+          },
+          "25000": {
+            "impact_p99_bp": 7.70099211802555,
+            "infeasible_fraction": 0.0
+          },
+          "500": {
+            "impact_p99_bp": 0.154019842360511,
+            "infeasible_fraction": 0.0
+          },
+          "5000": {
+            "impact_p99_bp": 1.54019842360511,
+            "infeasible_fraction": 0.0
+          },
+          "50000": {
+            "impact_p99_bp": 15.4019842360511,
+            "infeasible_fraction": 0.0
+          }
+        },
+        "in_observed_range": false,
+        "predicted_band1_notional_at_event_move": 2656125.214179527,
+        "predicted_band1_notional_at_typical_move": 3392263.2306323173
+      },
+      "largest_abs_move_observed": 0.0604398460384454,
+      "largest_observed_as_fraction_of_event_scale": 0.7554980754805675,
+      "median_band1_notional": 3650941.16354,
+      "per_size": {
+        "100": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.14923562312424868,
+          "impact_worst_snapshot_bp": 0.3081852674602773,
+          "n_thin": 392
+        },
+        "1000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 1.4923562312424867,
+          "impact_worst_snapshot_bp": 3.0818526746027732,
+          "n_thin": 392
+        },
+        "10000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 14.923562312424869,
+          "impact_worst_snapshot_bp": 30.81852674602773,
+          "n_thin": 392
+        },
+        "100000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 149.2356231242487,
+          "impact_worst_snapshot_bp": 288.4802162777623,
+          "n_thin": 392
+        },
+        "2500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 3.730890578106217,
+          "impact_worst_snapshot_bp": 7.704631686506932,
+          "n_thin": 392
+        },
+        "25000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 37.30890578106217,
+          "impact_worst_snapshot_bp": 77.04631686506933,
+          "n_thin": 392
+        },
+        "500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.7461781156212434,
+          "impact_worst_snapshot_bp": 1.5409263373013866,
+          "n_thin": 392
+        },
+        "5000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 7.461781156212434,
+          "impact_worst_snapshot_bp": 15.409263373013864,
+          "n_thin": 392
+        },
+        "50000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 74.61781156212434,
+          "impact_worst_snapshot_bp": 154.09263373013866,
+          "n_thin": 392
+        }
+      },
+      "stress_cut_abs_move_p90": 0.0007740837349952068,
+      "thinnest_1pct_band1_notional": 1669463.9528972001
+    },
+    "SNXUSDT": {
+      "depth_elasticity_t": -67.5484321195773,
+      "depth_elasticity_to_move": -0.03920777521491459,
+      "event_scale_abs_move": 0.08,
+      "extrapolation_to_event_scale": {
+        "depth_ratio_event_over_typical": 0.7955316453475932,
+        "impact_under_extrapolated_depth": {
+          "100": {
+            "impact_p99_bp": 0.15202645123761063,
+            "infeasible_fraction": 0.0
+          },
+          "1000": {
+            "impact_p99_bp": 1.5202645123761063,
+            "infeasible_fraction": 0.0
+          },
+          "10000": {
+            "impact_p99_bp": 15.202645123761064,
+            "infeasible_fraction": 0.0
+          },
+          "100000": {
+            "impact_p99_bp": 150.30660980780792,
+            "infeasible_fraction": 0.00025530393933978403
+          },
+          "2500": {
+            "impact_p99_bp": 3.800661280940266,
+            "infeasible_fraction": 0.0
+          },
+          "25000": {
+            "impact_p99_bp": 38.00661280940266,
+            "infeasible_fraction": 0.0
+          },
+          "500": {
+            "impact_p99_bp": 0.7601322561880531,
+            "infeasible_fraction": 0.0
+          },
+          "5000": {
+            "impact_p99_bp": 7.601322561880532,
+            "infeasible_fraction": 0.0
+          },
+          "50000": {
+            "impact_p99_bp": 75.87965905334444,
+            "infeasible_fraction": 2.5530393933978402e-05
+          }
+        },
+        "in_observed_range": false,
+        "predicted_band1_notional_at_event_move": 523895.531497263,
+        "predicted_band1_notional_at_typical_move": 658547.6951936416
+      },
+      "largest_abs_move_observed": 0.055571153831784986,
+      "largest_observed_as_fraction_of_event_scale": 0.6946394228973123,
+      "median_band1_notional": 691107.5166,
+      "per_size": {
+        "100": {
+          "impact_p99_of_thinnest_1pct_books_bp": 2.0367286993135845,
+          "impact_worst_snapshot_bp": 7.889335534562816,
+          "n_thin": 392
+        },
+        "1000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 20.367286993135846,
+          "impact_worst_snapshot_bp": 78.89335534562815,
+          "n_thin": 392
+        },
+        "10000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 142.38436478110557,
+          "impact_worst_snapshot_bp": 313.45874561763253,
+          "n_thin": 392
+        },
+        "100000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 648.2947999689402,
+          "impact_worst_snapshot_bp": 880.87725420373,
+          "n_thin": 387
+        },
+        "2500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 50.918217482839616,
+          "impact_worst_snapshot_bp": 154.63984152168118,
+          "n_thin": 392
+        },
+        "25000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 268.67295997495154,
+          "impact_worst_snapshot_bp": 586.9348330952664,
+          "n_thin": 392
+        },
+        "500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 10.183643496567923,
+          "impact_worst_snapshot_bp": 39.446677672814076,
+          "n_thin": 392
+        },
+        "5000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 100.938990744563,
+          "impact_worst_snapshot_bp": 226.34505685322569,
+          "n_thin": 392
+        },
+        "50000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 406.8995654045741,
+          "impact_worst_snapshot_bp": 545.6424037076997,
+          "n_thin": 391
+        }
+      },
+      "stress_cut_abs_move_p90": 0.0010749461024582318,
+      "thinnest_1pct_band1_notional": 334372.169664
+    },
+    "SOLUSDT": {
+      "depth_elasticity_t": -83.58417695203445,
+      "depth_elasticity_to_move": -0.06791523376123562,
+      "event_scale_abs_move": 0.08,
+      "extrapolation_to_event_scale": {
+        "depth_ratio_event_over_typical": 0.697118366733379,
+        "impact_under_extrapolated_depth": {
+          "100": {
+            "impact_p99_bp": 0.026168075119683634,
+            "infeasible_fraction": 0.0
+          },
+          "1000": {
+            "impact_p99_bp": 0.2616807511968363,
+            "infeasible_fraction": 0.0
+          },
+          "10000": {
+            "impact_p99_bp": 2.6168075119683634,
+            "infeasible_fraction": 0.0
+          },
+          "100000": {
+            "impact_p99_bp": 26.168075119683632,
+            "infeasible_fraction": 0.0
+          },
+          "2500": {
+            "impact_p99_bp": 0.6542018779920908,
+            "infeasible_fraction": 0.0
+          },
+          "25000": {
+            "impact_p99_bp": 6.542018779920908,
+            "infeasible_fraction": 0.0
+          },
+          "500": {
+            "impact_p99_bp": 0.13084037559841816,
+            "infeasible_fraction": 0.0
+          },
+          "5000": {
+            "impact_p99_bp": 1.3084037559841817,
+            "infeasible_fraction": 0.0
+          },
+          "50000": {
+            "impact_p99_bp": 13.084037559841816,
+            "infeasible_fraction": 0.0
+          }
+        },
+        "in_observed_range": false,
+        "predicted_band1_notional_at_event_move": 2941623.4461664637,
+        "predicted_band1_notional_at_typical_move": 4219690.064903313
+      },
+      "largest_abs_move_observed": 0.07380376754045628,
+      "largest_observed_as_fraction_of_event_scale": 0.9225470942557035,
+      "median_band1_notional": 4227177.89,
+      "per_size": {
+        "100": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.15388495218749018,
+          "impact_worst_snapshot_bp": 0.21066848986626327,
+          "n_thin": 392
+        },
+        "1000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 1.5388495218749016,
+          "impact_worst_snapshot_bp": 2.1066848986626328,
+          "n_thin": 392
+        },
+        "10000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 15.388495218749018,
+          "impact_worst_snapshot_bp": 21.066848986626326,
+          "n_thin": 392
+        },
+        "100000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 144.77248794885736,
+          "impact_worst_snapshot_bp": 202.72291497670477,
+          "n_thin": 392
+        },
+        "2500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 3.8471238046872545,
+          "impact_worst_snapshot_bp": 5.266712246656581,
+          "n_thin": 392
+        },
+        "25000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 38.47123804687254,
+          "impact_worst_snapshot_bp": 52.667122466565814,
+          "n_thin": 392
+        },
+        "500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.7694247609374508,
+          "impact_worst_snapshot_bp": 1.0533424493313164,
+          "n_thin": 392
+        },
+        "5000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 7.694247609374509,
+          "impact_worst_snapshot_bp": 10.533424493313163,
+          "n_thin": 392
+        },
+        "50000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 76.94247609374509,
+          "impact_worst_snapshot_bp": 105.33424493313163,
+          "n_thin": 392
+        }
+      },
+      "stress_cut_abs_move_p90": 0.001468806553271339,
+      "thinnest_1pct_band1_notional": 2229188.1179199996
+    },
+    "TRBUSDT": {
+      "depth_elasticity_t": -66.84946345672806,
+      "depth_elasticity_to_move": -0.03599370763745289,
+      "event_scale_abs_move": 0.08,
+      "extrapolation_to_event_scale": {
+        "depth_ratio_event_over_typical": 0.7841565043495307,
+        "impact_under_extrapolated_depth": {
+          "100": {
+            "impact_p99_bp": 0.36871492098137393,
+            "infeasible_fraction": 0.0
+          },
+          "1000": {
+            "impact_p99_bp": 3.68714920981374,
+            "infeasible_fraction": 0.0
+          },
+          "10000": {
+            "impact_p99_bp": 36.871492098137395,
+            "infeasible_fraction": 0.0
+          },
+          "100000": {
+            "impact_p99_bp": 470.21535325718605,
+            "infeasible_fraction": 0.002144553090454186
+          },
+          "2500": {
+            "impact_p99_bp": 9.217873024534349,
+            "infeasible_fraction": 0.0
+          },
+          "25000": {
+            "impact_p99_bp": 92.1787302453435,
+            "infeasible_fraction": 0.0
+          },
+          "500": {
+            "impact_p99_bp": 1.84357460490687,
+            "infeasible_fraction": 0.0
+          },
+          "5000": {
+            "impact_p99_bp": 18.435746049068698,
+            "infeasible_fraction": 0.0
+          },
+          "50000": {
+            "impact_p99_bp": 182.66208712229994,
+            "infeasible_fraction": 0.000382955909009676
+          }
+        },
+        "in_observed_range": false,
+        "predicted_band1_notional_at_event_move": 208270.01369320456,
+        "predicted_band1_notional_at_typical_move": 265597.50832643744
+      },
+      "largest_abs_move_observed": 0.05385424039972752,
+      "largest_observed_as_fraction_of_event_scale": 0.673178004996594,
+      "median_band1_notional": 262459.69299999997,
+      "per_size": {
+        "100": {
+          "impact_p99_of_thinnest_1pct_books_bp": 6.991721986881896,
+          "impact_worst_snapshot_bp": 29.349260520817356,
+          "n_thin": 392
+        },
+        "1000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 69.91721986881898,
+          "impact_worst_snapshot_bp": 119.20423313108441,
+          "n_thin": 392
+        },
+        "10000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 285.74193453792645,
+          "impact_worst_snapshot_bp": 527.6565604838602,
+          "n_thin": 392
+        },
+        "100000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 857.8863567398087,
+          "impact_worst_snapshot_bp": 924.7203364165553,
+          "n_thin": 352
+        },
+        "2500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 141.1029822226453,
+          "impact_worst_snapshot_bp": 203.3425630656561,
+          "n_thin": 392
+        },
+        "25000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 577.878173720188,
+          "impact_worst_snapshot_bp": 787.9621720117857,
+          "n_thin": 392
+        },
+        "500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 34.95860993440949,
+          "impact_worst_snapshot_bp": 108.737623636469,
+          "n_thin": 392
+        },
+        "5000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 204.64419002721783,
+          "impact_worst_snapshot_bp": 387.9951304200889,
+          "n_thin": 392
+        },
+        "50000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 693.741905672648,
+          "impact_worst_snapshot_bp": 789.9262602525953,
+          "n_thin": 381
+        }
+      },
+      "stress_cut_abs_move_p90": 0.001068874846233625,
+      "thinnest_1pct_band1_notional": 139300.36784
+    },
+    "WAVESUSDT": {
+      "depth_elasticity_t": -53.5865022549924,
+      "depth_elasticity_to_move": -0.03818391571883392,
+      "event_scale_abs_move": 0.08,
+      "extrapolation_to_event_scale": {
+        "depth_ratio_event_over_typical": 0.7976301665193739,
+        "impact_under_extrapolated_depth": {
+          "100": {
+            "impact_p99_bp": 0.13291343737266542,
+            "infeasible_fraction": 0.0
+          },
+          "1000": {
+            "impact_p99_bp": 1.3291343737266543,
+            "infeasible_fraction": 0.0
+          },
+          "10000": {
+            "impact_p99_bp": 13.291343737266542,
+            "infeasible_fraction": 0.0
+          },
+          "100000": {
+            "impact_p99_bp": 132.24930468528484,
+            "infeasible_fraction": 0.00012765196966989202
+          },
+          "2500": {
+            "impact_p99_bp": 3.3228359343166356,
+            "infeasible_fraction": 0.0
+          },
+          "25000": {
+            "impact_p99_bp": 33.22835934316635,
+            "infeasible_fraction": 0.0
+          },
+          "500": {
+            "impact_p99_bp": 0.6645671868633272,
+            "infeasible_fraction": 0.0
+          },
+          "5000": {
+            "impact_p99_bp": 6.645671868633271,
+            "infeasible_fraction": 0.0
+          },
+          "50000": {
+            "impact_p99_bp": 66.4567186863327,
+            "infeasible_fraction": 0.0
+          }
+        },
+        "in_observed_range": false,
+        "predicted_band1_notional_at_event_move": 621404.2656600345,
+        "predicted_band1_notional_at_typical_move": 779063.1444791788
+      },
+      "largest_abs_move_observed": 0.06739386022656281,
+      "largest_observed_as_fraction_of_event_scale": 0.8424232528320351,
+      "median_band1_notional": 783320.4399,
+      "per_size": {
+        "100": {
+          "impact_p99_of_thinnest_1pct_books_bp": 2.5275863616995413,
+          "impact_worst_snapshot_bp": 9.20741834427368,
+          "n_thin": 392
+        },
+        "1000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 25.275863616995405,
+          "impact_worst_snapshot_bp": 92.07418344273681,
+          "n_thin": 392
+        },
+        "10000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 173.80486073790405,
+          "impact_worst_snapshot_bp": 213.1181620086018,
+          "n_thin": 392
+        },
+        "100000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 517.349810888302,
+          "impact_worst_snapshot_bp": 667.8207400196927,
+          "n_thin": 387
+        },
+        "2500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 63.18965904248852,
+          "impact_worst_snapshot_bp": 123.25546729154286,
+          "n_thin": 392
+        },
+        "25000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 280.65472633508796,
+          "impact_worst_snapshot_bp": 425.4278976935901,
+          "n_thin": 392
+        },
+        "500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 12.637931808497703,
+          "impact_worst_snapshot_bp": 46.037091721368405,
+          "n_thin": 392
+        },
+        "5000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 113.04733527026859,
+          "impact_worst_snapshot_bp": 153.20969886389582,
+          "n_thin": 392
+        },
+        "50000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 389.054386486593,
+          "impact_worst_snapshot_bp": 729.4303457228543,
+          "n_thin": 392
+        }
+      },
+      "stress_cut_abs_move_p90": 0.001028136487326654,
+      "thinnest_1pct_band1_notional": 382084.6831736
+    },
+    "XRPUSDT": {
+      "depth_elasticity_t": -65.98999346039949,
+      "depth_elasticity_to_move": -0.036320002996136636,
+      "event_scale_abs_move": 0.08,
+      "extrapolation_to_event_scale": {
+        "depth_ratio_event_over_typical": 0.8127502554708794,
+        "impact_under_extrapolated_depth": {
+          "100": {
+            "impact_p99_bp": 0.009134031362886616,
+            "infeasible_fraction": 0.0
+          },
+          "1000": {
+            "impact_p99_bp": 0.09134031362886615,
+            "infeasible_fraction": 0.0
+          },
+          "10000": {
+            "impact_p99_bp": 0.9134031362886615,
+            "infeasible_fraction": 0.0
+          },
+          "100000": {
+            "impact_p99_bp": 9.134031362886615,
+            "infeasible_fraction": 0.0
+          },
+          "2500": {
+            "impact_p99_bp": 0.22835078407216539,
+            "infeasible_fraction": 0.0
+          },
+          "25000": {
+            "impact_p99_bp": 2.283507840721654,
+            "infeasible_fraction": 0.0
+          },
+          "500": {
+            "impact_p99_bp": 0.04567015681443307,
+            "infeasible_fraction": 0.0
+          },
+          "5000": {
+            "impact_p99_bp": 0.45670156814433077,
+            "infeasible_fraction": 0.0
+          },
+          "50000": {
+            "impact_p99_bp": 4.567015681443308,
+            "infeasible_fraction": 0.0
+          }
+        },
+        "in_observed_range": false,
+        "predicted_band1_notional_at_event_move": 7579905.124221506,
+        "predicted_band1_notional_at_typical_move": 9326241.453876838
+      },
+      "largest_abs_move_observed": 0.02656865831434464,
+      "largest_observed_as_fraction_of_event_scale": 0.33210822892930797,
+      "median_band1_notional": 9539396.63528,
+      "per_size": {
+        "100": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.04223804328976247,
+          "impact_worst_snapshot_bp": 0.13653480807659663,
+          "n_thin": 392
+        },
+        "1000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.42238043289762467,
+          "impact_worst_snapshot_bp": 1.3653480807659661,
+          "n_thin": 392
+        },
+        "10000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 4.223804328976247,
+          "impact_worst_snapshot_bp": 13.653480807659662,
+          "n_thin": 392
+        },
+        "100000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 42.23804328976247,
+          "impact_worst_snapshot_bp": 128.4664687784872,
+          "n_thin": 392
+        },
+        "2500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 1.0559510822440616,
+          "impact_worst_snapshot_bp": 3.4133702019149155,
+          "n_thin": 392
+        },
+        "25000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 10.559510822440618,
+          "impact_worst_snapshot_bp": 34.133702019149155,
+          "n_thin": 392
+        },
+        "500": {
+          "impact_p99_of_thinnest_1pct_books_bp": 0.21119021644881233,
+          "impact_worst_snapshot_bp": 0.6826740403829831,
+          "n_thin": 392
+        },
+        "5000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 2.1119021644881233,
+          "impact_worst_snapshot_bp": 6.826740403829831,
+          "n_thin": 392
+        },
+        "50000": {
+          "impact_p99_of_thinnest_1pct_books_bp": 21.119021644881236,
+          "impact_worst_snapshot_bp": 68.26740403829831,
+          "n_thin": 392
+        }
+      },
+      "stress_cut_abs_move_p90": 0.0009872330172410048,
+      "thinnest_1pct_band1_notional": 5467053.4809884
+    }
+  },
+  "purpose": "bound how far the impact measurement's stress conditioning reaches, and report what it cannot see rather than implying coverage",
+  "round_trip_at_operative_size": {
+    "ADAUSDT": {
+      "extrapolated_bp": 13.140256339885564,
+      "thin_bp": 13.960220376721876,
+      "worst_bp": 20.152467839838586
+    },
+    "BTCUSDT": {
+      "extrapolated_bp": 13.001908122628901,
+      "thin_bp": 13.001894771939392,
+      "worst_bp": 13.003034811556361
+    },
+    "DOGEUSDT": {
+      "extrapolated_bp": 13.0791887987558,
+      "thin_bp": 13.590586295994738,
+      "worst_bp": 51.1420883148392
+    },
+    "ETHUSDT": {
+      "extrapolated_bp": 13.00331423221386,
+      "thin_bp": 13.005858252019548,
+      "worst_bp": 113.00051902316366
+    },
+    "FTMUSDT": {
+      "extrapolated_bp": 14.346966565954958,
+      "thin_bp": 15.406560272923237,
+      "worst_bp": 18.003367296044846
+    },
+    "KAVAUSDT": {
+      "extrapolated_bp": 13.628806912079705,
+      "thin_bp": 16.15842871140848,
+      "worst_bp": 38.741283769696516
+    },
+    "LINKUSDT": {
+      "extrapolated_bp": 13.15401984236051,
+      "thin_bp": 13.746178115621243,
+      "worst_bp": 14.540926337301386
+    },
+    "SNXUSDT": {
+      "extrapolated_bp": 13.760132256188053,
+      "thin_bp": 23.183643496567925,
+      "worst_bp": 52.446677672814076
+    },
+    "SOLUSDT": {
+      "extrapolated_bp": 13.130840375598417,
+      "thin_bp": 13.76942476093745,
+      "worst_bp": 14.053342449331316
+    },
+    "TRBUSDT": {
+      "extrapolated_bp": 21.402011050199846,
+      "thin_bp": 54.517046379702464,
+      "worst_bp": 128.29606008176196
+    },
+    "WAVESUSDT": {
+      "extrapolated_bp": 13.664567186863326,
+      "thin_bp": 25.637931808497704,
+      "worst_bp": 59.037091721368405
+    },
+    "XRPUSDT": {
+      "extrapolated_bp": 13.045670156814433,
+      "thin_bp": 13.211190216448813,
+      "worst_bp": 13.682674040382983
+    }
+  },
+  "worst_of_forward_tradeable": {
+    "extrapolated_bp": 13.760132256188053,
+    "thin_bp": 25.637931808497704,
+    "worst_bp": 113.00051902316366
+  }
+}

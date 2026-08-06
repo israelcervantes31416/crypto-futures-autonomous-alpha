@@ -31,6 +31,7 @@ activa → hasta dos páginas focales → artefacto o código estrictamente nece
 - [[Prospective Runtime]] — el bot shadow persistente, sus invariantes, el canary y lo medido contra el venue real.
 - [[Forward Universe Operability]] — supervivencia post-sello del universo, delistings y el driver de primer orden: nombres elegibles/día.
 - [[Capacity and Execution]] — participación, slicing, filtros del venue y capacidad.
+- [[Execution Cost At Size]] — el 42bp era un placeholder de ×1.6–2.7, y por qué crecer la cuenta encarece en vez de ayudar.
 - [[Liquidation Risk]] — margen, mantenimiento, tiers y funding debitado.
 
 ## Candidatos vigentes y antecedentes

@@ -1452,3 +1452,94 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   tres PRs marcados `MERGED`, y MISSION-10/11 registradas como `PASS` fusionadas. MISSION-09 vuelve a
   ser la mision activa porque su delta —§12.1, un mecanismo con bruto medio por evento por encima de
   **44bp**— sigue abierto. Nada cientifico cambio en este cierre: es contabilidad de procedencia.
+
+## 2026-08-05 — El 42bp era un placeholder: coste medido, liston a la mitad, y la capacidad como muro nuevo (Claude Code)
+
+- **Contrato commiteado antes del primer numero**
+  (`artifacts/freezes/m09_execution_impact_at_size_contract.json`), con el **motivo declarado dentro**:
+  los fallos repetidos identificaron **que parametro domina**, y aprender eso de un fallo es legitimo.
+  La regla **R2** prohibe la version ilegitima —recalcular un veredicto consumido— y la **R6** declara
+  `VOID` si la medicion no sale, porque una medicion fallida no es licencia para adivinar.
+- **Que era el 42bp.** `2 x (6.0 fee + 3 x 2.0 half-spread + 3 x 3.0 slippage)`. La herramienta que lo
+  produjo registra el half-spread como **medido** —0.019bp en BTCUSDT, 4.279 en el mas delgado— y el
+  slippage como **`DECLARED_FALLBACK`** explicito que sustituia una sola cantidad no medida: el
+  **impacto** de una taker recorriendo el libro. Unos **30 de los 42bp eran placeholder**.
+- **Medicion.** 168 ficheros `bookDepth` con checksum verificado, 12 simbolos, 2023-06-01..14, 39,169
+  snapshots por simbolo, ya en disco: **sin red, sin credenciales, sin cuenta, sin ordenes**. Dos
+  interpolaciones, **ambas cota superior** porque `bookDepth` no ve dentro del 1% y los libros son mas
+  densos en el touch. Estadistico de decision declarado: el **marginal** en el p99 del decil tensionado.
+- **`RESULTADO MATERIAL`.** A **$500** —Demo real de $4,996.30 al 10%, 1×— y sobre los 10 nombres
+  operables: **15.6bp** en el estadistico declarado, **25.6bp** en el 1% de libros mas delgados,
+  **37.0bp** en el peor snapshot unico tras cribado, contra **42.0bp** heredados. El suelo es **13.0bp
+  y es casi todo fees** (`2 x 5.5 + 2 x 1.0`), y el impacto a $500 en BTC y ETH es **0.0bp**. Se
+  arrastra **26bp**, el conservador. **42bp supera incluso al peor snapshot observado.**
+- **Los libros no se evaporan, y eso refuta el ×3.** Elasticidad de la profundidad al movimiento
+  absoluto **−0.02 a −0.07** (t entre −35 y −95): en el decil superior de movimientos la profundidad es
+  el **80–94%** de lo normal, y el 1% mas delgado conserva el **32–67%** de la mediana.
+- **Y NO rescata nada.** El bruto medio por evento de la familia es **+13.2bp**, por debajo de 15.6 y
+  muy por debajo de 26: **sigue perdiendo**, −2.4bp en vez de −29bp. **Ningun veredicto se recalcula**;
+  L042, L045 y L046 quedan como estan y **F3 sigue cerrada por gate humano**. Lo que cambia es el
+  **liston de mecanismos futuros: 44bp → 26bp conservador / 16bp central** (D-054), asi que §12.1 pedia
+  un umbral 1.7–2.7× demasiado alto. Un test fija que el coste revisado **nunca** baje de 13.2bp.
+- **`RIESGO NUEVO` — la capacidad es el muro y va contra la intuicion** (D-055). Bajo 26bp: BTC $3.39M,
+  ETH $1.06M, XRP $28.3k, DOGE $11.4k, ADA/LINK/SOL $7.8k, KAVA $1.9k, WAVES $861, SNX $756. A $500 por
+  operacion **no muerde en 8 de 10**; a **$10,000** —$100k al 10%— solo lo soportan **4 nombres**.
+  **La cuenta ×20 divide el universo operable por 2.5**, justo en los nombres delgados donde la familia
+  de cascadas encuentra dislocaciones. §1 asumia que mas capital ayuda; aqui **encarece**.
+- **`CORRECCION` propia, dos veces, registradas y no editadas.** (1) Mi primer cribado de artefactos
+  **sumaba los dos lados** del libro, asi que un snapshot medio escrito podia esconderse detras del
+  lado sano: por eso ETHUSDT marcaba **113bp** sobre un libro de $106M. Un taker cruza **un** lado, asi
+  que el cribado va **por lado**; bien cribado son **13.0bp** y el culpable era **1 snapshot de
+  39,169**. Fijado como test de regresion. (2) Los maximos de movimiento que lei como **7.4%** eran
+  **aritmetica sobre huecos** de la serie; solo con snapshots contiguos el mayor movimiento real es
+  **3.776%**, es decir **0.472× la escala de evento**. La primera lectura habria afirmado una cobertura
+  que los datos no tienen.
+- **Limite que manda sobre la transferencia:** los 12 simbolos son mayormente majors y el mas delgado
+  medido tiene banda 1 de ~$690k. El numero revisado vale **para esa banda de liquidez**; para nombres
+  mas delgados la constante **no se baja** sin sus propios datos. Cadencia ~43s, snapshots y no fills,
+  sin reposicion ni cola, un mes tranquilo, y **no dice nada** sobre si algun mecanismo tiene bruto.
+- **Chequeos:** 17 tests nuevos, suite completa `PASS`, lint sin errores ni avisos, ledger `verified`.
+  Detalle en [[Execution Cost At Size]].
+
+## 2026-08-05 — Limpieza de ramas: seis borradas, dos retenidas, cero commits perdidos (Claude Code)
+
+- **Mandato explicito del usuario:** auditar y limpiar de forma segura las ramas locales y remotas
+  obsoletas, con lista de verificacion por rama y prohibicion de asumir que un PR fusionado basta.
+- **`CONFLICTO DECLARADO Y RESUELTO POR JERARQUIA`.** Tres fuentes chocaban. `CLAUDE.md` §8 prohibe
+  «borrado destructivo». Y dos registros **de autoria propia** —`log.md` (2026-08-04) y
+  `PROJECT_STATE` §4— decian que las ramas antiguas **no se borran** y quedan como punteros de
+  procedencia. Por `CLAUDE.md` §2 el **mandato humano explicito es autoridad 1**, por encima del
+  contrato (autoridad 2) y de cualquier nota del agente, y prevalece **el mas reciente**. Ademas no es
+  borrado destructivo: cada ref borrada apuntaba a un commit **ancestro de `main`**, asi que ningun
+  objeto quedo inalcanzable, no se reescribio historia y no hubo force-push. **Se borro el nombre, no
+  la evidencia**, y el nombre quedo registrado.
+- **Verificacion por rama, sin fiarse del estado del PR.** Para **cada** ref local **y** remota:
+  `git rev-list --count main..ref` = **0** commits unicos; `git merge-base --is-ancestor ref main`
+  correcto; sin worktree asociado; no base de ningun PR abierto; ninguna rama por delante de su
+  upstream; **cero stashes**. El borrado local uso `git branch -d` —no `-D`— para que **git mismo**
+  revalidara la fusion: las seis pasaron sin necesitar forzado.
+- **Retenidas, con razon:** `main` (rama por defecto y unica base canonica) y
+  `mission-09/impact-at-size` por **tres** razones independientes: PR **#11 abierto**, **2 commits no
+  alcanzables** desde `main`, y es la rama del **worktree activo**.
+- **Borradas en local y en `origin` (6):** `codex/mission-03-profitable-operation` (#4),
+  `mission-09/crypto-opportunity-engine` (#5, #6, #7), `mission-09/thin-name-cascade-universe` (#8),
+  `mission-10/external-quant-synthesis` (#9), `mission-11/execution-stack-synthesis` (#10),
+  `mission/m02-autonomous-multi-horizon-alpha` (#3, y **base** del #4 ya fusionado).
+- **`HALLAZGO` — tres ramas no tenian commit de merge que las nombrara.** Las de #8, #9 y #10. La
+  causa es **mia**: al fusionar pase un `--subject` propio, que **sustituyo** el asunto por defecto de
+  GitHub («Merge pull request #N from …/rama») y con el **saco el nombre de la rama del grafo**. La
+  trazabilidad se sostiene por el registro del PR, por el **segundo padre** del commit de merge y por
+  `PROJECT_STATE`; aun asi, antes de borrar nada se commiteo `artifacts/branch_provenance.json` con
+  **SHA del tip y comando de restauracion** de cada rama, para que el rastro **no dependa de GitHub**.
+  **Leccion registrada:** usar el asunto por defecto, o incluir el nombre de la rama en el propio.
+- **Detalle no trivial:** el ref local de `mission/m02` estaba **93 commits por detras** de su remoto,
+  asi que se registraron y verificaron **los dos tips** por separado; ambos ancestros de `main`.
+- **Ya ausentes de antes**, no obra de esta limpieza: `mission/m01-autonomous-alpha-build` (#2) y
+  `foundation/f00-b33-preflight-economic-spec` (#1). Es decir, borrar ramas fusionadas **ya tenia
+  precedente** en este repositorio, lo que debilita la lectura absoluta de la nota que se sustituye.
+- **Verificacion posterior completa:** `git fetch --prune` sin nada que podar; **2 ramas locales** y
+  **2 remotas**; **1 PR abierto** (#11, `CLEAN`, base `main`); `main` identico a `origin/main`
+  (`0 0`) y **sin tocar** (tip `78bc3b1`); **1 worktree**; los **7 tips** borrados siguen
+  alcanzables desde `main` y sus objetos existen — **`ZERO_COMMITS_LOST: True`**; y los **2 commits**
+  propios del PR #11 intactos.
+- **No se fusiono el PR #11 ni se abrio mision nueva**, como pedia el mandato.
