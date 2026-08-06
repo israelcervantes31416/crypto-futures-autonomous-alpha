@@ -298,9 +298,9 @@ explícita.
    −0.118 y mejor cola (ES95 −2.8 → −1.8) pero **ambos negativos**, y eso es diversificación falsa.
    **Acción siguiente: llevar L035 a evidencia prospectiva**, no más backtests. Runtime `OPERATING`,
    gross 0.50, primer día liquidable **~2026-08-21**; ledger `verified`. Canary: D-052.
-2. **Descubrimiento de alpha: una sola línea paralela y compacta.** Filtro aritmético antes de
-   cualquier backtest (G007): estimar autocorrelación → turnover implícito → coste; descartar si el
-   coste supera el mejor bruto diario medido (~40% anual, es decir turnover > 0.52/día).
+2. **Alpha: una sola línea paralela y compacta.** Filtro aritmético antes de cualquier backtest
+   (G007): autocorrelación → turnover implícito → coste; descartar si el coste supera el mejor bruto
+   diario medido (~40% anual, o turnover > 0.52/día).
 3. **El cuello es el cociente coste/magnitud, y el turnover lo reintroduce** (D-061 + G003/G006).
    A 15 minutos la señal disponible es 1–13bp contra 13–42bp: adverso por construcción, y la pasiva
    bajó el coste a ~21bp y **siguió sin bastar**. A horizonte diario el coste por operación no muerde,
