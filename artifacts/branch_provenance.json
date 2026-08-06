@@ -60,6 +60,15 @@
       "restore": "git branch mission-11/execution-stack-synthesis 370b3840b486f591c1dc7592c2f073d4772edaed",
       "tip": "370b3840b486f591c1dc7592c2f073d4772edaed"
     },
+    "mission-12/greenfield-build": {
+      "merge_commit_in_main": "4db5a8a Merge pull request #12",
+      "note": "merged locally with --no-ff; author and committer are the owner",
+      "prs": [
+        "#12 MERGED"
+      ],
+      "restore": "git branch mission-12/greenfield-build 245cda925482647edbd29e2682e766de53043e42",
+      "tip": "245cda925482647edbd29e2682e766de53043e42"
+    },
     "mission/m02-autonomous-multi-horizon-alpha": {
       "merge_commit_in_main": "3c95675 Merge pull request #3 from israelcervantes31416/mission/m02-autonomous-multi-horizon-alpha",
       "note": "the local ref was 93 commits BEHIND origin, so both tips were recorded and both were verified as ancestors of main independently.",
