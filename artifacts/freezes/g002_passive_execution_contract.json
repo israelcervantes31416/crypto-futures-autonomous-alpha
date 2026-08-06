@@ -1,0 +1,83 @@
+{
+  "id": "G002-PASSIVE-EXECUTION-ECONOMICS",
+  "mission": "MISSION-12",
+  "lineage_family": "GREENFIELD-EXECUTION",
+  "stage": "predeclared_contract",
+  "declared_before_first_number": true,
+  "declared_utc": "2026-08-06",
+
+  "question": "Every economic verdict this project has produced assumes crossing the spread on both legs. D-059 observed that a maker-maker round trip is about 4bp against 42bp taker, a tenfold change in the binding constraint. This measures whether passive execution produces a net-positive economy on this venue, and separates how much of any gain is the signal and how much is the bid-ask bounce.",
+
+  "why_the_null_is_the_point": "Posting a buy below the market and being filled only when price falls to it produces a better entry price than the open, for any signal whatsoever, including no signal at all. That gain is the bid-ask bounce, not alpha. So the primary object of this study is the RANDOM control, and the signals are measured as an increment over it. If RANDOM is net positive after fees, the finding is that liquidity provision has net economics on this venue -- a market-wide fact worth far more than any single strategy. If RANDOM is net negative, passive execution cannot rescue anything and the entire cost route is closed, which is equally decisive.",
+
+  "data": {
+    "panels": ["data/derived/intraday/train_15m_panel.npz",
+               "data/derived/intraday/train_15m_thin_stratum.npz"],
+    "symbols": 206,
+    "fields_used": ["open", "high", "low", "close", "quote_volume", "taker_buy_quote"],
+    "split": "TRAIN, consumed. This can refute and it cannot promote. Anything that survives earns a confirmation contract on unconsumed evidence."
+  },
+
+  "execution_model_frozen": {
+    "decision": "at the close of bar t, using only data through t",
+    "entry_order": "a LIMIT order posted at close[t] * exp(-k*sigma_t) for a long, or * exp(+k*sigma_t) for a short, where sigma_t is the trailing standard deviation of bar log returns over the previous 672 bars ending strictly before t",
+    "k_ladder": [0.25, 0.5, 1.0],
+    "fill_window_bars": {"primary": 1, "variant": 4},
+    "fill_rule": "filled at the posted level only if the bar's low is STRICTLY BELOW the level for a long, or the high strictly above for a short. Requiring penetration rather than a touch is the stand-in for queue position: if price merely reached the level, a resting order at the back of the queue need not trade.",
+    "unfilled": "recorded as NO TRADE and counted as a MISS. Misses are reported, and the per-signal expectancy counts them as zero rather than dropping them, because dropping them is how a maker backtest lies.",
+    "exit_order": "a LIMIT order posted at entry * exp(+m*sigma_t) for a long, filled if a later bar's high is strictly above it",
+    "m_ladder": [0.25, 0.5, 1.0],
+    "holding_limit_bars": {"primary": 16, "variant": 4},
+    "forced_exit": "if the exit limit never fills within the holding limit, the position is closed at the close of the last bar as a TAKER, paying the taker cost. An unfilled exit must be closed somehow, and assuming otherwise is the second way a maker backtest lies.",
+    "same_bar_resolution": "if the entry bar could also fill the exit, it is assumed NOT to. Refusing a favourable same-bar exit is the adverse assumption.",
+    "no_stop": "no stop is imposed. MISSION-12 section 6.7 forbids imposing one for convenience before the payoff shape is known, and the holding limit bounds the exposure."
+  },
+
+  "cost_model_frozen": {
+    "maker_fee_bp_per_side": 2.0,
+    "taker_fee_bp_per_side": 5.5,
+    "half_spread_bp_charged_on_taker_legs_only": "the per-symbol measured value where it exists, floored at 1.0bp; 3.0bp for symbols without a measurement",
+    "maker_legs_pay_no_spread": "a resting order that is filled is on the passive side of the trade by definition",
+    "why_this_is_not_a_softened_cost": "D-056 governs the taker path and is unchanged: 42bp stays the conservative taker assumption. This contract prices a DIFFERENT execution method whose fee schedule is a published venue fact, not an estimate. The soft part is the FILL, and the fill is made conservative by requiring penetration, by charging every forced exit as a taker, by resolving same-bar adversely, and by counting misses as zero."
+  },
+
+  "signals_declared_in_advance": {
+    "RANDOM": "the null and the primary object. A side drawn at random, on bars drawn to match the symbol and calendar-day density of the tested signals, so the comparison is not contaminated by when or where the signals fire.",
+    "VACUUM_REVERSION": "G001 measured that going WITH the aggressor into a thin book loses about 2bp and is stable across both halves. The passive version takes the other side: post AGAINST the aggressor when |ofi| and |z_move| are both in their top trailing tercile.",
+    "DISLOCATION_REVERSION": "post against a large move: |z_move| in the top trailing tercile, side against the sign of the move. This is the cascade family's economic idea rebuilt as a passive order rather than a taker order."
+  },
+  "closed_verdicts_are_not_reopened": "L042, L045, L046 and G001 remain closed at taker cost. DISLOCATION_REVERSION is not those lineages: it is a new question about the execution method, on a new lineage, and it cannot promote from TRAIN.",
+
+  "reported_metrics": [
+    "fill rate, and the miss rate",
+    "mean net bp per FILLED trade",
+    "mean net bp per SIGNAL, counting misses as zero -- the portfolio-relevant number",
+    "the increment of each signal over RANDOM at the same k, m and holding limit",
+    "the outcome distribution conditional on filling versus missing, which is the direct measure of adverse selection",
+    "share of exits that were forced taker closes rather than maker fills",
+    "trades per day and per symbol, so frequency is measured rather than assumed"
+  ],
+
+  "promotion_criteria_frozen": {
+    "P1": "mean net bp per SIGNAL, misses counted as zero, strictly above zero at the primary k, m and holding limit",
+    "P2": "the increment over RANDOM strictly above zero, so the result is not the bid-ask bounce alone",
+    "P3": "positive in both halves of the window, bootstrapping the DIFFERENCE between halves",
+    "P4": "no single symbol contributes more than 25 percent of net PnL",
+    "P5": "survives charging every exit as a forced taker close, that is, assuming the exit limit never fills",
+    "all_five_required": "a partial pass is a FAIL and is reported as one"
+  },
+
+  "closure_criteria_frozen": {
+    "C1": "RANDOM is net negative after fees at every k and m -> passive execution cannot rescue a weak edge, the cost route is closed, and the next priority becomes breadth rather than cost.",
+    "C2": "RANDOM is net positive but no signal beats it -> the economy is liquidity provision and not signal, which is recorded as a finding with its own gate, since queue position and latency are not modelled here.",
+    "C3": "signals beat RANDOM but fail P5 -> the result depends on favourable exits filling, which this data cannot establish, and it is closed pending order-book evidence."
+  },
+
+  "declared_limitations": [
+    "15-minute OHLC cannot model queue position. Strict penetration is a proxy, not proof a resting order would have traded.",
+    "no latency, no cancel/replace, no partial fills, no order-book depth at the posted level.",
+    "the path inside a bar is unknown, so same-bar ambiguity is resolved adversely rather than modelled.",
+    "a resting order is exposed to being filled and then run over. That IS captured, because the position is held to its exit.",
+    "TRAIN and consumed: nothing here can promote."
+  ]
+}
