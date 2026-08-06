@@ -46,6 +46,7 @@ activa → hasta dos páginas focales → artefacto o código estrictamente nece
 ## Investigación y mecanismos
 
 - [[Mechanisms]] — mecanismos económicos identificados y su estado.
+- [[Order Flow Has No Tradeable Drift]] — la primera lineage greenfield: el flujo agresivo no deja deriva operable, y la pared es cruzar la horquilla.
 - [[Cascade Exhaustion]] — agotamiento de cascadas de liquidación: el primer mecanismo no diario y no transversal del proyecto, y por qué la paridad de riesgo invertía su alpha.
 - [[Execution Stack Sources]] — Freqtrade, CCXT, Hummingbot y TradingAgents: qué hacen de verdad, el gate GPL, y las dos invariantes que nunca habíamos probado.
 - [[External Quant Sources]] — las cuatro fuentes externas de MISSION-10: commits, licencias, P contra Q, y qué se adoptó, difirió o rechazó.

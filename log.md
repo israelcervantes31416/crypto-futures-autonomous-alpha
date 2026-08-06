@@ -1579,3 +1579,48 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   desde primeros principios, no otra auditoria ni fase fundacional. MISSION-09 pasa a antecedente con
   su floor **todavia vigente** como gate. Rama neutral `mission-12/greenfield-build`. La mision **no se
   declara completa mientras `profitable_strategy_demonstrated=false`**.
+
+
+## 2026-08-06 — G001 cerrada: el flujo agresivo no deja deriva operable, y la pared es cruzar la horquilla
+
+- **Primera lineage greenfield de MISSION-12, con contrato congelado antes del primer numero.** El
+  panel de 15m ya en disco trae `taker_buy_quote`, y un grep de todas las herramientas mostro que el
+  flujo **solo se habia usado colapsado a un agregado diario** (`claude_intraday_features.py:124`).
+  Flujo con resolucion de barra, emparejado con el movimiento que produjo, nunca fue senal aqui.
+- **Modulo greenfield aislado** (`greenfield/flow_state.py`): cargador de panel propio y estadisticos
+  causales propios, sin importar nada de las herramientas de cascadas. Los cortes por tercil
+  sustituyen al rank completo porque el contrato solo necesita dos estadisticos de orden, asi que una
+  cuantila vectorizada por dia hace el trabajo de una ordenacion por simbolo y dia.
+- **Test de fuga, no afirmacion de fuga.** 14 tests, y el que importa recalcula **toda** la senal
+  sobre una serie truncada y exige valores **bit-identicos** en el rango compartido, **incluida la
+  pertenencia a celda**. Ademas se perturba la barra t y todo lo posterior y se comprueba que sigma y
+  los umbrales en t **no se mueven**. `forward_return` mira adelante a proposito porque es la
+  etiqueta, no la senal, y un test fija que entra en el open de t+1 y **nunca** lee el precio de la
+  barra de decision.
+- **`C1` — ninguna celda pasa el floor economico.** Con **~2 millones de operaciones por celda** sobre
+  **1,792 dias**, el mejor de los 12 estadisticos declarados es **+1.54bp** bruto (MOVE_WITHOUT_FLOW,
+  h=16) contra **42bp** de coste: falta por **40.5bp**, y su IC bootstrap 95% **incluye el cero**.
+  Veredicto de **magnitud, no de potencia**.
+- **`C4` a la vez, y es el hallazgo real.** `OFI_SHUFFLED` —permutar el flujo entre simbolos dentro del
+  mismo timestamp, conservando volatilidad y estructura temporal— **reproduce** los resultados: la
+  parte atribuible al flujo queda entre **−1.31bp y +1.92bp**, y en la celda mejor son **+0.44bp**. Lo
+  poco que habia era **estructura de volatilidad, no flujo**.
+- **Lo que se conserva:** `VACUUM` es negativa y **estable en ambas mitades** (−1.05→−1.14,
+  −3.49→−1.47, −3.49→−1.43) con acierto 0.450–0.479. Ir **con** el agresor hacia libro delgado pierde
+  ~2bp. Es reversion tras agresion, con el signo correcto, y **ese es el retorno que cobra quien
+  provee liquidez**.
+- **`CORRECCION` de mi propio diseno de controles.** `SIGN_FLIPPED` **no informa** sobre una media de
+  retorno por operacion: invertir el lado **niega la media por construccion** y el control no puede
+  fallar. Comprueba consistencia de codigo, no realidad de la senal. Lo puse en el contrato como si
+  fuera un control real; no lo era aqui. Registrado, no borrado.
+- **`D-059` — dos familias independientes mueren contra la misma pared.** Cascadas **+13.2bp** bruto y
+  flujo **+1.54bp** maximo, las dos contra **42bp**. No las mata el alpha: las mata el **coste**, y
+  todo lo medido asume **cruzar la horquilla en las dos patas**. En USD-M tier 0 el fee maker es
+  **2bp** contra **5bp** taker y una pasiva **no paga horquilla**: un round trip maker-maker ronda los
+  **4bp** frente a 42bp, **~10×** menos hurdle, mucho mas que cualquier mejora plausible del bruto.
+- **Siguiente prioridad:** medir si la **ejecucion pasiva** convierte alguna ventaja medida en neto
+  positivo, con **fill conservador** —llenar solo si el precio negocio realmente el nivel, lo que por
+  construccion solo pasa cuando el mercado se movio en contra— y con la **seleccion adversa medida, no
+  asumida**. No reabre nada: L042, L045, L046 y G001 quedan cerradas con coste taker. Es una pregunta
+  nueva sobre el **metodo de ejecucion**.
+- **Chequeos:** 374 tests + 30 subtests `PASS`, 1 skip; lint sin errores ni avisos.
