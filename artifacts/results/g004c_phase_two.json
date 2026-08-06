@@ -1,0 +1,35 @@
+{
+  "by_side_annual_pct": {
+    "long": 19.93582073221419,
+    "short": 6.980203867207509
+  },
+  "by_year_annual_pct": {
+    "2019": 0.0,
+    "2020": 12.888202182196606,
+    "2021": 15.769075257304277,
+    "2022": -32.119038228262944,
+    "2023": 9.787684338076884,
+    "2024": 42.77396618944944
+  },
+  "construction": "inverse-volatility weights on trailing-7d funding deviation, gross 1.0, market neutral, no grid, no leverage",
+  "d019_buffered_reference_pct": 0.94,
+  "first_half_annual_pct": 5.578756834877726,
+  "honest_capital_multiple": 1.2294426364023487,
+  "id": "G004C-FUNDING-PHASE-TWO",
+  "incumbent": {
+    "annual_pct": 7.49,
+    "p95_dd_pct": 8.64,
+    "sharpe": 1.367
+  },
+  "max_dd_pct": 52.987639080271485,
+  "mission": "MISSION-12",
+  "net_on_capital_annual_pct": 9.780164396960139,
+  "net_on_gross_annual_pct": 12.02415110064706,
+  "p99_short_leg_adverse_day_pct": 10.525601359303433,
+  "ruined": false,
+  "second_half_annual_pct": 13.976970198295472,
+  "sharpe_on_capital": 0.4466601419124825,
+  "top_symbol_share_of_abs_pnl": 0.10095089973725094,
+  "verdict": "CLOSED_NO_MATERIAL_STABLE_IMPROVEMENT",
+  "worst_short_leg_adverse_day_pct": 22.94426364023487
+}
