@@ -1,0 +1,80 @@
+{
+  "cost_rule": "D-056: 42bp conservative is the decision number; 26bp reported beside",
+  "declared_reading_rule": "passes only on a material jump over the incumbent 7.49% annual at Sharpe 1.367; otherwise auxiliary sleeve or closure, and no optimisation chain is opened",
+  "id": "G003-DAILY-BREADTH-206",
+  "incumbent": {
+    "annual_pct": 7.49,
+    "sharpe": 1.367
+  },
+  "mission": "MISSION-12",
+  "results": {
+    "MOM_20": {
+      "avg_eligible": 117.81061850027368,
+      "avg_turnover": 0.3370944971837532,
+      "conservative_42": {
+        "annual_pct": -14.351945284799653,
+        "first_half_annual_pct": 11.969209798984865,
+        "max_dd_pct": 133.66041581421212,
+        "second_half_annual_pct": -40.644271064001714,
+        "sharpe": -0.5045442531739276
+      },
+      "gross_annual_pct": 10.651027760313681,
+      "ic_days": 1680,
+      "ic_mean": -0.0014481309645503532,
+      "lookback": 20,
+      "measured_26": {
+        "annual_pct": -4.827003172375529,
+        "first_half_annual_pct": 21.005369736345003,
+        "max_dd_pct": 104.03745111017331,
+        "second_half_annual_pct": -30.631082134865263,
+        "sharpe": -0.16972311889673772
+      }
+    },
+    "MOM_5": {
+      "avg_eligible": 117.81061850027368,
+      "avg_turnover": 0.6535371466890408,
+      "conservative_42": {
+        "annual_pct": -29.74992809429164,
+        "first_half_annual_pct": 0.21561622987646317,
+        "max_dd_pct": 199.1066517133414,
+        "second_half_annual_pct": -59.6826514498681,
+        "sharpe": -0.8202938993724369
+      },
+      "gross_annual_pct": 18.7242291499279,
+      "ic_days": 1680,
+      "ic_mean": -0.005086726373613033,
+      "lookback": 5,
+      "measured_26": {
+        "annual_pct": -11.283582477446096,
+        "first_half_annual_pct": 17.885167805754033,
+        "max_dd_pct": 130.0034667678121,
+        "second_half_annual_pct": -40.42038451280044,
+        "sharpe": -0.3112249380512266
+      }
+    },
+    "MOM_60": {
+      "avg_eligible": 117.81061850027368,
+      "avg_turnover": 0.20159482006117305,
+      "conservative_42": {
+        "annual_pct": -10.54019238367662,
+        "first_half_annual_pct": 10.71575786211896,
+        "max_dd_pct": 109.43612077981706,
+        "second_half_annual_pct": -31.772861194372755,
+        "sharpe": -0.4528155936613757
+      },
+      "gross_annual_pct": 4.404031627458136,
+      "ic_days": 1680,
+      "ic_mean": -6.769088517816504e-05,
+      "lookback": 60,
+      "measured_26": {
+        "annual_pct": -4.847154665149094,
+        "first_half_annual_pct": 16.105513336388963,
+        "max_dd_pct": 89.06419175623091,
+        "second_half_annual_pct": -25.776873413673417,
+        "sharpe": -0.208272608570826
+      }
+    }
+  },
+  "split": "TRAIN, consumed. Screening only.",
+  "verdict": "NO_MATERIAL_JUMP_SLEEVE_OR_CLOSE"
+}
