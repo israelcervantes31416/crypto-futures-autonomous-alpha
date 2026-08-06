@@ -1,0 +1,29 @@
+{
+  "acquisition": "Binance fapi fundingRate, public read-only unauthenticated; no credentials, no account, no orders, no mainnet trading surface",
+  "cost_rule": "D-056: one-way 21bp, half of the conservative 42bp round trip",
+  "id": "G004-FUNDING-CARRY-SCREEN",
+  "mission": "MISSION-12",
+  "phase": "tournament phase one, screening only",
+  "results": {
+    "CARRY": {
+      "avg_names": 8.710106382978724,
+      "avg_turnover": 0.1791719540247631,
+      "days": 750,
+      "first_half_net_annual_pct": 0.0,
+      "gross_annual_pct": 3.202558353398352,
+      "net_annual_pct": -10.530971922599742,
+      "second_half_net_annual_pct": -21.06194384519948,
+      "sharpe_net": -9.051730192796903
+    },
+    "FUNDING_LEVEL": {
+      "cross_sectional_spread_daily_pct": 0.042388198138297875,
+      "mean_annual_pct_if_held": 0.4982317427480918,
+      "mean_daily_pct": 0.0013650184732824434
+    },
+    "PERSISTENCE": {
+      "autocorr_cross_sectional_mean": 0.6791348620431926,
+      "days": 167
+    }
+  },
+  "split": "TRAIN-equivalent, screening. Cannot promote."
+}
