@@ -6,23 +6,23 @@
   "phase": "tournament phase one, screening only",
   "results": {
     "CARRY": {
-      "avg_names": 8.710106382978724,
-      "avg_turnover": 0.1791719540247631,
-      "days": 750,
-      "first_half_net_annual_pct": 0.0,
-      "gross_annual_pct": 3.202558353398352,
-      "net_annual_pct": -10.530971922599742,
-      "second_half_net_annual_pct": -21.06194384519948,
-      "sharpe_net": -9.051730192796903
+      "avg_names": 34.16607213634562,
+      "avg_turnover": 0.6946841307792699,
+      "days": 2521,
+      "first_half_net_annual_pct": -13.194058494823238,
+      "gross_annual_pct": 41.202198562037815,
+      "net_annual_pct": -12.04534006219323,
+      "second_half_net_annual_pct": -10.897532587876176,
+      "sharpe_net": -1.823543782072096
     },
     "FUNDING_LEVEL": {
-      "cross_sectional_spread_daily_pct": 0.042388198138297875,
-      "mean_annual_pct_if_held": 0.4982317427480918,
-      "mean_daily_pct": 0.0013650184732824434
+      "cross_sectional_spread_daily_pct": 0.3855833166864843,
+      "mean_annual_pct_if_held": 8.96572900801615,
+      "mean_daily_pct": 0.024563641117852465
     },
     "PERSISTENCE": {
-      "autocorr_cross_sectional_mean": 0.6791348620431926,
-      "days": 167
+      "autocorr_cross_sectional_mean": 0.6786114295202087,
+      "days": 2391
     }
   },
   "split": "TRAIN-equivalent, screening. Cannot promote."
