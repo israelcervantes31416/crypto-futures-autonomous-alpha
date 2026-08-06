@@ -1,0 +1,112 @@
+{
+  "id": "G001-ABSORPTION-AND-IMPACT",
+  "mission": "MISSION-12",
+  "lineage_family": "GREENFIELD-ORDER-FLOW",
+  "stage": "predeclared_contract",
+  "declared_before_first_number": true,
+  "declared_utc": "2026-08-06",
+  "authority": "MISSION-12 sections 6.3, 6.5, 7 and 8, under the predeclaration rule of section 4.3",
+
+  "why_this_and_not_something_inherited": "MISSION-12 forbids being bound to L035, cascades, reversion or cross-sectional ranking. This family is chosen because the 15-minute panel already on disk carries taker_buy_quote and trades, and a grep of every tool shows order flow has only ever been used COLLAPSED TO A DAILY AGGREGATE (claude_intraday_features.py line 124 builds one daily ofi). Signed aggressive flow at bar resolution, and its ratio to the price move it produced, have never been a signal in this project. It is new information, not a new arrangement of used information.",
+
+  "economic_hypothesis": "In perpetual futures the proximate cause of price change is taker aggression. For one bar, the pair (signed aggressive flow, realised move) separates two different economic states that a price-only signal cannot tell apart. Heavy one-sided aggression that moves price a lot is liquidity demand meeting a thin book. Heavy one-sided aggression that moves price very little is ABSORPTION: a large passive counterparty is being filled without conceding price, which means size exists on the other side and is not finished. The forward drift after absorption should favour the ABSORBER, not the aggressor. The ratio of move to flow is price impact per unit of aggression, i.e. market resilience, and it is a state variable rather than a directional forecast.",
+
+  "what_would_make_this_wrong": "If forward returns are independent of the flow/move pair once trailing volatility is controlled, the mechanism does not exist. If the effect exists only at horizons too short for the move to clear the cost of crossing, it is real and worthless. Both outcomes are declared as closure, not as partial success.",
+
+  "data": {
+    "panels": ["data/derived/intraday/train_15m_panel.npz (40 symbols)",
+               "data/derived/intraday/train_15m_thin_stratum.npz (166 symbols)"],
+    "symbols": 206,
+    "grid": "15 minutes, 96 bars per day, 1827 days reshaped to 175392 contiguous bars per symbol",
+    "fields_used": ["open", "high", "low", "close", "quote_volume", "taker_buy_quote"],
+    "split": "TRAIN, already consumed by prior lineages. This is NOT out-of-sample evidence and is declared as such: it can refute, it cannot promote.",
+    "point_in_time": "the thin stratum carries stratum_membership per day; a symbol contributes only on days with finite data, and no minimum-survival filter is applied, so delisted symbols keep contributing until they stop trading"
+  },
+
+  "definitions_frozen_now": {
+    "flow_imbalance": "ofi = (2*taker_buy_quote - quote_volume) / quote_volume, per bar, in [-1,+1]. Uses only quantities published with the closing bar.",
+    "bar_move": "r = log(close/open) of the same bar",
+    "trailing_sigma": "standard deviation of bar log returns over the previous 672 bars (7 days), ending strictly at the bar BEFORE the decision bar, minimum 480 finite observations",
+    "normalised_move": "z_move = r / trailing_sigma",
+    "resilience": "kappa = z_move / ofi is NOT used as a raw ratio because ofi crosses zero. The state is defined by the JOINT quantile position of ofi and z_move instead.",
+    "causal_quantiles": "for each symbol and each bar, ofi and z_move are ranked against that symbol's own previous 5760 bars (60 days), ending strictly before the decision bar. Cut points are the terciles 1/3 and 2/3 of |ofi| and of |z_move|. No cut point is searched.",
+    "decision_time": "the close of bar t, using only data through bar t",
+    "entry": "the OPEN of bar t+1. A one-bar delay is mandatory, not a parameter.",
+    "sides": "sign of the trade is declared per cell in advance, see cells_declared_in_advance"
+  },
+
+  "cells_declared_in_advance": {
+    "ABSORPTION": {
+      "state": "|ofi| in the top tercile AND |z_move| in the bottom tercile",
+      "declared_side": "AGAINST the aggressor, i.e. short when ofi > 0 and long when ofi < 0",
+      "reason": "aggression met by hidden size; the unfinished passive counterparty should keep pushing"
+    },
+    "VACUUM": {
+      "state": "|ofi| in the top tercile AND |z_move| in the top tercile",
+      "declared_side": "WITH the aggressor",
+      "reason": "aggression into a thin book; if information drove it, continuation"
+    },
+    "MOVE_WITHOUT_FLOW": {
+      "state": "|ofi| in the bottom tercile AND |z_move| in the top tercile",
+      "declared_side": "AGAINST the move",
+      "reason": "price travelled without aggressive participation, so the move is a book artefact rather than demand"
+    },
+    "QUIET": {
+      "state": "|ofi| in the bottom tercile AND |z_move| in the bottom tercile",
+      "declared_side": "FLAT, reported as a null cell",
+      "reason": "no economic content claimed; it exists to show the grid is not uniformly signed"
+    },
+    "note": "four cells, four declared sides, fixed before the first number. The middle terciles are reported but carry no declared side and cannot be promoted."
+  },
+
+  "horizons_bars": [1, 4, 16, 96],
+  "horizon_meaning": "15 minutes, 1 hour, 4 hours, 24 hours. Multiple horizons are included because cost is charged per round trip, so the same edge can be worthless short and viable long. Exit is at the horizon close; no stop is imposed at this stage because MISSION-12 section 6.7 forbids imposing a stop for convenience before the payoff shape is known.",
+
+  "cost_model": {
+    "primary_decision_number": "42bp round trip applied to EVERY symbol. This is the conservative fallback and it is the number the verdict is read against.",
+    "secondary_reported_only": "for the 12 symbols with measured bookDepth, the per-symbol per-size cost 13.0 + 100*Q/N_ask + 100*Q/N_bid. Reported beside the primary, never in place of it.",
+    "binding_rule": "D-056, user mandate: the 26bp figure is conditional evidence, not a universal constant. It is not extrapolated to the 206-symbol universe. Where depth data is absent the conservative assumption stands.",
+    "size_assumed": "500 USDT notional, the current account at 10 percent risk, 1x"
+  },
+
+  "controls_that_can_refute": [
+    "SIGN_FLIPPED: invert the declared side of every cell. A real mechanism must lose when inverted.",
+    "RANDOM_MATCHED: for each event draw a random bar from the same symbol and the same calendar day, preserving the symbol and day mix. 200 draws, compare against the MAXIMUM of the draws, not the mean.",
+    "OFI_SHUFFLED: permute ofi across symbols within the same bar timestamp, destroying the flow-move pairing while keeping volatility and time structure.",
+    "SUBPERIOD: split the window into halves and thirds; bootstrap the DIFFERENCE between subperiods, never the significance of each half separately.",
+    "SYMBOL_CONCENTRATION: recompute excluding the single largest contributing symbol, and report the share of total net PnL from the top 5 symbols.",
+    "COST_STRESS: 42bp, 60bp, 80bp.",
+    "LAG_PERTURBATION: entry at t+2 and t+4 instead of t+1. A mechanism that dies with one extra bar of delay is not tradeable."
+  ],
+
+  "multiple_testing": {
+    "cells_tested": "9 grid cells x 4 horizons = 36 statistics, of which 3 cells x 4 horizons = 12 carry a declared side",
+    "accounting": "Benjamini-Hochberg FDR at q=0.10 across the 12 declared statistics, with day-clustered stationary bootstrap p-values. The studentised maximum statistic is reported alongside because a raw maximum is blind when scales differ.",
+    "declared_now": "the sample is enormous (order 10^7 bar-observations), so statistical significance is cheap and economically meaningless on its own. The binding criterion is ECONOMIC, stated below."
+  },
+
+  "promotion_criteria_frozen": {
+    "P1_economic": "mean NET return per trade, after the primary 42bp, must exceed +5bp. A cell that is positive gross and negative net is a FAIL.",
+    "P2_survives_controls": "SIGN_FLIPPED must be negative; RANDOM_MATCHED must beat the maximum of 200 draws; OFI_SHUFFLED must be indistinguishable from zero.",
+    "P3_stability": "net expectancy positive in BOTH halves of the window, with the bootstrapped difference between halves not excluding zero at 95 percent.",
+    "P4_not_concentrated": "no single symbol contributes more than 25 percent of net PnL, and the top 5 contribute less than 60 percent.",
+    "P5_survives_delay": "still positive net at entry t+2.",
+    "P6_multiple_testing": "survives BH-FDR at q=0.10 among the 12 declared statistics.",
+    "all_six_required": "a partial pass is a FAIL and is reported as a FAIL. This is a TRAIN screen, so passing all six earns an independent confirmation contract on unconsumed evidence, NOT promotion."
+  },
+
+  "closure_criteria_frozen": {
+    "C1": "no declared cell clears P1 at any horizon -> the family is closed and the flow/move pair is recorded as carrying no tradeable economic content at this resolution.",
+    "C2": "cells clear P1 only at horizon 1 bar -> closed as real but not tradeable, because 15 minutes cannot amortise the cost of crossing.",
+    "C3": "SIGN_FLIPPED does not lose -> the signal is not directional and the cell is closed regardless of its mean.",
+    "C4": "OFI_SHUFFLED reproduces the result -> the effect is volatility structure, not flow, and the family is closed.",
+    "next_action_on_closure": "the flow/move pair is retained as a STATE variable for conditioning other mechanisms even if it fails as a standalone signal, and that reuse requires its own contract."
+  },
+
+  "explicitly_not_claimed": [
+    "this is a TRAIN screen on a consumed split. It cannot promote anything and does not open any sealed window.",
+    "no stop, target or sizing policy is fitted here. Payoff shape is measured first, per MISSION-12 section 6.7.",
+    "no probability model is fitted here, so clause F3 of the economic floor is not engaged yet.",
+    "no order path, no Demo, no mainnet, no credentials, no network access in this run."
+  ]
+}
