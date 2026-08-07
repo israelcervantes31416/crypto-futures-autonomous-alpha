@@ -464,6 +464,34 @@
         "for symbols listed before 2020-01-01 the first observed print is the panel start, so the age gate is censored from below and therefore conservative",
         "quote volume is not depth"
       ]
+    },
+    {
+      "dataset_id": "g018_coinbase_spot_daily_development",
+      "purpose": "external cash-market price and volume leadership versus Binance USD-M participation",
+      "path": "data/derived/g018_coinbase_spot",
+      "in_git": false,
+      "timezone": "UTC",
+      "interval": "1d",
+      "window": {
+        "first": "2021-12-01",
+        "last_exclusive": "2024-01-01"
+      },
+      "products_fixed": ["BTC", "ETH", "BNB", "SOL", "XRP", "ADA", "DOGE", "LINK", "AVAX", "LTC"],
+      "coverage": {
+        "full_761_days": ["BTC", "ETH", "SOL", "ADA", "DOGE", "LINK", "AVAX", "LTC"],
+        "partial": {"XRP": 172},
+        "empty": ["BNB"]
+      },
+      "manifest": "artifacts/results/g018_coinbase_acquisition_manifest.json",
+      "manifest_sha256": "b44970246542648c2b16f6759fad6b9b2ca5b2acb4b0c0d8ef3b21ffe8eb5014",
+      "source": "api.exchange.coinbase.com public product candles",
+      "access": "public, read-only, unauthenticated; no credentials, account or orders",
+      "split": "DEVELOPMENT only; every timestamp >=2024-01-01 excluded before storage",
+      "known_limitations": [
+        "USD spot and USDT-margined perpetual prices use different numeraires",
+        "Coinbase product availability is not uniform; missing BNB and partial XRP were fixed to remain missing",
+        "daily candles identify cash participation but not intraday lead-lag or executable cross-venue arbitrage"
+      ]
     }
   ]
 }
