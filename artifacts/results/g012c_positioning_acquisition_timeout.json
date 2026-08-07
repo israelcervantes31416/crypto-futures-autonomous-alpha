@@ -1,0 +1,10 @@
+{
+  "id": "G012C-POSITIONING-PERSISTENT-ACQUISITION",
+  "status": "CLOSED_OPERATIONALLY_UNECONOMIC",
+  "scope_objects": 58440,
+  "bounded_attempt_seconds": 600,
+  "derived_artifact_written": false,
+  "partial_panel_used": false,
+  "sealed_windows_read": false,
+  "conclusion": "daily ZIP object granularity makes this acquisition too expensive for the current information value; do not build infrastructure around it"
+}

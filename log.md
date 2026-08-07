@@ -1718,3 +1718,11 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   6.75%, 0.744, 9.13% y −1.075% en fechas iguales.
 - Falla por contrato: +1.90pp <2pp, 6/11 ventanas, segunda mitad −1.03pp y CI95 −1.01…+5.56pp.
   G012 congela adquisición pública TRAIN-only de OI/posicionamiento y su prueba incremental.
+
+## 2026-08-07 — update | posicionamiento cerrado por coste operativo; G013 congelado
+
+- G012/G012c no produjeron panel: 58,440 ZIPs diarios excedieron stops de 2 y 10 minutos. Ningún
+  parcial se modeló. G012b quedó `VOID` antes de evaluar al detectar que B33 entra en SELECTION en
+  2024; esos valores permanecen excluidos.
+- G013 congela una pregunta distinta con datos existentes: HMM gaussiano causal de dos estados,
+  acción `FLAT`/L035 según utilidad resuelta en training y replay económico completo.
