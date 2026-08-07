@@ -1,0 +1,80 @@
+{
+  "id": "G021-COINM-FORCED-FLOW-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_FIRST_RESULT",
+  "authority": "D-073; reversible DEVELOPMENT and public unauthenticated acquisition are authorized",
+  "question": "Do direct COIN-M liquidation pulses, confirmed by contemporaneous USD-M open-interest destruction and cross-market synchronization, identify uncapped event trades that add material geometric growth to the unlevered portfolio?",
+  "why_distinct": "G002/G005 used price and taker-flow cascade proxies; G017 aggregated USD-M sensors to daily forecasts. G021 observes published forced orders directly on a second derivatives book and models the intraday event lifecycle.",
+  "evidence_class": "DEVELOPMENT_ONLY_PSEUDO_OUT_OF_SAMPLE; CANNOT_PROMOTE",
+  "data": {
+    "liquidations": {
+      "provider": "Binance public data archive",
+      "host": "data.binance.vision",
+      "path_template": "/data/futures/cm/daily/liquidationSnapshot/{symbol}/{symbol}-liquidationSnapshot-{date}.zip",
+      "symbols": ["BTCUSD_PERP", "ETHUSD_PERP", "BNBUSD_PERP", "SOLUSD_PERP", "XRPUSD_PERP", "ADAUSD_PERP", "DOGEUSD_PERP", "LINKUSD_PERP", "AVAXUSD_PERP", "LTCUSD_PERP"],
+      "symbol_rule": "fixed intersection with the ten B33 USD-M majors, chosen from archive names before any values",
+      "window": "2023-06-25 through 2023-12-31 inclusive",
+      "verification": "download ZIP and published .CHECKSUM; exact hostname and prefix guard; missing objects remain missing",
+      "forbidden": "all 2024+ liquidation values"
+    },
+    "execution_market": {
+      "path": "data/derived/b33/development/*.npz",
+      "window": "same 2023 dates only",
+      "resolution": "five minutes",
+      "fields": ["open", "high", "low", "close", "quote_volume", "open_interest", "mark", "realized funding"],
+      "forbidden": "data/derived/b33/selection and every 2024+ value"
+    },
+    "limitations": [
+      "COIN-M and USD-M are different order books; liquidation transmission is a predictive hypothesis, not assumed equivalence",
+      "the ten-major universe is survivorship-conditioned",
+      "six months limits power; no threshold is relaxed to compensate"
+    ]
+  },
+  "causal_event": {
+    "aggregation": "COIN-M forced BUY and SELL filled quantity aggregated to left-closed five-minute buckets; each snapshot is available only after its event timestamp",
+    "impulse": "rolling one-hour liquidation quantity by side, price return, quote volume and log open-interest change",
+    "thresholds": "per symbol expanding 30-day history: liquidation >=q99, absolute same-direction price impulse >=q95 and volume >=q90; no full-sample percentile",
+    "deleveraging_confirmation": "USD-M one-hour log OI change <= its expanding q20",
+    "systemic_state": "count of distinct symbols with same forced direction during the trailing hour, known at decision time",
+    "absorption": "one completed five-minute counter-bar after the pulse and close displaced from the impulse extreme; entry is the following five-minute open",
+    "deduplication": "twelve-hour cooldown per symbol and direction",
+    "missing": "no forward/back fill of liquidation or OI; missing liquidation archive is unknown, not zero, unless the verified daily ZIP exists"
+  },
+  "policy_learning": {
+    "candidate_actions": ["FOLLOW forced direction", "FADE forced direction"],
+    "holding_hours": [4, 12, 24, 72],
+    "payoff": "uncapped open-to-open return; 15% catastrophic stop, then fixed chosen time exit; no profit target",
+    "walk_forward": "60-day minimum training, 30-day frozen tests, 3-day purge; action and horizon selected only from past non-overlapping events",
+    "selection": "for each morphology (systemic>=2 vs idiosyncratic; absorption vs no absorption), choose the action/horizon with the highest training mean net log payoff only when at least 20 trades and the one-sided 80% block-bootstrap lower bound is positive; otherwise FLAT",
+    "aggressive_flag": "top training-decile forced-flow intensity within symbol, threshold frozen per walk-forward window; reported separately but never used to delete losses",
+    "multiple_testing": "eight action/horizon policies per morphology are resolved inside each training window; test windows are untouched and all OOS decisions are retained"
+  },
+  "portfolio_and_costs": {
+    "g021_slice": "10% equity per event",
+    "g021_max_gross": 0.4,
+    "l035_reference_gross": 0.5,
+    "combined_max_gross": 0.9,
+    "leverage": "forbidden",
+    "base_cost": "42bp round trip plus realized funding while held",
+    "stress_cost": "84bp round trip plus realized funding",
+    "gap_and_missing_price": "loss of the allocated slice",
+    "capital_recycling": "released immediately at exit and compounded"
+  },
+  "controls": [
+    "same price/volume pulses without liquidation or OI confirmation, count-matched causally",
+    "FOLLOW versus FADE selected under identical training data",
+    "thirty-minute delayed entry",
+    "sign inversion",
+    "L035 alone versus L035 plus G021 on identical calendar days"
+  ],
+  "serious_gate": {
+    "standalone": ["positive base and stress expectancy", "geometric annual growth >=10%", "Sharpe >=1", "DD <=15%", "ES95 daily >-3%", "both halves positive", ">=30 OOS trades and >=60% positive test windows"],
+    "portfolio": ["adds >=3 percentage points annual log growth to L035", "combined DD no more than 2 points worse", "combined ES no worse", "absolute active-day return correlation with L035 <=0.50"],
+    "aggressive_set": "report complete-distribution mean; >=10% net mean with >=10 OOS signals is exceptional-ceiling evidence, not a prerequisite for retaining a useful component"
+  },
+  "frontier_gate": "combined geometric annual and median rolling-365 multiple >=10 with no rolling year below 1; reported, never imposed locally",
+  "next_if_serious": "freeze immutable prospective shadow; any sealed evaluation still requires human authorization",
+  "next_if_mechanism_but_small_sample": "expand the same frozen mechanism to a causally chosen broader COIN-M/USD-M intersection only if archive coverage adds events without opening 2024",
+  "next_if_fail": "close this direct-liquidation transmission mechanism, preserve data, and move to a different information domain such as cross-venue derivatives dislocation; do not retreat to estimator variants",
+  "not_claimed": ["DEVELOPMENT is not confirmation", "direct liquidation does not guarantee reversal or continuation", "no orders, credentials, leverage or sealed data"]
+}
