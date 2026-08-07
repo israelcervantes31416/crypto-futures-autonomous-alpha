@@ -1,0 +1,12 @@
+{
+  "id": "G012C-POSITIONING-PERSISTENT-ACQUISITION-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_ACQUISITION",
+  "economic_specification": "identical to G012: 40 B24 symbols, 2021-01-01..2024-12-31 TRAIN, same six source fields, derived features, boosted utility-FLAT model and incremental/superiority gates",
+  "only_change": "persistent HTTPS connection per worker and a longer bounded process timeout; no source, value, date, symbol, feature, model or gate changes",
+  "source": "data.binance.vision futures/um/daily/metrics public unauthenticated",
+  "forbidden": "every object dated 2025 or later and all B33 values",
+  "integrity": "ZIP CRC, per-object SHA256, source-manifest SHA256 and derived NPZ SHA256",
+  "next_if_transport_fails": "close acquisition as operationally uneconomic",
+  "seed": 20260807
+}

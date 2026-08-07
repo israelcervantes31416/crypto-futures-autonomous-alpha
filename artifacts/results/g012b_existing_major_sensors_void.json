@@ -1,0 +1,9 @@
+{
+  "id": "G012B-EXISTING-MAJOR-SENSORS",
+  "status": "VOID_BEFORE_EVALUATION",
+  "reason": "DATA_CATALOG limits B33 DEVELOPMENT to dates before 2024-01-01; the frozen 2024 endpoint would cross into B33 SELECTION",
+  "economic_values_processed": false,
+  "technical_schema_access": "NPZ names, shapes and dtypes were printed; no sensor value or statistic was displayed or used",
+  "conservative_action": "B33 SELECTION and CONFIRMATION remain closed and excluded",
+  "replacement": "G012c acquires public daily metrics only inside B24 TRAIN through 2024-12-31"
+}
