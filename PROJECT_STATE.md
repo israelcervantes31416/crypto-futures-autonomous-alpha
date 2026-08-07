@@ -1,7 +1,7 @@
 ---
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
-status: CASCADE_MECHANISM_REPLICATED_BUT_PROMOTION_ROUTE_CLOSED_BY_F3
+status: ADAPTIVE_CHALLENGER_G009_CLOSED_G010_FROZEN
 updated: 2026-08-07
 authority: sole-authority-for-current-state
 canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
@@ -98,7 +98,7 @@ Router: [[Missions]].
 
 | Campo | Valor |
 | --- | --- |
-| Rama activa | `mission-12/adaptive-challenger` — G009, harness walk-forward adaptativo |
+| Rama activa | `mission-12/adaptive-challenger` — G010, meta-política adaptativa de L035 |
 | PRs abiertos | ninguno; #12 fusionado y su rama borrada |
 | PRs `MERGED` 2026-08-05 | [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) paradigma, floor, L041–L043 y sleeve · [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) L044/L045 · [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) MISSION-10 y L046 · [#10](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/10) MISSION-11 · [#11](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/11) coste medido, D-054/D-055 |
 | `main` | **contiene íntegramente** MISSION-01…MISSION-11: floor, L041–L046, sleeve, invariantes de leakage y el coste medido. Base correcta y única |
@@ -298,9 +298,9 @@ explícita.
    −0.118 y mejor cola (ES95 −2.8 → −1.8) pero **ambos negativos**, y eso es diversificación falsa.
    **Acción siguiente: llevar L035 a evidencia prospectiva**, no más backtests. Runtime `OPERATING`,
    gross 0.50, primer día liquidable **~2026-08-21**; ledger `verified`. Canary: D-052.
-2. **Alpha: una sola línea paralela y compacta.** Filtro aritmético antes de cualquier backtest
-   (G007): autocorrelación → turnover implícito → coste; descartar si el coste supera el mejor bruto
-   diario medido (~40% anual, o turnover > 0.52/día).
+2. **Alpha: una sola línea adaptativa.** G009 cerró cinco modelos walk-forward: gross anual
+   −0.28%…+0.70%, neto −3.46%…−6.56%. G010 está congelado: conserva L035 y aprende sólo su
+   exposición causal en el motor completo. Evidencia: D-062 y `artifacts/results/g009_adaptive_challenger.json`.
 3. **El cuello es el cociente coste/magnitud, y el turnover lo reintroduce** (D-061 + G003/G006).
    A 15 minutos la señal disponible es 1–13bp contra 13–42bp: adverso por construcción, y la pasiva
    bajó el coste a ~21bp y **siguió sin bastar**. A horizonte diario el coste por operación no muerde,

@@ -48,6 +48,9 @@ change its sign. Evidence: D-047, D-054–D-061; [[Execution Cost At Size]]; [[P
   volume shock all priced negative; no survivors (`artifacts/results/g007_batch_two.json`).
 - G008: reconstructed momentum, carry and equal-risk combination all negative; none reproduces the
   incumbent economics (`artifacts/results/g008_economy_selection.json`).
+- G009: five causal walk-forward models trained on absolute five-day returns produced almost no
+  gross edge (−0.28% to +0.70% annual) and lost −3.46% to −6.56% net. Learning from scratch erased
+  rather than improved the known momentum prior (`artifacts/results/g009_adaptive_challenger.json`).
 
 ## Information not yet exploited materially
 

@@ -1189,3 +1189,19 @@ Sharpe 1.367 sobre **40 símbolos congelados y 8 legs**, el proyecto nunca ha pr
 señal sobre el **universo causal point-in-time de 206 símbolos** con construcción neutral al mercado.
 Eso multiplica la amplitud disponible sin exigir un IC mayor, y el coste a ese horizonte no es
 vinculante. **Cero de las 46 lineages ha hecho esa prueba.**
+
+## D-062 — Aprender retornos absolutos borra el único prior económico que sí funciona
+
+Fecha: 2026-08-07. Autoridad: G009, MISSION-12. Estado: `ACTIVE`.
+
+G009 fue el primer harness común de modelos adaptativos: ridge, logística, boosting, cuantiles y
+ensemble, todos congelados y walk-forward. Ninguno produjo gross edge material (rango anual
+−0.28%…+0.70%); el turnover añadió 3.54%…6.31% de coste y dejó −3.46%…−6.56% neto. No es un caso de
+accuracy insuficiente ni de costes exagerados: el target absoluto no recuperó la estructura de
+momentum persistente que sostiene L035.
+
+Consecuencia: **G009 queda cerrado sin retuning.** El siguiente uso legítimo de aprendizaje conserva
+el mecanismo L035 intacto y pregunta si una meta-política causal mejora su asignación de riesgo.
+Volver a un modelo absoluto exige información nueva o un mecanismo distinto, no más hiperparámetros.
+Evidencia: `artifacts/freezes/g009_adaptive_challenger_contract.json`,
+`artifacts/results/g009_adaptive_challenger.json`.

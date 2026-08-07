@@ -1686,3 +1686,13 @@ fusionar de forma autonoma antes de abrir MISSION-09.
 - Checkpoint prospectivo: ledger verificado con 20 entradas (8 reconciliaciones, 8 health, 4
   decisiones de cascada), todas las decisiones `FLAT`, cero settlements y cero PnL prospectivo.
   L035 continúa en warmup; no cambia `profitable_strategy_demonstrated=false`.
+## 2026-08-07 — synthesis | G009 no aprende gross edge y G010 conserva el prior
+
+- G009 ejecutó cinco modelos causales bajo un único walk-forward sobre TRAIN. Ridge, logística,
+  boosting, cuantiles y ensemble quedaron entre −3.46% y −6.56% neto; ninguno sobrevivió.
+- El diagnóstico previo a cualquier nueva especificación separó gross y coste: gross anual entre
+  −0.28% y +0.70%, coste entre 3.54% y 6.31%. No era una señal rentable cara; era ausencia de señal
+  y turnover adicional. La corrida inicial fallida por schema del champion quedó `VOID` y no produjo
+  artefacto; el adaptador se corrigió sin cambiar modelos ni gates.
+- G010 formula una pregunta distinta y congelada: mantener intacto L035 y aprender sólo una
+  meta-política causal de exposición, replayada en el motor económico completo.

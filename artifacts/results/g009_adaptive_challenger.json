@@ -1,0 +1,582 @@
+{
+  "champion_identical_window": {
+    "days": 1316,
+    "es95_daily_pct": -0.6206177778262123,
+    "first_half_annual_pct": 2.9428076198916955,
+    "geometric_annual_pct": 6.764747826762929,
+    "gross_annual_pct": 6.702409033063751,
+    "max_dd_pct": 4.550729650226448,
+    "net_annual_pct": 6.702409033063751,
+    "ruined_50pct": false,
+    "second_half_annual_pct": 10.462010446235803,
+    "sharpe": 1.1983146558642732,
+    "top_symbol_share": 1.0,
+    "transaction_cost_annual_pct": 0.0,
+    "turnover_per_day": 0.0,
+    "worst_day_pct": -2.176670020544782
+  },
+  "contract": "artifacts/freezes/g009_adaptive_challenger_contract.json",
+  "evidence_class": "TRAIN_ONLY_PSEUDO_OUT_OF_SAMPLE_SCREENING_CANNOT_PROMOTE",
+  "id": "G009-ADAPTIVE-CHALLENGER",
+  "mission": "MISSION-12",
+  "models": {
+    "BOOSTED_STUMPS": {
+      "all_windows_positive": false,
+      "bootstrap_ruin_probability": 0.0,
+      "days": 1316,
+      "es95_daily_pct": -0.8659883613215862,
+      "first_half_annual_pct": -0.8691507673397436,
+      "gates": {
+        "screen_checks": {
+          "both_halves_positive": false,
+          "gross_exceeds_cost": false,
+          "max_dd_at_most_15pct": false,
+          "net_positive": false,
+          "sharpe_at_least_075": false,
+          "top_symbol_at_most_25pct": true
+        },
+        "screen_pass": false,
+        "superiority_checks": {
+          "all_windows_positive": false,
+          "drawdown_no_worse": false,
+          "es95_no_worse": false,
+          "return_plus_2pp": false,
+          "sharpe_plus_015": false,
+          "zero_bootstrap_ruin": true
+        },
+        "superiority_pass": false
+      },
+      "geometric_annual_pct": -3.648905300265237,
+      "gross_annual_pct": 0.07410214622748694,
+      "max_dd_pct": 17.19666940285568,
+      "net_annual_pct": -3.4620132523185845,
+      "ruined_50pct": false,
+      "second_half_annual_pct": -6.054875737297426,
+      "sharpe": -0.48463993477103046,
+      "top_symbol_share": 0.09744594748738543,
+      "transaction_cost_annual_pct": 3.5361153985460705,
+      "turnover_per_day": 0.0461332733013186,
+      "windows": [
+        {
+          "end_day_ms": 1632614400000,
+          "net_annual_pct": -3.478066332977936,
+          "start_day_ms": 1621814400000,
+          "train_samples": 6582
+        },
+        {
+          "end_day_ms": 1643500800000,
+          "net_annual_pct": 0.6634976309818277,
+          "start_day_ms": 1632700800000,
+          "train_samples": 8902
+        },
+        {
+          "end_day_ms": 1654387200000,
+          "net_annual_pct": -3.273717461183877,
+          "start_day_ms": 1643587200000,
+          "train_samples": 11422
+        },
+        {
+          "end_day_ms": 1665273600000,
+          "net_annual_pct": 6.841183363527165,
+          "start_day_ms": 1654473600000,
+          "train_samples": 13429
+        },
+        {
+          "end_day_ms": 1676160000000,
+          "net_annual_pct": -2.281932460594181,
+          "start_day_ms": 1665360000000,
+          "train_samples": 15929
+        },
+        {
+          "end_day_ms": 1687046400000,
+          "net_annual_pct": -10.159739015371946,
+          "start_day_ms": 1676246400000,
+          "train_samples": 18381
+        },
+        {
+          "end_day_ms": 1697932800000,
+          "net_annual_pct": -0.49567445096608775,
+          "start_day_ms": 1687132800000,
+          "train_samples": 19143
+        },
+        {
+          "end_day_ms": 1708819200000,
+          "net_annual_pct": -11.890783181306725,
+          "start_day_ms": 1698019200000,
+          "train_samples": 19376
+        },
+        {
+          "end_day_ms": 1719705600000,
+          "net_annual_pct": -13.097027760218266,
+          "start_day_ms": 1708905600000,
+          "train_samples": 19376
+        },
+        {
+          "end_day_ms": 1730592000000,
+          "net_annual_pct": 2.8935621119502395,
+          "start_day_ms": 1719792000000,
+          "train_samples": 19576
+        },
+        {
+          "end_day_ms": 1735430400000,
+          "net_annual_pct": -4.230241928127236,
+          "start_day_ms": 1730678400000,
+          "train_samples": 19576
+        }
+      ],
+      "worst_day_pct": -2.0212246612509928
+    },
+    "ENSEMBLE": {
+      "all_windows_positive": false,
+      "bootstrap_ruin_probability": 0.0005,
+      "days": 1316,
+      "es95_daily_pct": -0.9599530755904473,
+      "first_half_annual_pct": 0.12763981228555876,
+      "gates": {
+        "screen_checks": {
+          "both_halves_positive": false,
+          "gross_exceeds_cost": false,
+          "max_dd_at_most_15pct": false,
+          "net_positive": false,
+          "sharpe_at_least_075": false,
+          "top_symbol_at_most_25pct": true
+        },
+        "screen_pass": false,
+        "superiority_checks": {
+          "all_windows_positive": false,
+          "drawdown_no_worse": false,
+          "es95_no_worse": false,
+          "return_plus_2pp": false,
+          "sharpe_plus_015": false,
+          "zero_bootstrap_ruin": false
+        },
+        "superiority_pass": false
+      },
+      "geometric_annual_pct": -5.161880177219135,
+      "gross_annual_pct": 0.7036036887921789,
+      "max_dd_pct": 28.905869085562408,
+      "net_annual_pct": -5.00035326855078,
+      "ruined_50pct": false,
+      "second_half_annual_pct": -10.128346349387119,
+      "sharpe": -0.6462154947194721,
+      "top_symbol_share": 0.11949895347773135,
+      "transaction_cost_annual_pct": 5.703956957342959,
+      "turnover_per_day": 0.07441561588183901,
+      "windows": [
+        {
+          "end_day_ms": 1632614400000,
+          "net_annual_pct": -5.113573093942875,
+          "start_day_ms": 1621814400000,
+          "train_samples": 6582
+        },
+        {
+          "end_day_ms": 1643500800000,
+          "net_annual_pct": 4.517800101774173,
+          "start_day_ms": 1632700800000,
+          "train_samples": 8902
+        },
+        {
+          "end_day_ms": 1654387200000,
+          "net_annual_pct": -3.5021426010899073,
+          "start_day_ms": 1643587200000,
+          "train_samples": 11422
+        },
+        {
+          "end_day_ms": 1665273600000,
+          "net_annual_pct": 5.751121640585826,
+          "start_day_ms": 1654473600000,
+          "train_samples": 13429
+        },
+        {
+          "end_day_ms": 1676160000000,
+          "net_annual_pct": 3.925994757489189,
+          "start_day_ms": 1665360000000,
+          "train_samples": 15929
+        },
+        {
+          "end_day_ms": 1687046400000,
+          "net_annual_pct": -26.95236427984963,
+          "start_day_ms": 1676246400000,
+          "train_samples": 18381
+        },
+        {
+          "end_day_ms": 1697932800000,
+          "net_annual_pct": -9.405130224004115,
+          "start_day_ms": 1687132800000,
+          "train_samples": 19143
+        },
+        {
+          "end_day_ms": 1708819200000,
+          "net_annual_pct": -24.28942443933049,
+          "start_day_ms": 1698019200000,
+          "train_samples": 19376
+        },
+        {
+          "end_day_ms": 1719705600000,
+          "net_annual_pct": -11.23792977905913,
+          "start_day_ms": 1708905600000,
+          "train_samples": 19376
+        },
+        {
+          "end_day_ms": 1730592000000,
+          "net_annual_pct": -7.3342324829250165,
+          "start_day_ms": 1719792000000,
+          "train_samples": 19576
+        },
+        {
+          "end_day_ms": 1735430400000,
+          "net_annual_pct": 48.18142908984856,
+          "start_day_ms": 1730678400000,
+          "train_samples": 19576
+        }
+      ],
+      "worst_day_pct": -1.9358710188582353
+    },
+    "LOGISTIC": {
+      "all_windows_positive": false,
+      "bootstrap_ruin_probability": 0.004,
+      "days": 1316,
+      "es95_daily_pct": -1.019759632625088,
+      "first_half_annual_pct": 2.1595861831986176,
+      "gates": {
+        "screen_checks": {
+          "both_halves_positive": false,
+          "gross_exceeds_cost": false,
+          "max_dd_at_most_15pct": false,
+          "net_positive": false,
+          "sharpe_at_least_075": false,
+          "top_symbol_at_most_25pct": true
+        },
+        "screen_pass": false,
+        "superiority_checks": {
+          "all_windows_positive": false,
+          "drawdown_no_worse": false,
+          "es95_no_worse": false,
+          "return_plus_2pp": false,
+          "sharpe_plus_015": false,
+          "zero_bootstrap_ruin": false
+        },
+        "superiority_pass": false
+      },
+      "geometric_annual_pct": -6.320685013412508,
+      "gross_annual_pct": -0.2803545487858012,
+      "max_dd_pct": 27.93783074787082,
+      "net_annual_pct": -6.185939195560013,
+      "ruined_50pct": false,
+      "second_half_annual_pct": -14.531464574318646,
+      "sharpe": -0.7470791226067298,
+      "top_symbol_share": 0.08456271616422084,
+      "transaction_cost_annual_pct": 5.905584646774213,
+      "turnover_per_day": 0.07704611411316652,
+      "windows": [
+        {
+          "end_day_ms": 1632614400000,
+          "net_annual_pct": 5.650411800967539,
+          "start_day_ms": 1621814400000,
+          "train_samples": 6582
+        },
+        {
+          "end_day_ms": 1643500800000,
+          "net_annual_pct": 5.639781236854108,
+          "start_day_ms": 1632700800000,
+          "train_samples": 8902
+        },
+        {
+          "end_day_ms": 1654387200000,
+          "net_annual_pct": -1.042947192813089,
+          "start_day_ms": 1643587200000,
+          "train_samples": 11422
+        },
+        {
+          "end_day_ms": 1665273600000,
+          "net_annual_pct": -5.869978023814013,
+          "start_day_ms": 1654473600000,
+          "train_samples": 13429
+        },
+        {
+          "end_day_ms": 1676160000000,
+          "net_annual_pct": 6.605128305467865,
+          "start_day_ms": 1665360000000,
+          "train_samples": 15929
+        },
+        {
+          "end_day_ms": 1687046400000,
+          "net_annual_pct": -20.91390933968238,
+          "start_day_ms": 1676246400000,
+          "train_samples": 18381
+        },
+        {
+          "end_day_ms": 1697932800000,
+          "net_annual_pct": -7.035174986885008,
+          "start_day_ms": 1687132800000,
+          "train_samples": 19143
+        },
+        {
+          "end_day_ms": 1708819200000,
+          "net_annual_pct": -30.974646758850504,
+          "start_day_ms": 1698019200000,
+          "train_samples": 19376
+        },
+        {
+          "end_day_ms": 1719705600000,
+          "net_annual_pct": -10.787751718735187,
+          "start_day_ms": 1708905600000,
+          "train_samples": 19376
+        },
+        {
+          "end_day_ms": 1730592000000,
+          "net_annual_pct": -11.879397814390067,
+          "start_day_ms": 1719792000000,
+          "train_samples": 19576
+        },
+        {
+          "end_day_ms": 1735430400000,
+          "net_annual_pct": 13.499519011071348,
+          "start_day_ms": 1730678400000,
+          "train_samples": 19576
+        }
+      ],
+      "worst_day_pct": -2.062167581902042
+    },
+    "QUANTILE": {
+      "all_windows_positive": false,
+      "bootstrap_ruin_probability": 0.004,
+      "days": 1316,
+      "es95_daily_pct": -1.0151031280861675,
+      "first_half_annual_pct": -0.9242661150360246,
+      "gates": {
+        "screen_checks": {
+          "both_halves_positive": false,
+          "gross_exceeds_cost": false,
+          "max_dd_at_most_15pct": false,
+          "net_positive": false,
+          "sharpe_at_least_075": false,
+          "top_symbol_at_most_25pct": true
+        },
+        "screen_pass": false,
+        "superiority_checks": {
+          "all_windows_positive": false,
+          "drawdown_no_worse": false,
+          "es95_no_worse": false,
+          "return_plus_2pp": false,
+          "sharpe_plus_015": false,
+          "zero_bootstrap_ruin": false
+        },
+        "superiority_pass": false
+      },
+      "geometric_annual_pct": -6.668741218321794,
+      "gross_annual_pct": -0.25115435950275333,
+      "max_dd_pct": 28.98286335116893,
+      "net_annual_pct": -6.557077279839699,
+      "ruined_50pct": false,
+      "second_half_annual_pct": -12.189888444643374,
+      "sharpe": -0.7905508312901811,
+      "top_symbol_share": 0.08701858456620326,
+      "transaction_cost_annual_pct": 6.305922920336945,
+      "turnover_per_day": 0.08226905310289558,
+      "windows": [
+        {
+          "end_day_ms": 1632614400000,
+          "net_annual_pct": -14.133350398379926,
+          "start_day_ms": 1621814400000,
+          "train_samples": 6582
+        },
+        {
+          "end_day_ms": 1643500800000,
+          "net_annual_pct": 15.326348241638282,
+          "start_day_ms": 1632700800000,
+          "train_samples": 8902
+        },
+        {
+          "end_day_ms": 1654387200000,
+          "net_annual_pct": 0.9954920712833533,
+          "start_day_ms": 1643587200000,
+          "train_samples": 11422
+        },
+        {
+          "end_day_ms": 1665273600000,
+          "net_annual_pct": -6.406830840697975,
+          "start_day_ms": 1654473600000,
+          "train_samples": 13429
+        },
+        {
+          "end_day_ms": 1676160000000,
+          "net_annual_pct": 1.2074314679952312,
+          "start_day_ms": 1665360000000,
+          "train_samples": 15929
+        },
+        {
+          "end_day_ms": 1687046400000,
+          "net_annual_pct": -25.79809179815409,
+          "start_day_ms": 1676246400000,
+          "train_samples": 18381
+        },
+        {
+          "end_day_ms": 1697932800000,
+          "net_annual_pct": -9.272077012258933,
+          "start_day_ms": 1687132800000,
+          "train_samples": 19143
+        },
+        {
+          "end_day_ms": 1708819200000,
+          "net_annual_pct": -34.376820569785494,
+          "start_day_ms": 1698019200000,
+          "train_samples": 19376
+        },
+        {
+          "end_day_ms": 1719705600000,
+          "net_annual_pct": -3.553357074650012,
+          "start_day_ms": 1708905600000,
+          "train_samples": 19376
+        },
+        {
+          "end_day_ms": 1730592000000,
+          "net_annual_pct": 0.996203050755385,
+          "start_day_ms": 1719792000000,
+          "train_samples": 19576
+        },
+        {
+          "end_day_ms": 1735430400000,
+          "net_annual_pct": 14.692552863838998,
+          "start_day_ms": 1730678400000,
+          "train_samples": 19576
+        }
+      ],
+      "worst_day_pct": -1.9056971457817213
+    },
+    "RIDGE": {
+      "all_windows_positive": false,
+      "bootstrap_ruin_probability": 0.003,
+      "days": 1316,
+      "es95_daily_pct": -1.0006834244213474,
+      "first_half_annual_pct": -3.3597308630550153,
+      "gates": {
+        "screen_checks": {
+          "both_halves_positive": false,
+          "gross_exceeds_cost": false,
+          "max_dd_at_most_15pct": false,
+          "net_positive": false,
+          "sharpe_at_least_075": false,
+          "top_symbol_at_most_25pct": true
+        },
+        "screen_pass": false,
+        "superiority_checks": {
+          "all_windows_positive": false,
+          "drawdown_no_worse": false,
+          "es95_no_worse": false,
+          "return_plus_2pp": false,
+          "sharpe_plus_015": false,
+          "zero_bootstrap_ruin": false
+        },
+        "superiority_pass": false
+      },
+      "geometric_annual_pct": -6.22177335370141,
+      "gross_annual_pct": -0.03225533471822739,
+      "max_dd_pct": 31.384152637553488,
+      "net_annual_pct": -6.086213326174994,
+      "ruined_50pct": false,
+      "second_half_annual_pct": -8.812695789294976,
+      "sharpe": -0.7411692554825815,
+      "top_symbol_share": 0.07684868501768378,
+      "transaction_cost_annual_pct": 6.0539579914567705,
+      "turnover_per_day": 0.07898183941887502,
+      "windows": [
+        {
+          "end_day_ms": 1632614400000,
+          "net_annual_pct": -26.888908367962067,
+          "start_day_ms": 1621814400000,
+          "train_samples": 6582
+        },
+        {
+          "end_day_ms": 1643500800000,
+          "net_annual_pct": 5.677587034498595,
+          "start_day_ms": 1632700800000,
+          "train_samples": 8902
+        },
+        {
+          "end_day_ms": 1654387200000,
+          "net_annual_pct": -0.19789211080664917,
+          "start_day_ms": 1643587200000,
+          "train_samples": 11422
+        },
+        {
+          "end_day_ms": 1665273600000,
+          "net_annual_pct": 12.9743250298892,
+          "start_day_ms": 1654473600000,
+          "train_samples": 13429
+        },
+        {
+          "end_day_ms": 1676160000000,
+          "net_annual_pct": -2.376597259554948,
+          "start_day_ms": 1665360000000,
+          "train_samples": 15929
+        },
+        {
+          "end_day_ms": 1687046400000,
+          "net_annual_pct": -30.005690452668798,
+          "start_day_ms": 1676246400000,
+          "train_samples": 18381
+        },
+        {
+          "end_day_ms": 1697932800000,
+          "net_annual_pct": -19.118351499672713,
+          "start_day_ms": 1687132800000,
+          "train_samples": 19143
+        },
+        {
+          "end_day_ms": 1708819200000,
+          "net_annual_pct": -7.080908842141065,
+          "start_day_ms": 1698019200000,
+          "train_samples": 19376
+        },
+        {
+          "end_day_ms": 1719705600000,
+          "net_annual_pct": -7.100949427596051,
+          "start_day_ms": 1708905600000,
+          "train_samples": 19376
+        },
+        {
+          "end_day_ms": 1730592000000,
+          "net_annual_pct": -20.28611132943457,
+          "start_day_ms": 1719792000000,
+          "train_samples": 19576
+        },
+        {
+          "end_day_ms": 1735430400000,
+          "net_annual_pct": 69.38185559214797,
+          "start_day_ms": 1730678400000,
+          "train_samples": 19576
+        }
+      ],
+      "worst_day_pct": -1.8711543818357175
+    }
+  },
+  "screen_survivors": [],
+  "shared_harness": {
+    "features": 20,
+    "models": [
+      "RIDGE",
+      "LOGISTIC",
+      "BOOSTED_STUMPS",
+      "QUANTILE",
+      "ENSEMBLE"
+    ],
+    "sealed_windows_read": false,
+    "walk_forward": {
+      "capital": 100000.0,
+      "cost_one_way": 0.0021,
+      "gross": 0.5,
+      "horizon": 5,
+      "legs": 8,
+      "max_train": 1008,
+      "min_liquidity": 5000000.0,
+      "min_train": 504,
+      "purge": 5,
+      "rebalance": 5,
+      "seed": 20260807,
+      "test_days": 126
+    }
+  },
+  "superior_challengers": [],
+  "verdict": "NO_SURVIVOR"
+}

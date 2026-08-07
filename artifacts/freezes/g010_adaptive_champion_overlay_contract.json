@@ -1,0 +1,31 @@
+{
+  "id": "G010-ADAPTIVE-CHAMPION-OVERLAY-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_FIRST_RESULT",
+  "prior_result": "G009 learned absolute cross-sectional returns with gross edge between -0.28% and +0.70% annual and destroyed the known L035 prior",
+  "question": "Can a causal meta-policy preserve L035 exactly while allocating less risk in predicted adverse states and more in predicted favorable states?",
+  "evidence_class": "TRAIN_ONLY_PSEUDO_OUT_OF_SAMPLE_SCREENING_CANNOT_PROMOTE",
+  "champion_mechanism": "unchanged L035: 14d momentum, 5d vintages, eight legs per side, frozen universe and canonical execution engine",
+  "features": "daily causal aggregates of the 20 G009 features: median and cross-sectional dispersion, plus eligible fraction; no future values",
+  "label": "next five resolved daily L035 net returns at base gross 0.50",
+  "walk_forward": {
+    "minimum_training_days": 504,
+    "test_days_per_freeze": 126,
+    "purge_days": 5,
+    "maximum_training_days": 1008,
+    "models": ["ridge lambda 10", "logistic positive-utility probability", "40 boosted stumps", "unanimous ensemble"],
+    "refit": "only at test-window boundary"
+  },
+  "actions": {
+    "base": "multiplier 1.0 = canonical L035 gross 0.50",
+    "low": "multiplier 0.5 = gross 0.25 when model predicts adverse utility",
+    "high": "multiplier 1.5 = gross 0.75 only when standardized forecast exceeds +0.25 training-target sigma",
+    "ensemble": "low only if all three component forecasts adverse; high only if all three exceed the high threshold; otherwise base",
+    "outside_scored_windows": "FLAT for both champion comparator and challenger"
+  },
+  "execution": "canonical L035 engine with gross_schedule; costs, funding, slices, gaps, liquidity, capacity and capital unchanged",
+  "screening_gate": "net positive, both halves positive, Sharpe >= 0.75, DD <= 15%, no capacity breach",
+  "superiority_gate": "same as G009: identical-window L035 +2pp return and +0.15 Sharpe, DD and ES no worse, every window positive, zero 50% ruin in 2000 fixed-seed block paths",
+  "failure": "close meta-policy without threshold retuning; do not use leverage to rescue it",
+  "seed": 20260807
+}
