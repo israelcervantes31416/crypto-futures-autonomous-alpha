@@ -19,16 +19,19 @@ OUT = ROOT / "artifacts" / "results" / "g009_adaptive_challenger.json"
 CONTRACT = ROOT / "artifacts" / "freezes" / "g009_adaptive_challenger_contract.json"
 
 
-def champion_on_scored_days(panel: dict, scored: np.ndarray) -> dict:
-    result = l035.run(panel, gross=0.5, legs=8)
+def champion_on_scored_days(raw_panel: dict, scored: np.ndarray) -> dict:
+    # The champion owns a normalized replay schema (funding_before/after, cache hash,
+    # execution slices). Never manufacture that schema from the raw NPZ here.
+    champion_panel = l035.rep.load_panel()
+    result = l035.run(champion_panel, gross=0.5, legs=8)
     pnl = np.asarray(result["_daily_pnl"], float) / float(result["capital"])
     days = np.asarray(result["_days"])
-    wanted_days = np.asarray(panel["day_ms"])[np.isfinite(scored)]
+    wanted_days = np.asarray(raw_panel["day_ms"])[np.isfinite(scored)]
     keep = np.isin(days, wanted_days)
     selected = pnl[keep]
     # L035's engine already carries its complete cost/funding accounting.
     zeros = np.zeros_like(selected)
-    return economic_metrics(selected, selected, zeros, np.zeros(len(panel["symbols"])))
+    return economic_metrics(selected, selected, zeros, np.zeros(len(raw_panel["symbols"])))
 
 
 def gates(model: dict, champion: dict) -> dict:
