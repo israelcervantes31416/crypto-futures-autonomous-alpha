@@ -55,6 +55,9 @@ change its sign. Evidence: D-047, D-054–D-061; [[Execution Cost At Size]]; [[P
   raised identical-window net/geometry from 6.97%/6.75% to 8.36%/8.10%, but worsened DD and ES and
   failed paired audit: CI crossed zero, 6/11 windows, worse risk. Durable residue: predicted adverse
   states support abstention; predicted high confidence did not support upsize (D-063).
+- G011: turning predicted adverse states fully `FLAT` improved return, Sharpe, DD and ES, but the
+  delta missed the material margin, only 6/11 windows improved and the second-half delta was
+  negative. The abstention mechanism is plausible; the current information set is insufficiently stable (D-064).
 
 ## Information not yet exploited materially
 

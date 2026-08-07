@@ -1711,3 +1711,10 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   Causalidad por truncamiento `PASS`; estabilidad, monotonicidad y riesgo `FAIL`.
 - Los estados adversos realizan −9.07% anual a 0.5×; normal 13.74% a 1×; supuesto high 7.37% a
   1.5×. G011 queda congelado antes de medir: `FLAT` en forecast negativo, 1× en otro caso.
+
+## 2026-08-07 — synthesis | G011 mejora la economía pero falla estabilidad
+
+- G011: 8.87% neto, 8.88% geométrico, Sharpe 1.035, DD 9.03%, ES95 −0.943% contra L035 6.97%,
+  6.75%, 0.744, 9.13% y −1.075% en fechas iguales.
+- Falla por contrato: +1.90pp <2pp, 6/11 ventanas, segunda mitad −1.03pp y CI95 −1.01…+5.56pp.
+  G012 congela adquisición pública TRAIN-only de OI/posicionamiento y su prueba incremental.

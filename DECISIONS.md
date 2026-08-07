@@ -1221,3 +1221,16 @@ nueva política `FLAT`/1×, reconociendo que fue seleccionada sobre TRAIN consum
 
 Evidencia: `artifacts/results/g010_adaptive_champion_overlay.json`,
 `artifacts/results/g010b_boosted_meta_audit.json`.
+
+## D-064 — La abstención mejora riesgo, pero la información actual no generaliza el gate
+
+Fecha: 2026-08-07. Autoridad: G011, MISSION-12. Estado: `ACTIVE_LIMITED`.
+
+Convertir el forecast adverso en `FLAT` elevó L035 de 6.97% a 8.87%, Sharpe 0.744→1.035 y mejoró
+DD/ES. Aun así falló el contrato: delta +1.90pp <2pp, 6/11 ventanas, segunda mitad −1.03pp y CI95
+del delta −1.01…+5.56pp. G011 queda cerrado sin mover el umbral.
+
+La inferencia útil no es «casi pasa», sino que abstenerse puede preservar capital y las features
+actuales no identifican el estado de forma estable. La siguiente prueba requiere información nueva;
+G012 predeclara OI y posicionamiento públicos point-in-time. Evidencia:
+`artifacts/results/g011_utility_flat_gate.json`.

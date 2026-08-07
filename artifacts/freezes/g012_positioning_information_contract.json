@@ -1,0 +1,33 @@
+{
+  "id": "G012-POSITIONING-INFORMATION-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_ACQUISITION",
+  "question": "Does genuinely new point-in-time open-interest and positioning information make the adaptive L035 abstention policy stable and materially superior?",
+  "acquisition": {
+    "source": "https://data.binance.vision/data/futures/um/monthly/metrics/{symbol}/{symbol}-metrics-{YYYY-MM}.zip",
+    "access": "public read-only unauthenticated; no account, credentials or orders",
+    "symbols": ["AAVEUSDT", "ADAUSDT", "ALGOUSDT", "ATOMUSDT", "AVAXUSDT", "BCHUSDT", "BNBUSDT", "BTCUSDT", "COMPUSDT", "CRVUSDT", "DOGEUSDT", "DOTUSDT", "EGLDUSDT", "EOSUSDT", "ETCUSDT", "ETHUSDT", "FILUSDT", "FTMUSDT", "IOTAUSDT", "KAVAUSDT", "LINKUSDT", "LTCUSDT", "LUNAUSDT", "MKRUSDT", "NEARUSDT", "RUNEUSDT", "SNXUSDT", "SOLUSDT", "SRMUSDT", "SUSHIUSDT", "THETAUSDT", "TRBUSDT", "TRXUSDT", "UNIUSDT", "WAVESUSDT", "XEMUSDT", "XLMUSDT", "XRPUSDT", "YFIUSDT", "ZECUSDT"],
+    "months": "2021-01 through 2024-12 DEVELOPMENT/TRAIN only; nonexistent pre-listing objects are recorded, not imputed",
+    "forbidden": "2025, 2026, consumed VALIDATION and every sealed window",
+    "integrity": "ZIP CRC, object SHA256, derived NPZ SHA256 and coverage manifest",
+    "storage": "data/derived/positioning/train_positioning_40.npz outside Git; manifest and result in Git"
+  },
+  "new_features": [
+    "log open-interest value and 1d/5d change",
+    "top-trader account long/short ratio level and 5d change",
+    "top-trader position long/short ratio level and 5d change",
+    "global account long/short ratio level and 5d change",
+    "taker long/short volume ratio level and 5d change"
+  ],
+  "timing": "use the last metric timestamp at or before each daily decision close; all rolling changes causal",
+  "evaluation": {
+    "harness": "same G009-G011 walk-forward, canonical L035 engine, boosted expected-utility FLAT/1x gate",
+    "comparison": "BASE features and BASE+POSITIONING trained over identical covered dates",
+    "no_retuning": "model, thresholds, windows, costs, capital and risk unchanged",
+    "incremental_gate": "new information must improve net return, Sharpe, DD, ES and paired-window stability over BASE",
+    "superiority_gate": "also pass G011 material superiority versus identical-window L035"
+  },
+  "next_if_fail": "close this information family; do not try feature subsets",
+  "next_if_pass": "freeze candidate and stop at clean-evidence gate",
+  "seed": 20260807
+}
