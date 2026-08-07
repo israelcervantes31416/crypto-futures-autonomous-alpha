@@ -1,0 +1,85 @@
+{
+  "deferred_for_acquisition": [
+    "open interest and long/short ratios (daily metrics archive, one file per symbol-day)",
+    "multivenue lead-lag (needs a second venue)",
+    "book resilience (needs more than 14 days of depth)"
+  ],
+  "id": "G006-BATCH-ONE",
+  "measured_vs_interpretation": "every number here is a measured association on TRAIN. None is a demonstrated cause, and nothing is promoted.",
+  "mission": "MISSION-12",
+  "phase": "screening batch",
+  "results": {
+    "BREADTH_REG": {
+      "days": 1825,
+      "first_half_annual_pct": -163.8434088085816,
+      "max_dd_pct": 99.93129930312583,
+      "net_annual_pct": -137.79893547147714,
+      "placebo_annual_pct": -114.9962612440453,
+      "second_half_annual_pct": -111.7829883921351,
+      "sharpe": -4.005969660761526,
+      "top_symbol_share": 0.03260596687953944,
+      "turnover": 1.3574673997207127,
+      "verdict": "AUTO_CLOSED"
+    },
+    "DISPERSION_REG": {
+      "days": 1825,
+      "first_half_annual_pct": -83.9001427232844,
+      "max_dd_pct": 99.16216605333217,
+      "net_annual_pct": -84.32308335231401,
+      "placebo_annual_pct": -107.10595004772696,
+      "second_half_annual_pct": -84.74556073859549,
+      "sharpe": -2.4500530234199887,
+      "top_symbol_share": 0.09577383428979305,
+      "turnover": 1.3912613238588591,
+      "verdict": "AUTO_CLOSED"
+    },
+    "LIQUIDATION_PX": {
+      "days": 1825,
+      "first_half_annual_pct": -94.68516928890364,
+      "max_dd_pct": 99.65218736846798,
+      "net_annual_pct": -103.15725935738264,
+      "placebo_annual_pct": -114.8125737948327,
+      "second_half_annual_pct": -111.6200700281963,
+      "sharpe": -2.386130287145608,
+      "top_symbol_share": 0.2228161051403355,
+      "turnover": 1.3830746308484252,
+      "verdict": "AUTO_CLOSED"
+    },
+    "TICKET_SIZE": {
+      "days": 1825,
+      "first_half_annual_pct": -42.249360066152185,
+      "max_dd_pct": 94.144608200151,
+      "net_annual_pct": -54.04161347260698,
+      "placebo_annual_pct": -107.22765161835379,
+      "second_half_annual_pct": -65.82095093885756,
+      "sharpe": -2.7876579982843865,
+      "top_symbol_share": 0.04003400108900894,
+      "turnover": 0.6684626988269616,
+      "verdict": "AUTO_CLOSED"
+    },
+    "VOLUME_SHOCK": {
+      "days": 1825,
+      "first_half_annual_pct": -115.22512102785929,
+      "max_dd_pct": 99.87313156191018,
+      "net_annual_pct": -119.49316249004507,
+      "placebo_annual_pct": -109.52255096308245,
+      "second_half_annual_pct": -123.75652920802254,
+      "sharpe": -2.520171816279007,
+      "top_symbol_share": 0.045394667123967,
+      "turnover": 0.7338770710757958,
+      "verdict": "AUTO_CLOSED"
+    }
+  },
+  "shared": {
+    "auto_close": "net <= 0, or net not above 2x placebo, or top symbol above 25 percent, or either half negative",
+    "book": "market neutral, gross 1.0, inverse-volatility weights",
+    "controls": [
+      "PLACEBO permuted across symbols within day",
+      "CONCENTRATION top symbol share of absolute PnL"
+    ],
+    "cost_one_way_bp": 21.0,
+    "horizon": "daily, open to open"
+  },
+  "split": "TRAIN-equivalent, screening. Cannot promote.",
+  "survivors": []
+}

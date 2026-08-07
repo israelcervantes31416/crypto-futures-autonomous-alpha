@@ -2,14 +2,15 @@
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
 status: CASCADE_MECHANISM_REPLICATED_BUT_PROMOTION_ROUTE_CLOSED_BY_F3
-updated: 2026-08-05
+updated: 2026-08-07
 authority: sole-authority-for-current-state
 canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
 canonical_vault_id: d9259a688e9cf941
 operational_candidate: LINEAGE_035_LEG_CONCENTRATION
 scientific_benchmark: LINEAGE_028_STATE_DEPENDENT_HOLD
 orthogonal_mechanism_in_shadow: LINEAGE_042_MAGNITUDE_GATED_CASCADE
-active_branch: main
+active_branch: mission-12/passive-execution-economics
+profitable_strategy_demonstrated: false
 active_pr: none-see-section-4
 history_archive: docs/archive/PROJECT_STATE.20260803.superseded.md
 tags: [crypto-futures, mission-09, development, operation, llm-wiki]
@@ -22,10 +23,9 @@ sources:
 
 # Estado vigente — Crypto Futures Autonomous Alpha
 
-**Esta es la única autoridad del estado actual.** Los contratos (`CLAUDE.md`, `AGENTS.md`) son
-permanentes y no contienen estado. `index.md` sólo enruta. La historia detallada vive en [[log]], en
-`wiki/` y en los artefactos; la versión previa de este archivo se conserva verbatim en
-`docs/archive/PROJECT_STATE.20260803.superseded.md`, marcada no canónica.
+**Única autoridad del estado actual.** Los contratos son permanentes y `index.md` sólo enruta.
+Historia y detalle viven en [[log]], `wiki/` y evidencia primaria; la versión previa está archivada
+como no canónica.
 
 ## 1. Objetivo actual
 
@@ -98,8 +98,8 @@ Router: [[Missions]].
 
 | Campo | Valor |
 | --- | --- |
-| Rama activa | `mission-12/greenfield-build` — rama neutral de MISSION-12 |
-| PRs abiertos | ninguno al abrir MISSION-12 |
+| Rama activa | `mission-12/passive-execution-economics` — G002, precio de la ejecución pasiva |
+| PRs abiertos | ninguno; #12 fusionado y su rama borrada |
 | PRs `MERGED` 2026-08-05 | [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) paradigma, floor, L041–L043 y sleeve · [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) L044/L045 · [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) MISSION-10 y L046 · [#10](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/10) MISSION-11 · [#11](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/11) coste medido, D-054/D-055 |
 | `main` | **contiene íntegramente** MISSION-01…MISSION-11: floor, L041–L046, sleeve, invariantes de leakage y el coste medido. Base correcta y única |
 
@@ -170,15 +170,15 @@ durables D-038…D-042.
 
 ## 7. Evidencia prospectiva disponible
 
-- Ledger `artifacts/forward/runtime_ledger.jsonl`: **15 entradas** (6 `RECONCILIATION`, 6 `HEALTH`,
-  **3 `CASCADE_DECISION`**), cadena **verificada**. El head no se fija aquí: se lee con
+- Ledger `artifacts/forward/runtime_ledger.jsonl`: **20 entradas** (8 `RECONCILIATION`, 8 `HEALTH`,
+  **4 `CASCADE_DECISION`**), cadena **verificada**. El head no se fija aquí: se lee con
   `python tools/claude_runtime_tick.py --verify`.
 - Store post-sello verificado, sello mínimo `2026-07-01`.
 - **Sleeve prospectivo de cascadas activo** (`runtime/cascade_sleeve.py`), en el **mismo** tick
   programado y el **mismo** ledger. Cada decisión —tomada o `FLAT`— se compromete **antes de que el
   resultado sea conocible**, así que la cadena hace **detectable** el back-dating. Umbral **congelado**
   en el terminal de TRAIN (percentil 80 = 10.8142%). Warmup 30 días, primer día decidible
-  **2026-07-31**; 3 decisiones, las tres bajo el gate — un `FLAT` predeclarado también es evidencia.
+  **2026-07-31**; 4 decisiones, las cuatro bajo el gate — un `FLAT` predeclarado también es evidencia.
   **Sin ruta de órdenes**, con test.
 - `artifacts/forward/prediction_log.jsonl` intacto como evidencia previa; el ledger lo sustituye.
 - **PnL prospectivo liquidado: ninguno todavía.** Ningún candidato ha alcanzado warmup. Los
@@ -270,20 +270,18 @@ explícita.
 - **Todos los candidatos son TRAIN-informed**, ninguno con validación fuera de muestra limpia. El
   reality check honesto sobre horizontes da p=0.030, y 0.083 cargando el mapa de scouting.
 - **El coste estaba sobreestimado ×1.6–2.7, y aun así la familia de cascadas pierde** (D-054,
-  [[Execution Cost At Size]]). Impacto **medido** sobre 168 ficheros `bookDepth`: a $500 el round trip
-  conservador de los 10 operables es **26bp** contra 42bp heredados, con suelo de **13.0bp casi todo
-  fees**. Los libros **no se evaporan** (elasticidad **−0.02…−0.07**), así que el ×3 de slippage no
-  tiene apoyo. Contra un bruto de **+13.2bp** sigue siendo pérdida: **ningún veredicto se recalcula**.
+  [[Execution Cost At Size]]). Impacto **medido**: a $500 el round trip conservador de los 10 operables
+  es **26bp** contra 42bp heredados, con suelo de **13.0bp casi todo fees**, y los libros **no se
+  evaporan** (elasticidad **−0.02…−0.07**). Contra **+13.2bp** de bruto sigue siendo pérdida.
 - **`REGLA VINCULANTE` — los 26bp son evidencia condicionada, no una constante universal** (D-056,
   mandato del usuario). Se usan **sólo** para los símbolos, tamaños y condiciones de profundidad que la
   medición respalda; **no se extrapolan** a los 206. Donde haya datos se usa **coste por símbolo y por
   tamaño**; donde falten, **supuesto conservador** (42bp). Y se conserva la conclusión: **bajar el
   hurdle no rescató ninguna estrategia anterior**.
-- **`RIESGO NUEVO` — la capacidad es el muro y va contra la intuición** (D-055). Bajo 26bp el máximo
-  operable es BTC $3.39M, ETH $1.06M, XRP $28.3k, DOGE $11.4k, ADA/LINK/SOL $7.8k, KAVA $1.9k,
-  WAVES $861, SNX $756. A $500/operación no muerde en 8 de 10; a **$10,000** —$100k al 10%— sólo lo
-  soportan **4 nombres**. Multiplicar la cuenta ×20 **divide el universo operable por 2.5**, justo en
-  los nombres delgados. §1 asumía que más capital ayuda; para mecanismos de nombre delgado, encarece.
+- **`RIESGO` — la capacidad es un muro y va contra la intuición** (D-055). Bajo 26bp el máximo operable
+  es BTC $3.39M, ETH $1.06M, XRP $28.3k, DOGE $11.4k, ADA/LINK/SOL $7.8k, KAVA $1.9k, WAVES $861,
+  SNX $756. A $500 no muerde en 8 de 10; a **$10,000** sólo lo soportan **4 nombres**. Multiplicar la
+  cuenta ×20 **divide el universo operable por 2.5**. §1 asumía que más capital ayuda; aquí encarece.
 - **Nada de la familia de cascadas es evidencia fuera de muestra en sentido de split**: cuatro pasadas
   sobre el mismo TRAIN gastado, registrado en cada contrato.
 - **Significancia convencional exige ~6 años limpios.** Shadow no resuelve la pregunta estadística en
@@ -293,25 +291,27 @@ explícita.
 
 ## 12. Siguiente prioridad exacta
 
-1. **Medir si la ejecución PASIVA convierte alguna ventaja medida en neto positivo** (D-059). Dos
-   familias mueren contra la misma pared y **no es el alpha, es el coste**: cascadas **+13.2bp** y
-   flujo agresivo **+1.54bp** máximo, ambas contra **42bp**. Todo lo medido asume **cruzar en las dos
-   patas**; maker en tier 0 es **2bp** contra 5bp y **no paga horquilla**, así que un round trip
-   maker-maker ronda **4bp**: **~10× menos hurdle**. Y G001 apunta ahí: la reversión tras agresión es
-   **el retorno de quien provee**. **Obligatorio:** fill conservador —llenar sólo si el precio negoció
-   el nivel, que sólo pasa cuando el mercado fue en contra— y **selección adversa medida, no asumida**.
-   No reabre nada.
-2. **G001 `NO_PASS`** (D-058, [[Order Flow Has No Tradeable Drift]]): `C1` y `C4`. ~2M operaciones por
-   celda sobre 1,792 días → veredicto de **magnitud, no de potencia**; `OFI_SHUFFLED` lo reprodujo,
-   luego era **volatilidad, no flujo**. El par se conserva como **estado**, con contrato propio.
-3. **Si se busca un mecanismo direccional, el umbral honesto es 26bp conservador / 16bp central**
-   (D-054), no 44bp, con la **restricción de D-055**: declarar el notional y comprobarlo contra la
-   tabla de capacidad antes de reclamar neto.
-4. **`GATE HUMANO` — F3 cerrada dos veces.** MISSION-10 §6.1 reintentó estrechamente; el diagnóstico
-   acertó y **no bastó** (D-049). **No habrá cuarto intento** salvo instrucción humana que nombre otra
-   clase de estimador.
-5. **Acumular evidencia prospectiva de cascadas.** Corre en el tick programado; se lee a ~30 días
-   decidibles.
+1. **`SELECCIÓN GLOBAL HECHA` (G008): la ruta de mayor valor esperado es L035, y ya existe.** Torneo
+   exploratorio **detenido** por mandato. Reconstruirla tiene valor esperado **negativo**: momentum
+   20d a 8 legs rinde **−1.51% anual** contra **+7.49%**, así que su economía viene de su
+   configuración congelada, **no** de la concentración de legs. MOM+CARRY se **rechaza**: correlación
+   −0.118 y mejor cola (ES95 −2.8 → −1.8) pero **ambos negativos**, y eso es diversificación falsa.
+   **Acción siguiente: llevar L035 a evidencia prospectiva**, no más backtests. Runtime `OPERATING`,
+   gross 0.50, primer día liquidable **~2026-08-21**; ledger `verified`. Canary: D-052.
+2. **Alpha: una sola línea paralela y compacta.** Filtro aritmético antes de cualquier backtest
+   (G007): autocorrelación → turnover implícito → coste; descartar si el coste supera el mejor bruto
+   diario medido (~40% anual, o turnover > 0.52/día).
+3. **El cuello es el cociente coste/magnitud, y el turnover lo reintroduce** (D-061 + G003/G006).
+   A 15 minutos la señal disponible es 1–13bp contra 13–42bp: adverso por construcción, y la pasiva
+   bajó el coste a ~21bp y **siguió sin bastar**. A horizonte diario el coste por operación no muerde,
+   pero un libro que rebalancea a diario paga **51–106% anual** en turnover: los placebos de G006 son
+   el **suelo de coste**, no un benchmark. Sólo la persistencia lo hace asequible.
+4. **Cerradas y no reabribles:** G001 (`C1`+`C4`, era volatilidad y no flujo), G002 (`RANDOM` pierde
+   en las nueve celdas; selección adversa **~17bp/fill**, plana en la distancia), G003, G004 (carry:
+   Sharpe 0.447, DD 53%, 2022 −32.1%), G006 y G007. Detalle en
+   [[Order Flow Has No Tradeable Drift]] y [[Passive Execution Does Not Pay]].
+5. **`GATE HUMANO` — F3 cerrada dos veces** (D-049), sin cuarto intento salvo instrucción humana que
+   nombre otra clase de estimador.
 6. **Warmup del runtime diario el ~2026-08-21**: L035 y L024 liquidan en paralelo y dan la primera
    comparación forward entre candidatos. Después, **medir la divergencia acumulada
    modelo-contra-shadow**; a 60–90 días responde si el PnL shadow pertenece a la distribución.

@@ -1,0 +1,57 @@
+{
+  "best_single": "MOM",
+  "carry_status": "closed as a standalone candidate; admitted here only as a diversifier",
+  "chosen": "MOM",
+  "combination_rule": "equal risk, single declared specification, accepted only if it improves BOTH net return and drawdown over the better sleeve",
+  "construction": "leg-concentrated 8 per side, inverse-vol inside each side, market neutral, gross 1.0, no leverage",
+  "id": "G008-ECONOMY-SELECTION",
+  "incumbent": {
+    "annual_pct": 7.49,
+    "p95_dd_pct": 8.64,
+    "sharpe": 1.367
+  },
+  "mission": "MISSION-12",
+  "results": {
+    "CARRY": {
+      "annual_pct": -1.6200542352521503,
+      "days": 1825,
+      "es95_daily_pct": -2.7379171712201025,
+      "first_half_annual_pct": 2.037881236381384,
+      "geometric_annual_pct": -4.003285904751552,
+      "max_dd_pct": 63.581995313175454,
+      "ruined": false,
+      "second_half_annual_pct": -5.273983205821463,
+      "sharpe": -0.07416169933325349,
+      "turnover": 0.2535057567882643,
+      "worst_day_pct": -17.527538350543818
+    },
+    "COMBINED_EQUAL_RISK": {
+      "annual_pct": -1.5747207658003508,
+      "days": 1825,
+      "es95_daily_pct": -1.8302079578495962,
+      "first_half_annual_pct": 4.802953738571423,
+      "geometric_annual_pct": -2.744295914957906,
+      "max_dd_pct": 55.07828714743918,
+      "ruined": false,
+      "second_half_annual_pct": -7.945409865457588,
+      "sharpe": -0.10121296601355423,
+      "worst_day_pct": -5.062774081192238
+    },
+    "MOM": {
+      "annual_pct": -1.5072894422097198,
+      "days": 1825,
+      "es95_daily_pct": -2.832618624011702,
+      "first_half_annual_pct": 7.922643348647085,
+      "geometric_annual_pct": -4.50071047502788,
+      "max_dd_pct": 56.573796846475766,
+      "ruined": false,
+      "second_half_annual_pct": -10.926893719604468,
+      "sharpe": -0.06024298813265831,
+      "turnover": 0.36762431039845195,
+      "worst_day_pct": -6.352478365879315
+    },
+    "correlation_mom_carry": -0.11828844733713717
+  },
+  "split": "TRAIN-equivalent. Selection and construction; nothing promoted.",
+  "verdict": "DOES_NOT_BEAT_INCUMBENT"
+}

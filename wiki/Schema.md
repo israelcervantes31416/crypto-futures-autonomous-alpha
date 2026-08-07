@@ -2,7 +2,7 @@
 id: wiki-schema
 type: schema
 status: active
-updated: 2026-08-03
+updated: 2026-08-07
 sources:
   - docs/missions/MISSION_05_AUTONOMOUS_LLM_WIKI_IMPLEMENTATION_AND_REPAIR.md
   - docs/missions/MISSION_08_CANONICAL_WIKI_RECONCILIATION_AND_PROFIT_ACCELERATION.md
@@ -63,6 +63,18 @@ contradicción sin borrar el historial.
 5. Añadir una entrada compacta a [[log]].
 6. Actualizar [[PROJECT_STATE]] solo si cambia estado, gate o reanudación.
 7. Ejecutar `python tools/wiki_lint.py`.
+
+## Query y compaction
+
+Ante una tarea: contrato → [[index]] → 1–4 páginas focales → `rg`. Consultar [[PROJECT_STATE]],
+`DECISIONS.md`, misión o evidencia primaria sólo si la pregunta necesita su autoridad o detalle;
+ninguno forma parte obligatoria del contexto inicial.
+Tras la tarea, escribir únicamente si cambió conocimiento durable. Integrar en una página existente
+antes de crear otra; sustituir narrativa redundante por la síntesis vigente, conservando estados,
+contradicciones y pointers. El objetivo es mayor conocimiento por token, no mayor número de archivos.
+
+`MEASURED`, `INTERPRETATION` y `HYPOTHESIS` no son intercambiables. Una contradicción material marca
+la afirmación anterior `SUPERSEDED` o `LIMITED`, explica el cambio y conserva ambas rutas de evidencia.
 
 No crear una página por trial, log, dataset o conversación. No copiar JSON,
 ledgers, código ni resultados extensos. Si un claim es sustituido, conservar la

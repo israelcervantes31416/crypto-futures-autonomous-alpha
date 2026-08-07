@@ -5,8 +5,8 @@ a handful of files. A prose claim that it can is worth nothing: it decays the mo
 files change. So this encodes the test mechanically.
 
 For each of the twelve questions MISSION-08 requires, it declares a machine-checkable
-marker and asserts the marker is present **inside the allowed reading budget** -- the
-contract, PROJECT_STATE.md, index.md, the active mission, and at most two focal pages.
+marker and asserts the marker is present **inside the allowed disclosure path** -- contract,
+index.md, up to four focal pages, and canonical state only for questions that require it.
 It also reports which file supplies each answer, so a question answered only by a file
 outside the budget fails loudly.
 
@@ -24,12 +24,16 @@ import re
 import subprocess
 from pathlib import Path
 
-# The exact budget MISSION-08 section 5 allows.
+# Minimal initial context, followed by focal disclosure and state on demand.
 CONTRACT = "CLAUDE.md"
 STATE = "PROJECT_STATE.md"
 ROUTER = "index.md"
-MISSION = "docs/missions/MISSION_08_CANONICAL_WIKI_RECONCILIATION_AND_PROFIT_ACCELERATION.md"
-FOCAL = ("wiki/Prospective Runtime.md", "wiki/Lineage 035 - Leg Concentration.md")
+FOCAL = (
+    "wiki/Economic State.md",
+    "wiki/Alpha Memory.md",
+    "wiki/Execution and Runtime.md",
+    "wiki/Splits and Gates.md",
+)
 
 # Question -> one or more regexes, any of which counts as the answer being present.
 QUESTIONS: tuple[tuple[str, tuple[str, ...]], ...] = (
@@ -128,7 +132,8 @@ def _git_show(root: Path, ref: str, path: str) -> int:
 
 def run(root: Path, baseline_ref: str) -> dict[str, object]:
     root = root.resolve()
-    budget = [CONTRACT, STATE, ROUTER, MISSION, *FOCAL]
+    initial = [CONTRACT, ROUTER]
+    budget = [*initial, *FOCAL, STATE]
     missing = [name for name in budget if not (root / name).is_file()]
     texts = {
         name: (root / name).read_text(encoding="utf-8")
@@ -153,17 +158,18 @@ def run(root: Path, baseline_ref: str) -> dict[str, object]:
 
     unanswered = [entry["question"] for entry in answers if not entry["answered"]]
 
-    # Context cost, before and after, over the files an agent must load to resume.
+    # Initial context cost excludes canonical state: it is disclosed only on demand.
     before = {
         name: _git_show(root, baseline_ref, name)
-        for name in (CONTRACT, STATE, ROUTER)
+        for name in initial
     }
-    after = {name: sizes.get(name, 0) for name in (CONTRACT, STATE, ROUTER)}
+    after = {name: sizes.get(name, 0) for name in initial}
 
     return {
         "test": "m08_cold_start_resumption",
         "baseline_ref": baseline_ref,
         "budget_files": budget,
+        "initial_files": initial,
         "budget_files_missing": missing,
         "budget_bytes": sizes,
         "budget_bytes_total": sum(sizes.values()),

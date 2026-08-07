@@ -1102,3 +1102,90 @@ medidas en neto positivo, bajo fill conservador y con la selección adversa **me
 Esto **no reabre** ningún veredicto: L042, L045, L046 y G001 quedan cerradas con coste taker. Es una
 pregunta nueva sobre el **método de ejecución**, y por el criterio de valor de MISSION-11 —sólo
 cuenta una reducción verificable de coste— es lo de mayor valor esperado disponible.
+
+## D-060 — G002 `C1`: la ejecución pasiva no crea economía neta, y la selección adversa es plana en la distancia
+
+Autoridad: contrato predeclarado `artifacts/freezes/g002_passive_execution_contract.json`,
+MISSION-12. Estado: `ACTIVE`. Segunda lineage greenfield, **cerrada**.
+
+**El control era el objeto del estudio, y el control pierde en las nueve celdas.** `RANDOM` da
+**−10.15bp por señal** en los parámetros primarios y entre **−3.71 y −17.56bp** en toda la rejilla
+(k, m). Ninguna combinación es positiva → **`C1`: la ejecución pasiva no rescata una ventaja débil.**
+
+**La medición que importa: la selección adversa vale ~17bp por fill.** `RANDOM` da **−17.08bp por
+operación llenada** con un coste de fees de sólo 4–8.5bp, así que el bruto de un fill pasivo aleatorio
+es de unos **−9 a −13bp**. Eso es lo que cuesta obtener un fill pasivo: te llenan precisamente cuando
+el precio viene hacia ti y sigue.
+
+**Y es PLANA en la distancia, que es lo que cierra la ruta.** El neto por señal mejora al alejar la
+orden (−17.6 → −12.4 → −6.6 con m=0.25), y eso invita a extrapolar. Pero el neto **por fill** apenas
+se mueve: **−17.71, −17.08, −16.52** con m=0.5 al pasar k de 0.25 a 1.0, mientras la tasa de fill cae
+**0.776 → 0.594 → 0.315**. La mejora del neto por señal es **dilución por no operar**, no mejora
+económica. Alejar la orden no compra mejores fills: compra menos fills.
+
+**Las dos señales sí baten al control, y por eso no basta.** `VACUUM_REVERSION` **+2.73bp** sobre
+`RANDOM` y `DISLOCATION_REVERSION` **+0.77bp**: la señal de G001 es real y reaparece aquí de forma
+independiente. Pero **+2.7bp de señal contra ~17bp de selección adversa** es un cuarto de lo
+necesario. No es que falte precisión: falta un orden de magnitud.
+
+**Hallazgo lateral: el target apretado destruye valor.** La cláusula P5, que fuerza **todas** las
+salidas a cierre taker, sale **mejor** que el primario: `RANDOM` **−6.34** contra **−10.15**. Es decir,
+el target de 0.5σ **corta la cola favorable** y eso cuesta más que los 4.5bp extra de fee. Tras un
+fill pasivo el precio **sigue revirtiendo más allá** del target. Coincide con el gradiente en m
+(−20.9 → −17.1 → −11.1 por fill al ampliar el target) y confirma D-048: un control de riesgo
+calibrado a comodidad destruye el mecanismo.
+
+**Sesgo del modelo de fill: declarado y SIN signo.** Exigir penetración estricta **sobre-selecciona
+los fills adversos** —una orden al frente de la cola también se llenaría cuando el precio sólo toca,
+y esos fills son menos adversos—, lo que hace **pesimista** la cifra. Pero la posición en cola también
+implica que penetrar **no garantiza** un fill, lo que la hace **optimista**. Las dos direcciones
+existen y estos datos **no pueden resolver cuál domina**. Consecuencia: la ruta se cierra **con esta
+evidencia**, y reabrirla exige **datos de libro de órdenes**, no un supuesto más amable. Cambiar el
+supuesto después de ver el resultado es exactamente lo que la predeclaración impide.
+
+**Dos defectos propios, corregidos y registrados.** La primera corrida devolvió NaN en todo: las
+operaciones cuya barra de salida no tenía precio —símbolo deslistado a media posición— se puntuaban
+igual y el NaN contaminaba toda media. Ahora se excluyen de numerador y denominador y **se cuentan**;
+ponerlas a cero habría sido peor, porque afirmaría un resultado plano para un deslistado. Y peor aún:
+**la lógica de veredicto leyó ese NaN como aprobado**, porque `NaN <= base` es falso y la cadena caía
+en «la señal bate al bounce» sobre un estudio que no había calculado nada. Ahora un estadístico no
+finito es `VOID`, `aggregate()` levanta excepción, y un test construye la entrada exacta que lo habría
+cazado.
+
+## D-061 — El cuello no es el coste: es el cociente coste/magnitud, y sólo es favorable a horizonte multidía
+
+Autoridad: síntesis de D-047, D-054, D-058, D-059 y D-060, MISSION-12. Estado: `ACTIVE`.
+**Reorienta la prioridad del proyecto.**
+
+Tres estudios independientes, mismo universo, y convergen:
+
+| Estudio | Magnitud disponible | Coste | Neto |
+| --- | --- | --- | --- |
+| Cascadas L041–L046 | +13.2bp por evento | 42bp taker | −29bp |
+| Flujo agresivo G001 | +1.54bp máx | 42bp taker | −40bp |
+| Ejecución pasiva G002 | +2.73bp de señal | ~17bp de selección adversa + 4bp fees | −7bp |
+
+**D-059 concluyó que la pared era el coste. Eso era incompleto y queda corregido:** la pared es el
+**cociente entre coste y magnitud de la señal**, y a 15 minutos ese cociente es adverso por
+construcción. Bajar el coste de 42bp a ~21bp no sirve cuando la señal mide 1–13bp. La ejecución pasiva
+**sí** redujo el coste —de 42bp de cruce a ~21bp entre selección adversa y fees— y **siguió sin
+bastar**, que es justamente la prueba de que el problema no era el coste solo.
+
+**Dónde el cociente sí es favorable, y ya está medido.** A horizonte diario el movimiento típico de un
+alt es del orden de **400bp**, así que 42bp es ~10% del movimiento en vez de ~300%. Y no es teoría:
+**la única economía netamente positiva que este proyecto ha encontrado en 46 lineages es la familia
+diaria** —L035, **7.49% anual** a riesgo honesto, Sharpe 1.367, 20/20 floors—. Funciona precisamente
+porque el coste deja de morder.
+
+**Corolario incómodo y explícito:** el giro de MISSION-09 hacia el intradía movió el proyecto **hacia
+el horizonte donde el coste domina**. Ese giro produjo mecanismos reales —las cascadas replican en 206
+símbolos y el sign-flip pierde 12%/año— y ninguno operable. La evidencia no dice «no hay señal
+intradía»; dice **«la señal intradía disponible es un orden de magnitud menor que el coste de
+obtenerla a este tamaño de cuenta»**.
+
+**Siguiente prioridad, y es donde va el esfuerzo:** subir el **Sharpe** de la familia multidía por
+**amplitud**, no subir el retorno por operación. Por la ley fundamental, IR ≈ IC × √amplitud: con
+Sharpe 1.367 sobre **40 símbolos congelados y 8 legs**, el proyecto nunca ha probado la misma clase de
+señal sobre el **universo causal point-in-time de 206 símbolos** con construcción neutral al mercado.
+Eso multiplica la amplitud disponible sin exigir un IC mayor, y el coste a ese horizonte no es
+vinculante. **Cero de las 46 lineages ha hecho esa prueba.**

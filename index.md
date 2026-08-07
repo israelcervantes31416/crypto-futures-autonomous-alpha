@@ -2,78 +2,30 @@
 id: wiki-index
 type: router
 status: active
-updated: 2026-08-03
+updated: 2026-08-07
 sources:
   - PROJECT_STATE.md
 ---
 
 # LLM Wiki — router
 
-**Esta página sólo enruta. No es estado.** El estado vigente —candidato, benchmark, runtime,
-splits, gates, riesgos, siguiente prioridad, rama y PR— vive **únicamente** en
-[[PROJECT_STATE]]. Si esta página y `PROJECT_STATE.md` se contradicen, gana
-`PROJECT_STATE.md` y esta página está desactualizada.
+This page routes; it never overrides [[PROJECT_STATE]]. Cold start: contract → this router → 1–4
+pages below. Open `PROJECT_STATE.md`, `DECISIONS.md`, missions or primary evidence only when the
+question needs their authority or detail; none is mandatory initial context.
 
-Ruta focal: contrato (`CLAUDE.md` / `AGENTS.md`) → [[PROJECT_STATE]] → esta página → misión
-activa → hasta dos páginas focales → artefacto o código estrictamente necesario.
+| Read | Contains | Read when |
+|---|---|---|
+| [[Economic State]] | Compact economic answers and missing metrics | Resuming or making a promotion decision |
+| [[Alpha Memory]] | Families tested, closures, economics and reopening rules | Proposing or rejecting an alpha route |
+| [[Quant Methods]] | `USED`/partial/unexploited method matrix | Selecting a model for an economic question |
+| [[Data and Signals]] | Available/acquired/used/tested information | Choosing data or checking novelty |
+| [[Execution and Runtime]] | Durable lifecycle invariants and latest verified checkpoint | Runtime, shadow, Demo or fills |
+| [[Splits and Gates]] | Consumed/sealed windows and human boundaries | Before any acquisition or evaluation |
+| [[Decisions]] | Router to durable decisions and supersessions | When a rule or rationale matters |
+| [[Schema]] | Shared query/ingest/update/compaction contract | Updating the wiki |
+| [[Sources]] | Reusable external/source knowledge and limits | Reusing a source |
+| [[Risks]] / [[Open Questions]] | Material failure modes and unresolved questions | Designing the next test |
 
-## Estado y gobierno
-
-- [[PROJECT_STATE]] — única autoridad del estado actual y punto de reanudación.
-- [[Missions]] — misión activa y complementarias.
-- [[Decisions]] — decisiones durables, con las sustituidas marcadas.
-- [[Splits and Gates]] — holdouts, freezes, poder de gate y fronteras humanas.
-- [[log]] — historia append-only, incluidas correcciones y retractaciones.
-- [[Schema]] — reglas de la wiki y del ingest.
-
-## Operación
-
-- [[Prospective Runtime]] — el bot shadow persistente, sus invariantes, el canary y lo medido contra el venue real.
-- [[Forward Universe Operability]] — supervivencia post-sello del universo, delistings y el driver de primer orden: nombres elegibles/día.
-- [[Capacity and Execution]] — participación, slicing, filtros del venue y capacidad.
-- [[Execution Cost At Size]] — el 42bp era un placeholder de ×1.6–2.7, y por qué crecer la cuenta encarece en vez de ayudar.
-- [[Liquidation Risk]] — margen, mantenimiento, tiers y funding debitado.
-
-## Candidatos vigentes y antecedentes
-
-- [[Lineage 035 - Leg Concentration]] — concentración de legs; candidato operativo.
-- [[Lineage 028 - State Dependent Hold]] — hold por estado; benchmark científico, no live-eligible.
-- [[Lineage 026 - Idiosyncratic Gate]] — gate idiosincrático; antecedente de L028.
-- [[Lineage 024 - Horizon Ridge]] — el horizonte que ancló la familia; retenido como referencia forward.
-- [[Lineage 021 - Volatility Managed Momentum]] — overlay de volatilidad; el único con reproducción cruzada independiente.
-- [[Lineages]] — mapa completo de hipótesis, cierres y `NO_PASS`.
-
-## Investigación y mecanismos
-
-- [[Mechanisms]] — mecanismos económicos identificados y su estado.
-- [[Order Flow Has No Tradeable Drift]] — la primera lineage greenfield: el flujo agresivo no deja deriva operable, y la pared es cruzar la horquilla.
-- [[Cascade Exhaustion]] — agotamiento de cascadas de liquidación: el primer mecanismo no diario y no transversal del proyecto, y por qué la paridad de riesgo invertía su alpha.
-- [[Execution Stack Sources]] — Freqtrade, CCXT, Hummingbot y TradingAgents: qué hacen de verdad, el gate GPL, y las dos invariantes que nunca habíamos probado.
-- [[External Quant Sources]] — las cuatro fuentes externas de MISSION-10: commits, licencias, P contra Q, y qué se adoptó, difirió o rechazó.
-- [[Leverage Cannot Buy The Floor]] — el apalancamiento multiplica (bruto − coste); si el bruto no cubre el coste, ningún multiplicador ayuda.
-- [[Thin Stratum Replication]] — la regla de cascadas en 166 símbolos nunca vistos: replica, y por qué el estrato que elegí no era el delgado que creía.
-- [[Calibrated Event Probability]] — la cláusula F3 del floor económico, el estimador que estaba mal en L041, y por qué el cuello de botella es el número de positivos.
-- [[Universe Composition]] — por qué más legs ayuda, por qué más símbolos no, y el riesgo de composición abierto.
-- [[Intraday Panel and Expectancy]] — panel de 15m, modelo de expectativa, hora de ejecución y frecuencia refutada.
-- [[BTC Execution Universe]] — pivote a un solo instrumento con sensores nuevos; cerrado `NO_PASS`.
-- [[Barrier Events and Regime Diagnosis]] — eventos de primer paso, stops y la retractación del colapso 2023-24.
-- [[Lineage 029 - Dispersion Conditional Overlay]] — el overlay es load-bearing; warmup irreducible.
-- [[Open Questions]] — incertidumbres que justifican trabajo futuro.
-- [[Risks]] — riesgos científicos, operativos y de composición vigentes.
-
-## Datos
-
-- `DATA_CATALOG.json` — catálogo maestro: punteros, ventanas, splits, checksums y limitaciones.
-- [[Datasets]] — estado de consumo y procedencia por dataset.
-- [[Sources]] — fuentes, allowlists y contratos de adquisición.
-- [[Binance Public Data]] — archivos públicos estáticos y funding.
-
-## Lineages cerradas de referencia
-
-[[Lineage 002 - Idio Trend]] · [[Lineage 003 - Cross Venue Funding]] ·
-[[Lineage 004 - Funding Persistence]] · [[Lineage 005 - Linear Carry]] ·
-[[Lineage 006 - Inverse Carry]] · [[Lineage 007 - Funding Hysteresis]] ·
-[[Lineage 008 - Diversified Trend]] · [[Lineage 009 - OI Liquidation Reversal]] ·
-[[Lineage 022 - Maximum Breadth Momentum]] · [[Lineage 023 - Multi Mechanism Book]] ·
-[[Lineage 025 - Conviction Sizing]] · [[Lineage 027 - State Hold Fast Arm]] ·
-[[Selection 2025]] · [[Funding Carry]]
+Deep maps only when needed: [[Lineages]], [[Mechanisms]], [[Datasets]], [[Missions]],
+[[Prospective Runtime]]. History is append-only in [[log]]; dataset pointers and checksums are in
+`DATA_CATALOG.json`; raw evidence remains in `artifacts/`, `data/`, code and Git.

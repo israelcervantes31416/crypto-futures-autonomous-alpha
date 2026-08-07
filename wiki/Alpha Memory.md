@@ -1,0 +1,61 @@
+---
+id: alpha-memory
+type: synthesis
+status: active
+updated: 2026-08-07
+sources:
+  - PROJECT_STATE.md
+  - DECISIONS.md
+  - artifacts/results/g006_batch.json
+  - artifacts/results/g007_batch_two.json
+  - artifacts/results/g008_economy_selection.json
+---
+
+# Alpha Memory
+
+This is the anti-rediscovery map. `MEASURED` is evidence; `INTERPRETATION` explains it;
+`HYPOTHESIS` is an untested route. Detailed lineage history remains in [[Lineages]].
+
+## Compiled economic law
+
+**INTERPRETATION — ACTIVE.** Viability is joint, not attributable to one knob:
+
+`conditional edge magnitude × persistence ÷ turnover ÷ execution loss × tail survival`.
+
+Lower fees did not rescue weak intraday signals because passive adverse selection remained about
+17bp/fill. Daily movement has enough scale, but daily re-ranking can still spend 51–106%/year; only
+persistent holdings make that horizon affordable. Leverage multiplies `(gross − cost)` and cannot
+change its sign. Evidence: D-047, D-054–D-061; [[Execution Cost At Size]]; [[Passive Execution Does Not Pay]].
+
+## Families and reopening rules
+
+| Family | Durable evidence and economy | Verdict | Legitimate reopening condition |
+|---|---|---|---|
+| Daily cross-sectional momentum/state holds | Concentrated persistent book is +7.49% annual modeled; state hold reaches +9.24% but needs 281 days. Universe composition remains load-bearing. | **ACTIVE, LIMITED**: selected for prospectivo, not demonstrated profit | Settled prospective divergence or genuinely new causal universe evidence; never retune consumed splits |
+| Intraday taker flow | Bar-level flow contribution is near zero; best gross cell +1.54bp versus 42bp taker cost. | **REJECTED** | New information beyond aggregate taker flow with predeclared magnitude arithmetic |
+| Passive execution | Fees/spread fall, but random fills lose in every cell and adverse selection is flat with distance; signal increment is too small. | **REJECTED** | Real queue/L2 data capable of resolving fill bias, not a friendlier fill assumption |
+| Cascade exhaustion | Mechanism replicated, but widened economy decayed, F3 calibration failed twice and search had 84 trades for 289 strategies. | **REJECTED FOR PROMOTION; SHADOW OBSERVATION ONLY** | Human authorization naming a different estimator class or genuinely new prospective evidence; no fourth same-class F3 attempt |
+| Funding/carry | Gross magnitude exists, but realized funding and tails produce Sharpe 0.447/DD 53% in G004; G008 reconstruction is negative and unstable. | **REJECTED STANDALONE** | New carry mechanism that models funding, regime/tail risk and passes arithmetic before backtest |
+| Breadth / wider universe | More names do not imply independent bets; causal breadth raised turnover and underperformed. G006 daily screens all closed. | **REJECTED AS GENERIC FIX** | A signal with demonstrated cross-sectional IC, persistence and point-in-time universe—not breadth alone |
+| External stops/targets | Risk-parity target/stop and tight passive targets cut favorable tails; target-touch probability was not trade profitability. | **REJECTED AS DEFAULT** | Mechanism-specific optimal stopping/utility proof with full-path costs and beyond-stop loss |
+| Reconstructed momentum + carry | Both sleeves negative; negative correlation improved ES but not return. | **REJECTED**: diversification of losses | At least one independently positive sleeve |
+
+## Greenfield screens already consumed
+
+- G006: breadth regime, dispersion regime, liquidation proxy, ticket size and volume shock all
+  `AUTO_CLOSED`; no survivors (`artifacts/results/g006_batch.json`).
+- G007: basis change rejected arithmetically; basis level, clamp gap, persistent ticket size and
+  volume shock all priced negative; no survivors (`artifacts/results/g007_batch_two.json`).
+- G008: reconstructed momentum, carry and equal-risk combination all negative; none reproduces the
+  incumbent economics (`artifacts/results/g008_economy_selection.json`).
+
+## Information not yet exploited materially
+
+**MEASURED gap.** Statistics have mostly evaluated signals, risk and validity. Gradient boosting,
+state-space/regime probability, survival/first-passage models, conditional distributions and
+expected-utility/geometric-growth optimization have not served as a material alpha engine. Some
+appear in diagnostics or failed calibration; that is not `USED`. See [[Quant Methods]].
+
+Highest-value use is question-led: predict a payoff distribution or persistence state large enough
+to clear conditional cost, then compare against L035 under walk-forward champion–challenger rules.
+Sophistication without that magnitude gate has no economic value.

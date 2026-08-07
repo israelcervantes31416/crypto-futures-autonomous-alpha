@@ -1,0 +1,35 @@
+{
+  "cost_rule": "D-056: one-way 21bp on turnover, half the conservative 42bp round trip",
+  "id": "G004B-FUNDING-TOTAL-RETURN",
+  "mission": "MISSION-12",
+  "phase": "tournament phase one",
+  "results": {
+    "RAW_1D": {
+      "avg_turnover": 0.703503640022756,
+      "cash_annual_pct": 48.75403887611954,
+      "cost_annual_pct": 53.923554007744244,
+      "days": 1825,
+      "first_half_annual_pct": -58.13352840913931,
+      "max_dd_pct": 247.37099205579102,
+      "price_annual_pct": -21.26734998960933,
+      "second_half_annual_pct": 5.225081120353701,
+      "sharpe_total_net": -0.34499549683627395,
+      "total_net_annual_pct": -26.43686512123404
+    },
+    "SMOOTH_7D": {
+      "avg_turnover": 0.19629115118434756,
+      "cash_annual_pct": 37.854407532974776,
+      "cost_annual_pct": 15.045716738280237,
+      "days": 1825,
+      "first_half_annual_pct": -8.432819479602923,
+      "max_dd_pct": 137.28222505434542,
+      "price_annual_pct": -9.114341072205983,
+      "second_half_annual_pct": 35.79728325185048,
+      "sharpe_total_net": 0.3032839902451713,
+      "total_net_annual_pct": 13.69434972248856
+    }
+  },
+  "smoothing_rationale": "funding's cross-sectional autocorrelation is 0.679, so a one-day estimate of a persistent quantity is the wrong estimator; this is a specification choice, not an optimisation over cost",
+  "verdict": "CARRY_SURVIVES_PHASE_ONE",
+  "why": "the first screen reported only the funding cash flow, which is not a return. The price leg of the same positions is the whole economic question about carry and it is included here."
+}

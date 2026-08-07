@@ -49,9 +49,9 @@
 
 ## 3. Recuperación focal
 
-- Arranque: **este archivo → `PROJECT_STATE.md` → `index.md` → misión activa → hasta dos
-  páginas focales → artefacto/manifest/código estrictamente necesario.** Eso debe bastar
-  para reanudar sin reconstruir el proyecto desde chats ni releer el repositorio.
+- Arranque: **este archivo → `index.md` → 1–4 páginas focales.** Abrir `PROJECT_STATE.md`,
+  `DECISIONS.md`, misión, artefacto, manifest o código sólo cuando la consulta requiera su
+  autoridad o evidencia. `PROJECT_STATE.md` sigue siendo autoridad, no lectura inicial obligatoria.
 - Usa `rg`, índices, manifests, allowlists, checksums y rutas explícitas. No releas por
   defecto el repo, la bóveda, el legado, los logs ni los trials.
 - Raíz canónica del repositorio y de la bóveda Obsidian:
