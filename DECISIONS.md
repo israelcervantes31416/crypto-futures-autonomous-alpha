@@ -1246,3 +1246,19 @@ sin buscar tres estados ni cambiar features.
 G009–G013 agotan overlays sobre la información actual. G014 congela OI/posicionamiento y requiere
 autorización humana para B33 SELECTION 2024. Evidencia:
 `artifacts/results/g013_hidden_regime_utility.json`.
+
+## D-066 — La frontera activa es 10× final en ~12 meses, neta y sin leverage
+
+Fecha: 2026-08-07. Autoridad: mandato humano explícito, MISSION-12. Estado: `ACTIVE`.
+
+El objetivo se evalúa como **equity final ≥10× equity inicial**, no como etiqueta porcentual. El
+crecimiento debe proceder de alpha, payoff natural, frecuencia, capital recycling, compounding,
+breadth, horizontes, sleeves independientes, abstención y asignación; gross agregado nunca supera
+1.0 en la línea activa. Esto sustituye sólo el uso de leverage para alcanzar la ambición terminal.
+
+Consecuencia adversarial: L035 sigue intacta en prospectivo pero deja de ser el centro de la búsqueda;
+7.49% anual no es un precursor cuantitativamente cercano a 10×. G014/B33 permanece cerrado y no
+bloquea. G015 cambia el objeto aprendido de retorno medio a **probabilidad, utilidad logarítmica y
+tiempo de primer paso de movimientos que dejan +10% neto**, en walk-forward DEVELOPMENT y con capital
+reciclable. Evidencia contractual:
+`artifacts/freezes/g015_first_passage_distributional_contract.json`.

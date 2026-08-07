@@ -1,7 +1,7 @@
 ---
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
-status: G013_NO_PASS_G014_B33_SELECTION_AWAITING_HUMAN
+status: G015_FIRST_PASSAGE_DISTRIBUTIONAL_CONTRACT_FROZEN_DEVELOPMENT
 updated: 2026-08-07
 authority: sole-authority-for-current-state
 canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
@@ -293,31 +293,32 @@ explícita.
 
 ## 12. Siguiente prioridad exacta
 
-1. **`SELECCIÓN GLOBAL HECHA` (G008): la ruta de mayor valor esperado es L035, y ya existe.** Torneo
-   exploratorio **detenido** por mandato. Reconstruirla tiene valor esperado **negativo**: momentum
-   20d a 8 legs rinde **−1.51% anual** contra **+7.49%**, así que su economía viene de su
-   configuración congelada, **no** de la concentración de legs. MOM+CARRY se **rechaza**: correlación
-   −0.118 y mejor cola (ES95 −2.8 → −1.8) pero **ambos negativos**, y eso es diversificación falsa.
-   **Acción siguiente: llevar L035 a evidencia prospectiva**, no más backtests. Runtime `OPERATING`,
-   gross 0.50, primer día liquidable **~2026-08-21**; ledger `verified`. Canary: D-052.
-2. **Alpha adaptativa.** G011 mejoró economía pero falló estabilidad; G013 HMM perdió 0.25pp porque
-   ambos estados tenían utilidad positiva. G009–G013 cierran overlays con información actual. G014
-   congela OI/posicionamiento y espera autorización explícita para B33 SELECTION 2024.
-3. **El cuello es el cociente coste/magnitud, y el turnover lo reintroduce** (D-061 + G003/G006).
+1. **Frontera humana activa: equity final ≥10× en ~12 meses, neta y sin leverage.** L035 conserva
+   su runtime prospectivo inmutable como benchmark, pero su 7.49% anual modelado está dos órdenes de
+   magnitud por debajo de la economía buscada y deja de gobernar la prioridad de investigación.
+2. **G015 congelado antes del primer resultado.** La siguiente acción es medir y aprender, en el
+   universo causal diario de 396 nombres y sólo sobre DEVELOPMENT 2020–2024, la distribución y el
+   tiempo de llegada de movimientos naturales que dejan +10% neto. El replay recicla capital con
+   gross ≤1, LONG/SHORT/FLAT y walk-forward congelado. Contrato:
+   `artifacts/freezes/g015_first_passage_distributional_contract.json`.
+3. **G014 permanece cerrado y no bloquea.** Su prueba incremental de OI/posicionamiento exige abrir
+   B33 SELECTION 2024; no se abrió y queda aplazada porque modular una economía de un dígito tiene
+   menor valor esperado que buscar un mecanismo con payoff natural y frecuencia compatibles con 10×.
+4. **El cuello es el cociente coste/magnitud, y el turnover lo reintroduce** (D-061 + G003/G006).
    A 15 minutos la señal disponible es 1–13bp contra 13–42bp: adverso por construcción, y la pasiva
    bajó el coste a ~21bp y **siguió sin bastar**. A horizonte diario el coste por operación no muerde,
    pero un libro que rebalancea a diario paga **51–106% anual** en turnover: los placebos de G006 son
    el **suelo de coste**, no un benchmark. Sólo la persistencia lo hace asequible.
-4. **Cerradas y no reabribles:** G001 (`C1`+`C4`, era volatilidad y no flujo), G002 (`RANDOM` pierde
+5. **Cerradas y no reabribles:** G001 (`C1`+`C4`, era volatilidad y no flujo), G002 (`RANDOM` pierde
    en las nueve celdas; selección adversa **~17bp/fill**, plana en la distancia), G003, G004 (carry:
    Sharpe 0.447, DD 53%, 2022 −32.1%), G006 y G007. Detalle en
    [[Order Flow Has No Tradeable Drift]] y [[Passive Execution Does Not Pay]].
-5. **`GATE HUMANO` — F3 cerrada dos veces** (D-049), sin cuarto intento salvo instrucción humana que
+6. **`GATE HUMANO` — F3 cerrada dos veces** (D-049), sin cuarto intento salvo instrucción humana que
    nombre otra clase de estimador.
-6. **Warmup del runtime diario el ~2026-08-21**: L035 y L024 liquidan en paralelo y dan la primera
+7. **Warmup del runtime diario el ~2026-08-21**: L035 y L024 liquidan en paralelo y dan la primera
    comparación forward entre candidatos. Después, **medir la divergencia acumulada
    modelo-contra-shadow**; a 60–90 días responde si el PnL shadow pertenece a la distribución.
-7. **Vigilar la holgura de elegibilidad** en cada `HEALTH`: variable dominante (r = +0.919), ya
+8. **Vigilar la holgura de elegibilidad** en cada `HEALTH`: variable dominante (r = +0.919), ya
    instrumentada; forward hay ~4 nombres de margen y 13 delistings de colchón.
 
 Reanudación en dos comandos:

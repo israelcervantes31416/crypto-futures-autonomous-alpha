@@ -17,6 +17,7 @@ when values conflict, follow [[PROJECT_STATE]].
 | Question | Current answer | Evidence |
 |---|---|---|
 | `profitable_strategy_demonstrated` | **false**: no clean out-of-sample or settled prospective profitability | [[PROJECT_STATE]] §3, §7 |
+| Human economic frontier | Final equity **≥10× initial equity in ~12 months**, net of costs, with gross ≤1 and no leverage as the return engine | MISSION-12 §1.2–1.3; D-066 |
 | Selected economy for prospective evidence | L035, daily market-neutral concentration book | [[PROJECT_STATE]] §5, §12; `artifacts/results/g008_economy_selection.json` |
 | Scientific upper benchmark | L028; better modeled return/risk, not yet live-eligible | [[PROJECT_STATE]] §6 |
 | Material challengers | L024 forward comparator; L028 scientific comparator. Cascades remain shadow-only and promotion-closed. | [[PROJECT_STATE]] §6–7 |
@@ -26,7 +27,7 @@ when values conflict, follow [[PROJECT_STATE]].
 | Prospectivo | 20 verified ledger entries; 4 cascade decisions, all `FLAT`; no settlements or prospective PnL. | `python tools/claude_runtime_tick.py --status`, 2026-08-07 |
 | Capital / capacity | Full 16-slice routing needs about $80k; current Demo balance supports only the bounded canary. Capacity becomes worse with size outside BTC/ETH. | [[Capacity and Execution]]; [[Execution Cost At Size]] |
 | Dominant economic limitation | Edge magnitude relative to conditional cost and turnover; at 15m the measured signal is too small, while daily persistence is affordable. | D-061; [[Passive Execution Does Not Pay]] |
-| Main hurdle | Obtain unambiguous prospective evidence for L035 without reopening spent search; then quantify geometric growth, ES and ruin. | [[PROJECT_STATE]] §12 |
+| Main hurdle | Discover a natural-payoff, capital-recycling mechanism whose honest unlevered geometric growth is compatible with 10×; L035 continues prospectively as a benchmark. | [[PROJECT_STATE]] §12; D-066 |
 | Shadow/Demo gap | Daily warmup, settlement and model-vs-shadow divergence; Demo fills require the human-run canary. | [[Prospective Runtime]] |
 
 Exact resumption: run both status commands in [[Execution and Runtime]], preserve sealed windows,

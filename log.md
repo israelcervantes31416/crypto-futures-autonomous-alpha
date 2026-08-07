@@ -1733,3 +1733,11 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   Ambos estados tuvieron utilidad positiva, así que el HMM no identificó régimen de abstención.
 - G014 congela DEVELOPMENT 2021-12..2023-12 y una evaluación incremental de sensores en B33
   SELECTION 2024. No se abrió ningún objeto SELECTION.
+
+## 2026-08-07 — decision | 10× sin leverage reorienta MISSION-12
+
+- D-066 fija la frontera como equity final ≥10× en ~12 meses, neta, con gross ≤1; L035 continúa
+  prospectivo pero ya no gobierna la prioridad por su techo de un dígito anual.
+- G015 queda congelado antes del primer resultado sobre DEVELOPMENT: first-passage de movimientos
+  +10% netos, distribución, duración, LONG/SHORT/FLAT y capital recycling en el universo causal 396.
+  G014/B33 permanece sin abrir y no bloquea.

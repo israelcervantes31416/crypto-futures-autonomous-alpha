@@ -93,6 +93,11 @@ El usuario establece como frontera económica mínima deseada para el sistema co
 
 **1,000% de crecimiento anual sobre la inversión inicial.**
 
+**Delta humano 2026-08-07.** Para la línea activa esta frontera se evalúa sin ambigüedad como
+**equity final ≥ 10× equity inicial en aproximadamente 12 meses, neta de costes y sin
+apalancamiento**. La cifra de 1,000% ya escrita se conserva como frontera aspiracional del mismo
+orden de magnitud; este delta sustituye únicamente la ruta de usar leverage para alcanzarla.
+
 Esta es una ambición vinculante para orientar la búsqueda hacia mecanismos con techo económico extraordinario.
 
 No es:
@@ -115,13 +120,18 @@ El sistema debe investigar si esa frontera es alcanzable mediante una combinaci�
 - long y short;
 - varios símbolos;
 - varios horizontes;
-- leverage condicionado;
+- capital recycling y compounding sin leverage en la línea activa;
 - control de drawdown;
 - preservación de capital.
 
 La métrica central debe ser crecimiento geométrico neto y reproducible, no retorno bruto aislado.
 
 ### 1.3 Apalancamiento
+
+Para la línea de investigación activa, el leverage queda fijado en **1× o menos**: no cuenta como
+mecanismo para acercarse a la frontera terminal. Las reglas siguientes se conservan para cualquier
+investigación futura distinta que requiera autorización y para no degradar los controles ya
+documentados.
 
 El apalancamiento está autorizado dentro de investigación, simulación, shadow y Demo.
 
@@ -1104,7 +1114,7 @@ Sí se debe rechazar cualquier techo económico demasiado bajo para el objetivo 
 
 Empieza de nuevo sin olvidar nada.
 
-Conserva la evidencia, descarta el apego, busca mecanismos con techo económico real, prueba rápido, mata lo que no funciona y convierte únicamente alpha neto en apalancamiento.
+Conserva la evidencia, descarta el apego, busca mecanismos con techo económico real, prueba rápido, mata lo que no funciona y convierte alpha neto en crecimiento compuesto sin apalancamiento en la línea activa.
 
 El objetivo no es construir un proyecto impresionante.
 
