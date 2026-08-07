@@ -1,0 +1,82 @@
+{
+  "id": "G009-ADAPTIVE-CHALLENGER-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_FIRST_RESULT",
+  "question": "Can a causal adaptive model improve economic utility over the L035 mechanism under one shared walk-forward, cost, capital and risk harness?",
+  "evidence_class": "TRAIN_ONLY_PSEUDO_OUT_OF_SAMPLE_SCREENING_CANNOT_PROMOTE",
+  "data": {
+    "path": "data/derived/b24/train_daily.npz",
+    "window": "2020-01-01 through 2024-12-31 DEVELOPMENT/TRAIN only",
+    "sealed_windows": "never read",
+    "universe": "point-in-time membership plus 20-day median quote volume >= 5m USDT",
+    "timing": "features through close t; enter next open; target and PnL use later opens only"
+  },
+  "walk_forward": {
+    "minimum_training_days": 504,
+    "test_days_per_freeze": 126,
+    "purge_days": 5,
+    "training": "expanding past capped at 1008 most recent days",
+    "refit": "only at the start of each test window; frozen throughout that window",
+    "rebalance_days": 5,
+    "target": "five-day future open-to-open return; probabilistic label is absolute return above the 42bp round-trip hurdle in the predicted direction"
+  },
+  "features": [
+    "price momentum 1/5/14/60d",
+    "20/60d volatility and volatility ratio",
+    "funding 1/5d",
+    "premium level and 5d change",
+    "taker imbalance",
+    "volume shock and log liquidity",
+    "cross-sectional breadth and dispersion",
+    "causal Kalman local-level residual and trend",
+    "causal market trend/volatility regime"
+  ],
+  "models_fixed": {
+    "RIDGE": "linear return model, lambda 10",
+    "LOGISTIC": "probability of hurdle-clearing signed payoff, L2 1, fixed gradient schedule",
+    "BOOSTED_STUMPS": "40 deterministic regression stumps, learning rate 0.05, fixed quantile thresholds",
+    "QUANTILE": "linear q25/q50/q75 pinball models, fixed gradient schedule and L2",
+    "ENSEMBLE": "equal rank average of ridge, logistic, boosting and quantile median; uncertainty is q75-q25"
+  },
+  "portfolio": {
+    "construction": "market neutral, eight long and eight short tails, inverse-volatility within each side",
+    "gross": 0.5,
+    "capital_usd": 100000,
+    "sizing": "model rank times inverse volatility; quantile and ensemble scores divided by predicted uncertainty floor",
+    "cost_one_way_bp": 21,
+    "funding": "realized daily funding charged by signed position",
+    "leverage": 1,
+    "flat": "required when fewer than 16 eligible scored names exist"
+  },
+  "champion": {
+    "id": "L035",
+    "canonical_net_annual_pct": 7.49,
+    "canonical_sharpe": 1.367,
+    "canonical_bootstrap_p95_dd_pct": 8.64,
+    "comparison": "also replay L035 over the identical scored walk-forward dates"
+  },
+  "screening_gate": {
+    "required": [
+      "net annual return > 0",
+      "both chronological halves net positive",
+      "net Sharpe >= 0.75",
+      "gross annual edge exceeds annual transaction cost",
+      "maximum drawdown <= 15%",
+      "top-symbol absolute PnL share <= 25%"
+    ],
+    "failure": "close model immediately; no retuning, execution alternative or leverage"
+  },
+  "superiority_gate": {
+    "required": [
+      "net annual return >= identical-window L035 + 2 percentage points",
+      "net Sharpe >= identical-window L035 + 0.15",
+      "maximum drawdown no worse than identical-window L035",
+      "daily ES95 no worse than identical-window L035",
+      "positive net return in every walk-forward window",
+      "bootstrap probability of 50% capital ruin = 0 in 2000 fixed-seed block paths"
+    ],
+    "verdict": "only a model passing every item may challenge L035; TRAIN-only evidence still cannot promote"
+  },
+  "seed": 20260807,
+  "complexity_stop": "No HMM, explicit survival model, deep learning or RL unless a simple fixed model survives and exposes a concrete economic limitation those methods can answer."
+}
