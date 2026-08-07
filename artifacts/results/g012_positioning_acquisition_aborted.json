@@ -1,0 +1,9 @@
+{
+  "id": "G012-POSITIONING-ACQUISITION",
+  "status": "ACQUISITION_ABORTED_NO_VALUES",
+  "reason": "the public archive exposes daily ZIPs only: 58,440 objects for the declared 40-symbol scope; the bounded concurrent attempt timed out before any derived artifact or source manifest was written",
+  "values_inspected_from_attempt": false,
+  "partial_artifact_written": false,
+  "sealed_windows_read": false,
+  "replacement": "G012b reuses the already acquired, checksum-verified B33 ten-major sensor panel"
+}

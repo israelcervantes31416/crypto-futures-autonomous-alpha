@@ -1,0 +1,33 @@
+{
+  "id": "G012B-EXISTING-MAJOR-SENSORS-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_VALUE_PROCESSING",
+  "question": "Does aggregated point-in-time OI and positioning from ten liquid majors add stable incremental information to the L035 utility-FLAT meta-policy?",
+  "source": {
+    "dataset_id": "b33_public_futures_panel_2021-12_2026-06",
+    "path": "C:/Users/israe/TradingData/crypto-futures-quant-lab-data/track_b/b33/panel/{symbol}_5m.npz",
+    "symbols": ["ADAUSDT", "AVAXUSDT", "BNBUSDT", "BTCUSDT", "DOGEUSDT", "ETHUSDT", "LINKUSDT", "LTCUSDT", "SOLUSDT", "XRPUSDT"],
+    "allowed_window": "2021-12-01 through 2024-12-31 inclusive, DEVELOPMENT/TRAIN only",
+    "forbidden": "every value timestamped 2025 or later, despite existing in the same files",
+    "integrity": "panel checksums already verified in DATA_CATALOG.json/data_gate.json; derived daily sensor checksum required"
+  },
+  "daily_timing": "last 5m observation with timestamp <= 23:55 UTC on decision day; the metrics snapshot is lagged one complete 5m bar per data_gate availability rule",
+  "features": [
+    "cross-major median and dispersion of 1d/5d log OI-value change",
+    "cross-major median and dispersion of top-trader account ratio and 5d change",
+    "cross-major median and dispersion of top-trader position ratio and 5d change",
+    "cross-major median and dispersion of global account ratio and 5d change",
+    "cross-major median and dispersion of taker-volume ratio and 5d change"
+  ],
+  "evaluation": {
+    "model": "unchanged boosted utility-FLAT gate from G011",
+    "walk_forward": "unchanged; minimum 504d, purge 5d, 126d frozen windows, max history 1008d",
+    "comparison": "BASE versus BASE+MAJOR_SENSORS over identical sensor-covered walk-forward dates",
+    "incremental_gate": "BASE+SENSORS improves net, Sharpe, DD, ES and count of paired positive windows over BASE",
+    "superiority_gate": "net >= identical-window L035 +2pp; Sharpe +0.15; DD/ES no worse; >=8 paired positive windows; both half-deltas positive; zero ruin/capacity breaches"
+  },
+  "selection_disclosure": "same TRAIN has informed G009-G011; any pass is a candidate requiring clean confirmation, never promotion evidence",
+  "next_if_fail": "close OI/positioning for this meta-policy; do not subset the ten sensors",
+  "next_if_pass": "freeze candidate and stop at clean-evidence human gate",
+  "seed": 20260807
+}

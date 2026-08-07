@@ -1,7 +1,7 @@
 ---
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
-status: G011_NO_PASS_G012_POSITIONING_INFORMATION_FROZEN
+status: G012_ACQUISITION_ABORTED_G012B_EXISTING_SENSORS_FROZEN
 updated: 2026-08-07
 authority: sole-authority-for-current-state
 canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
@@ -98,7 +98,7 @@ Router: [[Missions]].
 
 | Campo | Valor |
 | --- | --- |
-| Rama activa | `mission-12/adaptive-challenger` — G012, OI/posicionamiento incremental |
+| Rama activa | `mission-12/adaptive-challenger` — G012b, sensores B33 ya adquiridos |
 | PRs abiertos | ninguno; #12 fusionado y su rama borrada |
 | PRs `MERGED` 2026-08-05 | [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) paradigma, floor, L041–L043 y sleeve · [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) L044/L045 · [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) MISSION-10 y L046 · [#10](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/10) MISSION-11 · [#11](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/11) coste medido, D-054/D-055 |
 | `main` | **contiene íntegramente** MISSION-01…MISSION-11: floor, L041–L046, sleeve, invariantes de leakage y el coste medido. Base correcta y única |
@@ -301,6 +301,7 @@ explícita.
 2. **Alpha adaptativa.** G011 `FLAT` gate mejoró retorno, Sharpe, DD y ES, pero falló estabilidad y
    margen: +1.90pp, 6/11 ventanas, segunda mitad −1.03pp. D-064 lo cierra. G012 está congelado para
    añadir información nueva point-in-time de OI/posicionamiento, sin cambiar modelo ni ejecución.
+   La descarga G012 se abortó sin artefacto (58,440 ZIPs); G012b reutiliza diez majors B33 verificados.
 3. **El cuello es el cociente coste/magnitud, y el turnover lo reintroduce** (D-061 + G003/G006).
    A 15 minutos la señal disponible es 1–13bp contra 13–42bp: adverso por construcción, y la pasiva
    bajó el coste a ~21bp y **siguió sin bastar**. A horizonte diario el coste por operación no muerde,
