@@ -1789,3 +1789,5 @@ fusionar de forma autonoma antes de abrir MISSION-09.
 - D-072 cierra nuevas búsquedas sobre los dominios históricos OHLCV/listing/OI-funding/spot diario.
   La frontera 10× no se rebaja. Sólo sigue evidencia prospectiva genuina o un split sellado con
   autorización humana explícita; G014/B33 permanece cerrado y abrirlo sigue desaconsejado.
+- Rama publicada y PR #13 abierto contra `main` con autoría exclusiva del usuario:
+  `https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/13`.
