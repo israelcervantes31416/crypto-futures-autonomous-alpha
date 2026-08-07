@@ -4,8 +4,12 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from greenfield.coinm_forced_flow import (
     Config, build_events, daily_returns, learn_schedule, load_liquidations,
@@ -15,7 +19,6 @@ from tools import claude_l021_independent_replay as rep
 from tools import claude_l035_leg_concentration as l035
 
 
-ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "artifacts" / "results" / "g021_coinm_forced_flow.json"
 TRADES = ROOT / "artifacts" / "results" / "g021_coinm_forced_flow_trades.jsonl"
 
