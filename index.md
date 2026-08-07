@@ -2,15 +2,16 @@
 id: wiki-index
 type: router
 status: active
-updated: 2026-08-03
+updated: 2026-08-07
 sources:
   - PROJECT_STATE.md
 ---
 
 # LLM Wiki — router
 
-This page routes; it never overrides [[PROJECT_STATE]]. Cold start: contract → state → this router
-→ 1–4 pages below → primary evidence only when required.
+This page routes; it never overrides [[PROJECT_STATE]]. Cold start: contract → this router → 1–4
+pages below. Open `PROJECT_STATE.md`, `DECISIONS.md`, missions or primary evidence only when the
+question needs their authority or detail; none is mandatory initial context.
 
 | Read | Contains | Read when |
 |---|---|---|

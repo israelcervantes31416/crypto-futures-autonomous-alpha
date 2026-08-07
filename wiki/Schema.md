@@ -2,7 +2,7 @@
 id: wiki-schema
 type: schema
 status: active
-updated: 2026-08-03
+updated: 2026-08-07
 sources:
   - docs/missions/MISSION_05_AUTONOMOUS_LLM_WIKI_IMPLEMENTATION_AND_REPAIR.md
   - docs/missions/MISSION_08_CANONICAL_WIKI_RECONCILIATION_AND_PROFIT_ACCELERATION.md
@@ -66,7 +66,9 @@ contradicción sin borrar el historial.
 
 ## Query y compaction
 
-Ante una tarea: [[index]] → 1–4 páginas focales → `rg` → evidencia primaria sólo si hace falta.
+Ante una tarea: contrato → [[index]] → 1–4 páginas focales → `rg`. Consultar [[PROJECT_STATE]],
+`DECISIONS.md`, misión o evidencia primaria sólo si la pregunta necesita su autoridad o detalle;
+ninguno forma parte obligatoria del contexto inicial.
 Tras la tarea, escribir únicamente si cambió conocimiento durable. Integrar en una página existente
 antes de crear otra; sustituir narrativa redundante por la síntesis vigente, conservando estados,
 contradicciones y pointers. El objetivo es mayor conocimiento por token, no mayor número de archivos.
