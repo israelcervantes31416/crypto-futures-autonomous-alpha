@@ -169,13 +169,13 @@ def _row_index(state: dict[str, np.ndarray], targets: dict[str, np.ndarray], sta
 
 
 def walk_forward_variant(state: dict[str, np.ndarray], targets: dict[str, np.ndarray],
-                         use_sensors: bool, config: Config) -> dict[str, object]:
+                         use_sensors: bool, config: Config, row_builder_override=None) -> dict[str, object]:
     days_count, names_count = state["eligible"].shape
     score = np.full((days_count, names_count, 2), np.nan, np.float32)
     p_target = np.full_like(score, np.nan)
     chosen_horizon = np.full((days_count, names_count, 2), -1, np.int16)
     windows = []
-    row_builder = sensor_feature_rows if use_sensors else feature_rows
+    row_builder = row_builder_override or (sensor_feature_rows if use_sensors else feature_rows)
     max_horizon = max(config.horizons)
     for start in range(config.min_train + config.purge, days_count - max_horizon - 1, config.test_days):
         stop = min(start + config.test_days, days_count - max_horizon - 1)
