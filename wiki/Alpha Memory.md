@@ -61,13 +61,17 @@ change its sign. Evidence: D-047, D-054–D-061; [[Execution Cost At Size]]; [[P
 - G013: a causal two-state Gaussian HMM found persistent states, but both had positive resolved L035
   utility in every refit. It added no abstention and lost 0.25pp. Do not change state count on the
   same outcomes; new information is required (D-065).
+- G015: a calibrated first-passage engine on 396 causal names proved that +10% events are abundant
+  but not discriminated well enough: selected target rate 28.2% versus ~35% breakeven; −29.74%
+  geometric annual, DD 77.49%. The oracle ceiling is not alpha. Fixed +10/−5 exits also cap the
+  favourable tail, so this exact path policy is closed rather than retuned (D-067).
 
 ## Information not yet exploited materially
 
-**MEASURED gap.** Statistics have mostly evaluated signals, risk and validity. Gradient boosting,
-state-space/regime probability, survival/first-passage models, conditional distributions and
-expected-utility/geometric-growth optimization have not served as a material alpha engine. Some
-appear in diagnostics or failed calibration; that is not `USED`. See [[Quant Methods]].
+**Current gap.** Gradient boosting, state probability, first-passage distributions and explicit
+geometric-growth scoring have now served materially as alpha engines and failed in their tested
+forms. What remains underexploited is **uncapped conditional tail persistence and adaptive stopping**,
+not the mere presence of another estimator. G016 tests that distinction. See [[Quant Methods]].
 
 Highest-value use is question-led: predict a payoff distribution or persistence state large enough
 to clear conditional cost, then compare against L035 under walk-forward champion–challenger rules.

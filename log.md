@@ -1741,3 +1741,11 @@ fusionar de forma autonoma antes de abrir MISSION-09.
 - G015 queda congelado antes del primer resultado sobre DEVELOPMENT: first-passage de movimientos
   +10% netos, distribución, duración, LONG/SHORT/FLAT y capital recycling en el universo causal 396.
   G014/B33 permanece sin abrir y no bloquea.
+
+## 2026-08-07 — synthesis | G015 cierra barreras fijas; G016 preserva la cola
+
+- G015 produjo −29.74% geométrico anual, Sharpe −1.325, DD 77.49% y ruina bootstrap 87.75%; el
+  target rate seleccionado (28.2%) no alcanzó el ~35% económico aunque el oracle confirmó magnitud.
+- Sin retuning, G016 queda congelado para aprender P(+10%) y utilidad 14/30d con payoff sin target
+  de salida, invalidación adaptativa y gross ≤1. Es una pregunta de persistencia de cola, no otro
+  estimador de la misma barrera.

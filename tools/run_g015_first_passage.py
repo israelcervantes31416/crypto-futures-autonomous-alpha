@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import sklearn
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -32,6 +33,12 @@ def main() -> int:
     trades_path = ROOT / "artifacts" / "results" / "g015_first_passage_trades.jsonl"
     stress_path = ROOT / "artifacts" / "results" / "g015_first_passage_stress_trades.jsonl"
     result = run_campaign(load_panel(panel_path), Config())
+    result["provenance"] = {
+        "contract": "artifacts/freezes/g015_first_passage_distributional_contract.json",
+        "data_sha256": "5e460b42b66abf2d53b8f0d673b7d4683450b89c4d697dfe673600ab7204cf30",
+        "evidence_class": "DEVELOPMENT_TRAIN_ONLY_PSEUDO_OUT_OF_SAMPLE",
+        "scikit_learn": sklearn.__version__,
+    }
     trades, stress_trades = result.pop("trades"), result.pop("stress_trades")
     result_path.write_text(json.dumps(clean(result), indent=2, sort_keys=True) + "\n", encoding="utf-8")
     trades_path.write_text("".join(json.dumps(clean(item), sort_keys=True) + "\n" for item in trades), encoding="utf-8")
@@ -49,4 +56,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

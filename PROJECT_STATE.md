@@ -1,7 +1,7 @@
 ---
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
-status: G015_FIRST_PASSAGE_DISTRIBUTIONAL_CONTRACT_FROZEN_DEVELOPMENT
+status: G015_CLOSED_G016_UNCAPPED_TREND_SURVIVAL_FROZEN_DEVELOPMENT
 updated: 2026-08-07
 authority: sole-authority-for-current-state
 canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
@@ -296,11 +296,11 @@ explícita.
 1. **Frontera humana activa: equity final ≥10× en ~12 meses, neta y sin leverage.** L035 conserva
    su runtime prospectivo inmutable como benchmark, pero su 7.49% anual modelado está dos órdenes de
    magnitud por debajo de la economía buscada y deja de gobernar la prioridad de investigación.
-2. **G015 congelado antes del primer resultado.** La siguiente acción es medir y aprender, en el
-   universo causal diario de 396 nombres y sólo sobre DEVELOPMENT 2020–2024, la distribución y el
-   tiempo de llegada de movimientos naturales que dejan +10% neto. El replay recicla capital con
-   gross ≤1, LONG/SHORT/FLAT y walk-forward congelado. Contrato:
-   `artifacts/freezes/g015_first_passage_distributional_contract.json`.
+2. **G015 cerrado; G016 congelado antes del primer resultado.** El sustrato G015 sí contiene
+   magnitud, pero el forecast seleccionó 28.2% de targets contra ~35% requerido: −29.74% geométrico
+   anual y DD 77.49%. G016 aprende retorno neto y P(+10%) a 14/30d, exige tasa compatible con 10× y
+   deja correr el payoff hasta invalidación de estado o 60d, sin profit target. Contrato:
+   `artifacts/freezes/g016_uncapped_trend_survival_contract.json`.
 3. **G014 permanece cerrado y no bloquea.** Su prueba incremental de OI/posicionamiento exige abrir
    B33 SELECTION 2024; no se abrió y queda aplazada porque modular una economía de un dígito tiene
    menor valor esperado que buscar un mecanismo con payoff natural y frecuencia compatibles con 10×.

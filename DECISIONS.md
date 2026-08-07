@@ -1262,3 +1262,21 @@ bloquea. G015 cambia el objeto aprendido de retorno medio a **probabilidad, util
 tiempo de primer paso de movimientos que dejan +10% neto**, en walk-forward DEVELOPMENT y con capital
 reciclable. Evidencia contractual:
 `artifacts/freezes/g015_first_passage_distributional_contract.json`.
+
+## D-067 — First-passage tiene techo, pero la discriminación y el truncamiento destruyen la economía
+
+Fecha: 2026-08-07. Autoridad: G015, MISSION-12. Estado: `ACTIVE`.
+
+G015 midió 364,448 side-events causales y un oracle top-decile enorme: el sustrato tiene magnitud y
+frecuencia suficientes en principio. El modelo real, walk-forward y calibrado sólo con pasado,
+seleccionó 1,713 trades/año-equivalente 575 y perdió **29.74% geométrico anual**, Sharpe −1.325,
+DD 77.49%, ES95 diario −3.22% y ruina bootstrap 87.75%. El target rate fue 28.20% contra 26.51%
+uncondicional, muy por debajo del ~35% requerido por +10/−5 después de costes. Peor: el score de
+log-growth no fue monotónico fuera de muestra; subirlo redujo utilidad.
+
+No se retunea G015. La conclusión no es que las colas sean impredecibles en general: es que clasificar
+primer paso y liquidar a +10/−5 convierte el problema en una frontera de probabilidad muy exigente y
+corta precisamente la cola favorable capaz de pagar 10×. G016 conserva el target +10% como
+probabilidad informativa, aprende utilidad neta a 14/30d y usa una salida sin profit cap: invalidación
+de estado tras 7d o 60d máximo. Evidencia: `artifacts/results/g015_first_passage_distributional.json`,
+`artifacts/results/g015_first_passage_trades.jsonl`.
