@@ -25,6 +25,8 @@ OVERLAY_CONTRACT = ROOT / "artifacts" / "freezes" / "g010_adaptive_champion_over
 OVERLAY_OUT = ROOT / "artifacts" / "results" / "g010_adaptive_champion_overlay.json"
 AUDIT_CONTRACT = ROOT / "artifacts" / "freezes" / "g010b_boosted_meta_audit_contract.json"
 AUDIT_OUT = ROOT / "artifacts" / "results" / "g010b_boosted_meta_audit.json"
+UTILITY_CONTRACT = ROOT / "artifacts" / "freezes" / "g011_utility_flat_gate_contract.json"
+UTILITY_OUT = ROOT / "artifacts" / "results" / "g011_utility_flat_gate.json"
 
 
 def champion_on_scored_days(raw_panel: dict, scored: np.ndarray) -> dict:
@@ -269,12 +271,73 @@ def audit_main() -> int:
     return 0
 
 
+def utility_main() -> int:
+    if not UTILITY_CONTRACT.exists():
+        raise RuntimeError("G011 frozen contract missing")
+    raw = load_panel(DATA)
+    canonical = l035.rep.load_panel()
+    config = Config()
+    base = l035.run(canonical, gross=0.5, legs=8)
+    base_map = {int(day): value / float(base["capital"])
+                for day, value in zip(base["_days"], base["_daily_pnl"])}
+    base_daily = np.array([base_map.get(int(day), 0.0) for day in raw["day_ms"]])
+    data = causal_features(raw)
+    schedules, windows = meta_schedules(data, base_daily, config)
+    start = windows[0]["start"]
+    champion_schedule = np.zeros(len(raw["day_ms"])); champion_schedule[start:] = 1.0
+    # G010's 0.5 action is exactly forecast < 0. G011 maps that state to FLAT and
+    # maps every non-negative forecast to canonical exposure; it never upsizes.
+    utility_schedule = np.where(schedules["BOOSTED_META"] == 0.5, 0.0,
+                                np.where(schedules["BOOSTED_META"] > 0, 1.0, 0.0))
+    champion_replay = exact_replay(canonical, champion_schedule)
+    utility_replay = exact_replay(canonical, utility_schedule)
+    champion_daily = aligned_returns(champion_replay, raw["day_ms"])
+    utility_daily = aligned_returns(utility_replay, raw["day_ms"])
+    champion = replay_metrics(champion_replay, raw["day_ms"], start, windows, config.seed)
+    model = replay_metrics(utility_replay, raw["day_ms"], start, windows, config.seed)
+    delta = utility_daily[start:] - champion_daily[start:]
+    bootstrap = paired_block_bootstrap(delta, config.seed)
+    paired = []
+    for w in windows:
+        values = utility_daily[w["start"]:w["stop"]] - champion_daily[w["start"]:w["stop"]]
+        paired.append({"start_day_ms": w["start_day_ms"],
+                       "delta_annual_pct": float(np.mean(values) * 365 * 100)})
+    half = len(delta) // 2
+    half_delta = [float(np.mean(delta[:half]) * 365 * 100),
+                  float(np.mean(delta[half:]) * 365 * 100)]
+    positive = sum(w["delta_annual_pct"] > 0 for w in paired)
+    checks = {
+        "return_plus_2pp": model["net_annual_pct"] >= champion["net_annual_pct"] + 2,
+        "sharpe_plus_015": (model["sharpe"] or -99) >= (champion["sharpe"] or 99) + 0.15,
+        "drawdown_no_worse": model["max_dd_pct"] <= champion["max_dd_pct"],
+        "es95_no_worse": model["es95_daily_pct"] >= champion["es95_daily_pct"],
+        "eight_of_eleven_windows": positive >= 8,
+        "both_half_deltas_positive": min(half_delta) > 0,
+        "zero_bootstrap_ruin": model["bootstrap_ruin_probability"] == 0,
+        "zero_capacity_breaches": model["capacity_breaches"] == 0,
+    }
+    payload = {"id": "G011-UTILITY-FLAT-GATE", "mission": "MISSION-12",
+               "contract": str(UTILITY_CONTRACT.relative_to(ROOT)).replace("\\", "/"),
+               "evidence_class": "TRAIN_INFORMED_PSEUDO_OUT_OF_SAMPLE_SELECTION_CANNOT_PROMOTE",
+               "champion_identical_window": champion, "candidate": model,
+               "paired_block_bootstrap": bootstrap, "paired_windows": paired,
+               "positive_windows": int(positive), "half_deltas_annual_pct": half_delta,
+               "action_distribution": {str(x): int(np.sum(utility_schedule == x)) for x in (0.0, 1.0)},
+               "checks": checks, "verdict": "CHALLENGER_FOUND_TRAIN_INFORMED" if all(checks.values()) else "NO_PASS"}
+    UTILITY_OUT.write_text(json.dumps(payload, indent=2, sort_keys=True, allow_nan=False), encoding="utf-8")
+    print(json.dumps(payload, indent=2, allow_nan=False))
+    print(f"wrote {UTILITY_OUT.relative_to(ROOT)}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=("g009", "g010", "g010b"), default="g009")
+    parser.add_argument("--mode", choices=("g009", "g010", "g010b", "g011"), default="g009")
     args = parser.parse_args()
     if args.mode == "g010b":
         return audit_main()
+    if args.mode == "g011":
+        return utility_main()
     return overlay_main() if args.mode == "g010" else absolute_main()
 
 
