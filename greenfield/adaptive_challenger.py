@@ -440,6 +440,121 @@ def meta_schedules(data: dict[str, np.ndarray], base_daily: np.ndarray,
     return schedules, windows
 
 
+def regime_observations(data: dict[str, np.ndarray]) -> np.ndarray:
+    """Six low-dimensional market observations from the shared causal features."""
+    f, eligible = data["features"], data["eligible"]
+    indices = (0, 4, 15, 14, 7, 9)
+    out = np.full((len(f), len(indices)), np.nan)
+    for d in range(len(f)):
+        good = eligible[d]
+        if good.sum() < 10:
+            continue
+        for k, j in enumerate(indices):
+            values = f[d, good, j]
+            values = values[np.isfinite(values)]
+            if len(values) >= 10:
+                out[d, k] = float(np.median(values))
+    return out
+
+
+def _emission(x: np.ndarray, means: np.ndarray, variances: np.ndarray) -> np.ndarray:
+    diff = x[:, None, :] - means[None, :, :]
+    logp = -0.5 * np.sum(np.log(2 * np.pi * variances)[None, :, :] +
+                         diff * diff / variances[None, :, :], axis=2)
+    logp -= np.max(logp, axis=1, keepdims=True)
+    return np.exp(logp)
+
+
+def _forward(emission: np.ndarray, transition: np.ndarray,
+             initial: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    n, states = emission.shape
+    alpha = np.zeros((n, states)); scale = np.ones(n)
+    alpha[0] = initial * emission[0]
+    scale[0] = max(float(alpha[0].sum()), 1e-300); alpha[0] /= scale[0]
+    for t in range(1, n):
+        alpha[t] = (alpha[t - 1] @ transition) * emission[t]
+        scale[t] = max(float(alpha[t].sum()), 1e-300); alpha[t] /= scale[t]
+    return alpha, scale
+
+
+def hmm_fit(x: np.ndarray, iterations: int = 50) -> dict[str, np.ndarray]:
+    """Deterministic two-state diagonal Gaussian HMM."""
+    xs, mu, sd = _standardise_fit(x)
+    split = xs[:, 1] <= np.median(xs[:, 1])
+    means = np.stack((np.mean(xs[split], axis=0), np.mean(xs[~split], axis=0)))
+    variances = np.stack((np.var(xs[split], axis=0), np.var(xs[~split], axis=0)))
+    variances = np.maximum(variances, 1e-4)
+    transition = np.array([[0.95, 0.05], [0.05, 0.95]])
+    initial = np.array([0.5, 0.5])
+    for _ in range(iterations):
+        emission = _emission(xs, means, variances)
+        alpha, scale = _forward(emission, transition, initial)
+        beta = np.ones_like(alpha)
+        for t in range(len(xs) - 2, -1, -1):
+            beta[t] = transition @ (emission[t + 1] * beta[t + 1])
+            beta[t] /= max(float(beta[t].sum()), 1e-300)
+        gamma = alpha * beta
+        gamma /= np.maximum(gamma.sum(axis=1, keepdims=True), 1e-300)
+        xi_sum = np.full((2, 2), 1e-3)
+        for t in range(len(xs) - 1):
+            xi = alpha[t, :, None] * transition * (emission[t + 1] * beta[t + 1])[None, :]
+            xi_sum += xi / max(float(xi.sum()), 1e-300)
+        transition = xi_sum / xi_sum.sum(axis=1, keepdims=True)
+        initial = gamma[0]
+        weight = gamma.sum(axis=0)
+        means = (gamma.T @ xs) / weight[:, None]
+        for s in range(2):
+            variances[s] = np.sum(gamma[:, s, None] * (xs - means[s]) ** 2, axis=0) / weight[s]
+        variances = np.maximum(variances, 1e-4)
+    filtered, _ = _forward(_emission(xs, means, variances), transition, initial)
+    return {"mu": mu, "sd": sd, "means": means, "variances": variances,
+            "transition": transition, "initial": initial, "filtered": filtered}
+
+
+def hmm_filter(model: dict[str, np.ndarray], x: np.ndarray) -> np.ndarray:
+    xs = (x - model["mu"]) / model["sd"]
+    emission = _emission(xs, model["means"], model["variances"])
+    initial = model["filtered"][-1] @ model["transition"]
+    filtered, _ = _forward(emission, model["transition"], initial)
+    return filtered
+
+
+def hidden_regime_schedule(data: dict[str, np.ndarray], base_daily: np.ndarray,
+                           config: Config) -> tuple[np.ndarray, list[dict]]:
+    observations = regime_observations(data)
+    y = np.full(len(base_daily), np.nan)
+    for d in range(len(y) - config.horizon - 1):
+        block = base_daily[d + 1:d + 1 + config.horizon]
+        if np.isfinite(block).all():
+            y[d] = float(np.sum(block))
+    schedule = np.zeros(len(y)); windows = []
+    for start in range(config.min_train + config.purge, len(y) - 2, config.test_days):
+        stop = min(start + config.test_days, len(y) - 2)
+        train_stop = start - config.purge
+        train_start = max(60, train_stop - config.max_train)
+        good = np.isfinite(observations[train_start:train_stop]).all(axis=1)
+        xtrain = observations[train_start:train_stop][good]
+        ytrain = y[train_start:train_stop][good]
+        resolved = np.isfinite(ytrain)
+        if resolved.sum() < 400 or not np.isfinite(observations[start:stop]).all(axis=1).any():
+            continue
+        model = hmm_fit(xtrain)
+        gamma = model["filtered"][resolved]
+        yr = ytrain[resolved]
+        effective = gamma.sum(axis=0)
+        state_utility = (gamma.T @ yr) / np.maximum(effective, 1e-12)
+        test_good = np.isfinite(observations[start:stop]).all(axis=1)
+        probs = hmm_filter(model, observations[start:stop][test_good])
+        expected = probs @ state_utility
+        action = np.where((expected > 0) & np.all(effective >= 100), 1.0, 0.0)
+        schedule[start:stop][test_good] = action
+        windows.append({"start": start, "stop": stop, "start_day_ms": int(data["day_ms"][start]),
+                        "end_day_ms": int(data["day_ms"][stop - 1]),
+                        "effective_state_observations": effective.tolist(),
+                        "state_utility": state_utility.tolist()})
+    return schedule, windows
+
+
 def load_panel(path: Path) -> dict[str, np.ndarray]:
     z = np.load(path, allow_pickle=True)
     return {name: z[name] for name in z.files}

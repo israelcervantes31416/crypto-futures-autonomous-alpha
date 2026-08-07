@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT))
 
 from greenfield.adaptive_challenger import (  # noqa: E402
     Config, block_ruin_probability, causal_features, economic_metrics, load_panel,
-    meta_schedules, walk_forward,
+    hidden_regime_schedule, meta_schedules, walk_forward,
 )
 from tools import claude_l035_leg_concentration as l035  # noqa: E402
 
@@ -41,6 +41,8 @@ POSITIONING_CONTRACT = ROOT / "artifacts" / "freezes" / "g012_positioning_inform
 POSITIONING_DATA = ROOT / "data" / "derived" / "positioning" / "train_positioning_40.npz"
 POSITIONING_SOURCE_MANIFEST = ROOT / "data" / "derived" / "positioning" / "source_manifest.jsonl"
 POSITIONING_MANIFEST = ROOT / "artifacts" / "results" / "g012_positioning_acquisition_manifest.json"
+REGIME_CONTRACT = ROOT / "artifacts" / "freezes" / "g013_hidden_regime_utility_contract.json"
+REGIME_OUT = ROOT / "artifacts" / "results" / "g013_hidden_regime_utility.json"
 
 POSITIONING_FIELDS = (
     "sum_open_interest", "sum_open_interest_value",
@@ -461,9 +463,66 @@ def positioning_acquire_main() -> int:
     return 0
 
 
+def regime_main() -> int:
+    if not REGIME_CONTRACT.exists():
+        raise RuntimeError("G013 frozen contract missing")
+    raw = load_panel(DATA); canonical = l035.rep.load_panel(); config = Config()
+    base = l035.run(canonical, gross=0.5, legs=8)
+    base_map = {int(day): value / float(base["capital"])
+                for day, value in zip(base["_days"], base["_daily_pnl"])}
+    base_daily = np.array([base_map.get(int(day), 0.0) for day in raw["day_ms"]])
+    data = causal_features(raw)
+    schedule, windows = hidden_regime_schedule(data, base_daily, config)
+    if not windows:
+        raise RuntimeError("HMM emitted no scored windows")
+    start = windows[0]["start"]
+    champion_schedule = np.zeros(len(raw["day_ms"])); champion_schedule[start:] = 1.0
+    champion_replay = exact_replay(canonical, champion_schedule)
+    candidate_replay = exact_replay(canonical, schedule)
+    champion_daily = aligned_returns(champion_replay, raw["day_ms"])
+    candidate_daily = aligned_returns(candidate_replay, raw["day_ms"])
+    champion = replay_metrics(champion_replay, raw["day_ms"], start, windows, config.seed)
+    candidate = replay_metrics(candidate_replay, raw["day_ms"], start, windows, config.seed)
+    delta = candidate_daily[start:] - champion_daily[start:]
+    paired = []
+    for w in windows:
+        values = candidate_daily[w["start"]:w["stop"]] - champion_daily[w["start"]:w["stop"]]
+        paired.append({"start_day_ms": w["start_day_ms"],
+                       "delta_annual_pct": float(np.mean(values) * 365 * 100)})
+    positive = sum(w["delta_annual_pct"] > 0 for w in paired)
+    half = len(delta) // 2
+    halves = [float(np.mean(delta[:half]) * 365 * 100),
+              float(np.mean(delta[half:]) * 365 * 100)]
+    required_windows = max(5, int(np.ceil(0.7 * len(paired))))
+    checks = {
+        "return_plus_2pp": candidate["net_annual_pct"] >= champion["net_annual_pct"] + 2,
+        "sharpe_plus_015": (candidate["sharpe"] or -99) >= (champion["sharpe"] or 99) + 0.15,
+        "drawdown_no_worse": candidate["max_dd_pct"] <= champion["max_dd_pct"],
+        "es95_no_worse": candidate["es95_daily_pct"] >= champion["es95_daily_pct"],
+        "window_stability": positive >= required_windows,
+        "both_half_deltas_positive": min(halves) > 0,
+        "zero_bootstrap_ruin": candidate["bootstrap_ruin_probability"] == 0,
+        "zero_capacity_breaches": candidate["capacity_breaches"] == 0,
+    }
+    payload = {"id": "G013-HIDDEN-REGIME-UTILITY", "mission": "MISSION-12",
+               "contract": str(REGIME_CONTRACT.relative_to(ROOT)).replace("\\", "/"),
+               "evidence_class": "TRAIN_INFORMED_PSEUDO_OUT_OF_SAMPLE_SELECTION_CANNOT_PROMOTE",
+               "champion_identical_window": champion, "candidate": candidate,
+               "paired_block_bootstrap": paired_block_bootstrap(delta, config.seed),
+               "paired_windows": paired, "positive_windows": int(positive),
+               "required_positive_windows": int(required_windows), "half_deltas_annual_pct": halves,
+               "action_distribution": {str(x): int(np.sum(schedule == x)) for x in (0.0, 1.0)},
+               "state_diagnostics": windows, "checks": checks,
+               "verdict": "CHALLENGER_FOUND_TRAIN_INFORMED" if all(checks.values()) else "NO_PASS"}
+    REGIME_OUT.write_text(json.dumps(payload, indent=2, sort_keys=True, allow_nan=False), encoding="utf-8")
+    print(json.dumps(payload, indent=2, allow_nan=False))
+    print(f"wrote {REGIME_OUT.relative_to(ROOT)}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=("g009", "g010", "g010b", "g011", "g012-acquire"), default="g009")
+    parser.add_argument("--mode", choices=("g009", "g010", "g010b", "g011", "g012-acquire", "g013"), default="g009")
     args = parser.parse_args()
     if args.mode == "g010b":
         return audit_main()
@@ -471,6 +530,8 @@ def main() -> int:
         return utility_main()
     if args.mode == "g012-acquire":
         return positioning_acquire_main()
+    if args.mode == "g013":
+        return regime_main()
     return overlay_main() if args.mode == "g010" else absolute_main()
 
 

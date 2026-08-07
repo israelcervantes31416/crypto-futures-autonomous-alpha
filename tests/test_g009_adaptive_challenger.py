@@ -2,7 +2,9 @@ import unittest
 
 import numpy as np
 
-from greenfield.adaptive_challenger import Config, causal_features, construct_weights, economic_metrics
+from greenfield.adaptive_challenger import (
+    Config, causal_features, construct_weights, economic_metrics, hmm_filter, hmm_fit,
+)
 
 
 def synthetic(days=100, names=20):
@@ -55,6 +57,17 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(m["days"], 4)
         self.assertLess(m["es95_daily_pct"], 0)
         self.assertFalse(m["ruined_50pct"])
+
+
+class HiddenStateTests(unittest.TestCase):
+    def test_filtered_probabilities_are_deterministic_and_normalized(self):
+        rng = np.random.default_rng(9)
+        x = np.r_[rng.normal(-1, 0.3, (150, 3)), rng.normal(1, 0.3, (150, 3))]
+        first, second = hmm_fit(x), hmm_fit(x)
+        np.testing.assert_allclose(first["transition"], second["transition"], atol=0, rtol=0)
+        filtered = hmm_filter(first, x[-20:])
+        np.testing.assert_allclose(filtered.sum(axis=1), 1.0, atol=1e-12)
+        self.assertTrue(np.isfinite(filtered).all())
 
 
 if __name__ == "__main__":
