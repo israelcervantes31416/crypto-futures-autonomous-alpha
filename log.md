@@ -1756,3 +1756,10 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   la cola corrigió el signo, pero OHLCV no genera identificación/frecuencia compatible con 10×.
 - G017 queda congelado para comparar BASE vs OI/mark/funding/intraday sobre B33 DEVELOPMENT. B33
   SELECTION 2024 no se toca.
+
+## 2026-08-07 — synthesis | G017 cierra sensores internos; G018 congela spot externo
+
+- G017 SENSORS: −5.48% geométrico, Sharpe −0.882 y P(delta>0)=15.35%; BASE estuvo FLAT. OI,
+  mark y funding del mismo perp no discriminan episodios suficientes.
+- G018 congela adquisición y comparación Coinbase spot vs Binance perp sólo en 2021-12..2023;
+  B33 SELECTION/CONFIRMATION permanecen cerrados.

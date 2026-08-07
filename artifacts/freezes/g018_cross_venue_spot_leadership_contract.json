@@ -1,0 +1,44 @@
+{
+  "id": "G018-CROSS-VENUE-SPOT-LEADERSHIP-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_ACQUISITION_AND_FIRST_RESULT",
+  "authority": "D-069; G017 next-if-fail requires a second venue or prospective evidence",
+  "question": "Do external spot price and cash-volume leadership distinguish persistent +10% perp trends from leverage-led moves that OI/funding alone cannot identify?",
+  "economic_mechanism": "A price move confirmed by independent cash-market volume should have broader capital sponsorship and longer survival; a perp move with OI/funding expansion but weak external spot participation should be crowded and fragile.",
+  "evidence_class": "DEVELOPMENT_ONLY_PSEUDO_OUT_OF_SAMPLE; CANNOT PROMOTE",
+  "acquisition": {
+    "source": "Coinbase Exchange public REST product candles",
+    "host_guard": "exact parsed hostname api.exchange.coinbase.com",
+    "endpoint": "https://api.exchange.coinbase.com/products/{PRODUCT}-USD/candles",
+    "parameters": "granularity=86400, deterministic <=250-day UTC chunks",
+    "window": "2021-12-01T00:00:00Z inclusive through 2024-01-01T00:00:00Z exclusive",
+    "products_fixed_before_requests": ["BTC", "ETH", "BNB", "SOL", "XRP", "ADA", "DOGE", "LINK", "AVAX", "LTC"],
+    "missing_product_rule": "HTTP missing/unavailable product is recorded and never replaced after seeing outcomes",
+    "storage": "data/derived/g018_coinbase_spot outside Git; checksum manifest in artifacts/results and DATA_CATALOG",
+    "access": "public, read-only, unauthenticated; no account, credentials or orders",
+    "forbidden": "no request or read for 2024-01-01 or later; B33 selection/confirmation untouched"
+  },
+  "comparison": {
+    "BASE": "G017 Binance OHLCV+OI+mark+funding+intraday features, restricted to identical symbol-days with external coverage",
+    "CROSS_VENUE": "BASE plus Coinbase-minus-Binance return divergence 1/3/7d, cross-venue price premium/change, Coinbase dollar-volume shock, log spot/perp volume ratio 1/3/7d, and OI-growth-minus-spot-volume-growth",
+    "fairness": "identical rows, targets, learner, calibration, costs, portfolio, exits and windows",
+    "incremental_all_required": [
+      "CROSS_VENUE geometric growth and Sharpe exceed BASE", "DD and ES no worse",
+      "wins >=4 expected walk-forward windows", "paired block-bootstrap P(CROSS_VENUE>BASE)>=0.95"
+    ]
+  },
+  "targets_models_and_portfolio": {
+    "targets": "unchanged uncapped 14/30d net log return and calibrated P(+10% net)",
+    "models": "unchanged scikit-learn 1.9.0 HGB+PAVA hyperparameters",
+    "entry": "score >=ln(10)/365 and P(+10%)>=0.50",
+    "exit": "state invalidation after 7d, 60d maximum, no profit target, 25% catastrophic protection",
+    "walk_forward": "365d minimum train, 60d freeze, 545d max train, 31d purge, 120d calibration",
+    "capital": "up to ten 10% slices, entry gross 0.9, marked gross <=1, compounding, no leverage",
+    "cost": "42bp+1bp/held-day; stress 84bp+2bp/day"
+  },
+  "serious_gate": "geometric growth >=50%, Sharpe >=1.25, DD<=25%, both halves and >=75% windows positive, >=50 bets/year, concentration floors, zero bootstrap ruin, stress positive, probability reliability monotone",
+  "frontier_gate": "geometric annual and median rolling-365 multiple >=10, no rolling year below 1, every serious gate passes",
+  "next_if_serious": "freeze and request authorization only for a clean sealed comparison or install immutable prospective shadow",
+  "next_if_fail": "close cross-venue prediction without subsets; switch from per-trade forecasting to a portfolio-level regime/allocation mechanism or rely on genuinely prospective data",
+  "not_claimed": ["DEVELOPMENT does not prove alpha", "Coinbase USD and Binance USDT are not identical numeraire", "no leverage or execution"]
+}

@@ -1295,3 +1295,18 @@ el siguiente test legítimo debe aportar un sensor causal sobre participación y
 sólo B33 DEVELOPMENT y compara el mismo learner BASE contra BASE+OI/mark/funding/intraday-state; no
 abre B33 SELECTION. Evidencia: `artifacts/results/g016_uncapped_trend_survival.json`,
 `artifacts/freezes/g017_oi_participation_trend_contract.json`.
+
+## D-069 — OI/funding Binance no añaden discriminación; la siguiente información debe ser externa
+
+Fecha: 2026-08-07. Autoridad: G017, MISSION-12. Estado: `ACTIVE`.
+
+En B33 DEVELOPMENT, el brazo BASE no abrió trades bajo el hurdle 10×. Añadir OI, mark-basis,
+funding e intraday state abrió cuatro y produjo **−5.48% geométrico anual**, Sharpe −0.882. La
+diferencia log anual contra BASE fue −5.64pp, CI95 −18.83…+2.61 y P(sensor>base)=15.35%.
+La información de participación del mismo perp no resuelve la identificación.
+
+No se abren subsets ni B33 SELECTION. G018 predeclara una fuente distinta: volumen y precio spot
+Coinbase frente a Binance USD-M. La hipótesis causal es que una tendencia financiada por demanda cash
+externa sobrevive mejor que una dominada por OI/funding del perp. La adquisición es pública,
+read-only, sin autenticación y estrictamente DEVELOPMENT. Evidencia: `artifacts/results/g017_oi_participation_trend.json`,
+`artifacts/freezes/g018_cross_venue_spot_leadership_contract.json`.

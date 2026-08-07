@@ -69,6 +69,9 @@ change its sign. Evidence: D-047, D-054–D-061; [[Execution Cost At Size]]; [[P
   only 13 trades survived the honest 10× hurdle and the book was 97.46% FLAT. Tail preservation is
   necessary and OHLCV-only identification is insufficient; do not lower the hurdle to manufacture
   frequency. Reopen only with genuinely new information (D-068).
+- G017: Binance OI/mark/funding/intraday state did not supply that information. BASE stayed FLAT;
+  sensors lost 5.48% geometric annual and had only 15.35% bootstrap probability of beating BASE.
+  Same-venue participation is closed without subsets; reopening requires external venue data (D-069).
 
 ## Information not yet exploited materially
 
