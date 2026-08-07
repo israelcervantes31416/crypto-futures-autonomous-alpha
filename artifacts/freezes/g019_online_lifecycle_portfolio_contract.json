@@ -15,8 +15,8 @@
   "primitive_sleeves_fixed": [
     "ESTABLISHED_MOM30_LONG and SHORT: age>=90, 20d median volume>=5m, five extreme names",
     "ESTABLISHED_MOM90_LONG and SHORT: same eligibility and five names",
-    "EARLY_LISTING_LONG and SHORT: observed age 7..30, trailing 3d median volume>=5m, up to five names",
-    "DISCOVERY_LONG and SHORT: observed age 31..90, trailing 7d median volume>=5m, up to five names",
+    "EARLY_LISTING_LONG and SHORT: observed age 7..30, trailing 3d median volume>=5m, up to five names; if more qualify choose highest trailing median volume",
+    "DISCOVERY_LONG and SHORT: observed age 31..90, trailing 7d median volume>=5m, up to five names; if more qualify choose highest trailing median volume",
     "BREAKOUT_LONG and BREAKDOWN_SHORT: established names nearest causal 20d high/low with aligned 7d momentum",
     "MARKET_LONG and MARKET_SHORT: ten most liquid established names"
   ],
@@ -33,7 +33,7 @@
     "update_every_days": 7,
     "lookback_days": 126,
     "inputs": "only realized net sleeve returns available before the allocation timestamp",
-    "utility": "exponentially weighted mean log return minus 0.5 variance minus 0.25 empirical ES95",
+    "utility": "42-day-half-life exponentially weighted mean log return minus 0.5 variance minus 0.25 times the absolute magnitude of empirical ES95",
     "uncertainty": "subtract 0.25 standard-error bound from each sleeve utility",
     "target_probability": "Beta(1,1) posterior P that a non-overlapping 14d sleeve campaign compounds >=+10% net",
     "eligibility": "sleeve utility per day >=ln(10)/365 and posterior target probability>=0.50",
