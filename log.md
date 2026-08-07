@@ -1763,3 +1763,10 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   mark y funding del mismo perp no discriminan episodios suficientes.
 - G018 congela adquisición y comparación Coinbase spot vs Binance perp sólo en 2021-12..2023;
   B33 SELECTION/CONFIRMATION permanecen cerrados.
+
+## 2026-08-07 — synthesis | G018 débil; G019 cambia a portfolio lifecycle
+
+- G018 CROSS_VENUE: +1.01% geométrico contra −0.22% BASE, pero seis trades, 2/6 ventanas y
+  P(delta>0)=64.8%; información incremental real pero económicamente insuficiente.
+- G019 congela un asignador online de sleeves, con cohortes post-listing 7–30 y 31–90d separadas de
+  nombres establecidos y costes 84bp; no modifica L035 ni su gate de 90d.

@@ -72,6 +72,12 @@ change its sign. Evidence: D-047, D-054–D-061; [[Execution Cost At Size]]; [[P
 - G017: Binance OI/mark/funding/intraday state did not supply that information. BASE stayed FLAT;
   sensors lost 5.48% geometric annual and had only 15.35% bootstrap probability of beating BASE.
   Same-venue participation is closed without subsets; reopening requires external venue data (D-069).
+- G018: Coinbase spot leadership improved like-for-like sign (+1.01% versus −0.22% geometric), but
+  six trades, 2/6 windows and bootstrap P(delta>0)=64.8% are not usable economy. Cross-venue daily
+  confirmation is weak information, not an alpha engine; no feature subsets (D-070).
+- Listing lifecycle remains genuinely untested as alpha: the 90d age gate was recovered to reproduce
+  L035 and improved established-universe quality, but it also excluded price discovery by design.
+  G019 treats 7–90d listings as separate, more expensive sleeves rather than weakening L035 (D-070).
 
 ## Information not yet exploited materially
 

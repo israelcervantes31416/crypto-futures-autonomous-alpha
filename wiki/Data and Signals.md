@@ -24,7 +24,8 @@ difference between possession and economic exploitation.
 | Book depth / book ticker | **PARTIALLY_USED** | Cost/capacity measured for specific symbols, sizes and historical conditions; not universal and not a queue model. |
 | Open interest and long/short positioning | **ACQUIRED / PARTIALLY_USED** | BTC sensor diagnostics exist; broad panel alpha exploitation remains incomplete. |
 | Liquidations | **AVAILABLE AS PROXIES, NOT ACQUIRED AS FULL STREAM** | Cascade and liquidation-price proxies tested; no historical liquidation tape. |
-| Cross-exchange lead/lag | **NOT ACQUIRED** | Requires a second venue and a new causal acquisition contract. |
+| Cross-exchange lead/lag | **PARTIALLY ACQUIRED** | Coinbase daily spot enables price/volume confirmation, not intraday lead-lag or executable arbitrage. |
+| Coinbase spot daily price/volume | **ACQUIRED / ECONOMICALLY_TESTED** | G018 found weak positive incremental information (+1.23pp log/año delta) but no stable or frequent economy; daily resolution cannot establish intraday lead-lag. |
 | Continuous L2, queue and resilience | **NOT ACQUIRED** | Needed to reopen passive execution honestly; current depth sample cannot identify queue fills. |
 | Listings/delistings and point-in-time breadth | **ECONOMICALLY_TESTED** | Survivorship controls and delistings preserved; more tickers did not produce independent breadth. |
 | Forward post-seal market store and ledger | **ACQUIRED / IN USE** | Prospective pipeline evidence; no settled L035 PnL yet. |

@@ -1,7 +1,7 @@
 ---
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
-status: G017_CLOSED_G018_CROSS_VENUE_SPOT_LEADERSHIP_FROZEN_DEVELOPMENT
+status: G018_CLOSED_G019_ONLINE_LIFECYCLE_PORTFOLIO_FROZEN_DEVELOPMENT
 updated: 2026-08-07
 authority: sole-authority-for-current-state
 canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
@@ -296,10 +296,10 @@ explícita.
 1. **Frontera humana activa: equity final ≥10× en ~12 meses, neta y sin leverage.** L035 conserva
    su runtime prospectivo inmutable como benchmark, pero su 7.49% anual modelado está dos órdenes de
    magnitud por debajo de la economía buscada y deja de gobernar la prioridad de investigación.
-2. **G017 cerrado; G018 congelado.** BASE quedó FLAT y OI/mark/funding perdió 5.48% geométrico;
-   bootstrap P(sensor>base)=15.35%. G018 prueba información realmente externa: liderazgo de precio y
-   volumen spot Coinbase frente al perp Binance en DEVELOPMENT 2021-12..2023. B33 SELECTION sigue
-   cerrada. Contrato: `artifacts/freezes/g018_cross_venue_spot_leadership_contract.json`.
+2. **G018 cerrado; G019 congelado.** Spot externo mejoró BASE (+1.01% vs −0.22% geométrico), pero
+   sólo seis trades y P(delta>0)=64.8%. G019 abandona el forecast trade-a-trade: asigna capital online
+   entre sleeves causales y abre por primera vez cohortes post-listing 7–90d, antes excluidas por el
+   gate heredado. Contrato: `artifacts/freezes/g019_online_lifecycle_portfolio_contract.json`.
 3. **G014 permanece cerrado y no bloquea.** Su prueba incremental de OI/posicionamiento exige abrir
    B33 SELECTION 2024; no se abrió y queda aplazada porque modular una economía de un dígito tiene
    menor valor esperado que buscar un mecanismo con payoff natural y frecuencia compatibles con 10×.

@@ -1310,3 +1310,20 @@ Coinbase frente a Binance USD-M. La hipótesis causal es que una tendencia finan
 externa sobrevive mejor que una dominada por OI/funding del perp. La adquisición es pública,
 read-only, sin autenticación y estrictamente DEVELOPMENT. Evidencia: `artifacts/results/g017_oi_participation_trend.json`,
 `artifacts/freezes/g018_cross_venue_spot_leadership_contract.json`.
+
+## D-070 — Spot externo contiene información débil; el cuello exige asignación portfolio y listings
+
+Fecha: 2026-08-07. Autoridad: G018, MISSION-12. Estado: `ACTIVE`.
+
+Coinbase spot elevó el brazo comparable de −0.22% a **+1.01% geométrico anual** y Sharpe −0.031→
+0.201, pero produjo seis trades, sólo ganó 2/6 ventanas, empeoró ES y el bootstrap del delta fue
++1.23pp log/año con CI95 −4.72…+7.54 y P(delta>0)=64.8%. La hipótesis spot-led es plausible pero
+demasiado débil y escasa; G018 queda cerrado sin subsets.
+
+La revisión expuso además un supuesto heredado contrario a 10×: todos los motores recientes exigían
+90 días de listing history, excluyendo la fase de price discovery de mayor dispersión. La regla de
+90d es correcta para reproducir L035, no una ley de operabilidad. G019 no la relaja dentro de la misma
+lineage: crea un mecanismo portfolio distinto con cohortes 7–30/31–90d, costes más duros y asignación
+online entre sleeves, junto a controles establecidos. Evidencia:
+`artifacts/results/g018_cross_venue_spot_leadership.json`,
+`artifacts/freezes/g019_online_lifecycle_portfolio_contract.json`.
