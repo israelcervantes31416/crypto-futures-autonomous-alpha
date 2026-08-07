@@ -3,8 +3,16 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import datetime as dt
+import hashlib
+import io
 import json
 import sys
+import urllib.error
+import urllib.request
+import zipfile
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import numpy as np
@@ -27,6 +35,16 @@ AUDIT_CONTRACT = ROOT / "artifacts" / "freezes" / "g010b_boosted_meta_audit_cont
 AUDIT_OUT = ROOT / "artifacts" / "results" / "g010b_boosted_meta_audit.json"
 UTILITY_CONTRACT = ROOT / "artifacts" / "freezes" / "g011_utility_flat_gate_contract.json"
 UTILITY_OUT = ROOT / "artifacts" / "results" / "g011_utility_flat_gate.json"
+POSITIONING_CONTRACT = ROOT / "artifacts" / "freezes" / "g012_positioning_information_contract.json"
+POSITIONING_DATA = ROOT / "data" / "derived" / "positioning" / "train_positioning_40.npz"
+POSITIONING_SOURCE_MANIFEST = ROOT / "data" / "derived" / "positioning" / "source_manifest.jsonl"
+POSITIONING_MANIFEST = ROOT / "artifacts" / "results" / "g012_positioning_acquisition_manifest.json"
+
+POSITIONING_FIELDS = (
+    "sum_open_interest", "sum_open_interest_value",
+    "count_toptrader_long_short_ratio", "sum_toptrader_long_short_ratio",
+    "count_long_short_ratio", "sum_taker_long_short_vol_ratio",
+)
 
 
 def champion_on_scored_days(raw_panel: dict, scored: np.ndarray) -> dict:
@@ -330,14 +348,112 @@ def utility_main() -> int:
     return 0
 
 
+def _positioning_object(task: tuple[str, str]) -> dict:
+    symbol, day = task
+    url = ("https://data.binance.vision/data/futures/um/daily/metrics/"
+           f"{symbol}/{symbol}-metrics-{day}.zip")
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(url, timeout=20) as response:
+                body = response.read()
+            digest = hashlib.sha256(body).hexdigest()
+            with zipfile.ZipFile(io.BytesIO(body)) as archive:
+                if archive.testzip() is not None:
+                    raise ValueError("ZIP CRC failure")
+                names = archive.namelist()
+                if len(names) != 1:
+                    raise ValueError("unexpected ZIP members")
+                with archive.open(names[0]) as raw:
+                    rows = list(csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8")))
+            if not rows:
+                raise ValueError("empty metrics object")
+            row = rows[-1]
+            values = [float(row[field]) for field in POSITIONING_FIELDS]
+            return {"symbol": symbol, "day": day, "status": "OK", "sha256": digest,
+                    "bytes": len(body), "rows": len(rows), "last_create_time": row["create_time"],
+                    "values": values}
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                return {"symbol": symbol, "day": day, "status": "NOT_LISTED_OR_MISSING"}
+            if attempt == 1:
+                return {"symbol": symbol, "day": day, "status": f"HTTP_{exc.code}"}
+        except Exception as exc:
+            if attempt == 1:
+                return {"symbol": symbol, "day": day, "status": "ERROR",
+                        "error_type": type(exc).__name__}
+    raise AssertionError("unreachable")
+
+
+def positioning_acquire_main() -> int:
+    if not POSITIONING_CONTRACT.exists():
+        raise RuntimeError("G012 frozen contract missing")
+    raw = load_panel(DATA)
+    symbols = [str(x) for x in raw["symbols"]]
+    first, last = dt.date(2021, 1, 1), dt.date(2024, 12, 31)
+    days = []
+    current = first
+    while current <= last:
+        days.append(current.isoformat())
+        current += dt.timedelta(days=1)
+    tasks = [(symbol, day) for symbol in symbols for day in days]
+    results = []
+    with ThreadPoolExecutor(max_workers=48) as pool:
+        futures = [pool.submit(_positioning_object, task) for task in tasks]
+        for number, future in enumerate(as_completed(futures), 1):
+            results.append(future.result())
+            if number % 2000 == 0:
+                print(f"positioning objects {number}/{len(tasks)}", flush=True)
+    results.sort(key=lambda x: (x["day"], x["symbol"]))
+
+    POSITIONING_DATA.parent.mkdir(parents=True, exist_ok=True)
+    day_index = {str(np.datetime_as_string(np.datetime64(int(ms), "ms"), unit="D")): i
+                 for i, ms in enumerate(raw["day_ms"])}
+    sym_index = {symbol: i for i, symbol in enumerate(symbols)}
+    values = np.full((len(raw["day_ms"]), len(symbols), len(POSITIONING_FIELDS)), np.nan)
+    source_lines = []
+    counts: dict[str, int] = {}
+    coverage = {symbol: 0 for symbol in symbols}
+    for result in results:
+        status = result["status"]
+        counts[status] = counts.get(status, 0) + 1
+        clean = {k: v for k, v in result.items() if k != "values"}
+        source_lines.append(json.dumps(clean, sort_keys=True))
+        if status == "OK" and result["day"] in day_index:
+            values[day_index[result["day"]], sym_index[result["symbol"]]] = result["values"]
+            coverage[result["symbol"]] += 1
+    POSITIONING_SOURCE_MANIFEST.write_text("\n".join(source_lines) + "\n", encoding="utf-8", newline="\n")
+    np.savez_compressed(POSITIONING_DATA, day_ms=raw["day_ms"], symbols=raw["symbols"],
+                        fields=np.array(POSITIONING_FIELDS), values=values)
+
+    def sha(path: Path) -> str:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+    manifest = {
+        "id": "G012-POSITIONING-ACQUISITION", "contract": str(POSITIONING_CONTRACT.relative_to(ROOT)).replace("\\", "/"),
+        "source": "data.binance.vision futures/um/daily/metrics", "window": "2021-01-01..2024-12-31",
+        "symbols": symbols, "fields": list(POSITIONING_FIELDS), "objects_requested": len(tasks),
+        "status_counts": counts, "coverage_days_by_symbol": coverage,
+        "derived_path": str(POSITIONING_DATA.relative_to(ROOT)).replace("\\", "/"),
+        "derived_sha256": sha(POSITIONING_DATA),
+        "source_manifest_path": str(POSITIONING_SOURCE_MANIFEST.relative_to(ROOT)).replace("\\", "/"),
+        "source_manifest_sha256": sha(POSITIONING_SOURCE_MANIFEST),
+        "sealed_windows_read": False, "credentials_used": False,
+    }
+    POSITIONING_MANIFEST.write_text(json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8")
+    print(json.dumps(manifest, indent=2, allow_nan=False))
+    print(f"wrote {POSITIONING_DATA.relative_to(ROOT)}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=("g009", "g010", "g010b", "g011"), default="g009")
+    parser.add_argument("--mode", choices=("g009", "g010", "g010b", "g011", "g012-acquire"), default="g009")
     args = parser.parse_args()
     if args.mode == "g010b":
         return audit_main()
     if args.mode == "g011":
         return utility_main()
+    if args.mode == "g012-acquire":
+        return positioning_acquire_main()
     return overlay_main() if args.mode == "g010" else absolute_main()
 
 
