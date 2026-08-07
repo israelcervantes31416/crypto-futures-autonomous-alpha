@@ -65,9 +65,9 @@
     "seed": 20260807
   },
   "models_fixed": {
-    "probability": "two deterministic boosted-stump binary models, 80 rounds each, for TARGET and INVALIDATION; probabilities calibrated only on the trailing calibration block with monotone PAVA, then normalized with TIMEOUT",
-    "log_payoff": "deterministic boosted-stump regression, 100 rounds, on realized net log payoff",
-    "duration": "deterministic boosted-stump regression, 60 rounds, on log1p(days to resolution)",
+    "probability": "two scikit-learn 1.9.0 HistGradientBoostingClassifier models for TARGET and INVALIDATION; max_iter=80, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=50, l2_regularization=1, random_state=20260807; probabilities calibrated only on the trailing calibration block with monotone PAVA, then normalized with TIMEOUT",
+    "log_payoff": "scikit-learn 1.9.0 HistGradientBoostingRegressor on realized net log payoff; max_iter=100 and otherwise the same fixed tree controls",
+    "duration": "scikit-learn 1.9.0 HistGradientBoostingRegressor on log1p(days to resolution); max_iter=60 and otherwise the same fixed tree controls",
     "uncertainty": "calibration-block residual MAD of log payoff; conservative score subtracts 0.25 MAD",
     "control": "unconditional side/base-rate score under the identical portfolio and path engine"
   },
