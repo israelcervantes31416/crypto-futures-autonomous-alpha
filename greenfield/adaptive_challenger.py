@@ -379,6 +379,67 @@ def walk_forward(data: dict[str, np.ndarray], config: Config) -> dict[str, dict]
     return out
 
 
+def meta_features(data: dict[str, np.ndarray]) -> np.ndarray:
+    """Aggregate the shared causal panel into a daily state vector."""
+    f, eligible = data["features"], data["eligible"]
+    d_count, _, p_count = f.shape
+    out = np.full((d_count, 2 * p_count + 1), np.nan)
+    for d in range(d_count):
+        good = eligible[d] & np.isfinite(f[d]).all(axis=1)
+        if good.sum() < 10:
+            continue
+        out[d, :p_count] = np.median(f[d, good], axis=0)
+        out[d, p_count:2 * p_count] = np.std(f[d, good], axis=0)
+        out[d, -1] = float(good.mean())
+    return out
+
+
+def meta_schedules(data: dict[str, np.ndarray], base_daily: np.ndarray,
+                   config: Config) -> tuple[dict[str, np.ndarray], list[dict]]:
+    """Fit frozen meta-models and emit causal gross multipliers."""
+    x = meta_features(data)
+    d_count = len(x)
+    y = np.full(d_count, np.nan)
+    for d in range(d_count - config.horizon - 1):
+        block = base_daily[d + 1:d + 1 + config.horizon]
+        if np.isfinite(block).all():
+            y[d] = float(np.sum(block))
+    names = ("RIDGE_META", "LOGISTIC_META", "BOOSTED_META", "ENSEMBLE_META")
+    schedules = {name: np.zeros(d_count) for name in names}
+    windows = []
+    for start in range(config.min_train + config.purge, d_count - 2, config.test_days):
+        stop = min(start + config.test_days, d_count - 2)
+        train_stop = start - config.purge
+        train_start = max(60, train_stop - config.max_train)
+        good = np.isfinite(x[train_start:train_stop]).all(axis=1) & np.isfinite(y[train_start:train_stop])
+        xt, yt = x[train_start:train_stop][good], y[train_start:train_stop][good]
+        test_good = np.isfinite(x[start:stop]).all(axis=1)
+        if len(yt) < 250:
+            continue
+        xs, mu, sd = _standardise_fit(xt)
+        xv = (x[start:stop][test_good] - mu) / sd
+        target_sd = max(float(np.std(yt)), 1e-6)
+        ri, rc = _ridge_fit(xs, yt)
+        ridge_z = (ri + xv @ rc) / target_sd
+        li, lc = _logistic_fit(xs, (yt > 0).astype(float))
+        prob = 1 / (1 + np.exp(-np.clip(li + xv @ lc, -30, 30)))
+        logistic_z = 2 * (prob - 0.5)
+        boost_z = _boost_predict(xv, _boost_fit(xs, yt)) / target_sd
+        z_by_name = {"RIDGE_META": ridge_z, "LOGISTIC_META": logistic_z,
+                     "BOOSTED_META": boost_z}
+        for name, z in z_by_name.items():
+            action = np.where(z < 0, 0.5, np.where(z > 0.25, 1.5, 1.0))
+            schedules[name][start:stop][test_good] = action
+        components = np.stack((ridge_z, logistic_z, boost_z))
+        ensemble_action = np.where(np.all(components < 0, axis=0), 0.5,
+                                   np.where(np.all(components > 0.25, axis=0), 1.5, 1.0))
+        schedules["ENSEMBLE_META"][start:stop][test_good] = ensemble_action
+        windows.append({"start": start, "stop": stop, "train_observations": int(len(yt)),
+                        "start_day_ms": int(data["day_ms"][start]),
+                        "end_day_ms": int(data["day_ms"][stop - 1])})
+    return schedules, windows
+
+
 def load_panel(path: Path) -> dict[str, np.ndarray]:
     z = np.load(path, allow_pickle=True)
     return {name: z[name] for name in z.files}
