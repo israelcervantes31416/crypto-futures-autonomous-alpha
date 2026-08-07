@@ -53,7 +53,8 @@ change its sign. Evidence: D-047, D-054–D-061; [[Execution Cost At Size]]; [[P
   rather than improved the known momentum prior (`artifacts/results/g009_adaptive_challenger.json`).
 - G010: preserving L035 and learning only exposure produced one screen survivor. Boosted meta-sizing
   raised identical-window net/geometry from 6.97%/6.75% to 8.36%/8.10%, but worsened DD and ES and
-  failed the predeclared superiority margin. It is `LIMITED` pending paired audit, not a challenger.
+  failed paired audit: CI crossed zero, 6/11 windows, worse risk. Durable residue: predicted adverse
+  states support abstention; predicted high confidence did not support upsize (D-063).
 
 ## Information not yet exploited materially
 

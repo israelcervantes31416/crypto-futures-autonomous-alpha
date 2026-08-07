@@ -1704,3 +1704,10 @@ fusionar de forma autonoma antes de abrir MISSION-09.
 - No pasó superioridad: delta de retorno +1.38pp < +2pp, delta Sharpe +0.043 < +0.15, DD 11.23%
   contra 9.13%, ES peor y cuatro de once ventanas negativas. G010b congela la auditoría pareada de
   la diferencia; no se cambian thresholds, features ni modelo.
+
+## 2026-08-07 — synthesis | G010b cierra upsize y aísla abstención
+
+- Bootstrap pareado del delta: +1.38pp, CI95 −0.89…+4.66, P(delta>0)=0.92; 6/11 ventanas positivas.
+  Causalidad por truncamiento `PASS`; estabilidad, monotonicidad y riesgo `FAIL`.
+- Los estados adversos realizan −9.07% anual a 0.5×; normal 13.74% a 1×; supuesto high 7.37% a
+  1.5×. G011 queda congelado antes de medir: `FLAT` en forecast negativo, 1× en otro caso.

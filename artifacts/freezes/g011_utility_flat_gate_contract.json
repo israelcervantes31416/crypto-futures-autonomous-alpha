@@ -1,0 +1,20 @@
+{
+  "id": "G011-UTILITY-FLAT-GATE-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_FIRST_RESULT",
+  "evidence_class": "TRAIN_INFORMED_PSEUDO_OUT_OF_SAMPLE_SELECTION_CANNOT_PROMOTE",
+  "selection_disclosure": "G010b showed boosted adverse states realized -9.07% annual at multiplier 0.5 while multiplier 1.5 did not beat 1.0; G011 is selected from that consumed audit and requires genuinely clean confirmation if it passes",
+  "question": "Does using the boosted meta-model only as a standing-FLAT expected-utility gate improve L035 without increasing risk?",
+  "model": "identical G010 boosted meta-model, features, 504-day minimum, 1008-day cap, 126-day frozen windows, five-day purge and refit schedule",
+  "actions": {
+    "predicted_utility_below_zero": "multiplier 0.0 (FLAT)",
+    "predicted_utility_at_least_zero": "multiplier 1.0 (canonical L035 gross 0.50)",
+    "upsize": "forbidden",
+    "leverage": "1x only"
+  },
+  "execution": "canonical L035 engine and identical-window champion; full costs, funding, vintages, capacity, gaps and capital",
+  "superiority_gate": "net annual >= L035 +2pp; Sharpe >= L035 +0.15; DD and ES no worse; at least 8/11 paired windows improve; both half-deltas positive; zero 50% bootstrap ruin",
+  "next_if_pass": "freeze code and candidate; request clean evidence gate rather than inspect sealed data",
+  "next_if_fail": "close learned exposure on this information set and pivot mechanism/information, not threshold",
+  "seed": 20260807
+}

@@ -1205,3 +1205,19 @@ el mecanismo L035 intacto y pregunta si una meta-política causal mejora su asig
 Volver a un modelo absoluto exige información nueva o un mecanismo distinto, no más hiperparámetros.
 Evidencia: `artifacts/freezes/g009_adaptive_challenger_contract.json`,
 `artifacts/results/g009_adaptive_challenger.json`.
+
+## D-063 — El modelo identifica estados adversos, no una escala monotónica de convicción
+
+Fecha: 2026-08-07. Autoridad: G010/G010b, MISSION-12. Estado: `ACTIVE_LIMITED`.
+
+Preservar L035 y aprender sólo exposición produjo el primer screen survivor adaptativo: 8.36% neto
+contra 6.97% en fechas iguales. La auditoría pareada lo cerró como challenger: CI95 del delta
+−0.89…+4.66pp, sólo 6/11 ventanas mejoran, DD y ES empeoran. La causalidad sí pasa bit-exacta.
+
+El conocimiento reusable es más estrecho: el bucket adverso realizó −9.07% anual a 0.5×, el normal
+13.74% a 1× y el supuesto bucket de alta convicción sólo 7.37% a 1.5×. Por tanto el modelo contiene
+información para **abstención**, no evidencia para upsize. G010 no se retunea. G011 predeclara una
+nueva política `FLAT`/1×, reconociendo que fue seleccionada sobre TRAIN consumido.
+
+Evidencia: `artifacts/results/g010_adaptive_champion_overlay.json`,
+`artifacts/results/g010b_boosted_meta_audit.json`.
