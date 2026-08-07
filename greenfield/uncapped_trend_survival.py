@@ -387,11 +387,17 @@ def run_campaign(panel: dict[str, np.ndarray], config: Config = Config()) -> dic
     scores = walk_forward_scores(state, targets, config)
     result = replay(scores, targets, panel, state, config)
     metrics = economic_metrics(result, scores["windows"], config)
+    metrics["uncapped_trade_net_ge10_rate"] = float(np.mean(
+        [trade["net_return"] >= 0.10 for trade in result["trades"]])) if result["trades"] else None
+    metrics["target_rate"] = None  # there is deliberately no target exit in G016
     _window_stability(metrics, result, state, scores["windows"])
     reliability_result = reliability(result["trades"])
     stress_config = Config(**{**vars(config), "round_trip_cost": 84e-4, "funding_per_day": 2e-4})
     stress_result = replay(scores, targets, panel, state, stress_config)
     stress = economic_metrics(stress_result, scores["windows"], stress_config)
+    stress["uncapped_trade_net_ge10_rate"] = float(np.mean(
+        [trade["net_return"] >= 0.10 for trade in stress_result["trades"]])) if stress_result["trades"] else None
+    stress["target_rate"] = None
     _window_stability(stress, stress_result, state, scores["windows"])
     scored_from = config.min_train + config.purge
     substrate = {}
@@ -409,4 +415,3 @@ def run_campaign(panel: dict[str, np.ndarray], config: Config = Config()) -> dic
 
 
 __all__ = ["Config", "forward_targets", "walk_forward_scores", "replay", "run_campaign", "load_panel"]
-

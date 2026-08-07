@@ -65,6 +65,10 @@ change its sign. Evidence: D-047, D-054–D-061; [[Execution Cost At Size]]; [[P
   but not discriminated well enough: selected target rate 28.2% versus ~35% breakeven; −29.74%
   geometric annual, DD 77.49%. The oracle ceiling is not alpha. Fixed +10/−5 exits also cap the
   favourable tail, so this exact path policy is closed rather than retuned (D-067).
+- G016: removing the profit cap corrected the sign (+2.16% geometric annual; +7.23% mean trade), but
+  only 13 trades survived the honest 10× hurdle and the book was 97.46% FLAT. Tail preservation is
+  necessary and OHLCV-only identification is insufficient; do not lower the hurdle to manufacture
+  frequency. Reopen only with genuinely new information (D-068).
 
 ## Information not yet exploited materially
 

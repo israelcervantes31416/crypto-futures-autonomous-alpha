@@ -1280,3 +1280,18 @@ corta precisamente la cola favorable capaz de pagar 10×. G016 conserva el targe
 probabilidad informativa, aprende utilidad neta a 14/30d y usa una salida sin profit cap: invalidación
 de estado tras 7d o 60d máximo. Evidencia: `artifacts/results/g015_first_passage_distributional.json`,
 `artifacts/results/g015_first_passage_trades.jsonl`.
+
+## D-068 — Preservar colas corrige el signo, pero OHLCV no identifica suficientes episodios 10×
+
+Fecha: 2026-08-07. Autoridad: G016, MISSION-12. Estado: `ACTIVE`.
+
+G016 eliminó el profit target y mantuvo trades hasta invalidación de estado. El resultado pasó a
+**+2.16% geométrico anual**, Sharpe 0.269, DD 12.49%, sin ruina; los 13 trades promediaron **+7.23%
+neto** y 4 superaron +10%. La corrección de payoff funcionó, pero el sistema quedó 97.46% FLAT y
+produjo sólo 4.46 trades/año. No es challenger ni una ruta cuantitativa hacia 10×.
+
+No se rebajan los hurdles ni se retunea el modelo. La información OHLCV actual agota esta versión:
+el siguiente test legítimo debe aportar un sensor causal sobre participación y crowdedness. G017 usa
+sólo B33 DEVELOPMENT y compara el mismo learner BASE contra BASE+OI/mark/funding/intraday-state; no
+abre B33 SELECTION. Evidencia: `artifacts/results/g016_uncapped_trend_survival.json`,
+`artifacts/freezes/g017_oi_participation_trend_contract.json`.

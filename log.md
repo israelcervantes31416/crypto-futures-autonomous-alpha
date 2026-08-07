@@ -1749,3 +1749,10 @@ fusionar de forma autonoma antes de abrir MISSION-09.
 - Sin retuning, G016 queda congelado para aprender P(+10%) y utilidad 14/30d con payoff sin target
   de salida, invalidación adaptativa y gross ≤1. Es una pregunta de persistencia de cola, no otro
   estimador de la misma barrera.
+
+## 2026-08-07 — synthesis | G016 corrige payoff; G017 añade participación real
+
+- G016: +2.16% geométrico, DD 12.49%, sin ruina; 13 trades a +7.23% medio y 97.46% FLAT. Preservar
+  la cola corrigió el signo, pero OHLCV no genera identificación/frecuencia compatible con 10×.
+- G017 queda congelado para comparar BASE vs OI/mark/funding/intraday sobre B33 DEVELOPMENT. B33
+  SELECTION 2024 no se toca.

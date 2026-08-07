@@ -1,0 +1,58 @@
+{
+  "id": "G017-OI-PARTICIPATION-UNCAPPED-TREND-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_FIRST_RESULT",
+  "authority": "D-066 through D-068; G016 next-if-fail requires genuinely new information",
+  "question": "Does causal futures participation information distinguish enough persistent +10% trend episodes to turn the uncapped G016 payoff into a material unlevered economy?",
+  "evidence_class": "B33_DEVELOPMENT_ONLY_PSEUDO_OUT_OF_SAMPLE; CANNOT PROMOTE",
+  "data": {
+    "path": "data/derived/b33/development/*.npz",
+    "source_checksum_authority": "DATA_CATALOG b33_public_futures_panel_2021-12_2026-06 DEVELOPMENT symbol_panel_sha256",
+    "window": "2021-12-01 through 2023-12-31 only",
+    "resolution": "5-minute source aggregated causally to UTC day after contract freeze",
+    "universe": ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT", "LINKUSDT", "AVAXUSDT", "LTCUSDT"],
+    "selection": "data/derived/b33/selection and every 2024+ value remain sealed and forbidden",
+    "limitation": "ten-major universe is survivorship-conditioned and this DEVELOPMENT result cannot repair it"
+  },
+  "daily_aggregation": {
+    "price": "first 5m open, daily high/low, last close, summed quote volume",
+    "participation": "last finite open interest and mark of each UTC day; funding events summed by UTC day",
+    "missing": "no backward fill across days; trailing features remain undefined until enough causal observations exist"
+  },
+  "comparison": {
+    "BASE": "the exact 28 G016 OHLCV/state features",
+    "SENSORS": "BASE plus log-OI changes 1/3/7/14d, OI acceleration, signed price×OI confirmation, mark basis level/change, signed funding 1/3/7d, intraday realized volatility, close location and volume concentration",
+    "fairness": "identical dates, targets, model class, fits, costs, exits, capital and gates; only sensor columns differ",
+    "incremental_all_required": [
+      "SENSORS geometric growth > BASE", "SENSORS Sharpe > BASE", "SENSORS DD and ES no worse",
+      "SENSORS wins at least 4 of 6 expected walk-forward windows", "paired daily block-bootstrap P(SENSORS>BASE)>=0.95"
+    ]
+  },
+  "targets_and_models": {
+    "horizons_days": [14, 30],
+    "targets": "unchanged G016 net log return and calibrated P(+10% net), with +10% never used as a profit exit",
+    "models": "unchanged scikit-learn 1.9.0 HGB classifier/regressor hyperparameters and PAVA",
+    "entry": "unchanged score >=ln(10)/365 and P(+10%)>=0.50",
+    "exit": "unchanged: minimum 7d, state invalidation, 60d maximum, no profit cap, 25% catastrophic protection"
+  },
+  "walk_forward": {
+    "minimum_training_days": 365,
+    "test_days_per_freeze": 60,
+    "maximum_training_days": 545,
+    "purge_days": 31,
+    "calibration_days": 120,
+    "refit": "frozen each window; no feature or threshold selection after results",
+    "seed": 20260807
+  },
+  "portfolio_and_costs": {
+    "maximum_gross": 1.0, "entry_gross_cap": 0.9, "slice": "up to 10% equity",
+    "costs": "42bp round trip plus adverse 1bp per held day; stress 84bp plus 2bp/day",
+    "capital_recycling": "compounded and unlevered"
+  },
+  "serious_gate": "the unchanged G016 risk/concentration/stability gates, except >=50 resolved bets/year because the declared major-only universe has ten names",
+  "frontier_gate": "geometric annual and median rolling-365 equity multiple >=10, no rolling year below 1, all serious gates pass",
+  "next_if_incremental_only": "sensor value without serious economy remains research evidence; do not open SELECTION",
+  "next_if_serious": "freeze candidate and request explicit human authorization before the already-frozen B33 SELECTION comparison",
+  "next_if_fail": "close OHLCV+Binance-sensor prediction without subsets or retuning; the remaining information route requires a second venue or prospective evidence",
+  "not_claimed": ["DEVELOPMENT is not confirmation", "survivorship remains", "no selection values", "no orders or leverage"]
+}
