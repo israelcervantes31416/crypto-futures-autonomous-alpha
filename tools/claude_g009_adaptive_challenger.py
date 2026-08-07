@@ -6,9 +6,11 @@ import argparse
 import csv
 import datetime as dt
 import hashlib
+import http.client
 import io
 import json
 import sys
+import threading
 import urllib.error
 import urllib.request
 import zipfile
@@ -45,6 +47,7 @@ POSITIONING_FIELDS = (
     "count_toptrader_long_short_ratio", "sum_toptrader_long_short_ratio",
     "count_long_short_ratio", "sum_taker_long_short_vol_ratio",
 )
+_HTTP_LOCAL = threading.local()
 
 
 def champion_on_scored_days(raw_panel: dict, scored: np.ndarray) -> dict:
@@ -350,12 +353,22 @@ def utility_main() -> int:
 
 def _positioning_object(task: tuple[str, str]) -> dict:
     symbol, day = task
-    url = ("https://data.binance.vision/data/futures/um/daily/metrics/"
-           f"{symbol}/{symbol}-metrics-{day}.zip")
+    path = ("/data/futures/um/daily/metrics/"
+            f"{symbol}/{symbol}-metrics-{day}.zip")
     for attempt in range(2):
         try:
-            with urllib.request.urlopen(url, timeout=20) as response:
-                body = response.read()
+            connection = getattr(_HTTP_LOCAL, "connection", None)
+            if connection is None:
+                connection = http.client.HTTPSConnection("data.binance.vision", timeout=20)
+                _HTTP_LOCAL.connection = connection
+            connection.request("GET", path, headers={"User-Agent": "crypto-futures-research/1"})
+            response = connection.getresponse()
+            body = response.read()
+            if response.status == 404:
+                return {"symbol": symbol, "day": day, "status": "NOT_LISTED_OR_MISSING"}
+            if response.status != 200:
+                raise urllib.error.HTTPError(path, response.status, response.reason,
+                                             response.headers, None)
             digest = hashlib.sha256(body).hexdigest()
             with zipfile.ZipFile(io.BytesIO(body)) as archive:
                 if archive.testzip() is not None:
@@ -378,6 +391,10 @@ def _positioning_object(task: tuple[str, str]) -> dict:
             if attempt == 1:
                 return {"symbol": symbol, "day": day, "status": f"HTTP_{exc.code}"}
         except Exception as exc:
+            connection = getattr(_HTTP_LOCAL, "connection", None)
+            if connection is not None:
+                connection.close()
+            _HTTP_LOCAL.connection = None
             if attempt == 1:
                 return {"symbol": symbol, "day": day, "status": "ERROR",
                         "error_type": type(exc).__name__}
