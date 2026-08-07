@@ -1,0 +1,359 @@
+{
+  "action_distribution": {
+    "0.0": 639,
+    "1.0": 1188
+  },
+  "candidate": {
+    "all_windows_positive": false,
+    "bootstrap_ruin_probability": 0.0,
+    "capacity_breaches": 0,
+    "days": 1192,
+    "es95_daily_pct": -1.0280387999317198,
+    "first_half_annual_pct": 3.4771446293888086,
+    "geometric_annual_pct": 8.847946166885201,
+    "gross_annual_pct": 8.900083356600813,
+    "max_dd_pct": 8.955428970380774,
+    "net_annual_pct": 8.900083356600813,
+    "ruined_50pct": false,
+    "second_half_annual_pct": 14.323022083812816,
+    "sharpe": 0.9691177711168262,
+    "top_symbol_share": 0.11461871858835318,
+    "transaction_cost_annual_pct": 0.0,
+    "turnover_per_day": 0.0,
+    "windows": [
+      {
+        "end_day_ms": 1643500800000,
+        "net_annual_pct": 12.991749406567173,
+        "start_day_ms": 1632700800000
+      },
+      {
+        "end_day_ms": 1654387200000,
+        "net_annual_pct": 8.117097676137753,
+        "start_day_ms": 1643587200000
+      },
+      {
+        "end_day_ms": 1665273600000,
+        "net_annual_pct": -0.6315719168760046,
+        "start_day_ms": 1654473600000
+      },
+      {
+        "end_day_ms": 1676160000000,
+        "net_annual_pct": 10.385439906567177,
+        "start_day_ms": 1665360000000
+      },
+      {
+        "end_day_ms": 1687046400000,
+        "net_annual_pct": -9.811828707852001,
+        "start_day_ms": 1676246400000
+      },
+      {
+        "end_day_ms": 1697932800000,
+        "net_annual_pct": -3.523496391496897,
+        "start_day_ms": 1687132800000
+      },
+      {
+        "end_day_ms": 1708819200000,
+        "net_annual_pct": 50.660291155617934,
+        "start_day_ms": 1698019200000
+      },
+      {
+        "end_day_ms": 1719705600000,
+        "net_annual_pct": 2.2515004299358448,
+        "start_day_ms": 1708905600000
+      },
+      {
+        "end_day_ms": 1730592000000,
+        "net_annual_pct": -9.96747686073219,
+        "start_day_ms": 1719792000000
+      },
+      {
+        "end_day_ms": 1735430400000,
+        "net_annual_pct": 54.57649622665471,
+        "start_day_ms": 1730678400000
+      }
+    ],
+    "worst_day_pct": -2.460761305242714
+  },
+  "champion_identical_window": {
+    "all_windows_positive": false,
+    "bootstrap_ruin_probability": 0.0,
+    "capacity_breaches": 0,
+    "days": 1192,
+    "es95_daily_pct": -1.0280387999317198,
+    "first_half_annual_pct": 3.5721521483889176,
+    "geometric_annual_pct": 9.123741236720706,
+    "gross_annual_pct": 9.153297560679425,
+    "max_dd_pct": 8.95578938672691,
+    "net_annual_pct": 9.153297560679425,
+    "ruined_50pct": false,
+    "second_half_annual_pct": 14.734442972969934,
+    "sharpe": 0.9965764053413841,
+    "top_symbol_share": 0.11362835331552507,
+    "transaction_cost_annual_pct": 0.0,
+    "turnover_per_day": 0.0,
+    "windows": [
+      {
+        "end_day_ms": 1643500800000,
+        "net_annual_pct": 12.991749406567173,
+        "start_day_ms": 1632700800000
+      },
+      {
+        "end_day_ms": 1654387200000,
+        "net_annual_pct": 8.117097676137753,
+        "start_day_ms": 1643587200000
+      },
+      {
+        "end_day_ms": 1665273600000,
+        "net_annual_pct": -0.18092286155675857,
+        "start_day_ms": 1654473600000
+      },
+      {
+        "end_day_ms": 1676160000000,
+        "net_annual_pct": 10.385439906567177,
+        "start_day_ms": 1665360000000
+      },
+      {
+        "end_day_ms": 1687046400000,
+        "net_annual_pct": -9.813077117742155,
+        "start_day_ms": 1676246400000
+      },
+      {
+        "end_day_ms": 1697932800000,
+        "net_annual_pct": -3.523496391496897,
+        "start_day_ms": 1687132800000
+      },
+      {
+        "end_day_ms": 1708819200000,
+        "net_annual_pct": 50.660291155617934,
+        "start_day_ms": 1698019200000
+      },
+      {
+        "end_day_ms": 1719705600000,
+        "net_annual_pct": 2.2515004299358448,
+        "start_day_ms": 1708905600000
+      },
+      {
+        "end_day_ms": 1730592000000,
+        "net_annual_pct": -9.96747686073219,
+        "start_day_ms": 1719792000000
+      },
+      {
+        "end_day_ms": 1735430400000,
+        "net_annual_pct": 54.57649622665471,
+        "start_day_ms": 1730678400000
+      }
+    ],
+    "worst_day_pct": -2.460761305242714
+  },
+  "checks": {
+    "both_half_deltas_positive": false,
+    "drawdown_no_worse": true,
+    "es95_no_worse": true,
+    "return_plus_2pp": false,
+    "sharpe_plus_015": false,
+    "window_stability": false,
+    "zero_bootstrap_ruin": true,
+    "zero_capacity_breaches": true
+  },
+  "contract": "artifacts/freezes/g013_hidden_regime_utility_contract.json",
+  "evidence_class": "TRAIN_INFORMED_PSEUDO_OUT_OF_SAMPLE_SELECTION_CANNOT_PROMOTE",
+  "half_deltas_annual_pct": [
+    -0.09500751900011052,
+    -0.41142088915711506
+  ],
+  "id": "G013-HIDDEN-REGIME-UTILITY",
+  "mission": "MISSION-12",
+  "paired_block_bootstrap": {
+    "ci95_high_pct": 0.00039588837120580514,
+    "ci95_low_pct": -0.2532142040786128,
+    "observed_delta_annual_pct": -0.2532142040786128,
+    "probability_delta_positive": 0.284
+  },
+  "paired_windows": [
+    {
+      "delta_annual_pct": 0.0,
+      "start_day_ms": 1632700800000
+    },
+    {
+      "delta_annual_pct": 0.0,
+      "start_day_ms": 1643587200000
+    },
+    {
+      "delta_annual_pct": -0.450649055319246,
+      "start_day_ms": 1654473600000
+    },
+    {
+      "delta_annual_pct": 7.047045221807445e-16,
+      "start_day_ms": 1665360000000
+    },
+    {
+      "delta_annual_pct": 0.001248409890150946,
+      "start_day_ms": 1676246400000
+    },
+    {
+      "delta_annual_pct": 0.0,
+      "start_day_ms": 1687132800000
+    },
+    {
+      "delta_annual_pct": 0.0,
+      "start_day_ms": 1698019200000
+    },
+    {
+      "delta_annual_pct": 0.0,
+      "start_day_ms": 1708905600000
+    },
+    {
+      "delta_annual_pct": 0.0,
+      "start_day_ms": 1719792000000
+    },
+    {
+      "delta_annual_pct": 0.0,
+      "start_day_ms": 1730678400000
+    }
+  ],
+  "positive_windows": 2,
+  "required_positive_windows": 7,
+  "state_diagnostics": [
+    {
+      "effective_state_observations": [
+        212.25977627982692,
+        291.74022372017316
+      ],
+      "end_day_ms": 1643500800000,
+      "start": 635,
+      "start_day_ms": 1632700800000,
+      "state_utility": [
+        0.0006449200561787753,
+        0.0007780733451812794
+      ],
+      "stop": 761
+    },
+    {
+      "effective_state_observations": [
+        280.64560959855396,
+        349.35439040144587
+      ],
+      "end_day_ms": 1654387200000,
+      "start": 761,
+      "start_day_ms": 1643587200000,
+      "state_utility": [
+        0.000679645057726895,
+        0.0008863388718792998
+      ],
+      "stop": 887
+    },
+    {
+      "effective_state_observations": [
+        493.88141348688396,
+        262.1185865131161
+      ],
+      "end_day_ms": 1665273600000,
+      "start": 887,
+      "start_day_ms": 1654473600000,
+      "state_utility": [
+        0.0004084490222832358,
+        0.0011677559020105215
+      ],
+      "stop": 1013
+    },
+    {
+      "effective_state_observations": [
+        639.9483882158958,
+        241.05161178410518
+      ],
+      "end_day_ms": 1676160000000,
+      "start": 1013,
+      "start_day_ms": 1665360000000,
+      "state_utility": [
+        0.00029060321999255695,
+        0.001297616535558598
+      ],
+      "stop": 1139
+    },
+    {
+      "effective_state_observations": [
+        734.5818771872348,
+        267.4181228127653
+      ],
+      "end_day_ms": 1687046400000,
+      "start": 1139,
+      "start_day_ms": 1676246400000,
+      "state_utility": [
+        0.0005701359933369579,
+        0.0012052914757341192
+      ],
+      "stop": 1265
+    },
+    {
+      "effective_state_observations": [
+        737.0019309695407,
+        263.9980690304586
+      ],
+      "end_day_ms": 1697932800000,
+      "start": 1265,
+      "start_day_ms": 1687132800000,
+      "state_utility": [
+        0.0005637803373544999,
+        0.0012068790699746573
+      ],
+      "stop": 1391
+    },
+    {
+      "effective_state_observations": [
+        750.2245301073877,
+        250.77546989261162
+      ],
+      "end_day_ms": 1708819200000,
+      "start": 1391,
+      "start_day_ms": 1698019200000,
+      "state_utility": [
+        0.0002788387463827027,
+        0.000993454274029122
+      ],
+      "stop": 1517
+    },
+    {
+      "effective_state_observations": [
+        826.3811561636164,
+        174.61884383638372
+      ],
+      "end_day_ms": 1719705600000,
+      "start": 1517,
+      "start_day_ms": 1708905600000,
+      "state_utility": [
+        0.0011161394794829108,
+        0.0012866529426682166
+      ],
+      "stop": 1643
+    },
+    {
+      "effective_state_observations": [
+        821.0536250316869,
+        184.9463749683132
+      ],
+      "end_day_ms": 1730592000000,
+      "start": 1643,
+      "start_day_ms": 1719792000000,
+      "state_utility": [
+        0.0010919637894909091,
+        0.0018751288950667683
+      ],
+      "stop": 1769
+    },
+    {
+      "effective_state_observations": [
+        806.3194948778365,
+        199.68050512216394
+      ],
+      "end_day_ms": 1735430400000,
+      "start": 1769,
+      "start_day_ms": 1730678400000,
+      "state_utility": [
+        0.0009622001880601861,
+        0.0014834685579333613
+      ],
+      "stop": 1825
+    }
+  ],
+  "verdict": "NO_PASS"
+}

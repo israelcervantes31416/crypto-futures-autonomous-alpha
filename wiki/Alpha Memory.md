@@ -58,6 +58,9 @@ change its sign. Evidence: D-047, D-054–D-061; [[Execution Cost At Size]]; [[P
 - G011: turning predicted adverse states fully `FLAT` improved return, Sharpe, DD and ES, but the
   delta missed the material margin, only 6/11 windows improved and the second-half delta was
   negative. The abstention mechanism is plausible; the current information set is insufficiently stable (D-064).
+- G013: a causal two-state Gaussian HMM found persistent states, but both had positive resolved L035
+  utility in every refit. It added no abstention and lost 0.25pp. Do not change state count on the
+  same outcomes; new information is required (D-065).
 
 ## Information not yet exploited materially
 

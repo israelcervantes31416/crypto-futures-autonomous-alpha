@@ -1234,3 +1234,15 @@ La inferencia útil no es «casi pasa», sino que abstenerse puede preservar cap
 actuales no identifican el estado de forma estable. La siguiente prueba requiere información nueva;
 G012 predeclara OI y posicionamiento públicos point-in-time. Evidencia:
 `artifacts/results/g011_utility_flat_gate.json`.
+
+## D-065 — Los estados HMM son reales pero ambos tienen utilidad L035 positiva
+
+Fecha: 2026-08-07. Autoridad: G013, MISSION-12. Estado: `ACTIVE`.
+
+El HMM causal de dos estados pasó disciplina temporal, pero en cada refit ambos estados tuvieron
+utilidad futura L035 positiva. Casi siempre replicó al champion y perdió 0.25pp. G013 queda cerrado
+sin buscar tres estados ni cambiar features.
+
+G009–G013 agotan overlays sobre la información actual. G014 congela OI/posicionamiento y requiere
+autorización humana para B33 SELECTION 2024. Evidencia:
+`artifacts/results/g013_hidden_regime_utility.json`.

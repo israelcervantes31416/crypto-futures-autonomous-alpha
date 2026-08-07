@@ -1,7 +1,7 @@
 ---
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
-status: POSITIONING_ACQUISITION_CLOSED_G013_HIDDEN_REGIME_FROZEN
+status: G013_NO_PASS_G014_B33_SELECTION_AWAITING_HUMAN
 updated: 2026-08-07
 authority: sole-authority-for-current-state
 canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
@@ -98,7 +98,7 @@ Router: [[Missions]].
 
 | Campo | Valor |
 | --- | --- |
-| Rama activa | `mission-12/adaptive-challenger` — G013, HMM de utilidad de L035 |
+| Rama activa | `mission-12/adaptive-challenger` — G014 congelado; gate B33 SELECTION |
 | PRs abiertos | ninguno; #12 fusionado y su rama borrada |
 | PRs `MERGED` 2026-08-05 | [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) paradigma, floor, L041–L043 y sleeve · [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) L044/L045 · [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) MISSION-10 y L046 · [#10](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/10) MISSION-11 · [#11](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/11) coste medido, D-054/D-055 |
 | `main` | **contiene íntegramente** MISSION-01…MISSION-11: floor, L041–L046, sleeve, invariantes de leakage y el coste medido. Base correcta y única |
@@ -223,13 +223,15 @@ posterior. Gastarlo sigue **desaconsejado**: su poder medido es 13.6–13.7%, as
 
 ## 10. Gates humanos abiertos
 
-1. **Fills reales en Demo.** Requiere que una persona ejecute el canary, o bien
+1. **G014 — abrir B33 SELECTION 2024.** Contrato congelado; consumiría sensores OI/posicionamiento
+   para una prueba incremental, no confirmación económica. Sin autorización permanece cerrado.
+2. **Fills reales en Demo.** Requiere que una persona ejecute el canary, o bien
    fondear a ≥$80k para el routing completo de 16 slices y abrir `ORDER_SUBMISSION_ENABLED`.
    El agente no envía órdenes en ningún caso.
-2. **Sello 2026H1 y excepción TradFi.** Cerrados por el usuario el 2026-08-02, no se re-preguntan.
+3. **Sello 2026H1 y excepción TradFi.** Cerrados por el usuario el 2026-08-02, no se re-preguntan.
    Los 151 `TRADIFI_PERPETUAL` del mismo venue quedan documentados y bloqueados hasta ~2027.
-3. **Reformular cualquier floor congelado** o redirigir un freeze.
-4. **Proteger `main` — bloqueado por el PLAN del repositorio, no por permisos.** El token tiene
+4. **Reformular cualquier floor congelado** o redirigir un freeze.
+5. **Proteger `main` — bloqueado por el PLAN del repositorio, no por permisos.** El token tiene
    `admin: true`; es un límite de facturación. El repo es **privado** y tanto
    `branches/main/protection` como `rulesets` devuelven **HTTP 403: «Upgrade to GitHub Pro or make
    this repository public»**. Probadas ambas vías, ambas rechazadas.
@@ -298,11 +300,9 @@ explícita.
    −0.118 y mejor cola (ES95 −2.8 → −1.8) pero **ambos negativos**, y eso es diversificación falsa.
    **Acción siguiente: llevar L035 a evidencia prospectiva**, no más backtests. Runtime `OPERATING`,
    gross 0.50, primer día liquidable **~2026-08-21**; ledger `verified`. Canary: D-052.
-2. **Alpha adaptativa.** G011 `FLAT` gate mejoró retorno, Sharpe, DD y ES, pero falló estabilidad y
-   margen: +1.90pp, 6/11 ventanas, segunda mitad −1.03pp. D-064 lo cierra. G012 está congelado para
-   añadir OI/posicionamiento sin cambiar modelo. La descarga G012 se abortó sin artefacto (58,440
-   ZIPs); G012b quedó `VOID` por B33 SELECTION y G012c cerró tras el stop de 10 minutos sin panel.
-   G013 prueba un HMM causal de dos estados sobre datos existentes, sin upsize.
+2. **Alpha adaptativa.** G011 mejoró economía pero falló estabilidad; G013 HMM perdió 0.25pp porque
+   ambos estados tenían utilidad positiva. G009–G013 cierran overlays con información actual. G014
+   congela OI/posicionamiento y espera autorización explícita para B33 SELECTION 2024.
 3. **El cuello es el cociente coste/magnitud, y el turnover lo reintroduce** (D-061 + G003/G006).
    A 15 minutos la señal disponible es 1–13bp contra 13–42bp: adverso por construcción, y la pasiva
    bajó el coste a ~21bp y **siguió sin bastar**. A horizonte diario el coste por operación no muerde,
@@ -319,9 +319,6 @@ explícita.
    modelo-contra-shadow**; a 60–90 días responde si el PnL shadow pertenece a la distribución.
 7. **Vigilar la holgura de elegibilidad** en cada `HEALTH`: variable dominante (r = +0.919), ya
    instrumentada; forward hay ~4 nombres de margen y 13 delistings de colchón.
-8. Otras vías reversibles sin gate humano, cada ronda en [[log]]: **aplicar D-039 a los libros
-   existentes** y **el ratio de demanda como invariante, no el entero** (herencia de MISSION-08).
-   Ambas con contrato nuevo obligatorio. Ningún backtest adicional cambia la decisión de operar.
 
 Reanudación en dos comandos:
 

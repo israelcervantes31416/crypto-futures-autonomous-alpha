@@ -1726,3 +1726,10 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   2024; esos valores permanecen excluidos.
 - G013 congela una pregunta distinta con datos existentes: HMM gaussiano causal de dos estados,
   acción `FLAT`/L035 según utilidad resuelta en training y replay económico completo.
+
+## 2026-08-07 — synthesis | G013 cerrado y G014 detenido en gate humano
+
+- G013: 8.90% neto contra L035 9.15% en fechas iguales; delta −0.25pp, ambas mitades negativas.
+  Ambos estados tuvieron utilidad positiva, así que el HMM no identificó régimen de abstención.
+- G014 congela DEVELOPMENT 2021-12..2023-12 y una evaluación incremental de sensores en B33
+  SELECTION 2024. No se abrió ningún objeto SELECTION.

@@ -1,0 +1,25 @@
+{
+  "id": "G014-B33-POSITIONING-SELECTION-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_AWAITING_HUMAN_AUTHORIZATION",
+  "human_gate": "opening any B33 SELECTION sensor object dated 2024-01-01 or later",
+  "question": "Does OI/positioning add out-of-sample incremental value to the unchanged L035 utility-FLAT meta-policy?",
+  "development": {
+    "sensor_files": "B33 raw FUTURES_UM_METRICS for ten majors, 2021-12-01..2023-12-31 only",
+    "target_and_execution": "B24 TRAIN and canonical L035 engine",
+    "model": "one boosted utility-FLAT meta-model with BASE features and one with BASE+SENSORS; fixed G011 architecture",
+    "sensor_features": "cross-major median/dispersion of OI-value 1d/5d change and four positioning-ratio levels/5d changes",
+    "training": "single expanding DEVELOPMENT fit; five-day purge before selection"
+  },
+  "selection": {
+    "sensor_files": "B33 SELECTION raw metrics 2024-01-01..2024-12-31 only",
+    "model": "frozen throughout; no refit, calibration or threshold change",
+    "comparison": "L035, BASE meta-policy and BASE+SENSORS over identical 2024 dates",
+    "disclosure": "2024 price outcomes are already TRAIN-consumed elsewhere; this is clean only for incremental sensor information, not clean economic confirmation"
+  },
+  "incremental_gate": "BASE+SENSORS beats BASE on net return, Sharpe, DD, ES and at least 3/4 calendar quarters",
+  "challenger_gate": "also beats L035 by >=2pp net and >=0.15 Sharpe with DD/ES no worse, paired block-bootstrap CI of delta above zero, zero ruin/capacity breaches",
+  "next_if_pass": "freeze the candidate; request separate authorization for genuinely sealed CONFIRMATION, never promote from SELECTION",
+  "next_if_fail": "close OI/positioning and the adaptive-overlay line without feature subsets or retuning",
+  "seed": 20260807
+}
