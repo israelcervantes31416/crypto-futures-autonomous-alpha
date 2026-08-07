@@ -4,10 +4,11 @@
   "status": "FROZEN_BEFORE_ACQUISITION",
   "question": "Does genuinely new point-in-time open-interest and positioning information make the adaptive L035 abstention policy stable and materially superior?",
   "acquisition": {
-    "source": "https://data.binance.vision/data/futures/um/monthly/metrics/{symbol}/{symbol}-metrics-{YYYY-MM}.zip",
+    "source": "https://data.binance.vision/data/futures/um/daily/metrics/{symbol}/{symbol}-metrics-{YYYY-MM-DD}.zip",
     "access": "public read-only unauthenticated; no account, credentials or orders",
     "symbols": ["AAVEUSDT", "ADAUSDT", "ALGOUSDT", "ATOMUSDT", "AVAXUSDT", "BCHUSDT", "BNBUSDT", "BTCUSDT", "COMPUSDT", "CRVUSDT", "DOGEUSDT", "DOTUSDT", "EGLDUSDT", "EOSUSDT", "ETCUSDT", "ETHUSDT", "FILUSDT", "FTMUSDT", "IOTAUSDT", "KAVAUSDT", "LINKUSDT", "LTCUSDT", "LUNAUSDT", "MKRUSDT", "NEARUSDT", "RUNEUSDT", "SNXUSDT", "SOLUSDT", "SRMUSDT", "SUSHIUSDT", "THETAUSDT", "TRBUSDT", "TRXUSDT", "UNIUSDT", "WAVESUSDT", "XEMUSDT", "XLMUSDT", "XRPUSDT", "YFIUSDT", "ZECUSDT"],
-    "months": "2021-01 through 2024-12 DEVELOPMENT/TRAIN only; nonexistent pre-listing objects are recorded, not imputed",
+    "days": "2021-01-01 through 2024-12-31 DEVELOPMENT/TRAIN only; nonexistent pre-listing objects are recorded, not imputed",
+    "schema_correction": "monthly metrics objects returned 404 while the declared daily object returned 200; corrected before inspecting any value",
     "forbidden": "2025, 2026, consumed VALIDATION and every sealed window",
     "integrity": "ZIP CRC, object SHA256, derived NPZ SHA256 and coverage manifest",
     "storage": "data/derived/positioning/train_positioning_40.npz outside Git; manifest and result in Git"
