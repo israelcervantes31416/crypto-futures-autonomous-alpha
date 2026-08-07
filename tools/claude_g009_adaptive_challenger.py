@@ -23,6 +23,8 @@ OUT = ROOT / "artifacts" / "results" / "g009_adaptive_challenger.json"
 CONTRACT = ROOT / "artifacts" / "freezes" / "g009_adaptive_challenger_contract.json"
 OVERLAY_CONTRACT = ROOT / "artifacts" / "freezes" / "g010_adaptive_champion_overlay_contract.json"
 OVERLAY_OUT = ROOT / "artifacts" / "results" / "g010_adaptive_champion_overlay.json"
+AUDIT_CONTRACT = ROOT / "artifacts" / "freezes" / "g010b_boosted_meta_audit_contract.json"
+AUDIT_OUT = ROOT / "artifacts" / "results" / "g010b_boosted_meta_audit.json"
 
 
 def champion_on_scored_days(raw_panel: dict, scored: np.ndarray) -> dict:
@@ -129,6 +131,29 @@ def replay_metrics(result: dict, raw_days: np.ndarray, start: int, windows: list
     return metrics
 
 
+def aligned_returns(result: dict, raw_days: np.ndarray) -> np.ndarray:
+    mapped = {int(day): value / float(result["capital"])
+              for day, value in zip(result["_days"], result["_daily_pnl"])}
+    return np.array([mapped.get(int(day), 0.0) for day in raw_days])
+
+
+def paired_block_bootstrap(delta: np.ndarray, seed: int, paths: int = 2000,
+                           block: int = 20) -> dict:
+    rng = np.random.default_rng(seed)
+    delta = np.asarray(delta, float)
+    draws = np.empty(paths)
+    for p in range(paths):
+        sample = []
+        while len(sample) < len(delta):
+            start = int(rng.integers(0, max(1, len(delta) - block + 1)))
+            sample.extend(delta[start:start + block])
+        draws[p] = np.mean(sample[:len(delta)]) * 365 * 100
+    return {"observed_delta_annual_pct": float(np.mean(delta) * 365 * 100),
+            "ci95_low_pct": float(np.quantile(draws, 0.025)),
+            "ci95_high_pct": float(np.quantile(draws, 0.975)),
+            "probability_delta_positive": float(np.mean(draws > 0))}
+
+
 def overlay_main() -> int:
     if not OVERLAY_CONTRACT.exists():
         raise RuntimeError("G010 frozen contract missing")
@@ -172,10 +197,84 @@ def overlay_main() -> int:
     return 0
 
 
+def audit_main() -> int:
+    if not AUDIT_CONTRACT.exists() or not OVERLAY_OUT.exists():
+        raise RuntimeError("G010b contract or G010 result missing")
+    raw = load_panel(DATA)
+    canonical = l035.rep.load_panel()
+    config = Config()
+    base = l035.run(canonical, gross=0.5, legs=8)
+    base_map = {int(day): value / float(base["capital"])
+                for day, value in zip(base["_days"], base["_daily_pnl"])}
+    base_daily = np.array([base_map.get(int(day), 0.0) for day in raw["day_ms"]])
+    data = causal_features(raw)
+    schedules, windows = meta_schedules(data, base_daily, config)
+    start = windows[0]["start"]
+    champion_schedule = np.zeros(len(raw["day_ms"])); champion_schedule[start:] = 1.0
+    champion_replay = exact_replay(canonical, champion_schedule)
+    boosted_replay = exact_replay(canonical, schedules["BOOSTED_META"])
+    champion_daily = aligned_returns(champion_replay, raw["day_ms"])
+    boosted_daily = aligned_returns(boosted_replay, raw["day_ms"])
+    delta = boosted_daily[start:] - champion_daily[start:]
+    bootstrap = paired_block_bootstrap(delta, config.seed)
+
+    paired_windows = []
+    for w in windows:
+        c = champion_daily[w["start"]:w["stop"]]
+        b = boosted_daily[w["start"]:w["stop"]]
+        paired_windows.append({"start_day_ms": w["start_day_ms"],
+                               "delta_annual_pct": float(np.mean(b - c) * 365 * 100)})
+    positive_windows = sum(w["delta_annual_pct"] > 0 for w in paired_windows)
+    half = len(delta) // 2
+    half_deltas = [float(np.mean(delta[:half]) * 365 * 100),
+                   float(np.mean(delta[half:]) * 365 * 100)]
+
+    schedule = schedules["BOOSTED_META"]
+    action_utility = {}
+    for action in (0.5, 1.0, 1.5):
+        values = boosted_daily[(schedule == action) & (np.arange(len(schedule)) >= start)]
+        action_utility[str(action)] = {"observations": int(len(values)),
+                                       "annualized_realized_pct": float(np.mean(values) * 365 * 100)}
+    monotonic = (action_utility["0.5"]["annualized_realized_pct"] <
+                 action_utility["1.0"]["annualized_realized_pct"] <
+                 action_utility["1.5"]["annualized_realized_pct"])
+
+    # Refit on a prefix and compare only windows wholly before the prefix boundary.
+    cut = windows[7]["stop"]
+    short_data = {k: (v[:cut] if isinstance(v, np.ndarray) and v.ndim and len(v) == len(raw["day_ms"]) else v)
+                  for k, v in data.items()}
+    short_schedules, short_windows = meta_schedules(short_data, base_daily[:cut], config)
+    compare_stop = short_windows[-2]["stop"] if len(short_windows) >= 2 else 0
+    truncation_exact = bool(np.array_equal(schedule[:compare_stop],
+                                           short_schedules["BOOSTED_META"][:compare_stop]))
+
+    prior = json.loads(OVERLAY_OUT.read_text(encoding="utf-8"))
+    cm, bm = prior["champion_identical_window"], prior["models"]["BOOSTED_META"]
+    checks = {
+        "bootstrap_ci_above_zero": bootstrap["ci95_low_pct"] > 0,
+        "window_stability": positive_windows >= 8 and min(half_deltas) > 0,
+        "action_monotonicity": bool(monotonic),
+        "causal_truncation": truncation_exact,
+        "risk_no_worse": bm["max_dd_pct"] <= cm["max_dd_pct"] and bm["es95_daily_pct"] >= cm["es95_daily_pct"],
+    }
+    payload = {"id": "G010B-BOOSTED-META-AUDIT", "mission": "MISSION-12",
+               "contract": str(AUDIT_CONTRACT.relative_to(ROOT)).replace("\\", "/"),
+               "paired_block_bootstrap": bootstrap, "paired_windows": paired_windows,
+               "positive_windows": int(positive_windows), "half_deltas_annual_pct": half_deltas,
+               "action_utility": action_utility, "truncation_compare_stop": int(compare_stop),
+               "checks": checks, "verdict": "PASS" if all(checks.values()) else "NO_PASS"}
+    AUDIT_OUT.write_text(json.dumps(payload, indent=2, sort_keys=True, allow_nan=False), encoding="utf-8")
+    print(json.dumps(payload, indent=2, allow_nan=False))
+    print(f"wrote {AUDIT_OUT.relative_to(ROOT)}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=("g009", "g010"), default="g009")
+    parser.add_argument("--mode", choices=("g009", "g010", "g010b"), default="g009")
     args = parser.parse_args()
+    if args.mode == "g010b":
+        return audit_main()
     return overlay_main() if args.mode == "g010" else absolute_main()
 
 
