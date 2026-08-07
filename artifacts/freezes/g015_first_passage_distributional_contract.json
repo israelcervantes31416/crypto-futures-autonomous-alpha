@@ -2,6 +2,7 @@
   "id": "G015-FIRST-PASSAGE-DISTRIBUTIONAL-ALPHA-CONTRACT",
   "mission": "MISSION-12",
   "status": "FROZEN_BEFORE_FIRST_RESULT",
+  "pre_result_amendment": "v2 closes delisting, insolvency and marked-gross semantics before any economic result was calculated",
   "authority": "MISSION-12 sections 1.2-1.3 as amended by the explicit 2026-08-07 human delta; D-066",
   "question": "Can a causal distributional model identify natural crypto moves that leave at least +10% net, quickly and often enough for unlevered capital recycling to approach final equity >=10x in about 12 months?",
   "evidence_class": "DEVELOPMENT_TRAIN_ONLY_PSEUDO_OUT_OF_SAMPLE; CAN REFUTE OR CREATE A SERIOUS CHALLENGER, CANNOT PROMOTE",
@@ -32,7 +33,9 @@
     "timeout": "exit at close of the seventh trading day",
     "gap_rule": "adverse gaps execute at the observed open beyond invalidation; favorable gaps execute at the observed open and preserve the extra tail",
     "same_day_ambiguity": "INVALIDATION first, the adverse resolution",
-    "same_symbol": "no overlapping campaigns; one side only"
+    "same_symbol": "no overlapping campaigns; one side only",
+    "missing_after_entry": "first missing daily bar is a DELIST outcome and loses 100% of the allocated slice",
+    "insolvency": "every per-position payoff is floored at -100% of its allocated slice; any floor hit is counted explicitly"
   },
   "costs": {
     "round_trip_bp": 42,
@@ -70,9 +73,11 @@
   },
   "portfolio": {
     "starting_equity": 1.0,
-    "slice_fraction_of_current_equity": 0.1,
+    "slice_fraction_of_current_equity": "up to 0.1",
     "maximum_concurrent_positions": 10,
     "maximum_gross": 1.0,
+    "entry_gross_buffer": "new entries stop at 0.90 marked gross so a normal 5% invalidation cannot create leverage",
+    "marked_gross_guard": "marked exposure is recomputed daily; if it exceeds 1.0, close lowest-score positions at that close with costs until gross <=1.0 and count the forced reductions",
     "selection": "highest conservative predicted log-growth per predicted capital-day above ln(10)/365; one campaign per symbol; ties stable by symbol",
     "capital_recycling": "released slice is eligible again only after the campaign resolves; profits and losses compound",
     "flat": "required when no opportunity clears the frozen hurdle",
