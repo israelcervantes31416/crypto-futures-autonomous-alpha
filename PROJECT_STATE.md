@@ -300,8 +300,8 @@ explícita.
    gross 0.50, primer día liquidable **~2026-08-21**; ledger `verified`. Canary: D-052.
 2. **Alpha adaptativa.** G011 `FLAT` gate mejoró retorno, Sharpe, DD y ES, pero falló estabilidad y
    margen: +1.90pp, 6/11 ventanas, segunda mitad −1.03pp. D-064 lo cierra. G012 está congelado para
-   añadir información nueva point-in-time de OI/posicionamiento, sin cambiar modelo ni ejecución.
-   La descarga G012 se abortó sin artefacto (58,440 ZIPs); G012b reutiliza diez majors B33 verificados.
+   añadir OI/posicionamiento sin cambiar modelo. La descarga G012 se abortó sin artefacto (58,440
+   ZIPs); G012b reutiliza diez majors B33 verificados.
 3. **El cuello es el cociente coste/magnitud, y el turnover lo reintroduce** (D-061 + G003/G006).
    A 15 minutos la señal disponible es 1–13bp contra 13–42bp: adverso por construcción, y la pasiva
    bajó el coste a ~21bp y **siguió sin bastar**. A horizonte diario el coste por operación no muerde,

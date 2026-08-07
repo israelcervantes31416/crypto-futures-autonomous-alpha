@@ -24,7 +24,8 @@
     "walk_forward": "unchanged; minimum 504d, purge 5d, 126d frozen windows, max history 1008d",
     "comparison": "BASE versus BASE+MAJOR_SENSORS over identical sensor-covered walk-forward dates",
     "incremental_gate": "BASE+SENSORS improves net, Sharpe, DD, ES and count of paired positive windows over BASE",
-    "superiority_gate": "net >= identical-window L035 +2pp; Sharpe +0.15; DD/ES no worse; >=8 paired positive windows; both half-deltas positive; zero ruin/capacity breaches"
+    "superiority_gate": "net >= identical-window L035 +2pp; Sharpe +0.15; DD/ES no worse; >=70% of available paired windows improve with a minimum of five; both half-deltas positive; zero ruin/capacity breaches",
+    "coverage_adjustment": "the source starts 2021-12 and the fixed 504-day warmup makes 8/11 impossible; proportional stability was frozen before processing sensor values"
   },
   "selection_disclosure": "same TRAIN has informed G009-G011; any pass is a candidate requiring clean confirmation, never promotion evidence",
   "next_if_fail": "close OI/positioning for this meta-policy; do not subset the ten sensors",
