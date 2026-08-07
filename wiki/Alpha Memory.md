@@ -51,6 +51,9 @@ change its sign. Evidence: D-047, D-054–D-061; [[Execution Cost At Size]]; [[P
 - G009: five causal walk-forward models trained on absolute five-day returns produced almost no
   gross edge (−0.28% to +0.70% annual) and lost −3.46% to −6.56% net. Learning from scratch erased
   rather than improved the known momentum prior (`artifacts/results/g009_adaptive_challenger.json`).
+- G010: preserving L035 and learning only exposure produced one screen survivor. Boosted meta-sizing
+  raised identical-window net/geometry from 6.97%/6.75% to 8.36%/8.10%, but worsened DD and ES and
+  failed the predeclared superiority margin. It is `LIMITED` pending paired audit, not a challenger.
 
 ## Information not yet exploited materially
 

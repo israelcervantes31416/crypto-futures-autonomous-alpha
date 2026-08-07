@@ -1696,3 +1696,11 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   artefacto; el adaptador se corrigió sin cambiar modelos ni gates.
 - G010 formula una pregunta distinta y congelada: mantener intacto L035 y aprender sólo una
   meta-política causal de exposición, replayada en el motor económico completo.
+
+## 2026-08-07 — synthesis | G010 produce un survivor limitado, no un challenger
+
+- La meta-política boosted elevó neto de 6.97% a 8.36% y crecimiento geométrico de 6.75% a 8.10%
+  sobre fechas walk-forward idénticas. Fue el único modelo que pasó el screen.
+- No pasó superioridad: delta de retorno +1.38pp < +2pp, delta Sharpe +0.043 < +0.15, DD 11.23%
+  contra 9.13%, ES peor y cuatro de once ventanas negativas. G010b congela la auditoría pareada de
+  la diferencia; no se cambian thresholds, features ni modelo.
