@@ -42,12 +42,12 @@
   },
   "portfolio": {
     "maximum_gross": 1.0,
-    "allocated_gross": "sum of sleeve weights capped at 0.90; overlapping symbol exposures are netted before cost and gross checks",
+    "allocated_gross": "sum of sleeve weights capped at 0.90; overlapping symbol exposures are netted before cost and gross checks; marked gross above 1.0 is reduced at the next observed open with one-way cost",
     "compounding": true,
     "leverage": "forbidden",
     "controls": ["equal-weight eligible-sleeve allocator", "best single causal sleeve chosen only from trailing data", "permanent cash"]
   },
-  "walk_forward_reporting": "allocator is genuinely online after 365d; report calendar years, chronological halves, rolling 365d, sleeve attribution, turnover, concentration, ES, DD, ruin and capacity",
+  "walk_forward_reporting": "allocator is genuinely online after 365d; an effective sleeve campaign is each nonzero sleeve allocation at a weekly update; report calendar years, chronological halves, rolling 365d, sleeve attribution, turnover, concentration, ES, DD, ruin and capacity",
   "serious_gate": [
     "geometric annual growth >=50%", "Sharpe >=1.25", "DD<=25%", "both halves and >=3/4 scored calendar years positive",
     ">=100 effective sleeve campaigns/year", "top sleeve <=35% and top five symbols <=40% absolute PnL",
