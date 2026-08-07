@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import json
-import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import numpy as np
 
@@ -57,30 +57,38 @@ def main() -> int:
         "products_fixed": list(PRODUCTS), "selection_opened": False, "objects": {},
         "access": "public read-only unauthenticated; no account, credentials or orders",
     }
+    tasks = []
     for product in PRODUCTS:
-        rows: dict[int, list[float]] = {}
-        requests = 0
         cursor = START
-        error = None
         while cursor < STOP:
             chunk_stop = min(cursor + timedelta(days=250), STOP)
+            tasks.append((product, cursor, chunk_stop))
+            cursor = chunk_stop
+    grouped = {product: {"rows": {}, "requests": 0, "error": None} for product in PRODUCTS}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = {pool.submit(_request, product, start, stop): (product, start, stop)
+                   for product, start, stop in tasks}
+        for future in as_completed(futures):
+            product, _, _ = futures[future]
             try:
-                payload = _request(product, cursor, chunk_stop)
+                payload = future.result()
             except urllib.error.HTTPError as exc:
                 if exc.code in (400, 404):
-                    error = f"HTTP_{exc.code}_PRODUCT_UNAVAILABLE"
-                    rows.clear()
-                    break
+                    grouped[product]["error"] = f"HTTP_{exc.code}_PRODUCT_UNAVAILABLE"
+                    continue
                 raise
-            requests += 1
+            grouped[product]["requests"] += 1
             for row in payload:
                 if not isinstance(row, list) or len(row) < 6:
                     continue
                 timestamp = int(row[0])
                 if int(START.timestamp()) <= timestamp < int(STOP.timestamp()):
-                    rows[timestamp] = row
-            cursor = chunk_stop
-            time.sleep(0.12)
+                    grouped[product]["rows"][timestamp] = row
+
+    for product in PRODUCTS:
+        rows = grouped[product]["rows"]
+        requests = grouped[product]["requests"]
+        error = grouped[product]["error"]
         if error:
             manifest["objects"][product] = {"status": error, "requests": requests, "rows": 0}
             continue
