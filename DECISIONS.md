@@ -1327,3 +1327,20 @@ lineage: crea un mecanismo portfolio distinto con cohortes 7–30/31–90d, cost
 online entre sleeves, junto a controles establecidos. Evidencia:
 `artifacts/results/g018_cross_venue_spot_leadership.json`,
 `artifacts/freezes/g019_online_lifecycle_portfolio_contract.json`.
+
+## D-071 — Listings no contienen el salto; queda beta direccional como payoff distinto
+
+Fecha: 2026-08-07. Autoridad: G019, MISSION-12. Estado: `ACTIVE`.
+
+G019 midió 8,350 symbol-days early y 18,626 discovery, con costes 84bp y sin survival filter. Ningún
+sleeve alcanzó simultáneamente utilidad diaria `ln(10)/365` y P(+10%/14d)≥0.5; allocator y controles
+quedaron FLAT. La atribución congelada tampoco ocultó un survivor: listings long/short destruyeron
+capital; el mejor primitivo, momentum establecido 30d long, fue apenas 1.067× anual con DD ~99% bajo
+los eventos adversos declarados. Reducir hurdles fabricaría frecuencia, no 10×.
+
+La ruta OHLCV restante cambia el objeto económico: capturar el beta direccional completo de ciclos
+alcistas/bajistas con una cesta high-beta y salida sólo al cambiar el estado. G020 usa HMM causal de
+tres estados y mapea cada estado a LONG/SHORT/FLAT exclusivamente con training. No modifica G013:
+allí ambos estados tenían utilidad L035 positiva; aquí las acciones son direccionales y el payoff es
+otro. Evidencia: `artifacts/results/g019_online_lifecycle_portfolio.json`,
+`artifacts/freezes/g020_directional_regime_beta_contract.json`.

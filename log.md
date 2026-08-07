@@ -1770,3 +1770,10 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   P(delta>0)=64.8%; información incremental real pero económicamente insuficiente.
 - G019 congela un asignador online de sleeves, con cohortes post-listing 7–30 y 31–90d separadas de
   nombres establecidos y costes 84bp; no modifica L035 ni su gate de 90d.
+
+## 2026-08-07 — synthesis | G019 cierra listings; G020 congela beta de régimen
+
+- G019 quedó FLAT bajo los hurdles 10×; early/discovery long y short fueron destructivos y ningún
+  primitivo ofreció economía/riesgo material.
+- G020 congela HMM causal de tres estados con acciones LONG/SHORT/FLAT sobre high-beta, gross 0.9 y
+  salida por transición, un payoff distinto de L035 y de los eventos anteriores.

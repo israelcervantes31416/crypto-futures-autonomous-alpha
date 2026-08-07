@@ -77,7 +77,8 @@ change its sign. Evidence: D-047, D-054–D-061; [[Execution Cost At Size]]; [[P
   confirmation is weak information, not an alpha engine; no feature subsets (D-070).
 - Listing lifecycle remains genuinely untested as alpha: the 90d age gate was recovered to reproduce
   L035 and improved established-universe quality, but it also excluded price discovery by design.
-  G019 treats 7–90d listings as separate, more expensive sleeves rather than weakening L035 (D-070).
+  G019 tested it separately: early/discovery long and short were destructive, and no online sleeve
+  cleared the 10× utility/probability hurdles. The lifecycle route is closed, not merged into L035 (D-071).
 
 ## Information not yet exploited materially
 
