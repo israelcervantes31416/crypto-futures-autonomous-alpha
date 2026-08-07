@@ -492,6 +492,37 @@
         "Coinbase product availability is not uniform; missing BNB and partial XRP were fixed to remain missing",
         "daily candles identify cash participation but not intraday lead-lag or executable cross-venue arbitrage"
       ]
+    },
+    {
+      "dataset_id": "g021_coinm_liquidation_snapshots_development",
+      "purpose": "direct forced-order sensor from Binance COIN-M for causal transmission into USD-M event trades",
+      "path": "data/derived/g021_coinm_liquidations",
+      "in_git": false,
+      "timezone": "UTC",
+      "resolution": "event milliseconds aggregated causally to five minutes",
+      "window": {
+        "first": "2023-06-25",
+        "last_inclusive": "2023-12-31"
+      },
+      "symbols_fixed": ["BTCUSD_PERP", "ETHUSD_PERP", "BNBUSD_PERP", "SOLUSD_PERP", "XRPUSD_PERP", "ADAUSD_PERP", "DOGEUSD_PERP", "LINKUSD_PERP", "AVAXUSD_PERP", "LTCUSD_PERP"],
+      "acquisition": {
+        "requested_objects": 1900,
+        "verified_objects": 1596,
+        "missing_objects": 304,
+        "verified_csv_bytes": 6245938,
+        "checksum": "published per-object SHA256 .CHECKSUM, all stored objects verified"
+      },
+      "manifest": "artifacts/results/g021_coinm_acquisition_manifest.json",
+      "manifest_sha256": "a16c6fecee3c6068baa037d76129eed1ff6c1a647ec57cc4c7d45facf55fa1db",
+      "source": "data.binance.vision futures/cm daily liquidationSnapshot",
+      "access": "public, read-only, unauthenticated; no credentials, account or orders",
+      "split": "DEVELOPMENT only; every 2024+ object forbidden by code and contract",
+      "known_limitations": [
+        "COIN-M is a distinct book from the USD-M execution market",
+        "304 absent daily objects remain unknown rather than zero",
+        "provider files contain exact duplicate rows; schema amendment freezes exact-row deduplication and last_fill_quantity",
+        "six months of DEVELOPMENT limits statistical power"
+      ]
     }
   ]
 }
