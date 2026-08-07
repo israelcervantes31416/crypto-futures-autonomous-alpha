@@ -1777,3 +1777,15 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   primitivo ofreció economía/riesgo material.
 - G020 congela HMM causal de tres estados con acciones LONG/SHORT/FLAT sobre high-beta, gross 0.9 y
   salida por transición, un payoff distinto de L035 y de los eventos anteriores.
+
+## 2026-08-07 — checkpoint | G020 cierra el dominio histórico actual
+
+- G020 quedó `FLAT` en 973 días scored: ningún estado LONG/SHORT estimado exclusivamente en training
+  alcanzó utilidad `ln(10)/365` y P(campaña +10%)≥0.5. El control HMM de dos estados también quedó
+  plano.
+- Forzar exposición destruyó geometría: always-long −20.92% anual, DD 77.86% y ruina 65.25%;
+  always-short −69.93%; BTC60-sign −63.70%. El +17.84% aritmético de always-long era una lectura
+  engañosa frente a equity final 0.535×.
+- D-072 cierra nuevas búsquedas sobre los dominios históricos OHLCV/listing/OI-funding/spot diario.
+  La frontera 10× no se rebaja. Sólo sigue evidencia prospectiva genuina o un split sellado con
+  autorización humana explícita; G014/B33 permanece cerrado y abrirlo sigue desaconsejado.

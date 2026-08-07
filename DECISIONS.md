@@ -1344,3 +1344,26 @@ tres estados y mapea cada estado a LONG/SHORT/FLAT exclusivamente con training. 
 allí ambos estados tenían utilidad L035 positiva; aquí las acciones son direccionales y el payoff es
 otro. Evidencia: `artifacts/results/g019_online_lifecycle_portfolio.json`,
 `artifacts/freezes/g020_directional_regime_beta_contract.json`.
+
+## D-072 — El dominio histórico actual queda cerrado; forzar beta destruye geometría
+
+Fecha: 2026-08-07. Autoridad: G020, MISSION-12. Estado: `ACTIVE`.
+
+G020 aplicó un HMM causal de tres estados a 973 días walk-forward y resolvió cada mapping sólo con
+training purgado. Ningún estado alcanzó a la vez utilidad diaria `ln(10)/365` y probabilidad mínima
+de campaña +10%; por contrato, el candidato y el control HMM de dos estados quedaron totalmente
+`FLAT`. Esto es abstención correcta, no una estrategia rentable.
+
+Forzar dirección mostró por qué no se relaja el hurdle: always-long terminó en 0.535×, −20.92%
+geométrico anual, DD 77.86%, ES95 diario −10.80% y ruina bootstrap 65.25%; always-short perdió
+69.93% geométrico anual y BTC60-sign 63.70%. La aritmética positiva del control long (+17.84% anual)
+era engañosa frente a su geometría negativa y a eventos de desaparición adversos.
+
+G015–G020 ya usaron materialmente probabilidad calibrada, distribuciones de primer paso,
+supervivencia, utilidad geométrica, asignación online y estados ocultos como generadores de alpha.
+La hipótesis de subexplotación era correcta al inicio y queda corregida; esos métodos no descubrieron
+una economía cercana a 10× en OHLCV, ciclo de listing, OI/funding Binance ni spot Coinbase diario.
+El cierre es del **dominio histórico actual**, no del objetivo. Desde aquí sólo procede evidencia
+genuinamente prospectiva o un split sellado con autorización humana explícita; no más estimadores,
+subsets ni hurdles menores sobre la misma matriz. Evidencia:
+`artifacts/results/g020_directional_regime_beta.json`.

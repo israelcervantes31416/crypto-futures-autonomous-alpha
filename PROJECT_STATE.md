@@ -1,7 +1,7 @@
 ---
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
-status: G019_CLOSED_G020_DIRECTIONAL_REGIME_BETA_FROZEN_DEVELOPMENT
+status: G020_CLOSED_CURRENT_DEVELOPMENT_DOMAINS_PROSPECTIVE_ONLY
 updated: 2026-08-07
 authority: sole-authority-for-current-state
 canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
@@ -296,13 +296,11 @@ explícita.
 1. **Frontera humana activa: equity final ≥10× en ~12 meses, neta y sin leverage.** L035 conserva
    su runtime prospectivo inmutable como benchmark, pero su 7.49% anual modelado está dos órdenes de
    magnitud por debajo de la economía buscada y deja de gobernar la prioridad de investigación.
-2. **G019 cerrado; G020 congelado.** Ningún sleeve alcanzó la tasa 10×; el allocator quedó FLAT y
-   listings 7–90d fueron destructivos. G020 cambia el payoff: HMM causal de tres estados decide
-   LONG/SHORT/FLAT sobre una cesta high-beta, con salida por transición de régimen y cola sin cap.
-   Contrato: `artifacts/freezes/g020_directional_regime_beta_contract.json`.
-3. **G014 permanece cerrado y no bloquea.** Su prueba incremental de OI/posicionamiento exige abrir
-   B33 SELECTION 2024; no se abrió y queda aplazada porque modular una economía de un dígito tiene
-   menor valor esperado que buscar un mecanismo con payoff natural y frecuencia compatibles con 10×.
+2. **G020 cerrado; DEVELOPMENT actual agotado.** El HMM quedó `FLAT` en 973 días; forzar exposición
+   dio −20.92% a −69.93% geométrico anual. Esto cierra OHLCV/listings/OI-funding/spot diario, no el
+   objetivo. Evidencia: D-072 y `artifacts/results/g020_directional_regime_beta.json`.
+3. **G014 permanece cerrado.** Abrir B33 SELECTION sólo probaría un overlay incremental sobre una
+   economía de un dígito; ningún survivor reciente justifica gastar el split.
 4. **El cuello es el cociente coste/magnitud, y el turnover lo reintroduce** (D-061 + G003/G006).
    A 15 minutos la señal disponible es 1–13bp contra 13–42bp: adverso por construcción, y la pasiva
    bajó el coste a ~21bp y **siguió sin bastar**. A horizonte diario el coste por operación no muerde,
@@ -314,10 +312,12 @@ explícita.
    [[Order Flow Has No Tradeable Drift]] y [[Passive Execution Does Not Pay]].
 6. **`GATE HUMANO` — F3 cerrada dos veces** (D-049), sin cuarto intento salvo instrucción humana que
    nombre otra clase de estimador.
-7. **Warmup del runtime diario el ~2026-08-21**: L035 y L024 liquidan en paralelo y dan la primera
+7. **Sólo sigue evidencia prospectiva o un split sellado autorizado.** La misma matriz no se reabre
+   con otro estimador, subsets ni hurdles menores.
+8. **Warmup del runtime diario el ~2026-08-21**: L035 y L024 liquidan en paralelo y dan la primera
    comparación forward entre candidatos. Después, **medir la divergencia acumulada
    modelo-contra-shadow**; a 60–90 días responde si el PnL shadow pertenece a la distribución.
-8. **Vigilar la holgura de elegibilidad** en cada `HEALTH`: variable dominante (r = +0.919), ya
+9. **Vigilar la holgura de elegibilidad** en cada `HEALTH`: variable dominante (r = +0.919), ya
    instrumentada; forward hay ~4 nombres de margen y 13 delistings de colchón.
 
 Reanudación en dos comandos:

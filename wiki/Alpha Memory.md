@@ -75,18 +75,26 @@ change its sign. Evidence: D-047, D-054–D-061; [[Execution Cost At Size]]; [[P
 - G018: Coinbase spot leadership improved like-for-like sign (+1.01% versus −0.22% geometric), but
   six trades, 2/6 windows and bootstrap P(delta>0)=64.8% are not usable economy. Cross-venue daily
   confirmation is weak information, not an alpha engine; no feature subsets (D-070).
-- Listing lifecycle remains genuinely untested as alpha: the 90d age gate was recovered to reproduce
+- Listing lifecycle was genuinely under-tested as alpha: the 90d age gate was recovered to reproduce
   L035 and improved established-universe quality, but it also excluded price discovery by design.
   G019 tested it separately: early/discovery long and short were destructive, and no online sleeve
   cleared the 10× utility/probability hurdles. The lifecycle route is closed, not merged into L035 (D-071).
+- G020 tested the remaining directional OHLCV payoff with a causal three-state HMM and an uncapped
+  high-beta regime book. Every state mapped to `FLAT` under the frozen 10× utility/probability rule.
+  Forced controls were destructive: always-long −20.92%, always-short −69.93% and BTC60-sign
+  −63.70% geometric annual growth. Current historical price/volume/sensor domains are closed; only
+  prospective evidence or an authorized sealed split can continue them (D-072).
 
 ## Information not yet exploited materially
 
-**Current gap.** Gradient boosting, state probability, first-passage distributions and explicit
-geometric-growth scoring have now served materially as alpha engines and failed in their tested
-forms. What remains underexploited is **uncapped conditional tail persistence and adaptive stopping**,
-not the mere presence of another estimator. G016 tests that distinction. See [[Quant Methods]].
+**Current gap.** Gradient boosting, calibrated state probability, first-passage distributions,
+survival-style persistence, online allocation, hidden-state estimation and explicit geometric-growth
+scoring have now served materially as alpha engines. G015–G020 exhausted the current historical
+OHLCV/listing/internal-sensor/external-daily domains without a serious survivor. What remains missing
+is genuinely new causal information or forward resolution, not the name of another estimator. See
+[[Quant Methods]].
 
-Highest-value use is question-led: predict a payoff distribution or persistence state large enough
-to clear conditional cost, then compare against L035 under walk-forward champion–challenger rules.
-Sophistication without that magnitude gate has no economic value.
+Highest-value use remains question-led, but the same historical matrix is now closed. A future route
+must arrive with new causal information and a payoff distribution large enough to clear conditional
+cost, or accrue prospectively against the existing immutable benchmarks. Sophistication without
+that information and magnitude has no economic value.
