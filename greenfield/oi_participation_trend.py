@@ -75,10 +75,12 @@ def load_b33_daily(root: Path) -> dict[str, np.ndarray]:
     for symbol_index, path in enumerate(files):
         with np.load(path, allow_pickle=False) as z:
             grid_day = (z["grid_ms"] // DAY_MS) * DAY_MS
-            for day_value in np.unique(grid_day):
+            unique_days, starts = np.unique(grid_day, return_index=True)
+            stops = np.r_[starts[1:], len(grid_day)]
+            for day_value, begin, end in zip(unique_days, starts, stops):
                 day_index = day_lookup[int(day_value)]
-                chosen = grid_day == day_value
-                o, h, l, c, q = (np.asarray(z[name][chosen], float)
+                block = slice(int(begin), int(end))
+                o, h, l, c, q = (np.asarray(z[name][block], float)
                                   for name in ("open", "high", "low", "close", "quote_volume"))
                 valid_open = np.flatnonzero(np.isfinite(o))
                 fields["open"][day_index, symbol_index] = float(o[valid_open[0]]) if len(valid_open) else np.nan
@@ -86,8 +88,8 @@ def load_b33_daily(root: Path) -> dict[str, np.ndarray]:
                 fields["low"][day_index, symbol_index] = float(np.nanmin(l)) if np.isfinite(l).any() else np.nan
                 fields["close"][day_index, symbol_index] = _last_finite(c)
                 fields["quote_volume"][day_index, symbol_index] = float(np.nansum(q)) if np.isfinite(q).any() else np.nan
-                fields["open_interest"][day_index, symbol_index] = _last_finite(np.asarray(z["open_interest"][chosen], float))
-                fields["mark"][day_index, symbol_index] = _last_finite(np.asarray(z["mark"][chosen], float))
+                fields["open_interest"][day_index, symbol_index] = _last_finite(np.asarray(z["open_interest"][block], float))
+                fields["mark"][day_index, symbol_index] = _last_finite(np.asarray(z["mark"][block], float))
                 valid_close = c[np.isfinite(c) & (c > 0)]
                 if len(valid_close) > 1:
                     fields["intraday_realized_vol"][day_index, symbol_index] = float(
@@ -344,4 +346,3 @@ def run_campaign(panel: dict[str, np.ndarray], config: Config = Config()) -> dic
 
 
 __all__ = ["Config", "load_b33_daily", "add_sensor_state", "sensor_feature_rows", "run_campaign"]
-
