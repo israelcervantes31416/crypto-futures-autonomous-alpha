@@ -1791,3 +1791,11 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   autorización humana explícita; G014/B33 permanece cerrado y abrirlo sigue desaconsejado.
 - Rama publicada y PR #13 abierto contra `main` con autoría exclusiva del usuario:
   `https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/13`.
+
+## 2026-08-07 — correction | 10× no es hurdle local; DEVELOPMENT reabierto
+
+- Mandato humano D-073 corrige la inferencia global, no los contratos ni resultados de G015–G020:
+  10× pertenece al sistema completo; cada componente se juzga por contribución marginal e independencia.
+- El conjunto de señales agresivas aspira a ≥+10% neto medio realizado sobre la distribución completa,
+  no a un target artificial por trade. `PROSPECTIVE_ONLY` queda retirado; L035 sigue inmutable y B33
+  permanece sellado mientras DEVELOPMENT busca información causal nueva.

@@ -82,19 +82,17 @@ change its sign. Evidence: D-047, D-054–D-061; [[Execution Cost At Size]]; [[P
 - G020 tested the remaining directional OHLCV payoff with a causal three-state HMM and an uncapped
   high-beta regime book. Every state mapped to `FLAT` under the frozen 10× utility/probability rule.
   Forced controls were destructive: always-long −20.92%, always-short −69.93% and BTC60-sign
-  −63.70% geometric annual growth. Current historical price/volume/sensor domains are closed; only
-  prospective evidence or an authorized sealed split can continue them (D-072).
+  −63.70% geometric annual growth. This closes the frozen G020 mapping, not DEVELOPMENT or every use
+  of price/volume/sensors; portfolio contribution requires a correctly decomposed test (D-072/D-073).
 
 ## Information not yet exploited materially
 
 **Current gap.** Gradient boosting, calibrated state probability, first-passage distributions,
 survival-style persistence, online allocation, hidden-state estimation and explicit geometric-growth
-scoring have now served materially as alpha engines. G015–G020 exhausted the current historical
-OHLCV/listing/internal-sensor/external-daily domains without a serious survivor. What remains missing
-is genuinely new causal information or forward resolution, not the name of another estimator. See
-[[Quant Methods]].
+scoring have served materially as alpha engines. G015–G020 closed their tested representations, but
+their local 10× hurdles cannot support a global domain closure. The highest-value gap is information
+that distinguishes forced or informed flow from ordinary volatility. See [[Quant Methods]].
 
-Highest-value use remains question-led, but the same historical matrix is now closed. A future route
-must arrive with new causal information and a payoff distribution large enough to clear conditional
-cost, or accrue prospectively against the existing immutable benchmarks. Sophistication without
-that information and magnitude has no economic value.
+Highest-value use remains question-led. New work must show marginal portfolio contribution and, for
+the aggressive subset, the complete-distribution realized mean—not demand 10× from every component.
+New causal information has priority over another estimator on the same representation.

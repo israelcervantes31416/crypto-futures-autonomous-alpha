@@ -1,7 +1,7 @@
 ---
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
-status: G020_CLOSED_CURRENT_DEVELOPMENT_DOMAINS_PROSPECTIVE_ONLY
+status: MISSION12_CORRECTED_DEVELOPMENT_ACTIVE_FORCED_FLOW_DISCOVERY
 updated: 2026-08-07
 authority: sole-authority-for-current-state
 canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
@@ -43,27 +43,19 @@ En la familia transversal el cuello no es científico —38 lineages la fijaron 
 honesto— sino **evidencia prospectiva** y **tamaño de cuenta**. En la familia **nueva** es estadístico
 y cuantificado: 84 operaciones no pagan una búsqueda de 289 estrategias.
 
-## 1bis. Floor económico vinculante (gate de promoción)
+**Corrección económica D-073:** 10× es la frontera del sistema completo, no un hurdle local para
+cada sleeve o estado. Las señales agresivas aspiran a ≥+10% neto medio realizado sobre toda su
+distribución; un componente menor puede conservarse si mejora materialmente la geometría o aporta
+independencia. G019/G020 conservan sus resultados contractuales, pero no cierran DEVELOPMENT.
 
-**Mandato del usuario, MISSION-09 §2.3 rev 3, D-043. Vigente desde 2026-08-04.** Toda oportunidad
-**agresiva** propuesta para promoción debe cumplir a la vez: **F1** target base ≥ **+10% neto sobre
-margen** (`sobre margen = sobre notional × apalancamiento`; a 1× coinciden y 1× es lo que se opera);
-**F2** expectativa neta positiva; **F3** **probabilidad calibrada** de target antes de stop —una regla
-sin modelo de probabilidad falla por definición—; **F4** pérdidas y ruina medidos; **F5** sin
-apalancamiento que maquille una señal débil, comprobado también a 1×.
+## 1bis. Criterio económico de promoción
 
-**Exentos:** L035, L024, L026, L028, coberturas, cierres y sleeves defensivos — **la exención no es
-cumplimiento**. **1,000% anual** es stretch aspiracional, **nunca** floor ni criterio.
-
-Ejecutable: `python tools/claude_economic_floor_audit.py`. **Auditoría vigente de L042:** F1 `PASS` al
-**100%** (mediana 14.91%, mínimo 10.22%), F2 `PASS`, **F3 `FAIL`**, F4 y F5 `PASS` →
-**`FLOOR_NOT_MET`**. Con la cláusula (h) y la decadencia de D-042 son **tres** razones, no una.
-
-**`F3 CERRADA` dos veces.** L045 la falló **con potencia suficiente** (positivos con gate 12 → 1 →
-**99** contra 40 declarados): P1 `PASS`, **P2 `FAIL` (ECE 0.0516)**, P3 `PASS`. Consecuencia
-predeclarada (D-046): **F3 fuera de alcance con esa clase de estimador y cierra la promoción de la
-familia de cascadas.** MISSION-10 §6.1 reintentó estrechamente; el diagnóstico acertó y **no bastó**
-(D-049). **No habrá cuarto intento.** Ver [[Calibrated Event Probability]].
+**Mandato humano vigente, D-073.** El sistema completo persigue equity ≥10× en ~12 meses sin
+leverage. El conjunto de señales agresivas aspira a ≥+10% neto medio realizado sobre winners,
+losers, invalidaciones, costes, missed fills y tails; no es target obligatorio por trade. Todo
+componente debe tener expectativa neta positiva o utilidad portfolio demostrable, costes y ruina
+medidos, y no usar leverage para maquillar una señal débil. Los audits F1/F3 de D-043–D-049 conservan
+su resultado histórico bajo aquellos contratos, pero ya no son el gate global de componentes.
 
 ## 2. Raíz y bóveda canónicas
 
@@ -296,9 +288,9 @@ explícita.
 1. **Frontera humana activa: equity final ≥10× en ~12 meses, neta y sin leverage.** L035 conserva
    su runtime prospectivo inmutable como benchmark, pero su 7.49% anual modelado está dos órdenes de
    magnitud por debajo de la economía buscada y deja de gobernar la prioridad de investigación.
-2. **G020 cerrado; DEVELOPMENT actual agotado.** El HMM quedó `FLAT` en 973 días; forzar exposición
-   dio −20.92% a −69.93% geométrico anual. Esto cierra OHLCV/listings/OI-funding/spot diario, no el
-   objetivo. Evidencia: D-072 y `artifacts/results/g020_directional_regime_beta.json`.
+2. **G020 cerrado sólo en su especificación congelada.** El HMM quedó `FLAT` en 973 días porque
+   aplicó un hurdle local 10×; sus resultados permanecen válidos, pero no prueban que esos dominios
+   o componentes carezcan de valor. Evidencia: D-072/D-073.
 3. **G014 permanece cerrado.** Abrir B33 SELECTION sólo probaría un overlay incremental sobre una
    economía de un dígito; ningún survivor reciente justifica gastar el split.
 4. **El cuello es el cociente coste/magnitud, y el turnover lo reintroduce** (D-061 + G003/G006).
@@ -312,8 +304,9 @@ explícita.
    [[Order Flow Has No Tradeable Drift]] y [[Passive Execution Does Not Pay]].
 6. **`GATE HUMANO` — F3 cerrada dos veces** (D-049), sin cuarto intento salvo instrucción humana que
    nombre otra clase de estimador.
-7. **Sólo sigue evidencia prospectiva o un split sellado autorizado.** La misma matriz no se reabre
-   con otro estimador, subsets ni hurdles menores.
+7. **DEVELOPMENT continúa en paralelo.** Prioridad: información causal nueva sobre forced flows y
+   deleveraging, evaluada por expectativa, media neta por señal agresiva, independencia y contribución
+   marginal al portfolio; no otro estimador sobre la misma representación.
 8. **Warmup del runtime diario el ~2026-08-21**: L035 y L024 liquidan en paralelo y dan la primera
    comparación forward entre candidatos. Después, **medir la divergencia acumulada
    modelo-contra-shadow**; a 60–90 días responde si el PnL shadow pertenece a la distribución.

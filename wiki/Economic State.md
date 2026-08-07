@@ -27,7 +27,7 @@ when values conflict, follow [[PROJECT_STATE]].
 | Prospectivo | 20 verified ledger entries; 4 cascade decisions, all `FLAT`; no settlements or prospective PnL. | `python tools/claude_runtime_tick.py --status`, 2026-08-07 |
 | Capital / capacity | Full 16-slice routing needs about $80k; current Demo balance supports only the bounded canary. Capacity becomes worse with size outside BTC/ETH. | [[Capacity and Execution]]; [[Execution Cost At Size]] |
 | Dominant economic limitation | Edge magnitude relative to conditional cost and turnover; at 15m the measured signal is too small, while daily persistence is affordable. | D-061; [[Passive Execution Does Not Pay]] |
-| Main hurdle | Current historical price/volume/sensor domains are exhausted without a serious survivor; obtain genuinely prospective resolution or new causal information without lowering the 10× hurdle. | [[PROJECT_STATE]] §12; D-072 |
+| Main hurdle | Build a portfolio whose combined unlevered geometry can approach 10×; components are judged marginally, while aggressive signals aspire to ≥+10% net mean over their complete distribution. | [[PROJECT_STATE]] §12; D-073 |
 | Shadow/Demo gap | Daily warmup, settlement and model-vs-shadow divergence; Demo fills require the human-run canary. | [[Prospective Runtime]] |
 
 Exact resumption: run both status commands in [[Execution and Runtime]], preserve sealed windows,

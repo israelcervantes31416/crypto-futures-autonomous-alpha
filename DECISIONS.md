@@ -372,8 +372,8 @@ visto. Ver [[Cascade Exhaustion]] §4bis.
 ## D-043 — Floor económico vinculante para toda oportunidad agresiva promovida
 
 Autoridad: **mandato humano explícito** del usuario, incorporado a MISSION-09 §2.3 en la revisión 3.
-Estado: `ACTIVE`. **Es un gate de promoción, no una métrica.** No deroga ningún criterio previo: se
-suma a §14 de la misión, que pasa a ser necesario y no suficiente para una oportunidad agresiva.
+Estado: `SUPERSEDED_BY_D073`. Fue el gate de los contratos evaluados bajo esta decisión, cuyos
+resultados no cambian; ya no es el gate global de componentes de MISSION-12.
 
 Cinco cláusulas simultáneas:
 
@@ -1347,7 +1347,8 @@ otro. Evidencia: `artifacts/results/g019_online_lifecycle_portfolio.json`,
 
 ## D-072 — El dominio histórico actual queda cerrado; forzar beta destruye geometría
 
-Fecha: 2026-08-07. Autoridad: G020, MISSION-12. Estado: `ACTIVE`.
+Fecha: 2026-08-07. Autoridad: G020, MISSION-12. Estado: `SUPERSEDED_BY_D073` en su conclusión global;
+la evidencia y el cierre de la especificación G020 permanecen vigentes.
 
 G020 aplicó un HMM causal de tres estados a 973 días walk-forward y resolvió cada mapping sólo con
 training purgado. Ningún estado alcanzó a la vez utilidad diaria `ln(10)/365` y probabilidad mínima
@@ -1367,3 +1368,22 @@ El cierre es del **dominio histórico actual**, no del objetivo. Desde aquí só
 genuinamente prospectiva o un split sellado con autorización humana explícita; no más estimadores,
 subsets ni hurdles menores sobre la misma matriz. Evidencia:
 `artifacts/results/g020_directional_regime_beta.json`.
+
+## D-073 — 10× es una propiedad del sistema; DEVELOPMENT continúa
+
+Fecha: 2026-08-07. Autoridad: mandato humano explícito, MISSION-12. Estado: `ACTIVE`.
+
+La frontera de equity final ≥10× en ~12 meses pertenece al sistema completo. No es un hurdle que cada
+sleeve, señal, régimen, modelo u horizonte deba superar aisladamente. Un componente es elegible si su
+contribución marginal mejora materialmente crecimiento geométrico, expectativa, riesgo o independencia,
+aunque su retorno standalone sea menor.
+
+La aspiración del conjunto de señales agresivas es ≥+10% neto medio realizado por señal sobre winners,
+losers, invalidaciones, costes, missed fills y tails. No es un target fijo ni permiso para seleccionar
+sólo winners. G019/G020 siguen midiendo correctamente sus contratos; queda retirada únicamente la
+inferencia de que agotan DEVELOPMENT o todo el dominio informativo.
+
+DEVELOPMENT reversible continúa sin abrir B33 ni otro split sellado. La siguiente búsqueda prioriza
+información causal nueva capaz de distinguir oportunidades extraordinarias —en particular flujo
+forzado/deleveraging observado directamente o mediante sensores point-in-time— y evalúa contribución
+portfolio, no suficiencia 10× standalone.

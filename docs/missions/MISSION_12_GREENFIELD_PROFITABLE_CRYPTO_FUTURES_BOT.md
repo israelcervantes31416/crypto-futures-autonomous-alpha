@@ -56,25 +56,20 @@ El agente tiene libertad intelectual y operativa total sobre DEVELOPMENT reversi
 
 ## 1. Objetivo económico
 
-### 1.1 Objetivo por oportunidad
+### 1.1 Objetivo por señal agresiva
 
-El usuario exige que una oportunidad agresiva aceptada por el motor tenga como objetivo económico base:
+**Delta humano 2026-08-07.** La aspiración es que el conjunto de señales agresivas aceptadas pueda
+sostener **≥+10% neto medio realizado por señal** sobre la distribución completa: winners, losers,
+invalidaciones, costes, missed fills y tails. Es una propiedad a demostrar del conjunto, no un target
+artificial ni una garantía por trade.
 
-**al menos +10% neto sobre el margen asignado.**
-
-Esto debe interpretarse rigurosamente:
-
-- es el target económico mínimo de una señal agresiva elegible;
-- debe calcularse después de fees, spread, slippage, funding e impacto;
-- no es una garantía de que cada trade realizado gane 10%;
-- habrá stops, invalidaciones, parciales y pérdidas;
-- no se puede eliminar o esconder operaciones negativas;
-- no se puede declarar cumplimiento usando solo el mejor trade;
-- debe reportarse la distribución completa de resultados.
+No se fabrica el promedio mediante selección retrospectiva, leverage, eliminación de pérdidas o
+profit caps. Un componente por debajo de esa media sigue siendo valioso si incrementa materialmente
+el crecimiento geométrico del portfolio o aporta apuestas verdaderamente independientes.
 
 Toda oportunidad agresiva debe incluir, antes de operar:
 
-- probabilidad calibrada de alcanzar el target;
+- probabilidad calibrada de alcanzar un payoff económicamente material;
 - probabilidad de tocar la invalidación;
 - payoff esperado;
 - expectativa neta;
@@ -124,6 +119,11 @@ El sistema debe investigar si esa frontera es alcanzable mediante una combinaci�
 - control de drawdown;
 - preservación de capital.
 
+**La frontera 10× pertenece al sistema completo, no a cada sleeve, modelo, régimen, señal, horizonte
+o componente.** Cada componente se juzga por contribución marginal al crecimiento geométrico, riesgo,
+capital requerido e independencia. Exigir `ln(10)/365` a cada sleeve local puede destruir alpha útil y
+no representa este mandato.
+
 La métrica central debe ser crecimiento geométrico neto y reproducible, no retorno bruto aislado.
 
 ### 1.3 Apalancamiento
@@ -156,7 +156,8 @@ Antes de promover un nivel de leverage deben medirse:
 - Expected Shortfall;
 - sensibilidad a errores del modelo.
 
-La misión debe buscar oportunidades donde el movimiento subyacente, la probabilidad, el payoff y los costes hagan defendible producir +10% neto sobre margen.
+La misión debe buscar una distribución de señales agresivas cuyo neto medio realizado pueda acercarse
+o superar +10%, sin descartar componentes útiles por no conseguirlo aisladamente.
 
 No debe imponer un target o stop artificial que destruya la cola favorable del mecanismo.
 
@@ -731,7 +732,7 @@ Clasificar cada hipótesis por:
 - capacidad;
 - relevancia para Binance;
 - probabilidad de superar costes;
-- probabilidad de producir +10% neto sobre margen;
+- probabilidad de contribuir al objetivo de +10% neto medio realizado del conjunto agresivo;
 - contribución potencial al 1,000% anual;
 - riesgo de ruina.
 
@@ -1080,7 +1081,7 @@ Regresar solo ante:
 ### Éxito económico
 
 - al menos una estrategia con expectativa neta positiva;
-- target potencial mínimo de +10% neto sobre margen para oportunidades agresivas;
+- evidencia sobre la aspiración de +10% neto medio realizado del conjunto de señales agresivas;
 - frecuencia suficiente;
 - profit factor;
 - drawdown y ES aceptables;
