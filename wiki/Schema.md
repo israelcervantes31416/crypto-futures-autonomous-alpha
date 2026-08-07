@@ -64,6 +64,16 @@ contradicción sin borrar el historial.
 6. Actualizar [[PROJECT_STATE]] solo si cambia estado, gate o reanudación.
 7. Ejecutar `python tools/wiki_lint.py`.
 
+## Query y compaction
+
+Ante una tarea: [[index]] → 1–4 páginas focales → `rg` → evidencia primaria sólo si hace falta.
+Tras la tarea, escribir únicamente si cambió conocimiento durable. Integrar en una página existente
+antes de crear otra; sustituir narrativa redundante por la síntesis vigente, conservando estados,
+contradicciones y pointers. El objetivo es mayor conocimiento por token, no mayor número de archivos.
+
+`MEASURED`, `INTERPRETATION` y `HYPOTHESIS` no son intercambiables. Una contradicción material marca
+la afirmación anterior `SUPERSEDED` o `LIMITED`, explica el cambio y conserva ambas rutas de evidencia.
+
 No crear una página por trial, log, dataset o conversación. No copiar JSON,
 ledgers, código ni resultados extensos. Si un claim es sustituido, conservar la
 procedencia y registrar la corrección en [[log]].

@@ -36,6 +36,11 @@ REQUIRED_PAGES = (
     "wiki/Sources.md",
     "DECISIONS.md",
     "wiki/Open Questions.md",
+    "wiki/Economic State.md",
+    "wiki/Alpha Memory.md",
+    "wiki/Quant Methods.md",
+    "wiki/Data and Signals.md",
+    "wiki/Execution and Runtime.md",
     "DATA_CATALOG.json",
 )
 FRONTMATTER_FIELDS = ("id", "type", "status", "updated", "sources")

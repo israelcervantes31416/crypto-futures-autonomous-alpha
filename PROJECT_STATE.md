@@ -2,14 +2,15 @@
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
 status: CASCADE_MECHANISM_REPLICATED_BUT_PROMOTION_ROUTE_CLOSED_BY_F3
-updated: 2026-08-05
+updated: 2026-08-07
 authority: sole-authority-for-current-state
 canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
 canonical_vault_id: d9259a688e9cf941
 operational_candidate: LINEAGE_035_LEG_CONCENTRATION
 scientific_benchmark: LINEAGE_028_STATE_DEPENDENT_HOLD
 orthogonal_mechanism_in_shadow: LINEAGE_042_MAGNITUDE_GATED_CASCADE
-active_branch: main
+active_branch: mission-12/passive-execution-economics
+profitable_strategy_demonstrated: false
 active_pr: none-see-section-4
 history_archive: docs/archive/PROJECT_STATE.20260803.superseded.md
 tags: [crypto-futures, mission-09, development, operation, llm-wiki]
@@ -22,10 +23,9 @@ sources:
 
 # Estado vigente — Crypto Futures Autonomous Alpha
 
-**Esta es la única autoridad del estado actual.** Los contratos (`CLAUDE.md`, `AGENTS.md`) son
-permanentes y no contienen estado. `index.md` sólo enruta. La historia detallada vive en [[log]], en
-`wiki/` y en los artefactos; la versión previa de este archivo se conserva verbatim en
-`docs/archive/PROJECT_STATE.20260803.superseded.md`, marcada no canónica.
+**Única autoridad del estado actual.** Los contratos son permanentes y `index.md` sólo enruta.
+Historia y detalle viven en [[log]], `wiki/` y evidencia primaria; la versión previa está archivada
+como no canónica.
 
 ## 1. Objetivo actual
 
@@ -170,15 +170,15 @@ durables D-038…D-042.
 
 ## 7. Evidencia prospectiva disponible
 
-- Ledger `artifacts/forward/runtime_ledger.jsonl`: **15 entradas** (6 `RECONCILIATION`, 6 `HEALTH`,
-  **3 `CASCADE_DECISION`**), cadena **verificada**. El head no se fija aquí: se lee con
+- Ledger `artifacts/forward/runtime_ledger.jsonl`: **20 entradas** (8 `RECONCILIATION`, 8 `HEALTH`,
+  **4 `CASCADE_DECISION`**), cadena **verificada**. El head no se fija aquí: se lee con
   `python tools/claude_runtime_tick.py --verify`.
 - Store post-sello verificado, sello mínimo `2026-07-01`.
 - **Sleeve prospectivo de cascadas activo** (`runtime/cascade_sleeve.py`), en el **mismo** tick
   programado y el **mismo** ledger. Cada decisión —tomada o `FLAT`— se compromete **antes de que el
   resultado sea conocible**, así que la cadena hace **detectable** el back-dating. Umbral **congelado**
   en el terminal de TRAIN (percentil 80 = 10.8142%). Warmup 30 días, primer día decidible
-  **2026-07-31**; 3 decisiones, las tres bajo el gate — un `FLAT` predeclarado también es evidencia.
+  **2026-07-31**; 4 decisiones, las cuatro bajo el gate — un `FLAT` predeclarado también es evidencia.
   **Sin ruta de órdenes**, con test.
 - `artifacts/forward/prediction_log.jsonl` intacto como evidencia previa; el ledger lo sustituye.
 - **PnL prospectivo liquidado: ninguno todavía.** Ningún candidato ha alcanzado warmup. Los

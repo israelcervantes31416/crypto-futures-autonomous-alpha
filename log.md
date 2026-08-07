@@ -2,7 +2,7 @@
 id: wiki-log
 type: append-only-log
 status: active
-updated: 2026-08-04
+updated: 2026-08-07
 sources:
   - PROJECT_STATE.md
   - artifacts/results
@@ -1674,3 +1674,15 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   point-in-time de 206 simbolos** con construccion neutral al mercado: **cero de 46 lineages**. Multiplica
   amplitud sin exigir mas IC, y a ese horizonte el coste no es vinculante.
 - **Chequeos:** 390 tests + 30 subtests `PASS`; lint sin errores ni avisos.
+## 2026-08-07 — synthesis | memoria compartida compilada y checkpoint prospectivo verificado
+
+- Se reutiliza la bóveda existente y se añaden cinco vistas focales: estado económico, memoria de
+  alpha, métodos cuantitativos, datos/señales y execution/runtime. `index.md` queda reducido a router;
+  [[Schema]] fija query, ingest, supersession y compaction. La evidencia raw no se duplica.
+- El backfill focal integra G006–G008: ninguna pantalla greenfield sobrevivió; la reconstrucción de
+  momentum/carry no reproduce L035; el cuello compilado es magnitud/persistencia/turnover/ejecución/
+  cola. Queda explícito que ML, modelos probabilísticos/estado y procesos estocásticos no han sido
+  usados materialmente como motor de alpha.
+- Checkpoint prospectivo: ledger verificado con 20 entradas (8 reconciliaciones, 8 health, 4
+  decisiones de cascada), todas las decisiones `FLAT`, cero settlements y cero PnL prospectivo.
+  L035 continúa en warmup; no cambia `profitable_strategy_demonstrated=false`.
