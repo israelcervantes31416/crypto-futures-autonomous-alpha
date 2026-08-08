@@ -1,0 +1,102 @@
+{
+  "id": "G024-FORCED-FLOW-RESIDUAL-PAIR-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_FIRST_G024_RESULT",
+  "authority": "G021B found direct forced-flow information with material marginal growth and near-zero L035 correlation but unstable absolute-direction mapping; G023 showed contemporaneous external spot state did not resolve that instability",
+  "question": "Does removing the common BTC beta from a direct liquidation shock reveal a stable, capital-efficient residual payoff that absolute-direction G021B mixes with market regime?",
+  "novelty": "The opportunity is a market-neutral residual pair, not an outright symbol forecast, not another estimator on G021B features and not generic cross-sectional momentum.",
+  "evidence_class": "DEVELOPMENT_ONLY_PSEUDO_OUT_OF_SAMPLE; CANNOT_PROMOTE",
+  "data": {
+    "universe": "the exact 33-symbol G021B availability-selected universe, with BTCUSDT retained as causal hedge/information but structurally FLAT as a traded signal because it cannot be hedged against itself",
+    "window": "2023-06-25 through 2023-12-31 inclusive only",
+    "inputs": "checksum-verified direct COIN-M liquidations and contemporaneous USD-M five-minute OHLCV, OI and realized funding already frozen for G021B",
+    "sealed": "B33 selection, every 2024+ value and all formal holdouts remain unopened"
+  },
+  "inherited_event": {
+    "definition": "unchanged G021B expanding 30d q99 liquidation + q95 price + q90 volume + q20 OI-destruction event on a one-hour impulse, inherited absorption flag and 12h symbol/direction cooldown",
+    "timing": "event impulse ends at bar t, inherited absorption is known after close t+1, and both legs enter at open t+2",
+    "prohibited": "no threshold, cooldown, event, symbol or absorption retuning"
+  },
+  "residual_state": {
+    "returns": "non-overlapping one-hour close-to-close log returns ending strictly before event bar t",
+    "beta": "ordinary covariance(symbol,BTC)/variance(BTC) over the trailing 30d = 720 one-hour observations, requiring at least 504 finite paired observations; causal beta clipped to [0.25,2.5] before use",
+    "event_residual": "symbol one-hour log return through close t minus clipped beta times BTC one-hour log return through close t",
+    "eligible_local_shock": "forced_direction * event_residual >0; otherwise FLAT because the direct liquidation did not displace the symbol in its forced direction relative to BTC",
+    "RESIDUAL_ABSORB": "eligible local shock with inherited absorption; trade convergence: symbol opposite forced direction and BTC with forced direction",
+    "RESIDUAL_FLOW": "eligible local shock without inherited absorption; trade continuation: symbol with forced direction and BTC opposite forced direction",
+    "BTC_signal": "always FLAT; BTC participates only as hedge"
+  },
+  "pair_construction": {
+    "gross_per_signal": "0.10 of current equity total gross",
+    "weights": "symbol gross weight = 0.10/(1+beta), BTC gross weight = 0.10*beta/(1+beta), so signed beta exposure is zero at entry before costs and nonlinear moves",
+    "portfolio": "at most four concurrent pairs and 0.4 standalone gross; same alt symbol overlap refused; BTC hedge lots are accounted separately and conservatively without cross-pair execution netting",
+    "system": "L035 gross 0.5 plus G024 gross <=0.4 gives combined max gross 0.9; no leverage",
+    "capital_recycling": "both legs release their pair's reserved gross only after pair horizon or an invalidating total-loss event; a stopped leg remains cash while the surviving hedge continues until pair resolution"
+  },
+  "walk_forward_policy": {
+    "windows": "same 60d minimum expanding training, 3d purge and sequential 30d tests as G021B",
+    "direction": "fixed by RESIDUAL_ABSORB convergence or RESIDUAL_FLOW continuation; no FOLLOW/FADE choice",
+    "holding": "training-only choice among 4h, 12h, 24h and 72h separately by residual state",
+    "training_return": "net pair PnL divided by full reserved 0.10 equity gross, using beta-neutral entry weights, both-leg funding, both-leg costs and both leg paths",
+    "nonoverlap": "training events do not overlap for the same alt symbol; OOS replay applies portfolio capacity and same-symbol overlap exactly",
+    "eligibility": "at least 20 non-overlapping training pairs per state and one-sided 80% moving-block-bootstrap lower bound of mean net log pair return above zero; otherwise state is FLAT for the next window",
+    "choice": "highest training mean net log return among eligible horizons",
+    "aggressive": "accepted event is aggressive at or above its expanding training-only state 90th percentile of inherited intensity multiplied by abs(event residual); all accepted losses, invalidations, missed pairs, costs and tails remain in the mean"
+  },
+  "execution_and_risk": {
+    "costs": "42bp round trip on each leg's own notional plus realized funding; 84bp stress on each leg; every entry, time exit and stop exit charged",
+    "payoff": "uncapped favorable return on both legs; independent 15% catastrophic stop per leg with gap-aware fill",
+    "missing_entry": "if either leg cannot enter, the whole pair is a counted miss and stays FLAT",
+    "missing_active": "missing active data realizes total loss of that leg's notional; no favorable imputation",
+    "marking": "both legs marked every five minutes; equity, gross, drawdown and ES use the combined pair ledger"
+  },
+  "controls": {
+    "unhedged": "same accepted schedules and alt-symbol direction with the full 0.10 slice but no BTC hedge; isolates whether residual hedging, not event selection alone, changes geometry",
+    "sign_inversion": "invert both pair legs without relearning horizon",
+    "delay": "delay both entries 30 minutes without recomputing beta, residual state or horizon",
+    "g021b_reference": "full unhedged absolute-direction G021B on identical OOS days, with its verdict unchanged",
+    "portfolio_reference": "L035 immutable realized DEVELOPMENT daily returns on identical OOS days"
+  },
+  "reporting": {
+    "primary": [
+      "nonannualized final equity multiple",
+      "net geometric growth",
+      "accepted/missed independent pairs and executed legs",
+      "state-specific mean net pair return",
+      "mean and median net pair return",
+      "drawdown",
+      "Expected Shortfall 95",
+      "worst day",
+      "Sharpe",
+      "profit factor",
+      "both halves and positive walk-forward windows",
+      "L035 marginal log-growth delta and active-day correlation",
+      "incremental geometry versus G021B"
+    ],
+    "aggressive": "approximately +10% full-distribution net realized mean per aggressive residual pair is an exceptional aspiration, never an eligibility rule",
+    "system_10x": "evaluate only for complete L035+G024 equity; never demand it from a pair or sleeve",
+    "annualization_warning": "127 OOS days cannot demonstrate a twelve-month multiple"
+  },
+  "serious_gate": {
+    "standalone": "positive base and stress mean pair return; geometric annual rate >=20%; Sharpe >=1.5; max drawdown <=12%; ES95 >-2.5%; both halves positive; at least 30 OOS pairs; at least 60% positive walk-forward windows",
+    "mechanism": "candidate geometric growth exceeds unhedged control by >=5pp and candidate ES95 is at least 0.25pp better; sign inversion is negative; 30m delay preserves positive mean pair expectancy",
+    "incremental_vs_g021b": "candidate annualized log growth at least 5pp above G021B, or ES95 at least 0.5pp better with annualized log growth no more than 1pp lower",
+    "portfolio": "annualized marginal log growth versus L035 >=10pp; combined drawdown within 1.5pp of L035; combined ES95 no worse than L035; absolute active-day return correlation <=0.35",
+    "aggressive_exceptional": "at least ten OOS aggressive pairs and full-distribution mean net pair return >=10%",
+    "system_frontier": "L035+G024 annualized geometric rate >=900% is descriptive DEVELOPMENT only, never confirmation"
+  },
+  "decision": {
+    "if_serious": "freeze immutable no-order prospective shadow and preserve G024 as a system component; sealed evaluation remains a human gate",
+    "if_material_but_underpowered": "preserve only if portfolio geometry changes materially and freeze prospective accumulation without a profit claim",
+    "if_not_material": "close this exact residual-pair representation without beta/window/state retuning and acquire genuinely new participant-level information",
+    "prohibited": "no beta estimator replacement, beta clip change, alternative hedge, product subset, residual threshold, state rewrite, extra horizon, cost change or result-dependent gate change"
+  },
+  "seed": 20260807,
+  "not_claimed": [
+    "beta neutrality remains exact after entry",
+    "BTC is a perfect market factor",
+    "DEVELOPMENT proves profitability",
+    "127-day annualization demonstrates 10x",
+    "orders, leverage or sealed data are authorized"
+  ]
+}
