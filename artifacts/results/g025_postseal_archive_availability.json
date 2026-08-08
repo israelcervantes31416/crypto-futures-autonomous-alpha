@@ -1,0 +1,25 @@
+{
+  "id": "G025-POSTSEAL-ARCHIVE-AVAILABILITY",
+  "checked_utc_date": "2026-08-07",
+  "contract": "artifacts/freezes/g025_g021b_postseal_prospective_contract.json",
+  "host": "data.binance.vision",
+  "method": "HTTPS HEAD; availability only; no object body opened",
+  "liquidation_snapshot_probes": [
+    {"symbol": "BTCUSD_PERP", "date": "2026-07-03", "http_status": 404},
+    {"symbol": "BTCUSD_PERP", "date": "2026-07-20", "http_status": 404},
+    {"symbol": "BTCUSD_PERP", "date": "2026-08-03", "http_status": 404},
+    {"symbol": "ETHUSD_PERP", "date": "2026-07-03", "http_status": 404},
+    {"symbol": "ETHUSD_PERP", "date": "2026-07-20", "http_status": 404},
+    {"symbol": "ETHUSD_PERP", "date": "2026-08-03", "http_status": 404},
+    {"symbol": "SOLUSD_PERP", "date": "2026-07-03", "http_status": 404},
+    {"symbol": "SOLUSD_PERP", "date": "2026-07-20", "http_status": 404},
+    {"symbol": "SOLUSD_PERP", "date": "2026-08-03", "http_status": 404}
+  ],
+  "control_probe": {
+    "object": "USD-M BTCUSDT 5m klines 2026-07-03",
+    "http_status": 200,
+    "meaning": "the host/date are published; absence is specific to the requested liquidation archive family"
+  },
+  "decision": "Historical G025 replay cannot be instantiated without substituting the primary direct-liquidation input. No post-seal values were consumed. Switch to immutable real-time force-order collection while parallel DEVELOPMENT continues.",
+  "not_claimed": "The nine probes do not prove every symbol/date absent, but they falsify availability at the fixed liquid majors across the interval and make bulk acquisition low value."
+}

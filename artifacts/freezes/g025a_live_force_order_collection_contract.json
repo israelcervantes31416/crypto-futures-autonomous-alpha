@@ -1,0 +1,37 @@
+{
+  "id": "G025A-LIVE-FORCE-ORDER-COLLECTION-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_FIRST_LIVE_EVENT",
+  "authority": "G025 post-seal archive availability failed; MISSION-06 section 7 and AGENTS authorize reversible persistent read-only prospective collection",
+  "purpose": "Accumulate the direct forced-order information required to test G021B prospectively without substituting proxies or touching sealed time.",
+  "source": {
+    "documentation": "Binance official COIN-M WebSocket All Market Liquidation Order Streams",
+    "endpoint": "wss://dstream.binance.com/ws/!forceOrder@arr",
+    "host_guard": "exact parsed hostname dstream.binance.com, scheme wss and exact path /ws/!forceOrder@arr",
+    "semantics": "latest liquidation order snapshot per symbol within each 1000ms; merged UM+CM stream after migration; st=1 UM and st=2 CM",
+    "access": "public read-only market stream; no authentication, account, secrets, orders or capital"
+  },
+  "universe": {
+    "usdm": ["AAVEUSDT", "ADAUSDT", "ALGOUSDT", "APEUSDT", "APTUSDT", "ATOMUSDT", "AVAXUSDT", "AXSUSDT", "BCHUSDT", "BNBUSDT", "BTCUSDT", "DOGEUSDT", "DOTUSDT", "EGLDUSDT", "EOSUSDT", "ETCUSDT", "ETHUSDT", "FILUSDT", "FTMUSDT", "GMTUSDT", "LINKUSDT", "LTCUSDT", "MANAUSDT", "MATICUSDT", "NEARUSDT", "OPUSDT", "ROSEUSDT", "RUNEUSDT", "SANDUSDT", "SOLUSDT", "UNIUSDT", "XLMUSDT", "XRPUSDT"],
+    "coinm_pairs": ["AAVEUSD", "ADAUSD", "ALGOUSD", "APEUSD", "APTUSD", "ATOMUSD", "AVAXUSD", "AXSUSD", "BCHUSD", "BNBUSD", "BTCUSD", "DOGEUSD", "DOTUSD", "EGLDUSD", "EOSUSD", "ETCUSD", "ETHUSD", "FILUSD", "FTMUSD", "GMTUSD", "LINKUSD", "LTCUSD", "MANAUSD", "MATICUSD", "NEARUSD", "OPUSD", "ROSEUSD", "RUNEUSD", "SANDUSD", "SOLUSD", "UNIUSD", "XLMUSD", "XRPUSD"],
+    "missing_or_delisted": "remain absent and are never replaced"
+  },
+  "record": {
+    "start": "first successfully validated event after committed freeze and process start on 2026-08-07",
+    "fields": ["receipt_time_utc", "event_time_ms", "trade_time_ms", "st", "symbol", "pair", "side", "order_type", "time_in_force", "original_quantity", "price", "average_price", "status", "last_fill_quantity", "accumulated_fill_quantity"],
+    "storage": "append-only UTC daily JSONL under data/forward/g025_force_orders outside Git; atomic state/heartbeat under data/forward/g025_force_orders/state.json",
+    "deduplication": "retain raw validated snapshots; suppress only exact canonical payload duplicates seen during reconnect within the process",
+    "privacy": "no headers, IP, credentials, account data or exception bodies persisted"
+  },
+  "operations": {
+    "reconnect": "bounded exponential backoff 1s to 60s with fresh TLS connection; Binance ping/pong handled by the WebSocket client",
+    "validation": "fail closed on host/path, event type, st outside {1,2}, malformed order payload, nonfinite/negative numeric fields or symbol outside fixed universe",
+    "heartbeat": "records connection state, last receipt, accepted/rejected counts and reconnect count without economic interpretation",
+    "shutdown": "process is reversible and may be stopped/restarted; append-only raw records survive restart"
+  },
+  "economic_use": {
+    "policy": "G021B economics remain immutable; no signal is produced until causal price/OI/funding warmup and resolution rules are separately satisfied",
+    "prospective": "receipt time, not provider event time alone, defines availability; no event before collector start can be reconstructed",
+    "claim": "collection proves neither profitability nor executable fills"
+  }
+}
