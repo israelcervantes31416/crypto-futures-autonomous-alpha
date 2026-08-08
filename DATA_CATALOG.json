@@ -523,6 +523,34 @@
         "provider files contain exact duplicate rows; schema amendment freezes exact-row deduplication and last_fill_quantity",
         "six months of DEVELOPMENT limits statistical power"
       ]
+    },
+    {
+      "dataset_id": "g021b_broad_cross_market_forced_flow_development",
+      "purpose": "availability-selected 33-symbol replication of direct COIN-M liquidation transmission into USD-M",
+      "path": "data/derived/g021b_broad_forced_flow",
+      "in_git": false,
+      "timezone": "UTC",
+      "resolution": "five minutes plus event timestamps",
+      "window": {"first": "2023-06-25", "last_inclusive": "2023-12-31"},
+      "universe": "33 COIN-M perpetual / USD-M USDT pairs with >=120 liquidation days, >=120 metrics days and >=6 monthly 5m archives in 2023; availability only, fixed before values",
+      "reuse": "ten G021/B33 symbols reused; 23 incremental symbols acquired here",
+      "acquisition": {
+        "liquidation": {"verified": 3202, "missing": 1168, "csv_bytes": 3397650},
+        "metrics": {"verified": 4364, "missing": 6, "csv_bytes": 138396488},
+        "klines": {"verified": 161, "missing": 0, "csv_bytes": 146645985},
+        "funding": {"verified": 161, "missing": 0, "csv_bytes": 410034}
+      },
+      "manifest": "artifacts/results/g021b_acquisition_manifest.json",
+      "manifest_sha256": "d8a16b4e04d92798f045ff38633875f7082f5e0eaed521bf10ce557fb18ed52c",
+      "source": "data.binance.vision public COIN-M liquidation and USD-M metrics/klines/funding",
+      "access": "public, read-only, unauthenticated; no credentials, account or orders",
+      "split": "DEVELOPMENT only; every 2024+ object refused",
+      "known_limitations": [
+        "COIN-M and USD-M are distinct order books",
+        "liquidation-day absences are unknown, not zero",
+        "availability selection does not remove survivorship conditioning",
+        "six months remains a short economic window"
+      ]
     }
   ]
 }
