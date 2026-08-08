@@ -2,8 +2,11 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
-from greenfield.coinm_forced_flow import BROAD_SYMBOLS_UM, Config, event_return, load_usdm_panel
+from greenfield.coinm_forced_flow import (
+    BROAD_SYMBOLS_UM, Config, _utc_milliseconds, event_return, load_usdm_panel,
+)
 
 
 class GuardTests(unittest.TestCase):
@@ -14,6 +17,10 @@ class GuardTests(unittest.TestCase):
     def test_broad_universe_is_frozen_sorted_and_unique(self):
         self.assertEqual(tuple(sorted(BROAD_SYMBOLS_UM)), BROAD_SYMBOLS_UM)
         self.assertEqual(len(set(BROAD_SYMBOLS_UM)), 33)
+
+    def test_pandas_datetime_unit_is_explicitly_milliseconds(self):
+        values = pd.Series(["2023-06-25 00:00:00"])
+        self.assertEqual(_utc_milliseconds(values)[0], 1687651200000)
 
 
 class PayoffTests(unittest.TestCase):

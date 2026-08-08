@@ -1799,3 +1799,11 @@ fusionar de forma autonoma antes de abrir MISSION-09.
 - El conjunto de señales agresivas aspira a ≥+10% neto medio realizado sobre la distribución completa,
   no a un target artificial por trade. `PROSPECTIVE_ONLY` queda retirado; L035 sigue inmutable y B33
   permanece sellado mientras DEVELOPMENT busca información causal nueva.
+
+## 2026-08-07 — error/retraction | primer run G021B VOID por unidad temporal
+
+- El primer replay broad cargó timestamps `datetime64[us]` de pandas 3 como si fueran nanosegundos;
+  los 23 OI incrementales quedaron vacíos y los 280 eventos coincidieron exactamente con G021 narrow.
+- Resultado y trades se conservan como `_void_timestamp_unit` (SHA256 resultado `3f4fb955...`, trades
+  `d9f13435...`) y **no son evidencia económica**. Se corrige sólo ingestión `us→ms`; contrato,
+  thresholds, universo, costes, policy y splits permanecen congelados antes de repetir.

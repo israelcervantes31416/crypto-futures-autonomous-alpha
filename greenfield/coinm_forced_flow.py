@@ -108,6 +108,12 @@ def _map_rows(grid: np.ndarray, event_ms: np.ndarray) -> tuple[np.ndarray, np.nd
     return indices, valid & exact
 
 
+def _utc_milliseconds(values: pd.Series) -> np.ndarray:
+    """Normalize pandas 2/3 datetime units explicitly instead of assuming ns."""
+    parsed = pd.to_datetime(values, utc=True)
+    return parsed.to_numpy(dtype="datetime64[ms]").astype(np.int64)
+
+
 def load_broad_usdm_panel(b33_root: Path, broad_root: Path) -> dict[str, np.ndarray]:
     base = load_usdm_panel(b33_root)
     grid = np.asarray(base["grid_ms"], np.int64)
@@ -131,7 +137,7 @@ def load_broad_usdm_panel(b33_root: Path, broad_root: Path) -> dict[str, np.ndar
                 fields[name][indices[valid], destination] = frame[column].to_numpy(float)[valid]
         for path in sorted((broad_root / "metrics" / symbol).glob("2023-*.csv")):
             frame = pd.read_csv(path).drop_duplicates(subset=["create_time"], keep="last")
-            event_ms = (pd.to_datetime(frame["create_time"], utc=True).astype("int64") // 1_000_000).to_numpy(np.int64)
+            event_ms = _utc_milliseconds(frame["create_time"])
             indices, valid = _map_rows(grid, event_ms)
             fields["open_interest"][indices[valid], destination] = frame["sum_open_interest"].to_numpy(float)[valid]
         for path in sorted((broad_root / "funding" / symbol).glob("2023-*.csv")):
