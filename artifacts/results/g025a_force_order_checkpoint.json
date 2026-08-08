@@ -1,0 +1,24 @@
+{
+  "id": "G025A-LIVE-FORCE-ORDER-CHECKPOINT",
+  "snapshot_utc": "2026-08-08T01:10:54.435009Z",
+  "contract": "artifacts/freezes/g025a_live_force_order_collection_contract.json",
+  "state": {
+    "connection_state": "CONNECTED",
+    "accepted": 1,
+    "outside_universe": 99,
+    "rejected_malformed": 0,
+    "exact_duplicates_suppressed": 0,
+    "reconnects": 0
+  },
+  "first_record": {
+    "receipt_time_utc": "2026-08-08T01:10:27.498864Z",
+    "event_time_ms": 1786151427192,
+    "st": 1,
+    "symbol": "ETCUSDT",
+    "side": "SELL",
+    "raw_path": "data/forward/g025_force_orders/2026-08-08.jsonl",
+    "canonical_line_sha256": "de14364bf6b2b95e781ffe7f25f1f5e2019208dca8914fe2d5b5b936033a5c68"
+  },
+  "interpretation": "The immutable public read-only path is operating and has captured its first in-universe direct USD-M liquidation snapshot. This is prospective data/operability evidence only; the event has no resolved G021B signal or economic outcome.",
+  "raw_mutability": "The UTC daily JSONL remains append-only and its whole-file hash will change as events arrive; the stored hash identifies the immutable first canonical line only."
+}

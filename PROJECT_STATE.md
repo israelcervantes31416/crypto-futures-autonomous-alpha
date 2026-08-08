@@ -1,7 +1,7 @@
 ---
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
-status: MISSION12_CORRECTED_DEVELOPMENT_ACTIVE_FORCED_FLOW_DISCOVERY
+status: MISSION12_FORCED_FLOW_COMPONENT_PRESERVED_LIVE_SHADOW_OPERATING
 updated: 2026-08-07
 authority: sole-authority-for-current-state
 canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
@@ -90,7 +90,7 @@ Router: [[Missions]].
 
 | Campo | Valor |
 | --- | --- |
-| Rama activa | `mission-12/adaptive-challenger` — G020 cerrado; dominios DEVELOPMENT actuales agotados |
+| Rama activa | `mission-12/adaptive-challenger` — G021B componente DEVELOPMENT material; shadow directo G025A operando; G022–G026 cerrados en su especificación |
 | PRs abiertos | [#13](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/13) — MISSION-12, frontera 10× sin leverage y G015–G020 |
 | PRs `MERGED` 2026-08-05 | [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) paradigma, floor, L041–L043 y sleeve · [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) L044/L045 · [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) MISSION-10 y L046 · [#10](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/10) MISSION-11 · [#11](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/11) coste medido, D-054/D-055 |
 | `main` | **contiene íntegramente** MISSION-01…MISSION-11: floor, L041–L046, sleeve, invariantes de leakage y el coste medido. Base correcta y única |
@@ -160,6 +160,15 @@ durables D-038…D-042.
   que la lectura honesta es **mecanismo real y probablemente en vías de arbitraje** (D-042).
   **Riesgo abierto:** quinta pasada sobre TRAIN gastado.
 
+## 6ter. Componente nuevo — transmisión de liquidación directa COIN-M → USD-M
+
+**G021B es componente material, no promoción:** en 127 días pseudo-OOS, 45 trades, equity 1.03945×,
++0.922% medio (+0.415% a 84bp), DD 1.60% y ES95 −0.958%. Añadió +11.12pp/año de log-growth a L035
+con correlación −0.033. Falla estabilidad, ES combinado y muestra agresiva; no se extrapola.
+
+G022–G024/G026 ubican el valor **post-evento**, sin hedge. G025A `OPERATING`: evento UM/CM
+capturado; sin órdenes ni PnL. D-074.
+
 ## 7. Evidencia prospectiva disponible
 
 - Ledger `artifacts/forward/runtime_ledger.jsonl`: **20 entradas** (8 `RECONCILIATION`, 8 `HEALTH`,
@@ -176,6 +185,9 @@ durables D-038…D-042.
 - **PnL prospectivo liquidado: ninguno todavía.** Ningún candidato ha alcanzado warmup. Los
   **−$180.17** de dos días que este archivo reportó una vez están **RETRACTADOS**: regla de universo
   permisiva y volatilidad calculada sobre el universo equivocado.
+- **Forced flow directo G025A:** stream público read-only `CONNECTED`, primer snapshot in-universe
+  persistido; resultado económico `PENDING` porque todavía no existe warmup/resolución G021B. Estado
+  vivo: `data/forward/g025_force_orders/state.json`; raw append-only fuera de Git.
 
 ## 8. Runtime y canary
 
@@ -293,27 +305,22 @@ explícita.
    o componentes carezcan de valor. Evidencia: D-072/D-073.
 3. **G014 permanece cerrado.** Abrir B33 SELECTION sólo probaría un overlay incremental sobre una
    economía de un dígito; ningún survivor reciente justifica gastar el split.
-4. **El cuello es el cociente coste/magnitud, y el turnover lo reintroduce** (D-061 + G003/G006).
-   A 15 minutos la señal disponible es 1–13bp contra 13–42bp: adverso por construcción, y la pasiva
-   bajó el coste a ~21bp y **siguió sin bastar**. A horizonte diario el coste por operación no muerde,
-   pero un libro que rebalancea a diario paga **51–106% anual** en turnover: los placebos de G006 son
-   el **suelo de coste**, no un benchmark. Sólo la persistencia lo hace asequible.
-5. **Cerradas y no reabribles:** G001 (`C1`+`C4`, era volatilidad y no flujo), G002 (`RANDOM` pierde
-   en las nueve celdas; selección adversa **~17bp/fill**, plana en la distancia), G003, G004 (carry:
-   Sharpe 0.447, DD 53%, 2022 −32.1%), G006 y G007. Detalle en
-   [[Order Flow Has No Tradeable Drift]] y [[Passive Execution Does Not Pay]].
-6. **`GATE HUMANO` — F3 cerrada dos veces** (D-049), sin cuarto intento salvo instrucción humana que
-   nombre otra clase de estimador.
-7. **DEVELOPMENT continúa en paralelo.** Prioridad: información causal nueva sobre forced flows y
-   deleveraging, evaluada por expectativa, media neta por señal agresiva, independencia y contribución
-   marginal al portfolio; no otro estimador sobre la misma representación.
-8. **Warmup del runtime diario el ~2026-08-21**: L035 y L024 liquidan en paralelo y dan la primera
+4. **Memoria adversarial vigente:** coste/magnitud y turnover cierran G001–G007; F3 está cerrada dos
+   veces. No reabrir sin información genuinamente nueva. Detalle: [[Alpha Memory]], D-049/D-061.
+5. **G021B se preserva, no se promociona ni se retunea.** Su +11.12pp marginal y correlación −0.033
+   son materialmente útiles; su inestabilidad, ES combinado y media agresiva impiden llamarlo
+   challenger. La prioridad exacta es acumular forced orders G025A y resolver la política 2023 sin
+   backfill, annualization ni cambios. G022–G024/G026 no se reabren sobre estos mismos 127 días.
+6. **DEVELOPMENT continúa en paralelo.** La siguiente fuente debe observar un participante o
+   mecanismo ausente —L2/queue, agresión cross-venue o posicionamiento opcional— y superar screening
+   de magnitud antes de backtest. No más features/modelos sobre el hazard G026 ni subsets G021B.
+7. **Warmup del runtime diario el ~2026-08-21**: L035 y L024 liquidan en paralelo y dan la primera
    comparación forward entre candidatos. Después, **medir la divergencia acumulada
    modelo-contra-shadow**; a 60–90 días responde si el PnL shadow pertenece a la distribución.
-9. **Vigilar la holgura de elegibilidad** en cada `HEALTH`: variable dominante (r = +0.919), ya
+8. **Vigilar la holgura de elegibilidad** en cada `HEALTH`: variable dominante (r = +0.919), ya
    instrumentada; forward hay ~4 nombres de margen y 13 delistings de colchón.
 
-Reanudación en dos comandos:
+Reanudación focal:
 
 ```bash
 python tools/claude_runtime_tick.py --status
@@ -321,6 +328,10 @@ python tools/claude_runtime_tick.py --status
 
 ```bash
 python tools/claude_cascade_shadow_tick.py --status
+```
+
+```powershell
+Get-Content data/forward/g025_force_orders/state.json -Raw
 ```
 
 ## 13. Páginas focales y evidencia primaria

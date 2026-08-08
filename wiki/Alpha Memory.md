@@ -39,6 +39,7 @@ change its sign. Evidence: D-047, D-054–D-061; [[Execution Cost At Size]]; [[P
 | Breadth / wider universe | More names do not imply independent bets; causal breadth raised turnover and underperformed. G006 daily screens all closed. | **REJECTED AS GENERIC FIX** | A signal with demonstrated cross-sectional IC, persistence and point-in-time universe—not breadth alone |
 | External stops/targets | Risk-parity target/stop and tight passive targets cut favorable tails; target-touch probability was not trade profitability. | **REJECTED AS DEFAULT** | Mechanism-specific optimal stopping/utility proof with full-path costs and beyond-stop loss |
 | Reconstructed momentum + carry | Both sleeves negative; negative correlation improved ES but not return. | **REJECTED**: diversification of losses | At least one independently positive sleeve |
+| Direct forced-flow response | G021B direct COIN-M liquidation → USD-M absorption added +11.12pp annualized marginal log growth with −0.033 active correlation; 45 trades averaged +0.922% net, but half/window stability and combined ES failed. | **ACTIVE, LIMITED; LIVE SHADOW** | Accumulate immutable G025A resolved outcomes; do not retune G021B or extrapolate 127 days |
 
 ## Greenfield screens already consumed
 
@@ -84,15 +85,27 @@ change its sign. Evidence: D-047, D-054–D-061; [[Execution Cost At Size]]; [[P
   Forced controls were destructive: always-long −20.92%, always-short −69.93% and BTC60-sign
   −63.70% geometric annual growth. This closes the frozen G020 mapping, not DEVELOPMENT or every use
   of price/volume/sensors; portfolio contribution requires a correctly decomposed test (D-072/D-073).
+- G021B is the first new-information component with material portfolio contribution: +11.76%
+  annualized geometric over 127 days, 45 trades, +0.922% mean, +11.12pp marginal log growth and
+  −0.033 active correlation. It is not promoted: first half <1, 2/5 windows, combined ES worse and
+  aggressive mean +2.19% on only two trades (D-074).
+- G022–G024 locate rather than rescue that edge. Systemic clusters had insufficient causal training
+  density and stayed FLAT; intraday Coinbase participation selected zero OOS; beta-neutral pairs
+  were negative while the unhedged control remained positive. Do not reopen these representations.
+- G026 trained direct six-hour liquidation hazards on 149,064 hourly states. It produced 162 OOS
+  signals at −0.657% mean and −28.0% geometric; OI/funding worsened the price-volume ablation. Direct
+  forced flow is useful as observed event information, not predictably front-runnable here.
 
 ## Information not yet exploited materially
 
 **Current gap.** Gradient boosting, calibrated state probability, first-passage distributions,
-survival-style persistence, online allocation, hidden-state estimation and explicit geometric-growth
-scoring have served materially as alpha engines. G015–G020 closed their tested representations, but
-their local 10× hurdles cannot support a global domain closure. The highest-value gap is information
-that distinguishes forced or informed flow from ordinary volatility. See [[Quant Methods]].
+survival-style persistence, online allocation, hidden-state estimation and geometric-growth scoring
+have all served as alpha engines. Direct forced orders finally supplied material new information,
+but only six months exist historically and the archive is absent post-sello. G025A now accumulates
+the merged UM/CM stream prospectively. The remaining high-value gap is participant-level information
+that can distinguish exceptional post-liquidation responses—L2/queue, signed cross-venue aggression
+or options positioning—not another estimator or subset on G021/G026.
 
-Highest-value use remains question-led. New work must show marginal portfolio contribution and, for
-the aggressive subset, the complete-distribution realized mean—not demand 10× from every component.
-New causal information has priority over another estimator on the same representation.
+Every component is judged on marginal portfolio contribution and full-distribution aggressive mean,
+not standalone 10×. Preserve G021B while awaiting resolved forward evidence; continue DEVELOPMENT in
+independent information domains.

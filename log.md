@@ -1807,3 +1807,21 @@ fusionar de forma autonoma antes de abrir MISSION-09.
 - Resultado y trades se conservan como `_void_timestamp_unit` (SHA256 resultado `3f4fb955...`, trades
   `d9f13435...`) y **no son evidencia económica**. Se corrige sólo ingestión `us→ms`; contrato,
   thresholds, universo, costes, policy y splits permanecen congelados antes de repetir.
+
+## 2026-08-07 — checkpoint | forced flow directo crea componente material y shadow operativo
+
+- G021B válido amplió la fuente directa COIN-M a 33 mercados: 571 eventos, 45 trades, equity
+  1.03945× en 127 días, +11.76% geométrico anualizado, Sharpe 1.480, DD 1.60%, ES95 −0.958%,
+  +0.922% medio/trade y +0.415% bajo 84bp. Aportó +11.12pp/año de log-growth a L035 con correlación
+  activa −0.033. No promociona por primera mitad, 2/5 ventanas, ES combinado y muestra agresiva.
+- G022 cluster quedó FLAT; G023 Coinbase 5m seleccionó cero OOS; G024 beta-neutral perdió mientras
+  el control alt unhedged fue positivo; G026 hazard previo a la liquidación perdió 28.0% geométrico
+  con 162 señales y OI/funding empeoró la ablación. D-074 conserva únicamente la respuesta
+  post-evento absoluta G021B; no se retunea ninguna especificación consumida.
+- G025 probó disponibilidad post-sello sin abrir valores: 9/9 `liquidationSnapshot` COIN-M dieron
+  404 y el control kline dio 200. No se sustituyó el input. G025A congeló y arrancó el stream oficial
+  merged UM/CM `!forceOrder@arr`, read-only y sin órdenes.
+- La documentación mostraba `st` a nivel evento, pero el payload live lo entregó dentro de `o`.
+  Antes de aceptar un evento se detuvo el collector, se añadió compatibilidad cerrada para ambas
+  ubicaciones y regresión. Tras reinicio: `CONNECTED`, cero reconnects/malformed y primer snapshot
+  in-universe ETCUSDT SELL recibido `2026-08-08T01:10:27.498864Z`; economía aún no resuelta.

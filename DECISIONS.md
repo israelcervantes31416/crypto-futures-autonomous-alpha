@@ -1387,3 +1387,30 @@ DEVELOPMENT reversible continúa sin abrir B33 ni otro split sellado. La siguien
 información causal nueva capaz de distinguir oportunidades extraordinarias —en particular flujo
 forzado/deleveraging observado directamente o mediante sensores point-in-time— y evalúa contribución
 portfolio, no suficiencia 10× standalone.
+
+## D-074 — Forced flow directo aporta un componente material sólo post-evento; medirlo forward
+
+Fecha: 2026-08-07. Autoridad: G021–G026, MISSION-12. Estado: `ACTIVE_LIMITED_PROSPECTIVE`.
+
+G021B amplió sin cambiar mecánica el sensor directo COIN-M a 33 mercados. En 127 días pseudo-OOS:
+equity 1.03945×, +11.76% geométrico anualizado, Sharpe 1.480, DD 1.60%, ES95 −0.958%, 45 trades a
++0.922% neto medio y +0.415% bajo 84bp. Añadido a L035 aportó +11.12pp/año de log-growth con
+correlación activa −0.033. Es un **componente material bajo D-073**, no promoción: primera mitad
+negativa, 2/5 ventanas positivas, ES combinado peor y sólo dos señales agresivas a +2.19% medio.
+
+Las falsificaciones ubican el mecanismo. Convertir eventos en clusters dejó el policy `FLAT` (G022);
+Coinbase spot intradía no eligió ningún OOS y perdió contra su control stale (G023); neutralizar beta
+volvió −0.456% el par mientras el mismo alt unhedged dio +1.13% (G024); anticipar la cascada con
+hazard boosting produjo 162 señales a −0.657% y −28.0% geométrico, peor con OI/funding que sin ellos
+(G026). No se retunea. En las representaciones consumidas, el valor medido existe **después** de la
+liquidación directa, en dirección absoluta y sin hedge; no antes del evento, no en spot-confirmation
+y no en residual beta-neutral.
+
+El archive post-sello no publica `liquidationSnapshot` (G025: 9/9 probes 404, control kline 200), por
+lo que no se sustituyó la fuente. G025A usa el stream público merged UM/CM `!forceOrder@arr`, quedó
+`CONNECTED` y capturó su primer snapshot in-universe con receipt comprometido. La colección prueba
+disponibilidad y causalidad prospectiva, no rentabilidad. G021B se preserva inmutable hasta acumular
+resultados resueltos; B33/2026H1 continúan cerrados. Evidencia:
+`artifacts/results/g021b_broad_forced_flow.json`,
+`artifacts/results/g026_forced_flow_hazard.json`,
+`artifacts/results/g025a_force_order_checkpoint.json`.

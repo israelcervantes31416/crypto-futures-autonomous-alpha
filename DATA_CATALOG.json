@@ -580,6 +580,28 @@
         "public candles do not expose spot order-book queues, signed aggressor flow or executable cross-venue arbitrage",
         "six months remains a short economic window"
       ]
+    },
+    {
+      "dataset_id": "g025a_live_force_orders_forward",
+      "purpose": "prospective direct USD-M/COIN-M forced-order snapshots for immutable G021B shadow evidence",
+      "path": "data/forward/g025_force_orders",
+      "in_git": false,
+      "timezone": "UTC receipt time plus provider event/trade milliseconds",
+      "resolution": "latest liquidation snapshot per symbol per 1000ms when one occurs",
+      "window": {"first_receipt": "2026-08-08T01:10:27.498864Z", "last_exclusive": null},
+      "universe": "exact 33-symbol G021B USD-M symbols and corresponding COIN-M pairs; unavailable/delisted names remain absent",
+      "source": "wss://dstream.binance.com/ws/!forceOrder@arr official public merged UM/CM stream",
+      "access": "public, read-only, unauthenticated; no credentials, account, orders or capital",
+      "contract": "artifacts/freezes/g025a_live_force_order_collection_contract.json",
+      "checkpoint": "artifacts/results/g025a_force_order_checkpoint.json",
+      "split": "genuinely prospective from receipt time; no event before process start is reconstructed",
+      "status": "OPERATING; first in-universe event captured; no resolved economic outcome",
+      "known_limitations": [
+        "provider emits only the latest liquidation order per symbol inside each 1000ms interval",
+        "stream is merged after UM/CM migration and st identifies book type",
+        "receipt availability can lag provider event time and disconnects can create irrecoverable gaps",
+        "raw daily JSONL is append-only outside Git and collection alone does not demonstrate alpha or fills"
+      ]
     }
   ]
 }
