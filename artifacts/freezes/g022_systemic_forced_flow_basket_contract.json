@@ -28,14 +28,14 @@
   "walk_forward_policy": {
     "windows": "same 60d minimum expanding training, 3d purge and sequential 30d tests as G021B",
     "choices": "training-only FOLLOW or FADE crossed with 4h, 12h, 24h or 72h holding for each cluster morphology",
-    "training_return": "net return on a 0.4-gross equal-weight basket entered at the causal cluster entry; clusters overlap globally only once, and a later cluster is excluded until the prior basket's chosen horizon resolves",
+    "training_return": "net PnL divided by the full 0.4 equity gross reserved for an equal-weight basket entered at the causal cluster entry; a missing entry leg earns zero on its reserved slice, while missing active data realizes full loss; clusters overlap globally only once, and a later cluster is excluded until the prior basket's chosen horizon resolves",
     "eligibility": "at least 20 non-overlapping training clusters and one-sided 80% moving-block-bootstrap lower bound of mean log basket return above zero; otherwise FLAT",
     "choice": "highest training mean log return among eligible choices; no test-window choice",
     "abstention": "a morphology with no eligible training choice remains FLAT for the full next window"
   },
   "execution_and_risk": {
     "basket": "allocate exactly 0.4 of current equity gross equally across all available member symbols at one synchronized entry; no volatility, liquidity, outcome or intensity weighting",
-    "overlap": "only one G022 basket may be active; later clusters before scheduled resolution are missed and capital is not silently reassigned",
+    "overlap": "only one G022 basket may be active; later clusters before scheduled resolution are missed and capital is not silently reassigned; simultaneous candidates are ordered deterministically by entry bar, anchor bar and forced direction (-1 before +1), never by observed payoff or intensity",
     "costs": "42bp round trip per leg plus realized funding; 84bp round-trip stress; both entry and exit charged",
     "payoff": "uncapped favorable return and per-leg 15% catastrophic stop with gap-aware fill; a stopped leg remains cash until basket resolution",
     "gross": "G022 max gross 0.4, L035 gross 0.5, combined max gross 0.9; no leverage",
