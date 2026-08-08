@@ -50,12 +50,15 @@ def _number(value: object, name: str) -> float:
 def canonical_record(payload: object, receipt: datetime) -> dict | None:
     if not isinstance(payload, dict) or payload.get("e") != "forceOrder":
         raise ValueError("unexpected event type")
-    st = int(payload.get("st", 0))
-    if st not in (1, 2):
-        raise ValueError("unexpected symbol type")
     order = payload.get("o")
     if not isinstance(order, dict):
         raise ValueError("missing order payload")
+    # The 2026 live merged stream places `st` inside `o`, while the current
+    # official example renders it at the event level. Accept only those two
+    # documented/observed locations and preserve a single canonical field.
+    st = int(order.get("st", payload.get("st", 0)))
+    if st not in (1, 2):
+        raise ValueError("unexpected symbol type")
     symbol, pair = str(order.get("s", "")), str(order.get("ps", ""))
     if (st == 1 and symbol not in USDM) or (st == 2 and pair not in COINM_PAIRS):
         return None
