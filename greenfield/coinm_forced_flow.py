@@ -23,6 +23,14 @@ SYMBOLS_CM = (
     "ADAUSD_PERP", "DOGEUSD_PERP", "LINKUSD_PERP", "AVAXUSD_PERP", "LTCUSD_PERP",
 )
 SYMBOLS_UM = tuple(symbol.replace("USD_PERP", "USDT") for symbol in SYMBOLS_CM)
+BROAD_SYMBOLS_UM = (
+    "AAVEUSDT", "ADAUSDT", "ALGOUSDT", "APEUSDT", "APTUSDT", "ATOMUSDT",
+    "AVAXUSDT", "AXSUSDT", "BCHUSDT", "BNBUSDT", "BTCUSDT", "DOGEUSDT",
+    "DOTUSDT", "EGLDUSDT", "EOSUSDT", "ETCUSDT", "ETHUSDT", "FILUSDT",
+    "FTMUSDT", "GMTUSDT", "LINKUSDT", "LTCUSDT", "MANAUSDT", "MATICUSDT",
+    "NEARUSDT", "OPUSDT", "ROSEUSDT", "RUNEUSDT", "SANDUSDT", "SOLUSDT",
+    "UNIUSDT", "XLMUSDT", "XRPUSDT",
+)
 
 
 @dataclass(frozen=True)
@@ -92,6 +100,55 @@ def load_usdm_panel(root: Path) -> dict[str, np.ndarray]:
     }
 
 
+def _map_rows(grid: np.ndarray, event_ms: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    indices = np.searchsorted(grid, event_ms)
+    valid = (indices >= 0) & (indices < len(grid))
+    exact = np.zeros(len(indices), bool)
+    exact[valid] = grid[indices[valid]] == event_ms[valid]
+    return indices, valid & exact
+
+
+def load_broad_usdm_panel(b33_root: Path, broad_root: Path) -> dict[str, np.ndarray]:
+    base = load_usdm_panel(b33_root)
+    grid = np.asarray(base["grid_ms"], np.int64)
+    shape = (len(grid), len(BROAD_SYMBOLS_UM))
+    fields = {name: np.full(shape, np.nan) for name in ("open", "high", "low", "close", "quote_volume", "open_interest")}
+    funding = np.zeros(shape, float)
+    base_lookup = {str(symbol): index for index, symbol in enumerate(base["symbols"])}
+    broad_root = Path(broad_root)
+    for destination, symbol in enumerate(BROAD_SYMBOLS_UM):
+        if symbol in base_lookup:
+            source = base_lookup[symbol]
+            for name in fields:
+                fields[name][:, destination] = base[name][:, source]
+            funding[:, destination] = base["funding"][:, source]
+            continue
+        for path in sorted((broad_root / "klines" / symbol).glob("2023-*.csv")):
+            frame = pd.read_csv(path).drop_duplicates(subset=["open_time"], keep="last")
+            event_ms = frame["open_time"].to_numpy(np.int64)
+            indices, valid = _map_rows(grid, event_ms)
+            for name, column in (("open", "open"), ("high", "high"), ("low", "low"), ("close", "close"), ("quote_volume", "quote_volume")):
+                fields[name][indices[valid], destination] = frame[column].to_numpy(float)[valid]
+        for path in sorted((broad_root / "metrics" / symbol).glob("2023-*.csv")):
+            frame = pd.read_csv(path).drop_duplicates(subset=["create_time"], keep="last")
+            event_ms = (pd.to_datetime(frame["create_time"], utc=True).astype("int64") // 1_000_000).to_numpy(np.int64)
+            indices, valid = _map_rows(grid, event_ms)
+            fields["open_interest"][indices[valid], destination] = frame["sum_open_interest"].to_numpy(float)[valid]
+        for path in sorted((broad_root / "funding" / symbol).glob("2023-*.csv")):
+            frame = pd.read_csv(path).drop_duplicates(subset=["calc_time"], keep="last")
+            event_ms = frame["calc_time"].to_numpy(np.int64)
+            indices = np.searchsorted(grid, event_ms, side="right") - 1
+            valid = (indices >= 0) & (indices < len(grid))
+            np.add.at(funding[:, destination], indices[valid], frame["last_funding_rate"].to_numpy(float)[valid])
+    if not np.array_equal(np.asarray(BROAD_SYMBOLS_UM), np.asarray(sorted(BROAD_SYMBOLS_UM))):
+        raise ValueError("broad symbols must remain in frozen sorted order")
+    coverage = np.isfinite(fields["close"]).mean(axis=0)
+    if np.any(coverage < 0.95):
+        missing = [BROAD_SYMBOLS_UM[i] for i in np.flatnonzero(coverage < 0.95)]
+        raise ValueError(f"unexpected broad price coverage below 95%: {missing}")
+    return {"grid_ms": grid, "symbols": np.array(BROAD_SYMBOLS_UM), **fields, "funding": funding}
+
+
 def load_liquidations(raw_root: Path, manifest: dict, grid_ms: np.ndarray) -> dict[str, np.ndarray | int]:
     raw_root = Path(raw_root)
     n_bars, n_symbols = len(grid_ms), len(SYMBOLS_CM)
@@ -126,6 +183,52 @@ def load_liquidations(raw_root: Path, manifest: dict, grid_ms: np.ndarray) -> di
             continue
         event_ms = frame["time"].to_numpy(np.int64)
         bucket = (event_ms - first) // BAR_MS
+        side = frame["side"].map({"BUY": 0, "SELL": 1}).to_numpy()
+        fill = frame["last_fill_quantity"].to_numpy(float)
+        valid = (bucket >= lo) & (bucket < hi) & np.isfinite(fill) & pd.notna(side)
+        np.add.at(quantity, (bucket[valid].astype(int), np.full(valid.sum(), symbol_index), side[valid].astype(int)), fill[valid])
+    return {"quantity": quantity, "available": available, "duplicates_removed": duplicates, "rows_kept": rows}
+
+
+def load_broad_liquidations(g021_root: Path, g021_manifest: dict, broad_root: Path,
+                            broad_manifest: dict, panel: dict[str, np.ndarray]) -> dict[str, np.ndarray | int]:
+    grid = np.asarray(panel["grid_ms"], np.int64)
+    symbols = tuple(map(str, panel["symbols"]))
+    quantity = np.full((len(grid), len(symbols), 2), np.nan, float)
+    available = np.zeros((len(grid), len(symbols)), bool)
+    duplicates = rows = 0
+    first = int(grid[0])
+
+    sources = []
+    for item in g021_manifest["objects"]:
+        if item["status"] == "VERIFIED":
+            um_symbol = str(item["symbol"]).replace("USD_PERP", "USDT")
+            sources.append((um_symbol, str(item["date"]), Path(g021_root) / item["symbol"] / f"{item['date']}.csv"))
+    for item in broad_manifest["objects"]:
+        if item["kind"] == "liquidation" and item["status"] == "VERIFIED":
+            sources.append((str(item["symbol"]), str(item["period"]), Path(broad_root) / "liquidation" / item["symbol"] / f"{item['period']}.csv"))
+
+    for symbol, day_text, path in sources:
+        if symbol not in symbols:
+            continue
+        day = np.datetime64(day_text, "D")
+        if day >= np.datetime64("2024-01-01"):
+            raise ValueError("broad liquidation attempted 2024+")
+        symbol_index = symbols.index(symbol)
+        start_ms = day.astype("datetime64[ms]").astype(np.int64)
+        lo, hi = int(np.searchsorted(grid, start_ms)), int(np.searchsorted(grid, start_ms + DAY_MS))
+        if lo >= hi:
+            continue
+        available[lo:hi, symbol_index] = True
+        quantity[lo:hi, symbol_index, :] = 0.0
+        frame = pd.read_csv(path)
+        before = len(frame)
+        frame = frame.drop_duplicates()
+        duplicates += before - len(frame)
+        rows += len(frame)
+        if frame.empty:
+            continue
+        bucket = (frame["time"].to_numpy(np.int64) - first) // BAR_MS
         side = frame["side"].map({"BUY": 0, "SELL": 1}).to_numpy()
         fill = frame["last_fill_quantity"].to_numpy(float)
         valid = (bucket >= lo) & (bucket < hi) & np.isfinite(fill) & pd.notna(side)
@@ -320,7 +423,7 @@ def learn_schedule(forced_events: list[dict], price_events: list[dict], panel: d
             mapping[morphology] = max(eligible, key=lambda item: item["mean_log"]) if eligible else None
 
         intensity_thresholds = {}
-        for symbol in range(len(SYMBOLS_CM)):
+        for symbol in range(len(panel["symbols"])):
             values = [event["intensity"] for event in training if event["symbol"] == symbol]
             intensity_thresholds[symbol] = float(np.quantile(values, 0.90)) if len(values) >= 5 else np.inf
         test_events = [event for event in forced_events if start <= event["entry_bar"] < stop]

@@ -3,13 +3,17 @@ from pathlib import Path
 
 import numpy as np
 
-from greenfield.coinm_forced_flow import Config, event_return, load_usdm_panel
+from greenfield.coinm_forced_flow import BROAD_SYMBOLS_UM, Config, event_return, load_usdm_panel
 
 
 class GuardTests(unittest.TestCase):
     def test_refuses_selection_directory(self):
         with self.assertRaises(ValueError):
             load_usdm_panel(Path("data/derived/b33/selection"))
+
+    def test_broad_universe_is_frozen_sorted_and_unique(self):
+        self.assertEqual(tuple(sorted(BROAD_SYMBOLS_UM)), BROAD_SYMBOLS_UM)
+        self.assertEqual(len(set(BROAD_SYMBOLS_UM)), 33)
 
 
 class PayoffTests(unittest.TestCase):
