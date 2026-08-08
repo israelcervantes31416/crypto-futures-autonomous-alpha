@@ -1,0 +1,91 @@
+{
+  "id": "G022-SYSTEMIC-FORCED-FLOW-BASKET-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_FIRST_G022_RESULT",
+  "parent_evidence": {
+    "g021b_contract": "artifacts/freezes/g021b_broad_forced_flow_contract.json",
+    "g021b_result": "artifacts/results/g021b_broad_forced_flow.json",
+    "observed_before_freeze": "G021B produced 571 forced-flow symbol events, 45 executed OOS positions, +11.12pp annualized marginal log growth versus L035 and -0.03 active-day correlation, but failed half/window stability and combined ES gates; many selected symbol events competed for one 0.4 gross cap",
+    "interpretation": "A synchronized forced-flow episode is one economic bet with several legs, not several independent bets. G022 changes the opportunity and portfolio representation; it does not subset G021B symbols or retune its event thresholds."
+  },
+  "question": "Does representing synchronized direct-liquidation transmission as one causally completed, equal-weight cross-sectional basket improve independent-bet expectancy, capital efficiency and portfolio geometry over symbol-by-symbol G021B?",
+  "data": {
+    "universe": "the exact 33-symbol G021B availability-selected universe",
+    "window": "2023-06-25 through 2023-12-31 inclusive only",
+    "inputs": "checksum-verified G021B direct COIN-M liquidations plus contemporaneous USD-M 5m prices, quote volume, OI and realized funding",
+    "sealed": "B33 selection, all 2024+ values and every formal holdout remain unopened",
+    "missing": "unchanged G021B missingness; no substitution or symbol filtering after values"
+  },
+  "event_representation": {
+    "symbol_event": "unchanged G021B expanding 30d q99 liquidation + q95 price + q90 volume + q20 OI-destruction event with 12h per-symbol/direction cooldown",
+    "cluster": "sort symbol events by impulse bar separately for forced direction; the earliest unassigned event anchors a fixed 60-minute interval [anchor, anchor+12 five-minute bars]; all same-direction events in that interval form one cluster; intervals never chain from later members",
+    "minimum_members": "at least two unique forced-liquidation symbols; retain one event per symbol, which is guaranteed by the inherited 12h cooldown inside a 60m cluster",
+    "causal_entry": "observe the full fixed interval and the counter bar of its latest possible member; enter at open anchor+14 bars, never at a member's earlier G021B entry",
+    "morphology": "SYSTEMIC_ABSORB when at least half of cluster members have the inherited causal absorption flag; SYSTEMIC_FLOW otherwise",
+    "intensity": "sum log1p of inherited member intensities; the aggressive flag is at or above the expanding training-only 90th percentile across eligible clusters",
+    "independent_bet": "one cluster basket is one signal/trade for expectancy, frequency, bootstrap and aggressive-mean reporting; leg count is reported separately"
+  },
+  "walk_forward_policy": {
+    "windows": "same 60d minimum expanding training, 3d purge and sequential 30d tests as G021B",
+    "choices": "training-only FOLLOW or FADE crossed with 4h, 12h, 24h or 72h holding for each cluster morphology",
+    "training_return": "net return on a 0.4-gross equal-weight basket entered at the causal cluster entry; clusters overlap globally only once, and a later cluster is excluded until the prior basket's chosen horizon resolves",
+    "eligibility": "at least 20 non-overlapping training clusters and one-sided 80% moving-block-bootstrap lower bound of mean log basket return above zero; otherwise FLAT",
+    "choice": "highest training mean log return among eligible choices; no test-window choice",
+    "abstention": "a morphology with no eligible training choice remains FLAT for the full next window"
+  },
+  "execution_and_risk": {
+    "basket": "allocate exactly 0.4 of current equity gross equally across all available member symbols at one synchronized entry; no volatility, liquidity, outcome or intensity weighting",
+    "overlap": "only one G022 basket may be active; later clusters before scheduled resolution are missed and capital is not silently reassigned",
+    "costs": "42bp round trip per leg plus realized funding; 84bp round-trip stress; both entry and exit charged",
+    "payoff": "uncapped favorable return and per-leg 15% catastrophic stop with gap-aware fill; a stopped leg remains cash until basket resolution",
+    "gross": "G022 max gross 0.4, L035 gross 0.5, combined max gross 0.9; no leverage",
+    "invalid_or_missing": "a missing entry leg is not replaced; a missing active mark/exit realizes total loss for that leg; all missed clusters and legs are counted"
+  },
+  "controls": {
+    "sign_inversion": "invert every accepted basket direction without relearning",
+    "delay": "delay synchronized basket entry 30 minutes without relearning",
+    "price_volume_only": "construct the same fixed clusters from inherited price/volume events and causally thin within each training/test window to the forced-cluster opportunity rate using the frozen seed",
+    "unclustered_reference": "G021B symbol-by-symbol result on the identical OOS days",
+    "portfolio_reference": "L035 immutable realized DEVELOPMENT daily returns on the identical OOS days"
+  },
+  "reporting": {
+    "primary": [
+      "net geometric growth",
+      "final equity multiple without annualization",
+      "independent OOS cluster bets and executed legs",
+      "mean and median net basket return",
+      "drawdown",
+      "Expected Shortfall 95",
+      "worst day",
+      "Sharpe",
+      "profit factor",
+      "both halves and positive walk-forward windows",
+      "missed clusters and missing legs",
+      "L035 marginal log-growth delta and active-day correlation"
+    ],
+    "aggressive": "report full-distribution net realized mean over every accepted aggressive cluster, including losses, invalidations, costs and tails; approximately +10% is an exceptional aspiration, not a local eligibility filter",
+    "system_10x": "report only at the complete L035+G022 portfolio level and do not treat it as a component hurdle",
+    "annualization_warning": "the available 127-day OOS span is insufficient to extrapolate a twelve-month multiple"
+  },
+  "serious_gate": {
+    "standalone": "positive base and stress mean basket return; geometric annual rate >=10%; Sharpe >=1; max drawdown <=15%; ES95 >-3%; both halves positive; at least 20 OOS independent clusters; at least 60% positive walk-forward windows",
+    "incremental_vs_g021b": "annualized log growth at least 3pp higher than G021B, or ES95 at least 0.25pp better with annualized log growth no more than 1pp lower",
+    "portfolio": "annualized marginal log growth versus L035 >=5pp; combined drawdown within 2pp of L035; combined ES95 no worse than L035; absolute active-day return correlation <=0.5",
+    "aggressive_exceptional": "at least ten OOS aggressive independent clusters and full-distribution mean net basket return >=10%",
+    "system_frontier": "L035+G022 final-equity annualized geometric rate reaches the system-level order of magnitude only as a descriptive DEVELOPMENT flag, never as confirmation"
+  },
+  "decision": {
+    "if_serious": "freeze an immutable no-order prospective shadow and preserve G022 as a system component; any sealed evaluation remains a human gate",
+    "if_economically_material_but_underpowered": "preserve the component and freeze prospective accumulation only if the result changes portfolio geometry materially; do not claim profitability",
+    "if_not_material": "close the cluster representation without retuning and move to genuinely new cross-venue derivatives information",
+    "prohibited": "no symbol subset, threshold adjustment, morphology rewrite, alternative clustering window, member weighting, cost change, horizon addition or result-dependent gate change"
+  },
+  "seed": 20260807,
+  "not_claimed": [
+    "G021B is confirmed",
+    "clusters are independent merely because they do not overlap",
+    "DEVELOPMENT is prospective evidence",
+    "annualization of 127 days demonstrates 10x",
+    "any order, leverage or sealed data is authorized"
+  ]
+}
