@@ -551,6 +551,35 @@
         "availability selection does not remove survivorship conditioning",
         "six months remains a short economic window"
       ]
+    },
+    {
+      "dataset_id": "g023_coinbase_spot_5m_development",
+      "purpose": "external cash-market participation and lead-lag inside direct COIN-M forced-flow events",
+      "path": "data/derived/g023_coinbase_5m",
+      "in_git": false,
+      "timezone": "UTC",
+      "resolution": "five minutes",
+      "window": {"first": "2023-06-25", "last_exclusive": "2024-01-01"},
+      "products_fixed": ["BTC-USD", "ETH-USD", "SOL-USD", "ADA-USD", "DOGE-USD", "LINK-USD", "AVAX-USD", "LTC-USD"],
+      "selection_basis": "the eight G018 products with complete daily coverage, fixed before any G023 request or intraday value",
+      "acquisition": {
+        "requests": 1752,
+        "requests_failed": 0,
+        "expected_rows_per_product": 54720,
+        "coverage_fraction_min": 0.9776681286549708,
+        "coverage_fraction_max": 1.0
+      },
+      "manifest": "artifacts/results/g023_coinbase_5m_acquisition_manifest.json",
+      "manifest_sha256": "686f5cb32c30039f767b80c11e0c7ddc6a1f3b04045cde2d50c76f02609e2f42",
+      "source": "api.exchange.coinbase.com public product candles",
+      "access": "public, read-only, unauthenticated; no credentials, account or orders",
+      "split": "DEVELOPMENT only; every timestamp >=2024-01-01 rejected by code and contract",
+      "known_limitations": [
+        "Coinbase USD and Binance USDT use different numeraires and distinct market microstructure",
+        "AVAX coverage is 97.77%; every missing candle remains missing and causes FLAT at affected events",
+        "public candles do not expose spot order-book queues, signed aggressor flow or executable cross-venue arbitrage",
+        "six months remains a short economic window"
+      ]
     }
   ]
 }
