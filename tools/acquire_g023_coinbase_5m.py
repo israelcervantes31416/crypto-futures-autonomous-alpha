@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
+import socket
 import time
 import urllib.error
 import urllib.parse
@@ -24,6 +25,18 @@ STOP = datetime(2024, 1, 1, tzinfo=timezone.utc)
 PRODUCTS = ("BTC-USD", "ETH-USD", "SOL-USD", "ADA-USD", "DOGE-USD", "LINK-USD", "AVAX-USD", "LTC-USD")
 GRANULARITY_SECONDS = 300
 CHUNK_CANDLES = 250
+_SYSTEM_GETADDRINFO = socket.getaddrinfo
+
+
+def _coinbase_ipv4_getaddrinfo(host: str, port: int, *args, **kwargs):
+    """Avoid an unreachable local IPv6 route without weakening the HTTPS host guard."""
+    answers = _SYSTEM_GETADDRINFO(host, port, *args, **kwargs)
+    if host != HOST:
+        return answers
+    ipv4 = [answer for answer in answers if answer[0] == socket.AF_INET]
+    if not ipv4:
+        raise OSError("Coinbase host has no reachable IPv4 resolution")
+    return ipv4
 
 
 def _sha256(path: Path) -> str:
@@ -88,6 +101,7 @@ def _tasks() -> list[tuple[str, datetime, datetime]]:
 
 
 def main() -> int:
+    socket.getaddrinfo = _coinbase_ipv4_getaddrinfo
     OUTPUT.mkdir(parents=True, exist_ok=True)
     grouped = {product: {"rows": {}, "requests": 0, "errors": []} for product in PRODUCTS}
     tasks = _tasks()

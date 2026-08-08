@@ -1,9 +1,11 @@
 from datetime import timedelta
+import socket
 
 import pytest
 
 from tools.acquire_g023_coinbase_5m import (
-    CHUNK_CANDLES, GRANULARITY_SECONDS, PRODUCTS, START, STOP, _guard_request, _tasks,
+    CHUNK_CANDLES, GRANULARITY_SECONDS, HOST, PRODUCTS, START, STOP,
+    _coinbase_ipv4_getaddrinfo, _guard_request, _tasks,
 )
 
 
@@ -21,3 +23,9 @@ def test_tasks_cover_only_frozen_window_and_chunk_size():
         _guard_request(product, start, stop)
         assert START <= start < stop <= STOP
         assert (stop - start).total_seconds() <= CHUNK_CANDLES * GRANULARITY_SECONDS
+
+
+def test_coinbase_resolution_is_ipv4_only():
+    answers = _coinbase_ipv4_getaddrinfo(HOST, 443, type=socket.SOCK_STREAM)
+    assert answers
+    assert all(answer[0] == socket.AF_INET for answer in answers)
