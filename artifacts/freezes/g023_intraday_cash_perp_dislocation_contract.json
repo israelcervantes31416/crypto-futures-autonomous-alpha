@@ -1,0 +1,99 @@
+{
+  "id": "G023-INTRADAY-CASH-PERP-DISLOCATION-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_ACQUISITION_AND_FIRST_RESULT",
+  "authority": "D-069 found same-venue OI/mark/funding insufficient and requires external-venue information; D-070 found Coinbase daily confirmation weak while explicitly leaving intraday lead-lag unidentified; G021B then found direct forced-flow information with +11.12pp marginal annualized log growth but unstable mapping",
+  "question": "During a direct COIN-M liquidation shock, does contemporaneous Coinbase spot participation distinguish a derivative overreaction to fade from cash-sponsored price discovery to follow, net of full futures execution costs?",
+  "novelty": "G018 used daily external candles to predict multiweek +10% paths. G023 observes five-minute external cash price discovery inside a direct forced-liquidation event and changes the target to uncapped post-event payoff.",
+  "evidence_class": "DEVELOPMENT_ONLY_PSEUDO_OUT_OF_SAMPLE; CANNOT_PROMOTE",
+  "acquisition": {
+    "source": "Coinbase Exchange public REST product candles",
+    "host_guard": "exact parsed hostname api.exchange.coinbase.com",
+    "endpoint": "https://api.exchange.coinbase.com/products/{PRODUCT}-USD/candles",
+    "parameters": "granularity=300, deterministic non-overlapping chunks of at most 250 candles, explicit UTC start and end",
+    "window": "2023-06-25T00:00:00Z inclusive through 2024-01-01T00:00:00Z exclusive",
+    "products_fixed_before_requests": ["BTC-USD", "ETH-USD", "SOL-USD", "ADA-USD", "DOGE-USD", "LINK-USD", "AVAX-USD", "LTC-USD"],
+    "selection_basis": "the eight G018 products with complete daily coverage; BNB was empty and XRP partial before this contract, and neither is replaced",
+    "missing": "a missing response, candle or product remains missing; no interpolation across missing candles and no alternative venue/product after outcomes",
+    "storage": "data/derived/g023_coinbase_5m outside Git; checksum manifest in artifacts/results and DATA_CATALOG",
+    "access": "public, read-only, unauthenticated; no account, credentials or orders",
+    "forbidden": "the acquisition guard rejects any start or end later than 2024-01-01; B33 selection, 2024 values and formal holdouts remain unopened"
+  },
+  "inherited_event": {
+    "definition": "unchanged G021B direct COIN-M liquidation plus contemporaneous USD-M q95 price, q90 volume and q20 OI destruction on a one-hour impulse, expanding 30d q99 liquidation threshold and 12h symbol/direction cooldown",
+    "eligible_symbols": "only inherited events for the eight fixed Coinbase-covered products; no event threshold, direction, absorption or intensity retuning",
+    "timing": "event impulse ends at Binance bar t; Coinbase and Binance impulse information through close t and counter-bar information through close t+1 are causal; futures entry is the open of t+2"
+  },
+  "cash_state": {
+    "binance_impulse": "forced_direction * (Binance close[t] / Binance open[t-11] - 1), positive by inherited construction",
+    "coinbase_impulse": "forced_direction * (Coinbase close[t] / Coinbase open[t-11] - 1)",
+    "cash_participation_ratio": "coinbase_impulse / max(binance_impulse, 1e-12)",
+    "coinbase_counter": "forced_direction * (Coinbase close[t+1] / Coinbase open[t+1] - 1)",
+    "REJECTION_FADE": "cash participation ratio <=0.50 and inherited Binance absorption is true; trade opposite forced direction",
+    "CONFIRMATION_FOLLOW": "cash participation ratio >=0.80 and Coinbase counter >0; trade with forced direction",
+    "FLAT": "all intermediate, contradictory, unavailable or nonfinite states",
+    "no_overlap_claim": "REJECTION_FADE and CONFIRMATION_FOLLOW are mutually exclusive because inherited absorption requires a Binance counter move while confirmation requires external cash continuation; neither state is assumed profitable"
+  },
+  "walk_forward_policy": {
+    "windows": "same 60d minimum expanding training, 3d purge and sequential 30d tests as G021B",
+    "direction": "fixed by the causal state; never selected from test returns",
+    "holding": "training-only choice among 4h, 12h, 24h and 72h separately for REJECTION_FADE and CONFIRMATION_FOLLOW",
+    "eligibility": "at least 20 non-overlapping training events per state and one-sided 80% moving-block-bootstrap lower bound of mean net log return above zero; otherwise that state is FLAT for the next window",
+    "choice": "highest training mean net log return among eligible horizons",
+    "aggressive": "event intensity multiplied by abs(cash participation ratio minus the state's nearest boundary); accepted event is aggressive at or above its expanding training-only state 90th percentile; losses, invalidations, missed entries, costs and tails remain in the mean"
+  },
+  "execution_and_risk": {
+    "portfolio": "10% current-equity slice per accepted event, at most 0.4 G023 gross, same-symbol overlap refused; L035 gross 0.5 and combined max gross 0.9; no leverage",
+    "costs": "42bp round trip plus realized funding; 84bp round-trip stress; entry and every exit charged",
+    "payoff": "uncapped favorable return with 15% catastrophic stop and gap-aware fill",
+    "missing": "missing entry is a counted missed fill; missing active data realizes total notional loss; no favorable imputation",
+    "capital_recycling": "capital becomes available only after actual stop or time exit"
+  },
+  "controls": {
+    "sign_inversion": "invert every accepted G023 position without relearning horizon",
+    "delay": "delay accepted futures entry 30 minutes without recomputing the cash state or horizon",
+    "stale_cash": "replace every event's Coinbase impulse/counter inputs with the values exactly 24h earlier, then apply the same frozen state rules and training process",
+    "g021b_reference": "report full G021B and its eight-symbol executed subset descriptively; do not change G021B's verdict or claim a matched randomized trial",
+    "portfolio_reference": "L035 immutable realized DEVELOPMENT daily returns on identical OOS days"
+  },
+  "reporting": {
+    "primary": [
+      "nonannualized final equity multiple",
+      "net geometric growth",
+      "OOS accepted and missed signals",
+      "state counts and state-specific mean net return",
+      "mean and median net return",
+      "drawdown",
+      "Expected Shortfall 95",
+      "worst day",
+      "Sharpe",
+      "profit factor",
+      "both halves and positive walk-forward windows",
+      "L035 marginal log-growth delta and active-day correlation"
+    ],
+    "aggressive": "approximately +10% net realized mean per accepted aggressive signal over the full distribution is an exceptional aspiration, not a component eligibility rule",
+    "system_10x": "evaluate only for complete L035+G023 equity and never as a local signal/sleeve hurdle",
+    "annualization_warning": "the available 127-day OOS span cannot demonstrate a twelve-month multiple"
+  },
+  "serious_gate": {
+    "standalone": "positive base and stress mean signal return; geometric annual rate >=15%; Sharpe >=1.25; max drawdown <=15%; ES95 >-3%; both halves positive; at least 30 OOS accepted signals; at least 60% positive walk-forward windows",
+    "falsification": "candidate geometric growth and Sharpe exceed stale-cash control; sign inversion is negative; 30m delay does not reverse mean expectancy",
+    "portfolio": "annualized marginal log growth versus L035 >=7pp; combined drawdown within 2pp of L035; combined ES95 no worse than L035; absolute active-day return correlation <=0.5",
+    "aggressive_exceptional": "at least ten OOS aggressive signals and full-distribution mean net realized return >=10%",
+    "system_frontier": "L035+G023 annualized geometric rate >=900% is only a descriptive DEVELOPMENT flag, never confirmation"
+  },
+  "decision": {
+    "if_serious": "freeze immutable no-order prospective shadow; any sealed evaluation remains a human gate",
+    "if_material_but_underpowered": "preserve the independent component and use prospective accumulation only if it changes portfolio geometry materially; do not claim profitability",
+    "if_not_material": "close this exact intraday cash-participation representation without subsets or threshold retuning and move to another information domain",
+    "prohibited": "no product subset, ratio threshold adjustment, event filter change, state rewrite, extra horizon, cost change, stale-control lag change or result-dependent gate change"
+  },
+  "seed": 20260807,
+  "not_claimed": [
+    "Coinbase USD and Binance USDT have identical numeraires",
+    "G018 daily failure predicts this intraday result",
+    "DEVELOPMENT proves profitability",
+    "127-day annualization demonstrates 10x",
+    "orders, leverage or sealed data are authorized"
+  ]
+}
