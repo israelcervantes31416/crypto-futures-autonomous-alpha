@@ -1,0 +1,39 @@
+{
+  "id": "G021B-BROAD-COINM-FORCED-FLOW-CONTRACT",
+  "parent": "artifacts/freezes/g021_coinm_forced_flow_contract.json",
+  "status": "FROZEN_BEFORE_FIRST_BROAD_RESULT",
+  "authority": "G021 next_if_mechanism_but_small_sample; narrow OOS produced four positive-expectancy trades and +2.83pp marginal annual log growth, insufficient for inference",
+  "question": "Does the unchanged G021 direct-liquidation mechanism retain positive standalone and marginal portfolio economy when the availability-selected COIN-M/USD-M intersection expands from ten to 33 symbols?",
+  "selection_rule": {
+    "chosen_before_values": true,
+    "criterion": "COIN-M perpetual and USD-M USDT pair both listed in the public archive root; during calendar 2023 at least 120 liquidation ZIPs, at least 120 metrics ZIPs and at least six monthly 5m kline ZIPs",
+    "not_used": ["return", "liquidation quantity", "event response", "liquidity rank", "survival after 2023"],
+    "symbols": ["AAVEUSDT", "ADAUSDT", "ALGOUSDT", "APEUSDT", "APTUSDT", "ATOMUSDT", "AVAXUSDT", "AXSUSDT", "BCHUSDT", "BNBUSDT", "BTCUSDT", "DOGEUSDT", "DOTUSDT", "EGLDUSDT", "EOSUSDT", "ETCUSDT", "ETHUSDT", "FILUSDT", "FTMUSDT", "GMTUSDT", "LINKUSDT", "LTCUSDT", "MANAUSDT", "MATICUSDT", "NEARUSDT", "OPUSDT", "ROSEUSDT", "RUNEUSDT", "SANDUSDT", "SOLUSDT", "UNIUSDT", "XLMUSDT", "XRPUSDT"]
+  },
+  "data": {
+    "window": "2023-06-25 through 2023-12-31 inclusive only",
+    "existing_ten": "reuse checksum-verified G021 liquidation CSV and B33 DEVELOPMENT NPZ",
+    "new_twenty_three": "acquire checksum-verified public COIN-M liquidation daily, USD-M metrics daily, USD-M 5m klines monthly and realized funding monthly",
+    "guard": "exact data.binance.vision hostname and frozen prefixes/symbols/dates; every 2024+ value refused",
+    "missing": "remains missing; no alternative symbol, day or source",
+    "sealed": "B33 selection and all 2024+ values remain unopened"
+  },
+  "mechanism_unchanged": {
+    "resolution": "five minutes",
+    "event": "same expanding 30d q99 liquidation + q95 price + q90 volume + q20 OI destruction, one-hour impulse, cross-symbol synchronization, absorption flag and 12h cooldown",
+    "policy": "same training-only FOLLOW/FADE and 4/12/24/72h selection, 60d train, 30d tests, 3d purge, minimum 20 non-overlapping events and positive 80% bootstrap lower bound",
+    "payoff": "same uncapped return, 15% catastrophic stop, realized funding and 42bp round trip; 84bp stress",
+    "portfolio": "same 10% slices, G021 max gross 0.4, L035 gross 0.5, combined <=0.9",
+    "aggressive": "same training top-decile intensity flag; all accepted winners and losers retained"
+  },
+  "comparison": {
+    "primary": "broad G021B versus narrow G021 on same rules; no symbol subset after results",
+    "controls": ["price/volume-only causal thinning", "sign inversion", "30m delay", "L035 same days"],
+    "incremental_reading": "broader breadth must increase resolved OOS trades while retaining positive stressed expectancy and marginal portfolio growth"
+  },
+  "gates": "unchanged G021 serious, portfolio, aggressive-exceptional and system frontier gates",
+  "next_if_serious": "freeze immutable prospective shadow; sealed evaluation requires human authorization",
+  "next_if_positive_but_underpowered": "the direct forced-flow mechanism has exceptional ceiling but needs prospective accumulation; freeze shadow without claiming profitability",
+  "next_if_fail": "close direct liquidation transmission and move to cross-venue derivatives dislocation; no threshold or symbol subset retuning",
+  "not_claimed": ["availability-selected breadth removes survivorship", "six months proves a strategy", "DEVELOPMENT is confirmation", "no orders, leverage or sealed data"]
+}
