@@ -29,23 +29,27 @@ import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from alpha_engine.shared_data import binance_um_path  # noqa: E402
 from tools.claude_g006_batch_harness import (  # noqa: E402
     COST_ONE_WAY, MIN_DOLLAR_VOL, MIN_NAMES, VOL_WIN, daily_panel, evaluate, funding_panel,
     zscore,
 )
 
-PREM = ROOT / "data" / "derived" / "premium"
 OUT = ROOT / "artifacts" / "results" / "g007_batch_two.json"
 BEST_GROSS_EVER_PCT = 40.0            # funding cash flow, the largest daily-horizon gross seen
 MAX_TURNOVER = BEST_GROSS_EVER_PCT / (COST_ONE_WAY * 365 * 100)
 SEED = 20260807
 
 
+def premium_root() -> pathlib.Path:
+    return binance_um_path("premiumIndexKlines", "1h", "normalized_numpy")
+
+
 def premium_panel(syms: list, day: np.ndarray) -> np.ndarray:
     P = np.full((day.size, len(syms)), np.nan)
     pos = {d: i for i, d in enumerate(day)}
     for j, s in enumerate(syms):
-        f = PREM / f"{s}.npy"
+        f = premium_root() / f"{s}.npy"
         if not f.exists():
             continue
         a = np.load(f)

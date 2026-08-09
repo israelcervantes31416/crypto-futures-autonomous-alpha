@@ -12,6 +12,11 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from alpha_engine.shared_data import (  # noqa: E402
+    binance_cm_liquidation_path,
+    broad_forced_flow_paths,
+    coinbase_spot_candles_path,
+)
 from greenfield.coinm_forced_flow import (  # noqa: E402
     BROAD_SYMBOLS_UM, Config, build_events, daily_returns, load_broad_liquidations,
     load_broad_usdm_panel, metrics, replay,
@@ -45,16 +50,16 @@ def _state_trade_metrics(trades: list[dict]) -> dict[str, dict[str, float | int 
 
 def main() -> int:
     config = Config()
-    broad_root = ROOT / "data" / "derived" / "g021b_broad_forced_flow"
+    broad_root = broad_forced_flow_paths()
     panel = load_broad_usdm_panel(ROOT / "data" / "derived" / "b33" / "development", broad_root)
     g021_manifest = json.loads((ROOT / "artifacts" / "results" / "g021_coinm_acquisition_manifest.json").read_text(encoding="utf-8"))
     broad_manifest = json.loads((ROOT / "artifacts" / "results" / "g021b_acquisition_manifest.json").read_text(encoding="utf-8"))
     liquidation = load_broad_liquidations(
-        ROOT / "data" / "derived" / "g021_coinm_liquidations" / "raw", g021_manifest,
+        binance_cm_liquidation_path(), g021_manifest,
         broad_root, broad_manifest, panel,
     )
     forced_events, _, inherited_substrate = build_events(panel, liquidation, config)
-    coinbase = load_coinbase_panel(ROOT / "data" / "derived" / "g023_coinbase_5m", panel)
+    coinbase = load_coinbase_panel(coinbase_spot_candles_path("5m"), panel)
     cash_events, cash_diagnostic = add_cash_states(forced_events, panel, coinbase)
     stale_events, stale_diagnostic = add_cash_states(forced_events, panel, coinbase, STALE_BARS)
     schedule, windows = learn_cash_schedule(cash_events, panel, config)

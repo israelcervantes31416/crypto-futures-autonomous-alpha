@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -35,7 +36,11 @@ BASE = "https://data.binance.vision"
 S3 = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
 NS = "{http://s3.amazonaws.com/doc/2006-03-01/}"
 REPO = Path(__file__).resolve().parents[1]
-DEST = REPO / "data" / "microstructure"
+sys.path.insert(0, str(REPO))
+
+from alpha_engine.shared_data import binance_um_path  # noqa: E402
+
+MANIFEST = REPO / "data" / "microstructure" / "manifest.json"
 
 # Spans the liquidity spectrum of the universe the candidate actually trades.
 SYMBOLS = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "ADAUSDT", "DOGEUSDT", "LINKUSDT",
@@ -70,7 +75,7 @@ def acquire(dataset: str, symbol: str, dates: list[str], manifest: list) -> None
     for date in dates:
         name = f"{symbol}-{dataset}-{date}.zip"
         key = f"data/futures/um/daily/{dataset}/{symbol}/{name}"
-        target = DEST / dataset / symbol / name
+        target = binance_um_path(dataset, "daily", "vendor_zip") / symbol / name
         if target.exists():
             manifest.append({"dataset": dataset, "symbol": symbol, "date": date,
                              "file": name, "bytes": target.stat().st_size,
@@ -138,7 +143,7 @@ def main() -> None:
         "total_bytes": total,
         "checksum_verified": verified,
     }
-    out = Path(args.manifest) if args.manifest else (DEST / "manifest.json")
+    out = Path(args.manifest) if args.manifest else MANIFEST
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
     print(f"manifest written to {out}")

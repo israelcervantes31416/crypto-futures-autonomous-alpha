@@ -30,12 +30,17 @@ import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-STORE = ROOT / "data" / "derived" / "funding"
+from alpha_engine.shared_data import binance_um_path  # noqa: E402
+
 CORE = ROOT / "data" / "derived" / "intraday" / "train_15m_panel.npz"
 OUT = ROOT / "artifacts" / "results" / "g004b_funding_total_return.json"
 BARS = 96
 COST_BP_ONE_WAY = 21.0
 SMOOTH_DAYS = 7
+
+
+def store_root() -> pathlib.Path:
+    return binance_um_path("fundingRate", "native", "normalized_numpy")
 
 
 def load() -> dict:
@@ -51,7 +56,7 @@ def load() -> dict:
     F = np.full(last.shape, np.nan)
     pos = {d: i for i, d in enumerate(day)}
     for j, s in enumerate(syms):
-        f = STORE / f"{s}.npy"
+        f = store_root() / f"{s}.npy"
         if not f.exists():
             continue
         a = np.load(f)

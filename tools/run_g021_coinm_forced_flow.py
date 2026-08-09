@@ -11,6 +11,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from alpha_engine.shared_data import binance_cm_liquidation_path
 from greenfield.coinm_forced_flow import (
     Config, build_events, daily_returns, learn_schedule, load_liquidations,
     load_usdm_panel, metrics, replay,
@@ -49,7 +50,7 @@ def main() -> int:
     config = Config()
     panel = load_usdm_panel(ROOT / "data" / "derived" / "b33" / "development")
     manifest = json.loads((ROOT / "artifacts" / "results" / "g021_coinm_acquisition_manifest.json").read_text(encoding="utf-8"))
-    liquidation = load_liquidations(ROOT / "data" / "derived" / "g021_coinm_liquidations" / "raw", manifest, panel["grid_ms"])
+    liquidation = load_liquidations(binance_cm_liquidation_path(), manifest, panel["grid_ms"])
     forced_events, price_events, substrate = build_events(panel, liquidation, config)
     schedule, price_schedule, windows = learn_schedule(forced_events, price_events, panel, config)
     start_bar = config.minimum_training_bars + config.purge_bars

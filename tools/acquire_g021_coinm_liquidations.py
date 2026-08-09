@@ -11,6 +11,7 @@ import concurrent.futures
 import hashlib
 import io
 import json
+import sys
 from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
@@ -19,7 +20,10 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "data" / "derived" / "g021_coinm_liquidations"
+sys.path.insert(0, str(ROOT))
+
+from alpha_engine.shared_data import binance_cm_liquidation_path  # noqa: E402
+
 MANIFEST = ROOT / "artifacts" / "results" / "g021_coinm_acquisition_manifest.json"
 HOST = "data.binance.vision"
 PREFIX = "/data/futures/cm/daily/liquidationSnapshot"
@@ -78,7 +82,7 @@ def acquire_one(symbol: str, day: date) -> dict[str, object]:
         if len(members) != 1 or not members[0].lower().endswith(".csv"):
             raise RuntimeError(f"unexpected ZIP members for {symbol} {day}: {members}")
         csv_bytes = archive.read(members[0])
-    target = OUT / "raw" / symbol
+    target = binance_cm_liquidation_path() / symbol
     target.mkdir(parents=True, exist_ok=True)
     (target / f"{day.isoformat()}.csv").write_bytes(csv_bytes)
     return {
@@ -122,7 +126,8 @@ def main() -> int:
         "missing_objects": len(missing),
         "verified_csv_bytes": sum(int(item["bytes"]) for item in verified),
         "schema_headers": sorted({
-            (OUT / "raw" / item["symbol"] / f"{item['date']}.csv").read_text(
+            (binance_cm_liquidation_path() / item["symbol"] /
+             f"{item['date']}.csv").read_text(
                 encoding="utf-8-sig", errors="strict").splitlines()[0]
             for item in verified
         }),

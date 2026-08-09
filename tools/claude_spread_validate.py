@@ -17,13 +17,20 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import zipfile
 from pathlib import Path
 
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
-TICKER_DIR = REPO / "data" / "microstructure" / "bookTicker"
+sys.path.insert(0, str(REPO))
+
+from alpha_engine.shared_data import binance_um_path  # noqa: E402
+
+
+def ticker_dir() -> Path:
+    return binance_um_path("bookTicker", "daily", "vendor_zip")
 BASELINE_HALF_SPREAD_BPS = 1.0
 ADVERSE_HALF_SPREAD_BPS = 2.0
 EXEC_START_MS = 30 * 60 * 1000
@@ -32,7 +39,7 @@ DAY_MS = 86_400_000
 
 
 def measure(symbol: str) -> dict | None:
-    folder = TICKER_DIR / symbol
+    folder = ticker_dir() / symbol
     if not folder.exists():
         return None
     half_bps: list[float] = []
@@ -94,7 +101,8 @@ def main() -> None:
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
-    symbols = sorted(p.name for p in TICKER_DIR.iterdir() if p.is_dir()) if TICKER_DIR.exists() else []
+    root = ticker_dir()
+    symbols = sorted(p.name for p in root.iterdir() if p.is_dir()) if root.exists() else []
     if not symbols:
         raise SystemExit("no bookTicker data; run claude_microstructure_acquire.py first")
 

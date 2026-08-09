@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
+import sys
 from pathlib import Path
 import socket
 import time
@@ -17,7 +18,10 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "data" / "derived" / "g023_coinbase_5m"
+sys.path.insert(0, str(ROOT))
+
+from alpha_engine.shared_data import coinbase_spot_candles_path  # noqa: E402
+
 MANIFEST = ROOT / "artifacts" / "results" / "g023_coinbase_5m_acquisition_manifest.json"
 HOST = "api.exchange.coinbase.com"
 START = datetime(2023, 6, 25, tzinfo=timezone.utc)
@@ -102,7 +106,8 @@ def _tasks() -> list[tuple[str, datetime, datetime]]:
 
 def main() -> int:
     socket.getaddrinfo = _coinbase_ipv4_getaddrinfo
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    output = coinbase_spot_candles_path("5m")
+    output.mkdir(parents=True, exist_ok=True)
     grouped = {product: {"rows": {}, "requests": 0, "errors": []} for product in PRODUCTS}
     tasks = _tasks()
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -140,7 +145,7 @@ def main() -> int:
     for product in PRODUCTS:
         rows = grouped[product]["rows"]
         ordered = np.asarray([rows[key] for key in sorted(rows)], float) if rows else np.empty((0, 6), float)
-        path = OUTPUT / f"{product.replace('-', '')}_5m.npz"
+        path = output / f"{product.replace('-', '')}_5m.npz"
         if len(ordered):
             np.savez_compressed(
                 path,

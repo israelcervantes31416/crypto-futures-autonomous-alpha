@@ -10,6 +10,7 @@ import concurrent.futures
 import hashlib
 import io
 import json
+import sys
 from datetime import date, timedelta
 from pathlib import Path
 from urllib.error import HTTPError
@@ -19,7 +20,10 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "data" / "derived" / "g021b_broad_forced_flow"
+sys.path.insert(0, str(ROOT))
+
+from alpha_engine.shared_data import broad_forced_flow_paths  # noqa: E402
+
 MANIFEST = ROOT / "artifacts" / "results" / "g021b_acquisition_manifest.json"
 HOST = "data.binance.vision"
 FIRST = date(2023, 6, 25)
@@ -92,7 +96,7 @@ def acquire_one(task: tuple[str, str, str]) -> dict[str, object]:
         if len(members) != 1 or not members[0].lower().endswith(".csv"):
             raise RuntimeError(f"unexpected ZIP: {kind} {symbol} {period} {members}")
         csv_bytes = archive.read(members[0])
-    target = OUT / kind / symbol
+    target = broad_forced_flow_paths()[kind] / symbol
     target.mkdir(parents=True, exist_ok=True)
     (target / f"{period}.csv").write_bytes(csv_bytes)
     return {

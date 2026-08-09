@@ -2,16 +2,16 @@
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
 status: MISSION12_FORCED_FLOW_COMPONENT_PRESERVED_LIVE_SHADOW_OPERATING
-updated: 2026-08-07
+updated: 2026-08-09
 authority: sole-authority-for-current-state
 canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
 canonical_vault_id: d9259a688e9cf941
 operational_candidate: LINEAGE_035_LEG_CONCENTRATION
 scientific_benchmark: LINEAGE_028_STATE_DEPENDENT_HOLD
 orthogonal_mechanism_in_shadow: LINEAGE_042_MAGNITUDE_GATED_CASCADE
-active_branch: mission-12/adaptive-challenger
+active_branch: codex/shared-data-migration
 profitable_strategy_demonstrated: false
-active_pr: 13
+active_pr: 14
 history_archive: docs/archive/PROJECT_STATE.20260803.superseded.md
 tags: [crypto-futures, mission-09, development, operation, llm-wiki]
 sources:
@@ -63,6 +63,9 @@ su resultado histórico bajo aquellos contratos, pero ya no son el gate global d
 - `C:\Users\israe\Desktop\Trading` es laboratorio legado, nunca router de este proyecto.
 - `.obsidian/` es local e ignorada por Git. Datasets, credenciales, fills y ledgers grandes quedan
   fuera de Git.
+- **D-075:** las descargas reutilizables se resuelven sólo desde
+  `$env:TRADING_DATA_ROOT\Downloaded`; `data/` conserva exclusivamente derivados y evidencia
+  proyecto-local. Inventario y verificación: `artifacts/data_migration/`.
 
 ## 3. Misiones vigentes
 
@@ -90,18 +93,10 @@ Router: [[Missions]].
 
 | Campo | Valor |
 | --- | --- |
-| Rama activa | `mission-12/adaptive-challenger` — G021B componente DEVELOPMENT material; shadow directo G025A operando; G022–G026 cerrados en su especificación |
-| PRs abiertos | [#13](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/13) — MISSION-12, frontera 10× sin leverage y G015–G020 |
+| Rama activa | `codex/shared-data-migration` — consolidación verificada de descargas reutilizables; estado científico de MISSION-12 intacto |
+| PRs abiertos | [#14](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/14) — migración de datos compartidos · [#13](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/13) — MISSION-12 |
 | PRs `MERGED` 2026-08-05 | [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) paradigma, floor, L041–L043 y sleeve · [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) L044/L045 · [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) MISSION-10 y L046 · [#10](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/10) MISSION-11 · [#11](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/11) coste medido, D-054/D-055 |
 | `main` | **contiene íntegramente** MISSION-01…MISSION-11: floor, L041–L046, sleeve, invariantes de leakage y el coste medido. Base correcta y única |
-
-**`main` es la autoridad y está al día.** #8 → #9 → #10 y después #11, todos con autorización
-explícita del usuario y revalidando contra `main` antes de cada merge. **Empieza desde `main`.**
-
-**Ramas: `main` más la rama de trabajo vigente.** Por mandato del usuario las **siete** ramas
-fusionadas se borraron en local y en `origin`; **la política previa de conservarlas como punteros
-queda SUSTITUIDA**. **Cero commits perdidos**: los 8 tips siguen alcanzables desde `main`, con SHA y
-comando de restauración en `artifacts/branch_provenance.json`.
 
 **Autoría Git (D-057, mandato del usuario).** Todo commit, merge, PR, rama, título, cuerpo, log y
 metadato se atribuye **exclusivamente al usuario**, con su identidad configurada. El #11 se fusionó
@@ -346,6 +341,7 @@ Get-Content data/forward/g025_force_orders/state.json -Raw
 - Datos: `DATA_CATALOG.json` (catálogo maestro) · [[Datasets]] · [[Sources]]
 - Evidencia primaria: `artifacts/freezes/` (contratos predeclarados),
   `artifacts/results/` (resultados con hash), `artifacts/forward/` (ledger y log de
-  predicción), `data/` (raw, fuera de Git).
+  predicción), `data/` (derivados y evidencia prospectiva fuera de Git) y
+  `$env:TRADING_DATA_ROOT\Downloaded` (fuente de mercado compartida).
 - Prueba de reanudación limpia:
   [[artifacts/results/m08_cold_start_resumption_test|cold start MISSION-08]].

@@ -1825,3 +1825,15 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   Antes de aceptar un evento se detuvo el collector, se añadió compatibilidad cerrada para ambas
   ubicaciones y regresión. Tras reinicio: `CONNECTED`, cero reconnects/malformed y primer snapshot
   in-universe ETCUSDT SELL recibido `2026-08-08T01:10:27.498864Z`; economía aún no resuelta.
+
+## 2026-08-09 — infrastructure | downloaded data consolidated under TRADING_DATA_ROOT
+
+- D-075 establece el resolver único `TRADING_DATA_ROOT/Downloaded`, sin fallback local, con layout
+  venue/market/type/resolution/representation y adquisición incremental de cobertura ausente.
+- Inventario SHA-256: 22,979 archivos, 2,399,203,445 bytes y cero exact duplicates contra el
+  `TradingData` existente. Copia global verificada completa; después se retiraron 22,882 archivos y
+  2,380,932,856 bytes exclusivamente bajo `data/`.
+- Paneles, features, freezes, manifests, resultados, ledgers, G025A vivo y B33 quedaron intactos.
+  Once adquisiciones históricas (97 archivos) se copiaron a la raíz activa pero conservaron su path
+  anterior por reproducibilidad. Un árbol rotulado `duplicate-safe` quedó preservado: los NPZ
+  coinciden, su manifest no.

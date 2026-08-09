@@ -12,6 +12,7 @@ import sklearn
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from alpha_engine.shared_data import coinbase_spot_candles_path  # noqa: E402
 from greenfield.cross_venue_spot_leadership import Config, load_b33_daily, run_campaign  # noqa: E402
 
 
@@ -29,7 +30,7 @@ def clean(value):
 
 def main() -> int:
     panel = load_b33_daily(ROOT / "data" / "derived" / "b33" / "development")
-    result = run_campaign(panel, ROOT / "data" / "derived" / "g018_coinbase_spot", Config())
+    result = run_campaign(panel, coinbase_spot_candles_path("1d"), Config())
     base_trades, cross_trades = result.pop("base_trades"), result.pop("cross_trades")
     stress_trades = result.pop("stress_trades")
     result["provenance"] = {
@@ -58,4 +59,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

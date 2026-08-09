@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -15,7 +16,10 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "data" / "derived" / "g018_coinbase_spot"
+sys.path.insert(0, str(ROOT))
+
+from alpha_engine.shared_data import coinbase_spot_candles_path  # noqa: E402
+
 MANIFEST = ROOT / "artifacts" / "results" / "g018_coinbase_acquisition_manifest.json"
 HOST = "api.exchange.coinbase.com"
 START = datetime(2021, 12, 1, tzinfo=timezone.utc)
@@ -50,7 +54,8 @@ def _request(product: str, start: datetime, stop: datetime) -> list[list[float]]
 
 
 def main() -> int:
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    output = coinbase_spot_candles_path("1d")
+    output.mkdir(parents=True, exist_ok=True)
     manifest = {
         "contract": "artifacts/freezes/g018_cross_venue_spot_leadership_contract.json",
         "host": HOST, "window": {"first": START.isoformat(), "last_exclusive": STOP.isoformat()},
@@ -93,7 +98,7 @@ def main() -> int:
             manifest["objects"][product] = {"status": error, "requests": requests, "rows": 0}
             continue
         ordered = [rows[key] for key in sorted(rows)]
-        path = OUTPUT / f"{product}USD.npz"
+        path = output / f"{product}USD.npz"
         if ordered:
             values = np.asarray(ordered, float)
             np.savez_compressed(path, day_ms=(values[:, 0] * 1000).astype(np.int64),

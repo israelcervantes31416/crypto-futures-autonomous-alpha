@@ -37,7 +37,10 @@ import numpy as np
 import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-DEPTH_DIR = ROOT / "data" / "microstructure" / "bookDepth"
+sys.path.insert(0, str(ROOT))
+
+from alpha_engine.shared_data import binance_um_path  # noqa: E402
+
 MANIFEST = ROOT / "data" / "microstructure" / "manifest.json"
 SPREAD_RESULT = ROOT / "artifacts" / "results" / "m09_lineage_041_event_conditional_spread.json"
 CONTRACT = ROOT / "artifacts" / "freezes" / "m09_execution_impact_at_size_contract.json"
@@ -56,10 +59,15 @@ OPERATIVE_SIZE_CURRENT_ACCOUNT = 500
 LEGACY_ROUND_TRIP_BPS = 42.0
 
 
+def depth_dir() -> pathlib.Path:
+    return binance_um_path("bookDepth", "daily", "vendor_zip")
+
+
 def load_symbol(symbol: str) -> pd.DataFrame | None:
     """Read every daily bookDepth zip for one symbol into one timestamp-sorted frame."""
-    files = sorted((DEPTH_DIR / symbol).glob("*.zip")) if (DEPTH_DIR / symbol).is_dir() \
-        else sorted(DEPTH_DIR.glob(f"{symbol}-bookDepth-*.zip"))
+    root = depth_dir()
+    files = sorted((root / symbol).glob("*.zip")) if (root / symbol).is_dir() \
+        else sorted(root.glob(f"{symbol}-bookDepth-*.zip"))
     if not files:
         return None
     frames = []
@@ -204,11 +212,12 @@ def measured_half_spreads() -> dict:
 
 
 def main() -> int:
-    if not DEPTH_DIR.is_dir():
+    root = depth_dir()
+    if not root.is_dir():
         print("bookDepth directory absent -- VOID by rule R6")
         return 1
-    symbols = sorted(p.name for p in DEPTH_DIR.iterdir() if p.is_dir()) or \
-        sorted({p.name.split("-")[0] for p in DEPTH_DIR.glob("*.zip")})
+    symbols = sorted(p.name for p in root.iterdir() if p.is_dir()) or \
+        sorted({p.name.split("-")[0] for p in root.glob("*.zip")})
     print(f"contract   {CONTRACT.name}")
     print(f"symbols    {len(symbols)}: {', '.join(symbols)}")
     print("fee 5.5bp/side (feeTier 0 taker is 5.0), half-spread measured and floored at "
@@ -284,7 +293,7 @@ def main() -> int:
         "contract": str(CONTRACT.relative_to(ROOT)).replace("\\", "/"),
         "declared_before_first_number": True,
         "source": {
-            "dataset": "data/microstructure/bookDepth",
+            "dataset": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/bookDepth/daily/vendor_zip",
             "venue": "Binance USD-M futures public daily archive",
             "window": "2023-06-01..2023-06-14",
             "split": "DEVELOPMENT, not sealed",

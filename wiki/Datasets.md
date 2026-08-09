@@ -2,9 +2,10 @@
 id: wiki-datasets
 type: hub
 status: active
-updated: 2026-08-03
+updated: 2026-08-09
 sources:
   - DATA_CATALOG.json
+  - artifacts/data_migration/autonomous_alpha_shared_downloaded_data_migration.json
   - artifacts/results/m03_full_universe_manifest.json
   - artifacts/results/m03_microstructure_acquisition_manifest.json
 ---
@@ -12,10 +13,29 @@ sources:
 # Datasets
 
 **El catálogo maestro es `DATA_CATALOG.json`.** Ahí viven punteros, ventanas, splits,
-checksums, estado y limitaciones de los 14 datasets activos. Esta página sólo enruta y
-comenta lo que un checksum no puede decir. Los valores raw, credenciales, fills, logs
-grandes y ledgers permanecen fuera de la wiki y —salvo los dos artefactos forward— fuera de
-Git.
+checksums, estado y limitaciones de los datasets activos. Esta página sólo enruta y comenta
+lo que un checksum no puede decir. Los valores raw, credenciales, fills, logs grandes y
+ledgers permanecen fuera de la wiki y —salvo los dos artefactos forward— fuera de Git.
+
+## Almacén compartido de descargas
+
+`TRADING_DATA_ROOT` resuelve la raíz global y `alpha_engine/shared_data.py` es el único resolver
+activo. Los datos descargados/reutilizables viven bajo
+`${TRADING_DATA_ROOT}/Downloaded/{venue}/{market}/{data_type}/{resolution}/{representation}`.
+Antes de adquirir, se inspecciona esa cobertura; los downloaders añaden sólo objetos ausentes y
+nunca hacen fallback silencioso a `data/`.
+
+Son globales los archivos públicos raw y sus formas normalizadas reutilizables. Permanecen locales
+los paneles, features, labels, splits, modelos, caches específicamente científicos, resultados,
+manifests, freezes y ledgers. Un snapshot histórico congelado puede conservar su ruta física cuando
+moverlo rompería reproducibilidad; la excepción se declara, no se confunde con la copia activa.
+
+La migración verificó 22,979 archivos y 2,399,203,445 bytes con SHA-256, sin coincidencias exactas
+contra el `TradingData` preexistente. Retiró sólo 22,882 copias repo-locales tras volver a verificar
+ambos lados; 97 archivos de once adquisiciones históricas se conservaron en su ruta anterior y se
+copiaron al namespace activo. Inventario y fingerprints compactos:
+`artifacts/data_migration/autonomous_alpha_shared_downloaded_data_migration.json`; manifest por
+archivo, fuera de Git: `${TRADING_DATA_ROOT}/Downloaded/_manifests/`.
 
 ## Substratos de investigación
 
