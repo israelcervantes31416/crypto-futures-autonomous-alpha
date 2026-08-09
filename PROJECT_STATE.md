@@ -11,7 +11,7 @@ scientific_benchmark: LINEAGE_028_STATE_DEPENDENT_HOLD
 orthogonal_mechanism_in_shadow: LINEAGE_042_MAGNITUDE_GATED_CASCADE
 active_branch: codex/shared-data-migration
 profitable_strategy_demonstrated: false
-active_pr: 13
+active_pr: 14
 history_archive: docs/archive/PROJECT_STATE.20260803.superseded.md
 tags: [crypto-futures, mission-09, development, operation, llm-wiki]
 sources:
@@ -94,7 +94,7 @@ Router: [[Missions]].
 | Campo | Valor |
 | --- | --- |
 | Rama activa | `codex/shared-data-migration` — consolidación verificada de descargas reutilizables; estado científico de MISSION-12 intacto |
-| PRs abiertos | [#13](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/13) — MISSION-12, frontera 10× sin leverage y G015–G020 |
+| PRs abiertos | [#14](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/14) — migración de datos compartidos · [#13](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/13) — MISSION-12 |
 | PRs `MERGED` 2026-08-05 | [#7](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/7) paradigma, floor, L041–L043 y sleeve · [#8](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/8) L044/L045 · [#9](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/9) MISSION-10 y L046 · [#10](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/10) MISSION-11 · [#11](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/11) coste medido, D-054/D-055 |
 | `main` | **contiene íntegramente** MISSION-01…MISSION-11: floor, L041–L046, sleeve, invariantes de leakage y el coste medido. Base correcta y única |
 
