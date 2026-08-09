@@ -1414,3 +1414,21 @@ resultados resueltos; B33/2026H1 continúan cerrados. Evidencia:
 `artifacts/results/g021b_broad_forced_flow.json`,
 `artifacts/results/g026_forced_flow_hazard.json`,
 `artifacts/results/g025a_force_order_checkpoint.json`.
+
+## D-075 — Una sola copia activa para datos descargados; evidencia científica permanece local
+
+Fecha: 2026-08-09. Autoridad: mandato humano explícito y
+`MISSION_AUTONOMOUS_ALPHA_SHARED_DOWNLOADED_DATA_MIGRATION`. Estado: `ACTIVE`.
+
+Los datos de mercado públicos raw o normalizados y reutilizables de autonomous-alpha se resuelven
+exclusivamente mediante `TRADING_DATA_ROOT/Downloaded`; no existe fallback repo-local. La estructura
+es source-first —venue, mercado, tipo, resolución y representación— y toda adquisición futura debe
+consultar la cobertura canónica y traer sólo lo ausente cuando sea viable.
+
+La separación es semántica, no por tamaño: paneles, features, labels, splits, modelos, resultados,
+freezes, manifests y ledgers siguen siendo proyecto-locales. Los snapshots históricos cuyo path
+participa en reproducibilidad se conservan como excepción declarada y read-only. La migración
+comparó hashes fuertes contra el `TradingData` existente, copió y verificó 22,979 archivos
+(2,399,203,445 bytes), y sólo entonces retiró 22,882 copias bajo `data/`. Cero candidato, gate,
+coste, seed, floor, resultado o ventana cambió; B33/CONFIRMATION no se abrió. Evidencia:
+`artifacts/data_migration/autonomous_alpha_shared_downloaded_data_migration.json`.

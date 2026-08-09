@@ -3,9 +3,17 @@
   "catalog_role": "MASTER",
   "authority": "pointer_and_checksum_only",
   "note": "Master catalog of every active dataset. Its role changed, its filename did not: EXPERIMENT_PROTOCOL.md and immutable historical missions reference DATA_CATALOG.json for the B33 ten-symbol inventory, which is preserved verbatim as the first entry. Raw values, credentials, fills, large logs and ledgers stay outside the wiki and, except for the two forward artifacts flagged in_git, outside Git. Current project state lives in PROJECT_STATE.md, never here.",
-  "updated": "2026-08-05",
+  "updated": "2026-08-09",
   "datasets_in_git": false,
   "confirmation_opened": false,
+  "downloaded_data_policy": {
+    "environment_variable": "TRADING_DATA_ROOT",
+    "namespace": "${TRADING_DATA_ROOT}/Downloaded",
+    "resolver": "alpha_engine/shared_data.py",
+    "migration_manifest": "${TRADING_DATA_ROOT}/Downloaded/_manifests/autonomous-alpha-shared-downloaded-data.json",
+    "rule": "inspect canonical coverage first, append or fetch only missing source objects, and never create a repository-local reusable market-history copy by default",
+    "project_local_exclusions": "derived panels, features, splits, ledgers, models, reports, manifests and scientific/frozen evidence"
+  },
   "sealed_windows_never_to_acquire": [
     {
       "window": "2026-01-01..2026-07-01",
@@ -126,6 +134,7 @@
       "dataset_id": "intraday_15m_panel_40",
       "purpose": "15-minute panel for order flow, realised variance, jump separation and first-passage labels",
       "path": "data/derived/intraday/train_15m_panel.npz",
+      "source_cache_path": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/klines/15m/normalized_numpy",
       "in_git": false,
       "timezone": "UTC",
       "resolution_minutes": 15,
@@ -157,6 +166,7 @@
       "dataset_id": "intraday_15m_panel_80_extended",
       "purpose": "Lineage-037 universe-scaling test: the frozen 40 plus the 40 most liquid USDT perps with at least 900 live TRAIN days",
       "path": "data/derived/intraday/train_15m_panel_extended.npz",
+      "source_cache_path": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/klines/15m/normalized_numpy",
       "in_git": false,
       "timezone": "UTC",
       "resolution_minutes": 15,
@@ -235,7 +245,11 @@
     {
       "dataset_id": "microstructure_bookdepth_bookticker_2023_06",
       "purpose": "validate the assumed half-spread cost model and the liquidity bound against real quoted books",
-      "path": "data/microstructure",
+      "path": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um",
+      "source_paths": {
+        "bookDepth": "bookDepth/daily/vendor_zip",
+        "bookTicker": "bookTicker/daily/vendor_zip"
+      },
       "in_git": false,
       "timezone": "UTC",
       "window": {
@@ -261,6 +275,11 @@
       "dataset_id": "btc_sensors_oi_positioning_basis_funding",
       "purpose": "single-instrument sensors: open interest, top-trader positioning ratios, perpetual basis and realised funding",
       "path": "data/derived/btc_sensors",
+      "source_paths": {
+        "metrics": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/metrics/5m/normalized_csv",
+        "fundingRate": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/fundingRate/native/normalized_csv",
+        "premiumIndexKlines": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/premiumIndexKlines/1h/normalized_csv"
+      },
       "in_git": false,
       "timezone": "UTC",
       "manifest": "data/derived/btc_sensors/acquisition.manifest.json",
@@ -280,7 +299,7 @@
     {
       "dataset_id": "binance_public_funding_2021_2024",
       "purpose": "public realised funding for DEVELOPMENT carry and cost accounting",
-      "path": "external, see manifest",
+      "path": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/fundingRate/native/normalized_numpy",
       "in_git": false,
       "manifest_sha256": "d598009aa0a060865be7d0b9a31b01a9e1888ab87051dc9ae0cdf25a75b83a6b",
       "acquisition": {
@@ -299,11 +318,11 @@
     {
       "dataset_id": "forward_runtime_market_store",
       "purpose": "post-seal market data the shadow runtime acquires and caches on every tick",
-      "path": "data/forward",
+      "path": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/klines",
       "in_git": false,
       "cached_objects": {
-        "1d": 148,
-        "15m": 148
+        "1d": 333,
+        "15m": 333
       },
       "seal_floor": "2026-07-01",
       "seal_compliance": "marketdata.guard raises SealViolation for any date before the floor; enforced in code, not by convention",
@@ -417,6 +436,7 @@
       "dataset_id": "intraday_15m_thin_stratum_166",
       "purpose": "point-in-time liquidity stratum BELOW the majors, acquired to test whether the cascade mechanism generalises off the frozen forty and to raise the positive count that clause F3 of the economic floor is blocked by",
       "path": "data/derived/intraday/train_15m_thin_stratum.npz",
+      "source_cache_path": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/klines/15m/vendor_zip",
       "in_git": false,
       "timezone": "UTC",
       "resolution_minutes": 15,
@@ -468,7 +488,7 @@
     {
       "dataset_id": "g018_coinbase_spot_daily_development",
       "purpose": "external cash-market price and volume leadership versus Binance USD-M participation",
-      "path": "data/derived/g018_coinbase_spot",
+      "path": "${TRADING_DATA_ROOT}/Downloaded/Coinbase/spot/candles/1d/normalized_npz",
       "in_git": false,
       "timezone": "UTC",
       "interval": "1d",
@@ -496,7 +516,7 @@
     {
       "dataset_id": "g021_coinm_liquidation_snapshots_development",
       "purpose": "direct forced-order sensor from Binance COIN-M for causal transmission into USD-M event trades",
-      "path": "data/derived/g021_coinm_liquidations",
+      "path": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_cm/liquidationSnapshot/event/normalized_csv",
       "in_git": false,
       "timezone": "UTC",
       "resolution": "event milliseconds aggregated causally to five minutes",
@@ -527,7 +547,12 @@
     {
       "dataset_id": "g021b_broad_cross_market_forced_flow_development",
       "purpose": "availability-selected 33-symbol replication of direct COIN-M liquidation transmission into USD-M",
-      "path": "data/derived/g021b_broad_forced_flow",
+      "source_paths": {
+        "liquidation": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_cm/liquidationSnapshot/event/normalized_csv",
+        "metrics": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/metrics/5m/normalized_csv",
+        "klines": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/klines/5m/normalized_csv",
+        "funding": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/fundingRate/native/normalized_csv"
+      },
       "in_git": false,
       "timezone": "UTC",
       "resolution": "five minutes plus event timestamps",
@@ -555,7 +580,7 @@
     {
       "dataset_id": "g023_coinbase_spot_5m_development",
       "purpose": "external cash-market participation and lead-lag inside direct COIN-M forced-flow events",
-      "path": "data/derived/g023_coinbase_5m",
+      "path": "${TRADING_DATA_ROOT}/Downloaded/Coinbase/spot/candles/5m/normalized_npz",
       "in_git": false,
       "timezone": "UTC",
       "resolution": "five minutes",

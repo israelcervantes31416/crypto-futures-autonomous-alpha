@@ -44,8 +44,11 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+
+from alpha_engine.shared_data import binance_um_path  # noqa: E402
+
 DAILY = REPO / "data" / "derived" / "universe" / "usdm_daily_full_universe.npz"
-RAW = REPO / "data" / "derived" / "intraday" / "raw_thin"
 PANEL = REPO / "data" / "derived" / "intraday" / "train_15m_thin_stratum.npz"
 MANIFEST = REPO / "artifacts" / "results" / "m09_thin_stratum_acquisition_manifest.json"
 CONTRACT = (REPO / "artifacts" / "freezes"
@@ -54,6 +57,10 @@ CONTRACT = (REPO / "artifacts" / "freezes"
 BASE = "https://data.binance.vision"
 INTERVAL = "15m"
 BARS_PER_DAY = 96
+
+
+def raw_root() -> Path:
+    return binance_um_path("klines", INTERVAL, "vendor_zip")
 
 WINDOW_FIRST = date(2020, 1, 1)
 WINDOW_LAST_EXCLUSIVE = date(2025, 1, 1)
@@ -165,7 +172,7 @@ def months_in_window() -> list[str]:
 def one(symbol: str, month: str) -> dict:
     """Download and checksum-verify one monthly object. A mismatch discards, never imputes."""
     guard(date(int(month[:4]), int(month[5:7]), 1))
-    target = RAW / symbol / f"{symbol}-{INTERVAL}-{month}.zip"
+    target = raw_root() / symbol / f"{symbol}-{INTERVAL}-{month}.zip"
     if target.exists():
         return {"symbol": symbol, "month": month, "status": "cached",
                 "bytes": target.stat().st_size}
@@ -202,7 +209,8 @@ def acquire(symbols: list[str], workers: int = 8) -> list[dict]:
 def read_symbol(symbol: str) -> dict[int, tuple[float, ...]]:
     """open, high, low, close, quote_volume, trades, taker_buy_quote keyed by open time."""
     bars: dict[int, tuple[float, ...]] = {}
-    for path in sorted((RAW / symbol).glob("*.zip")) if (RAW / symbol).exists() else []:
+    source = raw_root() / symbol
+    for path in sorted(source.glob("*.zip")) if source.exists() else []:
         try:
             with zipfile.ZipFile(path) as archive:
                 name = archive.namelist()[0]
@@ -288,7 +296,7 @@ def main() -> None:
 
     results: list[dict] = []
     if not args.build_only:
-        RAW.mkdir(parents=True, exist_ok=True)
+        raw_root().mkdir(parents=True, exist_ok=True)
         results = acquire(selection["to_acquire"], workers=args.workers)
         status: dict[str, int] = {}
         for row in results:

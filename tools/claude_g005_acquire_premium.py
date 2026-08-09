@@ -19,18 +19,26 @@ import zipfile
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-STORE = ROOT / "data" / "derived" / "premium"
+sys.path.insert(0, str(ROOT))
+
+from alpha_engine.shared_data import binance_um_path  # noqa: E402
+
 CORE = ROOT / "data" / "derived" / "intraday" / "train_15m_panel.npz"
 BASE = "https://data.binance.vision/data/futures/um/monthly/premiumIndexKlines"
 MONTHS = [f"{y}-{m:02d}" for y in range(2020, 2026) for m in range(1, 13)]
 
 
+def store_root() -> pathlib.Path:
+    return binance_um_path("premiumIndexKlines", "1h", "normalized_numpy")
+
+
 def main() -> int:
-    STORE.mkdir(parents=True, exist_ok=True)
+    store = store_root()
+    store.mkdir(parents=True, exist_ok=True)
     syms = [str(s) for s in np.load(CORE, allow_pickle=True)["symbols"]]
     got = 0
     for s in syms:
-        out = STORE / f"{s}.npy"
+        out = store / f"{s}.npy"
         if out.exists():
             continue
         rows = []
@@ -51,7 +59,7 @@ def main() -> int:
             np.save(out, np.array(sorted(set(rows)), dtype=np.float64))
             got += 1
             print(f"  {s:12s} {len(rows):>6,} daily premium rows")
-    print(f"acquired premium for {got} symbols into {STORE.relative_to(ROOT)}")
+    print(f"acquired premium for {got} symbols into {store}")
     return 0
 
 

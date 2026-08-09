@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
-from typing import Iterable
+from typing import Iterable, Mapping
 
 import numpy as np
 import pandas as pd
@@ -114,14 +114,21 @@ def _utc_milliseconds(values: pd.Series) -> np.ndarray:
     return parsed.to_numpy(dtype="datetime64[ms]").astype(np.int64)
 
 
-def load_broad_usdm_panel(b33_root: Path, broad_root: Path) -> dict[str, np.ndarray]:
+def _broad_kind_root(broad_root: Path | Mapping[str, Path], kind: str) -> Path:
+    if isinstance(broad_root, Mapping):
+        return Path(broad_root[kind])
+    return Path(broad_root) / kind
+
+
+def load_broad_usdm_panel(
+    b33_root: Path, broad_root: Path | Mapping[str, Path]
+) -> dict[str, np.ndarray]:
     base = load_usdm_panel(b33_root)
     grid = np.asarray(base["grid_ms"], np.int64)
     shape = (len(grid), len(BROAD_SYMBOLS_UM))
     fields = {name: np.full(shape, np.nan) for name in ("open", "high", "low", "close", "quote_volume", "open_interest")}
     funding = np.zeros(shape, float)
     base_lookup = {str(symbol): index for index, symbol in enumerate(base["symbols"])}
-    broad_root = Path(broad_root)
     for destination, symbol in enumerate(BROAD_SYMBOLS_UM):
         if symbol in base_lookup:
             source = base_lookup[symbol]
@@ -129,18 +136,18 @@ def load_broad_usdm_panel(b33_root: Path, broad_root: Path) -> dict[str, np.ndar
                 fields[name][:, destination] = base[name][:, source]
             funding[:, destination] = base["funding"][:, source]
             continue
-        for path in sorted((broad_root / "klines" / symbol).glob("2023-*.csv")):
+        for path in sorted((_broad_kind_root(broad_root, "klines") / symbol).glob("2023-*.csv")):
             frame = pd.read_csv(path).drop_duplicates(subset=["open_time"], keep="last")
             event_ms = frame["open_time"].to_numpy(np.int64)
             indices, valid = _map_rows(grid, event_ms)
             for name, column in (("open", "open"), ("high", "high"), ("low", "low"), ("close", "close"), ("quote_volume", "quote_volume")):
                 fields[name][indices[valid], destination] = frame[column].to_numpy(float)[valid]
-        for path in sorted((broad_root / "metrics" / symbol).glob("2023-*.csv")):
+        for path in sorted((_broad_kind_root(broad_root, "metrics") / symbol).glob("2023-*.csv")):
             frame = pd.read_csv(path).drop_duplicates(subset=["create_time"], keep="last")
             event_ms = _utc_milliseconds(frame["create_time"])
             indices, valid = _map_rows(grid, event_ms)
             fields["open_interest"][indices[valid], destination] = frame["sum_open_interest"].to_numpy(float)[valid]
-        for path in sorted((broad_root / "funding" / symbol).glob("2023-*.csv")):
+        for path in sorted((_broad_kind_root(broad_root, "funding") / symbol).glob("2023-*.csv")):
             frame = pd.read_csv(path).drop_duplicates(subset=["calc_time"], keep="last")
             event_ms = frame["calc_time"].to_numpy(np.int64)
             indices = np.searchsorted(grid, event_ms, side="right") - 1
@@ -196,7 +203,8 @@ def load_liquidations(raw_root: Path, manifest: dict, grid_ms: np.ndarray) -> di
     return {"quantity": quantity, "available": available, "duplicates_removed": duplicates, "rows_kept": rows}
 
 
-def load_broad_liquidations(g021_root: Path, g021_manifest: dict, broad_root: Path,
+def load_broad_liquidations(g021_root: Path, g021_manifest: dict,
+                            broad_root: Path | Mapping[str, Path],
                             broad_manifest: dict, panel: dict[str, np.ndarray]) -> dict[str, np.ndarray | int]:
     grid = np.asarray(panel["grid_ms"], np.int64)
     symbols = tuple(map(str, panel["symbols"]))
@@ -212,7 +220,9 @@ def load_broad_liquidations(g021_root: Path, g021_manifest: dict, broad_root: Pa
             sources.append((um_symbol, str(item["date"]), Path(g021_root) / item["symbol"] / f"{item['date']}.csv"))
     for item in broad_manifest["objects"]:
         if item["kind"] == "liquidation" and item["status"] == "VERIFIED":
-            sources.append((str(item["symbol"]), str(item["period"]), Path(broad_root) / "liquidation" / item["symbol"] / f"{item['period']}.csv"))
+            sources.append((str(item["symbol"]), str(item["period"]),
+                            _broad_kind_root(broad_root, "liquidation") /
+                            item["symbol"] / f"{item['period']}.csv"))
 
     for symbol, day_text, path in sources:
         if symbol not in symbols:

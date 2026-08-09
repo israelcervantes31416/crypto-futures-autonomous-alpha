@@ -28,6 +28,7 @@ import csv
 import hashlib
 import io
 import json
+import sys
 import urllib.error
 import urllib.request
 import zipfile
@@ -36,6 +37,10 @@ from datetime import date, timedelta
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+
+from alpha_engine.shared_data import binance_um_path  # noqa: E402
+
 DEST = REPO / "data" / "derived" / "btc_sensors"
 BASE = "https://data.binance.vision"
 UA = {"User-Agent": "crypto-futures-autonomous-alpha/btc-sensors"}
@@ -89,7 +94,9 @@ def _key(dataset: str, symbol: str, tag: str, cadence: str, interval: str | None
 
 def one(dataset: str, symbol: str, tag: str) -> tuple[str, str]:
     spec = DATASETS[dataset]
-    dest = DEST / "raw" / dataset / symbol / f"{tag}.csv"
+    interval = ("5m" if dataset == "metrics" else
+                "1h" if dataset == "premiumIndexKlines" else "native")
+    dest = binance_um_path(dataset, interval, "normalized_csv") / symbol / f"{tag}.csv"
     if dest.exists():
         return dataset, "cached"
     key = _key(dataset, symbol, tag, spec["cadence"], spec["interval"])

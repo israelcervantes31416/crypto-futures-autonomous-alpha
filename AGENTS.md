@@ -58,6 +58,10 @@
   `C:\Users\israe\Desktop\crypto-futures-autonomous-alpha`; vault id `d9259a688e9cf941`.
   `C:\Users\israe\Desktop\Trading` es sólo laboratorio legado y nunca el router de este
   proyecto. `.obsidian/` es configuración local ignorada por Git.
+- Los datos de mercado descargados y reutilizables viven bajo
+  `$env:TRADING_DATA_ROOT\Downloaded`: inspecciona primero la cobertura canónica, adquiere sólo
+  lo que falte cuando sea viable y no crees historiales duplicados dentro del repositorio. La
+  política detallada y las excepciones congeladas se enrutan desde `wiki/Datasets.md`.
 - Los archivos marcados `status: archived-noncanonical` **no tienen autoridad y no se cargan
   para contexto**, por mucho que parezcan estado.
 - No uses subagentes por defecto; sólo si su valor esperado supera claramente contexto,
