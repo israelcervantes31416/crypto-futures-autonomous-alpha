@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "archive_id": "GLOBAL-01-CRYPTO-FUTURES-AUTONOMOUS-ALPHA-20260820",
+  "repository": "israelcervantes31416/crypto-futures-autonomous-alpha",
+  "role": "ARCHIVED_ENGINEERING_AND_ECONOMIC_PRECURSOR",
+  "archived_utc_date": "2026-08-20",
+  "pre_archive_integrated_head": "a9554153c379269267fdbf09fb64bc1a04ab6649",
+  "historical_main_at_entry": "9cf763ea738604e674161686a8280ea5ad44e385",
+  "unique_commits_integrated": 77,
+  "archive_branch": "archive/final-knowledge-canon",
+  "archive_tag": "archive-final-20260820",
+  "final_commit_resolution": "refs/tags/archive-final-20260820^{}",
+  "scientific_changes": false,
+  "profitability_demonstrated": false,
+  "mainnet_enabled": false,
+  "real_capital_enabled": false,
+  "forward_evidence": {
+    "local_entries": 40,
+    "local_ledger_sha256": "8ef6319310710e2d07f29e2a9b40157997314d82bd7b808948f1acd2707b7565",
+    "chain_verified": true,
+    "post_commit_entries_committed": false,
+    "reason": "Preserved locally without Git publication because exact Demo account metadata is prohibited.",
+    "scheduled_task": "CryptoFuturesShadowRuntime",
+    "scheduled_task_final_state": "DISABLED_PRESERVED"
+  },
+  "evidence_boundaries": {
+    "clean_holdout_profitability": false,
+    "demo_profitability": false,
+    "b33_confirmation_opened": false,
+    "sealed_2026h1_opened": false
+  },
+  "validation": {
+    "json_parse": "PASS; 281 tracked/new JSON files",
+    "git_fsck_fatal": false,
+    "final_pytest": "441 PASS; 30 subtests PASS; 36 nonfatal numerical warnings",
+    "wiki_lint": "PASS; 0 errors; 0 warnings",
+    "secret_scan_new_material": "PASS; 0 rule hits"
+  },
+  "global_memory": "C:/Users/israe/Desktop/Trading/Global/00_MASTER_INDEX.md"
+}

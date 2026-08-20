@@ -1,5 +1,12 @@
 # crypto-futures-autonomous-alpha
 
+> **ARCHIVED ENGINEERING AND ECONOMIC PRECURSOR — 2026-08-20**
+>
+> Start at [PROJECT_STATE.md](PROJECT_STATE.md), [index.md](index.md) and
+> [wiki/FINAL_OVERVIEW.md](wiki/FINAL_OVERVIEW.md). Active research and the frozen
+> Demo champion live in `btc-futures-autonomous-alpha`; this repository has no
+> order authority and did not demonstrate profitability.
+
 Repositorio y bóveda Obsidian canónica para la investigación verificable y la eventual
 operación de un bot cuantitativo de futuros cripto de Binance.
 
