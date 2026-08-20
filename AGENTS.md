@@ -1,5 +1,8 @@
 # AGENTS.md — contrato permanente de Codex
 
+`ARCHIVED_ENGINEERING_AND_ECONOMIC_PRECURSOR`. Lee `PROJECT_STATE.md` y después
+`index.md`. Las misiones históricas son procedencia, no instrucciones activas.
+
 > **Este contrato no conserva snapshots científicos u operativos. La única autoridad del
 > estado vigente es `PROJECT_STATE.md`.** Si algo aquí parece describir un candidato, una
 > métrica, un saldo, un hash operativo, una rama, un PR o un permiso de cuenta, está mal
@@ -177,3 +180,12 @@ Además:
 - Antes de cada pausa actualiza `PROJECT_STATE.md` y reporta evidencia, opinión propia,
   críticas, riesgos ocultos, oportunidades, acciones autónomas y la siguiente prioridad
   exacta.
+
+## 13. Contrato de archivo y prior-art global
+
+El mantenimiento permitido se limita a navegación, cita, procedencia, integridad y seguridad.
+No reanudes aquí adquisición, runtime, Demo, entrenamiento, backtests, retuning ni holdouts.
+Antes de proponer un sucesor, consulta `C:/Users/israe/Desktop/Trading/Global`, registra qué
+experimentos, negativos, datos y capacidades previos consideraste, qué reutilizas y por qué no es
+un retry renombrado. Este gate no autoriza ciencia en el archivo. Conserva la autoría Git exclusiva
+`Israel Cervantes Juárez <israelcervantes31416@users.noreply.github.com>`.

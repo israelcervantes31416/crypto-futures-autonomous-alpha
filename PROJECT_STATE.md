@@ -1,19 +1,17 @@
 ---
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
-status: MISSION12_FORCED_FLOW_COMPONENT_PRESERVED_LIVE_SHADOW_OPERATING
-updated: 2026-08-09
+status: ARCHIVED_ENGINEERING_AND_ECONOMIC_PRECURSOR
+updated: 2026-08-20
 authority: sole-authority-for-current-state
-canonical_vault_root: C:\Users\israe\Desktop\crypto-futures-autonomous-alpha
-canonical_vault_id: d9259a688e9cf941
-operational_candidate: LINEAGE_035_LEG_CONCENTRATION
-scientific_benchmark: LINEAGE_028_STATE_DEPENDENT_HOLD
-orthogonal_mechanism_in_shadow: LINEAGE_042_MAGNITUDE_GATED_CASCADE
-active_branch: mission-12/adaptive-challenger
+canonical_vault_root: .
+operational_candidate: null
+scientific_benchmark: HISTORICAL_LINEAGE_028
+orthogonal_mechanism_in_shadow: HISTORICAL_G021B
+active_branch: main
+archive_work_branch: archive/final-knowledge-canon
 profitable_strategy_demonstrated: false
-active_pr: 13
-history_archive: docs/archive/PROJECT_STATE.20260803.superseded.md
-tags: [crypto-futures, mission-09, development, operation, llm-wiki]
+tags: [crypto-futures, archive, precursor, llm-wiki]
 sources:
   - artifacts/forward/runtime_ledger.jsonl
   - artifacts/results
@@ -21,11 +19,17 @@ sources:
   - log.md
 ---
 
-# Estado vigente — Crypto Futures Autonomous Alpha
+# Estado terminal — Crypto Futures Autonomous Alpha
 
-**Única autoridad del estado actual.** Los contratos son permanentes y `index.md` sólo enruta.
-Historia y detalle viven en [[log]], `wiki/` y evidencia primaria; la versión previa está archivada
-como no canónica.
+Única autoridad actual; `index.md` sólo enruta.
+
+## 0. Cierre GLOBAL-01 — autoridad vigente
+
+Archivo sin misión, candidato, runtime u órdenes activos; `profitable_strategy_demonstrated=false`.
+Task legado deshabilitado; ledger local de 40 entradas preservado fuera del commit por metadata
+exacta Demo. M11 supersede «canary listo»: faltaba recuperar writes ambiguos. Canon:
+[[FINAL_OVERVIEW]], [[ENGINEERING_LINEAGE]], [[ECONOMIC_LINEAGE]], [[CAPABILITY_TRANSFER]] y
+[[NEGATIVE_KNOWLEDGE]]. Lo siguiente es el snapshot `a955415`, no instrucción vigente.
 
 ## 1. Objetivo actual
 

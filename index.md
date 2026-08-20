@@ -7,11 +7,22 @@ sources:
   - PROJECT_STATE.md
 ---
 
-# LLM Wiki — router
+# LLM Wiki — archive router
 
-This page routes; it never overrides [[PROJECT_STATE]]. Cold start: contract → this router → 1–4
-pages below. Open `PROJECT_STATE.md`, `DECISIONS.md`, missions or primary evidence only when the
-question needs their authority or detail; none is mandatory initial context.
+This repository is `ARCHIVED_ENGINEERING_AND_ECONOMIC_PRECURSOR`. Cold start:
+contract → [[PROJECT_STATE]] → [[FINAL_OVERVIEW]] → the focal archive pages below.
+
+| Read first | Contains |
+|---|---|
+| [[FINAL_OVERVIEW]] | Terminal verdict and evidence boundaries |
+| [[ENGINEERING_LINEAGE]] | Runtime/order/accounting genealogy and corrected safety status |
+| [[ECONOMIC_LINEAGE]] | Strategy families, near-misses and terminal verdicts |
+| [[CAPABILITY_TRANSFER]] | Flagship transfer classification |
+| [[NEGATIVE_KNOWLEDGE]] | Failures and reopening conditions |
+| [[DATA_ASSETS]] / [[UNDERUSED_ASSETS]] | Reusable data and assets |
+| [[PROVENANCE]] | Git, artifact and forward-evidence identities |
+
+The historical router remains below. It never overrides terminal archive pages.
 
 | Read | Contains | Read when |
 |---|---|---|
