@@ -10,7 +10,8 @@ sources:
 # LLM Wiki — archive router
 
 This repository is `ARCHIVED_ENGINEERING_AND_ECONOMIC_PRECURSOR`. Cold start:
-contract → [[PROJECT_STATE]] → [[FINAL_OVERVIEW]] → the focal archive pages below.
+global [Trading router](C:/Users/israe/Desktop/Trading/00_HOME.md) → contract →
+[[PROJECT_STATE]] → [[FINAL_OVERVIEW]] → the focal archive pages below.
 
 | Read first | Contains |
 |---|---|

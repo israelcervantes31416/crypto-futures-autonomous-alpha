@@ -3,6 +3,22 @@
 `ARCHIVED_ENGINEERING_AND_ECONOMIC_PRECURSOR`. Lee `PROJECT_STATE.md` y después
 `index.md`. Las misiones históricas son procedencia, no instrucciones activas.
 
+## Gate global de prior art
+
+Antes de cualquier mantenimiento, propuesta de reactivación o implementación:
+
+1. Lee `C:/Users/israe/Desktop/Trading/00_HOME.md` y
+   `C:/Users/israe/Desktop/Trading/Global/00_MASTER_INDEX.md`.
+2. Busca Alpha Map, Negative Knowledge, Open Hypotheses, Underused Assets, Data
+   Assets, Capability Registry y Experiment Registry.
+3. Sigue sólo los enlaces relevantes a Wikis locales; verifica decisiones materiales
+   contra artefactos/código primarios y busca implementación existente en los cuatro repos.
+4. Registra `PREWORK`: conocimiento, fallos, código, datos y tests reutilizados,
+   incertidumbre abierta y por qué cualquier trabajo nuevo sería necesario.
+
+Nada puede llamarse nuevo ni implementarse hasta cerrar este gate. Este repositorio
+sigue archivado: el gate no autoriza investigación, runtime, Demo ni holdouts aquí.
+
 > **Este contrato no conserva snapshots científicos u operativos. La única autoridad del
 > estado vigente es `PROJECT_STATE.md`.** Si algo aquí parece describir un candidato, una
 > métrica, un saldo, un hash operativo, una rama, un PR o un permiso de cuenta, está mal
@@ -59,8 +75,8 @@
   defecto el repo, la bóveda, el legado, los logs ni los trials.
 - Raíz canónica del repositorio y de la bóveda Obsidian:
   `C:\Users\israe\Desktop\crypto-futures-autonomous-alpha`; vault id `d9259a688e9cf941`.
-  `C:\Users\israe\Desktop\Trading` es sólo laboratorio legado y nunca el router de este
-  proyecto. `.obsidian/` es configuración local ignorada por Git.
+  `C:\Users\israe\Desktop\Trading` es el router global de prior art; esta Wiki local
+  conserva el detalle del precursor. `.obsidian/` es configuración local ignorada por Git.
 - Los datos de mercado descargados y reutilizables viven bajo
   `$env:TRADING_DATA_ROOT\Downloaded`: inspecciona primero la cobertura canónica, adquiere sólo
   lo que falte cuando sea viable y no crees historiales duplicados dentro del repositorio. La
