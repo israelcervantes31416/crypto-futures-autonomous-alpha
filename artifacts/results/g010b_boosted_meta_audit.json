@@ -1,0 +1,85 @@
+{
+  "action_utility": {
+    "0.5": {
+      "annualized_realized_pct": -9.065118333644651,
+      "observations": 179
+    },
+    "1.0": {
+      "annualized_realized_pct": 13.735440219605872,
+      "observations": 759
+    },
+    "1.5": {
+      "annualized_realized_pct": 7.3686635683089,
+      "observations": 364
+    }
+  },
+  "checks": {
+    "action_monotonicity": false,
+    "bootstrap_ci_above_zero": false,
+    "causal_truncation": true,
+    "risk_no_worse": false,
+    "window_stability": false
+  },
+  "contract": "artifacts/freezes/g010b_boosted_meta_audit_contract.json",
+  "half_deltas_annual_pct": [
+    2.6538352656454482,
+    0.1134300120699453
+  ],
+  "id": "G010B-BOOSTED-META-AUDIT",
+  "mission": "MISSION-12",
+  "paired_block_bootstrap": {
+    "ci95_high_pct": 4.655533772768488,
+    "ci95_low_pct": -0.8947281935990742,
+    "observed_delta_annual_pct": 1.3836326388576967,
+    "probability_delta_positive": 0.92
+  },
+  "paired_windows": [
+    {
+      "delta_annual_pct": -2.043288652807,
+      "start_day_ms": 1621814400000
+    },
+    {
+      "delta_annual_pct": 4.590331020905185,
+      "start_day_ms": 1632700800000
+    },
+    {
+      "delta_annual_pct": 8.650432694729467,
+      "start_day_ms": 1643587200000
+    },
+    {
+      "delta_annual_pct": 2.1706589634922477,
+      "start_day_ms": 1654473600000
+    },
+    {
+      "delta_annual_pct": -0.7966305483396177,
+      "start_day_ms": 1665360000000
+    },
+    {
+      "delta_annual_pct": -1.727500234587448,
+      "start_day_ms": 1676246400000
+    },
+    {
+      "delta_annual_pct": 3.3655276149060316,
+      "start_day_ms": 1687132800000
+    },
+    {
+      "delta_annual_pct": 0.1604875698316057,
+      "start_day_ms": 1698019200000
+    },
+    {
+      "delta_annual_pct": 4.01617674902045,
+      "start_day_ms": 1708905600000
+    },
+    {
+      "delta_annual_pct": -1.9130109976768201,
+      "start_day_ms": 1719792000000
+    },
+    {
+      "delta_annual_pct": -0.7233613808105523,
+      "start_day_ms": 1730678400000
+    }
+  ],
+  "positive_windows": 6,
+  "truncation_compare_stop": 1391,
+  "verdict": "NO_PASS"
+}

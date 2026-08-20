@@ -34,14 +34,18 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import sys
 from datetime import date
 from pathlib import Path
 
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+
+from alpha_engine.shared_data import binance_um_path  # noqa: E402
+
 INTRADAY = REPO / "data" / "derived" / "intraday" / "train_15m_panel.npz"
-SENSORS = REPO / "data" / "derived" / "btc_sensors" / "raw"
 OUT = REPO / "data" / "derived" / "btc_sensors" / "btc_features.npz"
 
 EXECUTION_UNIVERSE = ["BTCUSDT", "ETHUSDT"]
@@ -143,7 +147,7 @@ def load_metrics(symbol: str, day_ms: np.ndarray) -> dict[str, np.ndarray]:
     n = day_ms.shape[0]
     fields = ["oi", "oi_value", "tt_count_ls", "tt_sum_ls", "crowd_count_ls", "taker_ls"]
     acc = {f: np.full(n, np.nan) for f in fields}
-    folder = SENSORS / "metrics" / symbol
+    folder = binance_um_path("metrics", "5m", "normalized_csv") / symbol
     if not folder.exists():
         return acc
     day0 = int(day_ms[0])
@@ -174,7 +178,7 @@ def load_funding(symbol: str, day_ms: np.ndarray) -> np.ndarray:
     """Daily sum of realised 8-hourly funding. Positive means longs pay."""
     n = day_ms.shape[0]
     out = np.full(n, np.nan)
-    folder = SENSORS / "fundingRate" / symbol
+    folder = binance_um_path("fundingRate", "native", "normalized_csv") / symbol
     if not folder.exists():
         return out
     day0 = int(day_ms[0])
@@ -197,7 +201,7 @@ def load_basis(symbol: str, day_ms: np.ndarray) -> np.ndarray:
     """Daily mean premium index: perpetual mark against the spot index."""
     n = day_ms.shape[0]
     out = np.full(n, np.nan)
-    folder = SENSORS / "premiumIndexKlines" / symbol
+    folder = binance_um_path("premiumIndexKlines", "1h", "normalized_csv") / symbol
     if not folder.exists():
         return out
     day0 = int(day_ms[0])

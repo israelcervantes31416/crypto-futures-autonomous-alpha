@@ -1,0 +1,14 @@
+{
+  "id": "G021-COINM-FORCED-FLOW-SCHEMA-AMENDMENT",
+  "parent": "artifacts/freezes/g021_coinm_forced_flow_contract.json",
+  "status": "FROZEN_BEFORE_FIRST_ECONOMIC_RESULT",
+  "reason": "The first verified CSV established the provider schema and exposed exact duplicate rows; no payoff or event statistic had been computed.",
+  "row_identity": "all ten published CSV columns",
+  "deduplication": "drop exact duplicate rows within each verified daily file before aggregation",
+  "quantity": "sum last_fill_quantity, never original_quantity or accumulated_fill_quantity; the latter are order-state fields and would double count partial execution state",
+  "side_semantics": "BUY is forced buying from short liquidation; SELL is forced selling from long liquidation",
+  "normalization": "quantity is normalized only against the same symbol and side's expanding history; no cross-symbol quantity comparison or unverified contract-size conversion",
+  "day_availability": "a verified ZIP with header and no executions is zero forced flow; an unpublished/missing ZIP is unknown and its bars are excluded",
+  "timestamp": "event millisecond assigned to its containing left-closed five-minute bucket and available only at the next bucket boundary",
+  "forbidden": "no 2024+ values, no economic threshold changes, no result-conditioned parsing"
+}

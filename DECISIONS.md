@@ -372,8 +372,8 @@ visto. Ver [[Cascade Exhaustion]] §4bis.
 ## D-043 — Floor económico vinculante para toda oportunidad agresiva promovida
 
 Autoridad: **mandato humano explícito** del usuario, incorporado a MISSION-09 §2.3 en la revisión 3.
-Estado: `ACTIVE`. **Es un gate de promoción, no una métrica.** No deroga ningún criterio previo: se
-suma a §14 de la misión, que pasa a ser necesario y no suficiente para una oportunidad agresiva.
+Estado: `SUPERSEDED_BY_D073`. Fue el gate de los contratos evaluados bajo esta decisión, cuyos
+resultados no cambian; ya no es el gate global de componentes de MISSION-12.
 
 Cinco cláusulas simultáneas:
 
@@ -1189,3 +1189,246 @@ Sharpe 1.367 sobre **40 símbolos congelados y 8 legs**, el proyecto nunca ha pr
 señal sobre el **universo causal point-in-time de 206 símbolos** con construcción neutral al mercado.
 Eso multiplica la amplitud disponible sin exigir un IC mayor, y el coste a ese horizonte no es
 vinculante. **Cero de las 46 lineages ha hecho esa prueba.**
+
+## D-062 — Aprender retornos absolutos borra el único prior económico que sí funciona
+
+Fecha: 2026-08-07. Autoridad: G009, MISSION-12. Estado: `ACTIVE`.
+
+G009 fue el primer harness común de modelos adaptativos: ridge, logística, boosting, cuantiles y
+ensemble, todos congelados y walk-forward. Ninguno produjo gross edge material (rango anual
+−0.28%…+0.70%); el turnover añadió 3.54%…6.31% de coste y dejó −3.46%…−6.56% neto. No es un caso de
+accuracy insuficiente ni de costes exagerados: el target absoluto no recuperó la estructura de
+momentum persistente que sostiene L035.
+
+Consecuencia: **G009 queda cerrado sin retuning.** El siguiente uso legítimo de aprendizaje conserva
+el mecanismo L035 intacto y pregunta si una meta-política causal mejora su asignación de riesgo.
+Volver a un modelo absoluto exige información nueva o un mecanismo distinto, no más hiperparámetros.
+Evidencia: `artifacts/freezes/g009_adaptive_challenger_contract.json`,
+`artifacts/results/g009_adaptive_challenger.json`.
+
+## D-063 — El modelo identifica estados adversos, no una escala monotónica de convicción
+
+Fecha: 2026-08-07. Autoridad: G010/G010b, MISSION-12. Estado: `ACTIVE_LIMITED`.
+
+Preservar L035 y aprender sólo exposición produjo el primer screen survivor adaptativo: 8.36% neto
+contra 6.97% en fechas iguales. La auditoría pareada lo cerró como challenger: CI95 del delta
+−0.89…+4.66pp, sólo 6/11 ventanas mejoran, DD y ES empeoran. La causalidad sí pasa bit-exacta.
+
+El conocimiento reusable es más estrecho: el bucket adverso realizó −9.07% anual a 0.5×, el normal
+13.74% a 1× y el supuesto bucket de alta convicción sólo 7.37% a 1.5×. Por tanto el modelo contiene
+información para **abstención**, no evidencia para upsize. G010 no se retunea. G011 predeclara una
+nueva política `FLAT`/1×, reconociendo que fue seleccionada sobre TRAIN consumido.
+
+Evidencia: `artifacts/results/g010_adaptive_champion_overlay.json`,
+`artifacts/results/g010b_boosted_meta_audit.json`.
+
+## D-064 — La abstención mejora riesgo, pero la información actual no generaliza el gate
+
+Fecha: 2026-08-07. Autoridad: G011, MISSION-12. Estado: `ACTIVE_LIMITED`.
+
+Convertir el forecast adverso en `FLAT` elevó L035 de 6.97% a 8.87%, Sharpe 0.744→1.035 y mejoró
+DD/ES. Aun así falló el contrato: delta +1.90pp <2pp, 6/11 ventanas, segunda mitad −1.03pp y CI95
+del delta −1.01…+5.56pp. G011 queda cerrado sin mover el umbral.
+
+La inferencia útil no es «casi pasa», sino que abstenerse puede preservar capital y las features
+actuales no identifican el estado de forma estable. La siguiente prueba requiere información nueva;
+G012 predeclara OI y posicionamiento públicos point-in-time. Evidencia:
+`artifacts/results/g011_utility_flat_gate.json`.
+
+## D-065 — Los estados HMM son reales pero ambos tienen utilidad L035 positiva
+
+Fecha: 2026-08-07. Autoridad: G013, MISSION-12. Estado: `ACTIVE`.
+
+El HMM causal de dos estados pasó disciplina temporal, pero en cada refit ambos estados tuvieron
+utilidad futura L035 positiva. Casi siempre replicó al champion y perdió 0.25pp. G013 queda cerrado
+sin buscar tres estados ni cambiar features.
+
+G009–G013 agotan overlays sobre la información actual. G014 congela OI/posicionamiento y requiere
+autorización humana para B33 SELECTION 2024. Evidencia:
+`artifacts/results/g013_hidden_regime_utility.json`.
+
+## D-066 — La frontera activa es 10× final en ~12 meses, neta y sin leverage
+
+Fecha: 2026-08-07. Autoridad: mandato humano explícito, MISSION-12. Estado: `ACTIVE`.
+
+El objetivo se evalúa como **equity final ≥10× equity inicial**, no como etiqueta porcentual. El
+crecimiento debe proceder de alpha, payoff natural, frecuencia, capital recycling, compounding,
+breadth, horizontes, sleeves independientes, abstención y asignación; gross agregado nunca supera
+1.0 en la línea activa. Esto sustituye sólo el uso de leverage para alcanzar la ambición terminal.
+
+Consecuencia adversarial: L035 sigue intacta en prospectivo pero deja de ser el centro de la búsqueda;
+7.49% anual no es un precursor cuantitativamente cercano a 10×. G014/B33 permanece cerrado y no
+bloquea. G015 cambia el objeto aprendido de retorno medio a **probabilidad, utilidad logarítmica y
+tiempo de primer paso de movimientos que dejan +10% neto**, en walk-forward DEVELOPMENT y con capital
+reciclable. Evidencia contractual:
+`artifacts/freezes/g015_first_passage_distributional_contract.json`.
+
+## D-067 — First-passage tiene techo, pero la discriminación y el truncamiento destruyen la economía
+
+Fecha: 2026-08-07. Autoridad: G015, MISSION-12. Estado: `ACTIVE`.
+
+G015 midió 364,448 side-events causales y un oracle top-decile enorme: el sustrato tiene magnitud y
+frecuencia suficientes en principio. El modelo real, walk-forward y calibrado sólo con pasado,
+seleccionó 1,713 trades/año-equivalente 575 y perdió **29.74% geométrico anual**, Sharpe −1.325,
+DD 77.49%, ES95 diario −3.22% y ruina bootstrap 87.75%. El target rate fue 28.20% contra 26.51%
+uncondicional, muy por debajo del ~35% requerido por +10/−5 después de costes. Peor: el score de
+log-growth no fue monotónico fuera de muestra; subirlo redujo utilidad.
+
+No se retunea G015. La conclusión no es que las colas sean impredecibles en general: es que clasificar
+primer paso y liquidar a +10/−5 convierte el problema en una frontera de probabilidad muy exigente y
+corta precisamente la cola favorable capaz de pagar 10×. G016 conserva el target +10% como
+probabilidad informativa, aprende utilidad neta a 14/30d y usa una salida sin profit cap: invalidación
+de estado tras 7d o 60d máximo. Evidencia: `artifacts/results/g015_first_passage_distributional.json`,
+`artifacts/results/g015_first_passage_trades.jsonl`.
+
+## D-068 — Preservar colas corrige el signo, pero OHLCV no identifica suficientes episodios 10×
+
+Fecha: 2026-08-07. Autoridad: G016, MISSION-12. Estado: `ACTIVE`.
+
+G016 eliminó el profit target y mantuvo trades hasta invalidación de estado. El resultado pasó a
+**+2.16% geométrico anual**, Sharpe 0.269, DD 12.49%, sin ruina; los 13 trades promediaron **+7.23%
+neto** y 4 superaron +10%. La corrección de payoff funcionó, pero el sistema quedó 97.46% FLAT y
+produjo sólo 4.46 trades/año. No es challenger ni una ruta cuantitativa hacia 10×.
+
+No se rebajan los hurdles ni se retunea el modelo. La información OHLCV actual agota esta versión:
+el siguiente test legítimo debe aportar un sensor causal sobre participación y crowdedness. G017 usa
+sólo B33 DEVELOPMENT y compara el mismo learner BASE contra BASE+OI/mark/funding/intraday-state; no
+abre B33 SELECTION. Evidencia: `artifacts/results/g016_uncapped_trend_survival.json`,
+`artifacts/freezes/g017_oi_participation_trend_contract.json`.
+
+## D-069 — OI/funding Binance no añaden discriminación; la siguiente información debe ser externa
+
+Fecha: 2026-08-07. Autoridad: G017, MISSION-12. Estado: `ACTIVE`.
+
+En B33 DEVELOPMENT, el brazo BASE no abrió trades bajo el hurdle 10×. Añadir OI, mark-basis,
+funding e intraday state abrió cuatro y produjo **−5.48% geométrico anual**, Sharpe −0.882. La
+diferencia log anual contra BASE fue −5.64pp, CI95 −18.83…+2.61 y P(sensor>base)=15.35%.
+La información de participación del mismo perp no resuelve la identificación.
+
+No se abren subsets ni B33 SELECTION. G018 predeclara una fuente distinta: volumen y precio spot
+Coinbase frente a Binance USD-M. La hipótesis causal es que una tendencia financiada por demanda cash
+externa sobrevive mejor que una dominada por OI/funding del perp. La adquisición es pública,
+read-only, sin autenticación y estrictamente DEVELOPMENT. Evidencia: `artifacts/results/g017_oi_participation_trend.json`,
+`artifacts/freezes/g018_cross_venue_spot_leadership_contract.json`.
+
+## D-070 — Spot externo contiene información débil; el cuello exige asignación portfolio y listings
+
+Fecha: 2026-08-07. Autoridad: G018, MISSION-12. Estado: `ACTIVE`.
+
+Coinbase spot elevó el brazo comparable de −0.22% a **+1.01% geométrico anual** y Sharpe −0.031→
+0.201, pero produjo seis trades, sólo ganó 2/6 ventanas, empeoró ES y el bootstrap del delta fue
++1.23pp log/año con CI95 −4.72…+7.54 y P(delta>0)=64.8%. La hipótesis spot-led es plausible pero
+demasiado débil y escasa; G018 queda cerrado sin subsets.
+
+La revisión expuso además un supuesto heredado contrario a 10×: todos los motores recientes exigían
+90 días de listing history, excluyendo la fase de price discovery de mayor dispersión. La regla de
+90d es correcta para reproducir L035, no una ley de operabilidad. G019 no la relaja dentro de la misma
+lineage: crea un mecanismo portfolio distinto con cohortes 7–30/31–90d, costes más duros y asignación
+online entre sleeves, junto a controles establecidos. Evidencia:
+`artifacts/results/g018_cross_venue_spot_leadership.json`,
+`artifacts/freezes/g019_online_lifecycle_portfolio_contract.json`.
+
+## D-071 — Listings no contienen el salto; queda beta direccional como payoff distinto
+
+Fecha: 2026-08-07. Autoridad: G019, MISSION-12. Estado: `ACTIVE`.
+
+G019 midió 8,350 symbol-days early y 18,626 discovery, con costes 84bp y sin survival filter. Ningún
+sleeve alcanzó simultáneamente utilidad diaria `ln(10)/365` y P(+10%/14d)≥0.5; allocator y controles
+quedaron FLAT. La atribución congelada tampoco ocultó un survivor: listings long/short destruyeron
+capital; el mejor primitivo, momentum establecido 30d long, fue apenas 1.067× anual con DD ~99% bajo
+los eventos adversos declarados. Reducir hurdles fabricaría frecuencia, no 10×.
+
+La ruta OHLCV restante cambia el objeto económico: capturar el beta direccional completo de ciclos
+alcistas/bajistas con una cesta high-beta y salida sólo al cambiar el estado. G020 usa HMM causal de
+tres estados y mapea cada estado a LONG/SHORT/FLAT exclusivamente con training. No modifica G013:
+allí ambos estados tenían utilidad L035 positiva; aquí las acciones son direccionales y el payoff es
+otro. Evidencia: `artifacts/results/g019_online_lifecycle_portfolio.json`,
+`artifacts/freezes/g020_directional_regime_beta_contract.json`.
+
+## D-072 — El dominio histórico actual queda cerrado; forzar beta destruye geometría
+
+Fecha: 2026-08-07. Autoridad: G020, MISSION-12. Estado: `SUPERSEDED_BY_D073` en su conclusión global;
+la evidencia y el cierre de la especificación G020 permanecen vigentes.
+
+G020 aplicó un HMM causal de tres estados a 973 días walk-forward y resolvió cada mapping sólo con
+training purgado. Ningún estado alcanzó a la vez utilidad diaria `ln(10)/365` y probabilidad mínima
+de campaña +10%; por contrato, el candidato y el control HMM de dos estados quedaron totalmente
+`FLAT`. Esto es abstención correcta, no una estrategia rentable.
+
+Forzar dirección mostró por qué no se relaja el hurdle: always-long terminó en 0.535×, −20.92%
+geométrico anual, DD 77.86%, ES95 diario −10.80% y ruina bootstrap 65.25%; always-short perdió
+69.93% geométrico anual y BTC60-sign 63.70%. La aritmética positiva del control long (+17.84% anual)
+era engañosa frente a su geometría negativa y a eventos de desaparición adversos.
+
+G015–G020 ya usaron materialmente probabilidad calibrada, distribuciones de primer paso,
+supervivencia, utilidad geométrica, asignación online y estados ocultos como generadores de alpha.
+La hipótesis de subexplotación era correcta al inicio y queda corregida; esos métodos no descubrieron
+una economía cercana a 10× en OHLCV, ciclo de listing, OI/funding Binance ni spot Coinbase diario.
+El cierre es del **dominio histórico actual**, no del objetivo. Desde aquí sólo procede evidencia
+genuinamente prospectiva o un split sellado con autorización humana explícita; no más estimadores,
+subsets ni hurdles menores sobre la misma matriz. Evidencia:
+`artifacts/results/g020_directional_regime_beta.json`.
+
+## D-073 — 10× es una propiedad del sistema; DEVELOPMENT continúa
+
+Fecha: 2026-08-07. Autoridad: mandato humano explícito, MISSION-12. Estado: `ACTIVE`.
+
+La frontera de equity final ≥10× en ~12 meses pertenece al sistema completo. No es un hurdle que cada
+sleeve, señal, régimen, modelo u horizonte deba superar aisladamente. Un componente es elegible si su
+contribución marginal mejora materialmente crecimiento geométrico, expectativa, riesgo o independencia,
+aunque su retorno standalone sea menor.
+
+La aspiración del conjunto de señales agresivas es ≥+10% neto medio realizado por señal sobre winners,
+losers, invalidaciones, costes, missed fills y tails. No es un target fijo ni permiso para seleccionar
+sólo winners. G019/G020 siguen midiendo correctamente sus contratos; queda retirada únicamente la
+inferencia de que agotan DEVELOPMENT o todo el dominio informativo.
+
+DEVELOPMENT reversible continúa sin abrir B33 ni otro split sellado. La siguiente búsqueda prioriza
+información causal nueva capaz de distinguir oportunidades extraordinarias —en particular flujo
+forzado/deleveraging observado directamente o mediante sensores point-in-time— y evalúa contribución
+portfolio, no suficiencia 10× standalone.
+
+## D-074 — Forced flow directo aporta un componente material sólo post-evento; medirlo forward
+
+Fecha: 2026-08-07. Autoridad: G021–G026, MISSION-12. Estado: `ACTIVE_LIMITED_PROSPECTIVE`.
+
+G021B amplió sin cambiar mecánica el sensor directo COIN-M a 33 mercados. En 127 días pseudo-OOS:
+equity 1.03945×, +11.76% geométrico anualizado, Sharpe 1.480, DD 1.60%, ES95 −0.958%, 45 trades a
++0.922% neto medio y +0.415% bajo 84bp. Añadido a L035 aportó +11.12pp/año de log-growth con
+correlación activa −0.033. Es un **componente material bajo D-073**, no promoción: primera mitad
+negativa, 2/5 ventanas positivas, ES combinado peor y sólo dos señales agresivas a +2.19% medio.
+
+Las falsificaciones ubican el mecanismo. Convertir eventos en clusters dejó el policy `FLAT` (G022);
+Coinbase spot intradía no eligió ningún OOS y perdió contra su control stale (G023); neutralizar beta
+volvió −0.456% el par mientras el mismo alt unhedged dio +1.13% (G024); anticipar la cascada con
+hazard boosting produjo 162 señales a −0.657% y −28.0% geométrico, peor con OI/funding que sin ellos
+(G026). No se retunea. En las representaciones consumidas, el valor medido existe **después** de la
+liquidación directa, en dirección absoluta y sin hedge; no antes del evento, no en spot-confirmation
+y no en residual beta-neutral.
+
+El archive post-sello no publica `liquidationSnapshot` (G025: 9/9 probes 404, control kline 200), por
+lo que no se sustituyó la fuente. G025A usa el stream público merged UM/CM `!forceOrder@arr`, quedó
+`CONNECTED` y capturó su primer snapshot in-universe con receipt comprometido. La colección prueba
+disponibilidad y causalidad prospectiva, no rentabilidad. G021B se preserva inmutable hasta acumular
+resultados resueltos; B33/2026H1 continúan cerrados. Evidencia:
+`artifacts/results/g021b_broad_forced_flow.json`,
+`artifacts/results/g026_forced_flow_hazard.json`,
+`artifacts/results/g025a_force_order_checkpoint.json`.
+
+## D-075 — Una sola copia activa para datos descargados; evidencia científica permanece local
+
+Fecha: 2026-08-09. Autoridad: mandato humano explícito y
+`MISSION_AUTONOMOUS_ALPHA_SHARED_DOWNLOADED_DATA_MIGRATION`. Estado: `ACTIVE`.
+
+Los datos de mercado públicos raw o normalizados y reutilizables de autonomous-alpha se resuelven
+exclusivamente mediante `TRADING_DATA_ROOT/Downloaded`; no existe fallback repo-local. La estructura
+es source-first —venue, mercado, tipo, resolución y representación— y toda adquisición futura debe
+consultar la cobertura canónica y traer sólo lo ausente cuando sea viable.
+
+La separación es semántica, no por tamaño: paneles, features, labels, splits, modelos, resultados,
+freezes, manifests y ledgers siguen siendo proyecto-locales. Los snapshots históricos cuyo path
+participa en reproducibilidad se conservan como excepción declarada y read-only. La migración
+comparó hashes fuertes contra el `TradingData` existente, copió y verificó 22,979 archivos
+(2,399,203,445 bytes), y sólo entonces retiró 22,882 copias bajo `data/`. Cero candidato, gate,
+coste, seed, floor, resultado o ventana cambió; B33/CONFIRMATION no se abrió. Evidencia:
+`artifacts/data_migration/autonomous_alpha_shared_downloaded_data_migration.json`.

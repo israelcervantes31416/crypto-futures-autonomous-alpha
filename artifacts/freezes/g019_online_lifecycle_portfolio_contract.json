@@ -1,0 +1,60 @@
+{
+  "id": "G019-ONLINE-LIFECYCLE-PORTFOLIO-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_FIRST_RESULT",
+  "authority": "D-070 and the G018 next-if-fail requirement to switch to portfolio-level regime/allocation",
+  "question": "Can an online geometric-utility allocator route unlevered capital across independent lifecycle, trend and market sleeves often enough to create a material challenger, especially by using the post-listing price-discovery phase excluded from established-universe engines?",
+  "evidence_class": "DEVELOPMENT_TRAIN_ONLY_PSEUDO_OUT_OF_SAMPLE; CANNOT PROMOTE",
+  "data": {
+    "path": "data/derived/universe/usdm_daily_full_universe.npz",
+    "checksum": "5e460b42b66abf2d53b8f0d673b7d4683450b89c4d697dfe673600ab7204cf30",
+    "window": "2020-01-01 through 2024-12-31 DEVELOPMENT only",
+    "listing_clock": "cumulative observed daily bars; post-listing sleeves admit only symbols whose first print occurs after panel start, so pre-window listings with censored age never enter them",
+    "sealed_data": "none"
+  },
+  "primitive_sleeves_fixed": [
+    "ESTABLISHED_MOM30_LONG and SHORT: age>=90, 20d median volume>=5m, five extreme names",
+    "ESTABLISHED_MOM90_LONG and SHORT: same eligibility and five names",
+    "EARLY_LISTING_LONG and SHORT: observed age 7..30, trailing 3d median volume>=5m, up to five names; if more qualify choose highest trailing median volume",
+    "DISCOVERY_LONG and SHORT: observed age 31..90, trailing 7d median volume>=5m, up to five names; if more qualify choose highest trailing median volume",
+    "BREAKOUT_LONG and BREAKDOWN_SHORT: established names nearest causal 20d high/low with aligned 7d momentum",
+    "MARKET_LONG and MARKET_SHORT: ten most liquid established names"
+  ],
+  "sleeve_construction": {
+    "weighting": "equal weight within each sleeve, gross=1 before allocator weight",
+    "rebalance": "every 7 calendar rows; holdings frozen between rebalances",
+    "return_timing": "state through close t, weights execute open t+1, daily PnL next-open to next-open",
+    "cost": "42bp one-way on every unit of sleeve turnover (84bp round trip) plus adverse 2bp funding per gross day; stress 70bp one-way plus 3bp/day",
+    "missing_or_delisting": "next open missing after a held symbol is a -100% position loss; counted, never dropped",
+    "no_survival_filter": true
+  },
+  "online_allocator": {
+    "warmup_days": 365,
+    "update_every_days": 7,
+    "lookback_days": 126,
+    "inputs": "only realized net sleeve returns available before the allocation timestamp",
+    "utility": "42-day-half-life exponentially weighted mean log return minus 0.5 variance minus 0.25 times the absolute magnitude of empirical ES95",
+    "uncertainty": "subtract 0.25 standard-error bound from each sleeve utility",
+    "target_probability": "Beta(1,1) posterior P that a non-overlapping 14d sleeve campaign compounds >=+10% net",
+    "eligibility": "sleeve utility per day >=ln(10)/365 and posterior target probability>=0.50",
+    "allocation": "positive eligible utilities softmaxed with fixed temperature 50; at most three sleeves; pairwise trailing correlation >0.75 keeps only the higher-utility sleeve",
+    "cash": "FLAT whenever no sleeve clears both hurdles"
+  },
+  "portfolio": {
+    "maximum_gross": 1.0,
+    "allocated_gross": "sum of sleeve weights capped at 0.90; overlapping symbol exposures are netted before cost and gross checks; marked gross above 1.0 is reduced at the next observed open with one-way cost",
+    "compounding": true,
+    "leverage": "forbidden",
+    "controls": ["equal-weight eligible-sleeve allocator", "best single causal sleeve chosen only from trailing data", "permanent cash"]
+  },
+  "walk_forward_reporting": "allocator is genuinely online after 365d; an effective sleeve campaign is each nonzero sleeve allocation at a weekly update; report calendar years, chronological halves, rolling 365d, sleeve attribution, turnover, concentration, ES, DD, ruin and capacity",
+  "serious_gate": [
+    "geometric annual growth >=50%", "Sharpe >=1.25", "DD<=25%", "both halves and >=3/4 scored calendar years positive",
+    ">=100 effective sleeve campaigns/year", "top sleeve <=35% and top five symbols <=40% absolute PnL",
+    "bootstrap 50% ruin probability=0", "stress remains positive", "beats equal-weight control on growth, Sharpe, DD and ES"
+  ],
+  "frontier_gate": ["geometric annual and median rolling-365 multiple >=10", "no rolling year below 1", "every serious gate passes"],
+  "next_if_serious": "freeze candidate and install immutable shadow; a clean sealed split still requires human authorization",
+  "next_if_fail": "close the tested sleeve set and online allocator without changing cohorts, thresholds or temperature; only genuinely prospective evidence or a new payoff/data domain can continue",
+  "not_claimed": ["post-listing volatility is not automatically alpha", "DEVELOPMENT cannot promote", "no leverage, orders or capital"]
+}

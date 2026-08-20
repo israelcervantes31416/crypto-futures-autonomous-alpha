@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0",
+  "completed_at_utc": "2026-08-09T16:21:00Z",
+  "repository": {
+    "path": "C:\\Users\\israe\\Desktop\\crypto-futures-autonomous-alpha",
+    "remote": "https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha.git",
+    "branch": "codex/shared-data-migration",
+    "head_before": "e1ce5e14e0b2a8f217e363a18fec26fff344c793"
+  },
+  "canonical_store": {
+    "environment_variable": "TRADING_DATA_ROOT",
+    "root": "C:\\Users\\israe\\Desktop\\TradingData",
+    "downloaded_namespace": "C:\\Users\\israe\\Desktop\\TradingData\\Downloaded",
+    "layout": "Downloaded/{venue}/{market}/{data_type}/{resolution}/{representation}",
+    "full_manifest": "C:\\Users\\israe\\Desktop\\TradingData\\Downloaded\\_manifests\\autonomous-alpha-shared-downloaded-data.json",
+    "full_manifest_sha256": "82b1d80cadbdfaf20116314753554e4be8a7fcd03bea9133268bb6aec6c89360",
+    "full_manifest_bytes": 15535628,
+    "data_files": 22979,
+    "data_bytes": 2399203445,
+    "datasets": 29,
+    "download_raw": {"datasets": 3, "files": 5659, "bytes": 1223688961},
+    "download_curated_reusable": {"datasets": 26, "files": 17320, "bytes": 1175514484}
+  },
+  "deduplication": {
+    "existing_global_scope": "C:\\Users\\israe\\Desktop\\TradingData excluding Downloaded",
+    "existing_global_files": 61792,
+    "existing_global_bytes": 41982142601,
+    "candidate_files_with_exact_global_match": 0,
+    "classification": "all 22979 candidates were UNIQUE_NEW_DATA relative to the existing global store",
+    "method": "SHA-256 for every candidate and every existing-global file with a candidate-compatible byte size"
+  },
+  "migrated_repository_sources": [
+    {
+      "source": "data/derived/intraday/raw",
+      "destination": "Downloaded/Binance/futures_um/klines/15m/normalized_numpy",
+      "classification": "DOWNLOAD_CURATED_REUSABLE",
+      "files": 3960,
+      "bytes": 732405568,
+      "tree_sha256": "5a8cc9b9757bc56ea5e8501f7cc5d9462aaa1e586b587bc9512ade44d8cbd818"
+    },
+    {
+      "source": "data/derived/intraday/raw_thin",
+      "destination": "Downloaded/Binance/futures_um/klines/15m/vendor_zip",
+      "classification": "DOWNLOAD_RAW",
+      "files": 5473,
+      "bytes": 635963744,
+      "tree_sha256": "fb8d75e86b94021ab43d29c6fe83f10ac174d3550dfc38582a4a8acd8e6b38ed"
+    },
+    {
+      "source": "data/derived/btc_sensors/raw/metrics",
+      "destination": "Downloaded/Binance/futures_um/metrics/5m/normalized_csv",
+      "classification": "DOWNLOAD_CURATED_REUSABLE",
+      "files": 2772,
+      "bytes": 99122894,
+      "tree_sha256": "bd19bdf4c010fafda4039325dbc98222546e718e35a8edd628b6792f4aadadee"
+    },
+    {
+      "source": "data/derived/btc_sensors/raw/fundingRate",
+      "destination": "Downloaded/Binance/futures_um/fundingRate/native/normalized_csv",
+      "classification": "DOWNLOAD_CURATED_REUSABLE",
+      "files": 122,
+      "bytes": 319556,
+      "tree_sha256": "459b1987cf58be2ffc6fab631f5d9de26e8e562c53a30d025a1291392dfbbbdf"
+    },
+    {
+      "source": "data/derived/btc_sensors/raw/premiumIndexKlines",
+      "destination": "Downloaded/Binance/futures_um/premiumIndexKlines/1h/normalized_csv",
+      "classification": "DOWNLOAD_CURATED_REUSABLE",
+      "files": 122,
+      "bytes": 7871666,
+      "tree_sha256": "207219af566504db735766596a952594f529a0c836c8f021455b8379dac731af"
+    },
+    {
+      "source": "data/derived/g021_coinm_liquidations/raw",
+      "destination": "Downloaded/Binance/futures_cm/liquidationSnapshot/event/normalized_csv",
+      "classification": "DOWNLOAD_CURATED_REUSABLE",
+      "files": 1596,
+      "bytes": 6245938,
+      "tree_sha256": "ea315c1b4559c1f19a68ef11b0c51a0bf000cd2b616f133c1b15b1ad72bd00f4"
+    },
+    {
+      "source": "data/derived/g021b_broad_forced_flow/liquidation",
+      "destination": "Downloaded/Binance/futures_cm/liquidationSnapshot/event/normalized_csv",
+      "classification": "DOWNLOAD_CURATED_REUSABLE",
+      "files": 3202,
+      "bytes": 3397650,
+      "tree_sha256": "0bf47cb4eab480f85e9b37991ca62faa934edfaa77f5573df83d4526999e3d1e"
+    },
+    {
+      "source": "data/derived/g021b_broad_forced_flow/metrics",
+      "destination": "Downloaded/Binance/futures_um/metrics/5m/normalized_csv",
+      "classification": "DOWNLOAD_CURATED_REUSABLE",
+      "files": 4364,
+      "bytes": 138396488,
+      "tree_sha256": "ddea4d8da899a96e4e132d28c1588914e7453701ed4caa727be0cb9407f4ca77"
+    },
+    {
+      "source": "data/derived/g021b_broad_forced_flow/klines",
+      "destination": "Downloaded/Binance/futures_um/klines/5m/normalized_csv",
+      "classification": "DOWNLOAD_CURATED_REUSABLE",
+      "files": 161,
+      "bytes": 146645985,
+      "tree_sha256": "04336e3b71b7c82beecf117bb64c80072d9390863d97e9dee67cf17e4724e6e4"
+    },
+    {
+      "source": "data/derived/g021b_broad_forced_flow/funding",
+      "destination": "Downloaded/Binance/futures_um/fundingRate/native/normalized_csv",
+      "classification": "DOWNLOAD_CURATED_REUSABLE",
+      "files": 161,
+      "bytes": 410034,
+      "tree_sha256": "1176b8fe7c2967c92d282598ab1c819ff35c479d1bc3806f2c8ccf9a2551a8b4"
+    },
+    {
+      "source": "data/derived/g018_coinbase_spot",
+      "destination": "Downloaded/Coinbase/spot/candles/1d/normalized_npz",
+      "classification": "DOWNLOAD_CURATED_REUSABLE",
+      "files": 9,
+      "bytes": 174702,
+      "tree_sha256": "7a3802eee435ca6e30029e4fa5ea999381b49f5eb042b49a5ee136ca4c388c76"
+    },
+    {
+      "source": "data/derived/g023_coinbase_5m",
+      "destination": "Downloaded/Coinbase/spot/candles/5m/normalized_npz",
+      "classification": "DOWNLOAD_CURATED_REUSABLE",
+      "files": 8,
+      "bytes": 7247404,
+      "tree_sha256": "754929c1f7c6572c1537c27322560bef7f21af5a19a0a3b81fe04f1b3783f025"
+    },
+    {
+      "source": "data/derived/funding",
+      "destination": "Downloaded/Binance/futures_um/fundingRate/native/normalized_numpy",
+      "classification": "DOWNLOAD_CURATED_REUSABLE",
+      "files": 40,
+      "bytes": 4216144,
+      "tree_sha256": "b023d939104e1ed6bd81ef60eb994d53ebe8190be74fa33372b75c6c398f7f50"
+    },
+    {
+      "source": "data/derived/premium",
+      "destination": "Downloaded/Binance/futures_um/premiumIndexKlines/1h/normalized_numpy",
+      "classification": "DOWNLOAD_CURATED_REUSABLE",
+      "files": 40,
+      "bytes": 1876208,
+      "tree_sha256": "cdf77a471b57ef51d124a76e93fde40fe6b5cbecf35b9ab05b1f99ef6108a5e7"
+    },
+    {
+      "source": "data/microstructure/bookDepth",
+      "destination": "Downloaded/Binance/futures_um/bookDepth/daily/vendor_zip",
+      "classification": "DOWNLOAD_RAW",
+      "files": 168,
+      "bytes": 72617843,
+      "tree_sha256": "e2f0be5ce992c2bc0987f1b85fa51f3ab5d203cfe4ed44f90cbf1310afcf683d"
+    },
+    {
+      "source": "data/microstructure/bookTicker",
+      "destination": "Downloaded/Binance/futures_um/bookTicker/daily/vendor_zip",
+      "classification": "DOWNLOAD_RAW",
+      "files": 18,
+      "bytes": 515107374,
+      "tree_sha256": "2dbea4b882adfe52ec8a03b48e7679219a57472e9d048ea308cd6bc1a22bddb8"
+    },
+    {
+      "source": "data/forward/1d",
+      "destination": "Downloaded/Binance/futures_um/klines/1d/normalized_csv",
+      "classification": "DOWNLOAD_CURATED_REUSABLE",
+      "files": 333,
+      "bytes": 112945,
+      "tree_sha256": "376e1e77d31545f5bdadfe05aabb5a5414c55f588820b5dd1d9b2a3a4f70e802"
+    },
+    {
+      "source": "data/forward/15m",
+      "destination": "Downloaded/Binance/futures_um/klines/15m/normalized_csv",
+      "classification": "DOWNLOAD_CURATED_REUSABLE",
+      "files": 333,
+      "bytes": 8800713,
+      "tree_sha256": "c66ecf04fdb84d49c4a3a50ebdefab1afcc1a3949544bffe961500d911cf2378"
+    }
+  ],
+  "repository_sources_removed_after_post_copy_verification": {
+    "files": 22882,
+    "bytes": 2380932856,
+    "scope": "C:\\Users\\israe\\Desktop\\crypto-futures-autonomous-alpha\\data"
+  },
+  "preserved_locations": [
+    {
+      "path": "data/derived",
+      "classification": "DERIVED_PROJECT and SEALED_OR_FROZEN",
+      "files": 43,
+      "bytes": 928740810,
+      "contents": "B10/B24/B33 panels, project panels, features, manifests and derived universe data"
+    },
+    {
+      "path": "data/forward/g025_force_orders",
+      "classification": "SCIENTIFIC_EVIDENCE",
+      "files_at_checkpoint": 3,
+      "reason": "live append-only prospective liquidation tape; collector remained running"
+    },
+    {
+      "path": "data/microstructure/manifest.json",
+      "classification": "SCIENTIFIC_EVIDENCE",
+      "files": 1,
+      "bytes": 56252,
+      "reason": "acquisition provenance, not market payload"
+    },
+    {
+      "path": "artifacts/freezes, artifacts/results and artifacts/forward",
+      "classification": "SEALED_OR_FROZEN and SCIENTIFIC_EVIDENCE",
+      "reason": "never considered for globalization or deletion"
+    },
+    {
+      "path": "C:\\Users\\israe\\TradingData\\crypto-futures-autonomous-alpha",
+      "classification": "MIXED HISTORICAL EXTERNAL",
+      "files": 217,
+      "bytes": 401761715,
+      "copied_reusable_files": 97,
+      "copied_reusable_bytes": 18270589,
+      "reason": "11 acquisition trees were copied to the canonical store but retained at historical paths to preserve reproducibility; ledgers, results and consumed SELECTION were not globalized"
+    },
+    {
+      "path": "C:\\Users\\israe\\TradingData\\crypto-futures-autonomous-alpha\\lineage_006_binance_cm_development_2021_2024.duplicate-safe-to-delete",
+      "classification": "DIFFERENT_VERSION",
+      "files": 4,
+      "bytes": 395247,
+      "reason": "the three NPZ hashes match the sibling tree, but manifest.json differs; no deletion because whole-tree identity is false"
+    },
+    {
+      "path": "C:\\Users\\israe\\TradingData\\crypto-futures-quant-lab-data\\track_b\\b33",
+      "classification": "SEALED_OR_FROZEN LEGACY EXCEPTION",
+      "files": 18961,
+      "bytes": 1004744797,
+      "reason": "existing read-only junction into TradingData/External; no values opened and no entry mutated"
+    },
+    {
+      "path": "C:\\Users\\israe\\Desktop\\TradingData\\External",
+      "classification": "FROZEN LEGACY GLOBAL EXCEPTION",
+      "files": 61792,
+      "bytes": 41982142601,
+      "reason": "inspected only by metadata, size and candidate-compatible hashes; never modified"
+    }
+  ],
+  "scientific_safety": {
+    "confirmation_or_holdout_opened": false,
+    "candidate_gate_cost_seed_floor_changed": false,
+    "research_result_rewritten": false,
+    "mainnet_or_authenticated_action": false,
+    "crypto_futures_quant_lab_modified": false,
+    "btc_predictability_research_modified": false
+  }
+}

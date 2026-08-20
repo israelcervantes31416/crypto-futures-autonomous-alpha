@@ -1,0 +1,2 @@
+# Reproducible dependency for the frozen G015 DEVELOPMENT campaign.
+scikit-learn==1.9.0

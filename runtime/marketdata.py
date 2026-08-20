@@ -28,10 +28,10 @@ from pathlib import Path
 
 import numpy as np
 
+from alpha_engine.shared_data import binance_um_path
+
 from . import SEAL_END_EXCLUSIVE
 
-REPO = Path(__file__).resolve().parents[1]
-STORE = REPO / "data" / "forward"
 BASE = "https://data.binance.vision"
 UA = {"User-Agent": "crypto-futures-autonomous-alpha/runtime"}
 
@@ -79,7 +79,7 @@ class Archive:
 
 
 def _cache_path(symbol: str, interval: str, tag: str) -> Path:
-    return STORE / interval / symbol / f"{tag}.csv"
+    return binance_um_path("klines", interval, "normalized_csv") / symbol / f"{tag}.csv"
 
 
 def _download(symbol: str, interval: str, tag: str, monthly: bool) -> Archive | None:
@@ -154,7 +154,7 @@ def acquire(symbols: list[str], start: date, end: date,
 def _read(symbol: str, interval: str) -> dict[int, tuple[float, ...]]:
     """All cached bars for one symbol keyed by open time, de-duplicated across objects."""
     out: dict[int, tuple[float, ...]] = {}
-    folder = STORE / interval / symbol
+    folder = binance_um_path("klines", interval, "normalized_csv") / symbol
     if not folder.exists():
         return out
     for path in sorted(folder.glob("*.csv")):
@@ -321,9 +321,10 @@ def build_panel(symbols: list[str], start: date, end: date,
 def store_manifest() -> dict:
     counts: dict[str, int] = {}
     for interval in ("1d", "15m"):
-        root = STORE / interval
+        root = binance_um_path("klines", interval, "normalized_csv")
         counts[interval] = sum(1 for _ in root.rglob("*.csv")) if root.exists() else 0
-    return {"store": str(STORE.relative_to(REPO)), "cached_objects": counts,
+    return {"store": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/klines",
+            "cached_objects": counts,
             "seal_floor": SEAL_END_EXCLUSIVE}
 
 

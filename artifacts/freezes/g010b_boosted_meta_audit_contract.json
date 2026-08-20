@@ -1,0 +1,17 @@
+{
+  "id": "G010B-BOOSTED-META-AUDIT-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_AUDIT_RESULT",
+  "candidate": "G010 BOOSTED_META unchanged",
+  "scope": "diagnostic validation on the same TRAIN pseudo-OOS dates; no promotion and no new holdout",
+  "tests": {
+    "paired_block_bootstrap": "2000 fixed-seed 20-day blocks of challenger minus identical-window L035 daily returns; report 95% CI and P(delta>0)",
+    "window_stability": "paired annual-return delta in each of the 11 frozen walk-forward windows; require at least 8 positive and neither half negative",
+    "action_monotonicity": "realized utility must increase from multiplier 0.5 to 1.0 to 1.5",
+    "causal_truncation": "schedules for completed windows must be bit-identical when later history is removed",
+    "risk": "DD and ES may not be worse than L035"
+  },
+  "pass": "all five tests pass",
+  "failure": "close G010 as a limited screen survivor; no threshold or hyperparameter retuning",
+  "seed": 20260807
+}

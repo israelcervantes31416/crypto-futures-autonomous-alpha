@@ -30,6 +30,7 @@ import argparse
 import hashlib
 import io
 import json
+import sys
 import urllib.error
 import urllib.request
 import zipfile
@@ -40,6 +41,10 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+
+from alpha_engine.shared_data import binance_um_path  # noqa: E402
+
 DEST = REPO / "data" / "derived" / "intraday"
 BASE = "https://data.binance.vision"
 UA = {"User-Agent": "crypto-futures-autonomous-alpha/intraday-research"}
@@ -100,7 +105,7 @@ def _fetch(url: str, timeout: int = 120) -> bytes | None:
 
 def one(symbol: str, month: str) -> tuple[str, str, str, int]:
     """Download and cache one symbol-month. Returns (symbol, month, status, rows)."""
-    dest = DEST / "raw" / symbol / f"{month}.npy"
+    dest = binance_um_path("klines", INTERVAL, "normalized_numpy") / symbol / f"{month}.npy"
     if dest.exists():
         return symbol, month, "cached", int(np.load(dest, mmap_mode="r").shape[0])
 
@@ -170,7 +175,7 @@ def build_panel() -> dict:
     day_ms = day0 + np.arange(n_days, dtype=np.int64) * 86_400_000
 
     for j, sym in enumerate(PANEL_UNIVERSE):
-        folder = DEST / "raw" / sym
+        folder = binance_um_path("klines", INTERVAL, "normalized_numpy") / sym
         if not folder.exists():
             continue
         for path in sorted(folder.glob("*.npy")):

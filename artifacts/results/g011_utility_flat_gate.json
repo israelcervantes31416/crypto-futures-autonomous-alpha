@@ -1,0 +1,230 @@
+{
+  "action_distribution": {
+    "0.0": 704,
+    "1.0": 1123
+  },
+  "candidate": {
+    "all_windows_positive": false,
+    "bootstrap_ruin_probability": 0.0,
+    "capacity_breaches": 0,
+    "days": 1318,
+    "es95_daily_pct": -0.9433268249442354,
+    "first_half_annual_pct": 6.950989764566939,
+    "geometric_annual_pct": 8.879178709389791,
+    "gross_annual_pct": 8.874963705551375,
+    "max_dd_pct": 9.032325620416238,
+    "net_annual_pct": 8.874963705551375,
+    "ruined_50pct": false,
+    "second_half_annual_pct": 10.798937646535812,
+    "sharpe": 1.0345333783567807,
+    "top_symbol_share": 0.09409112158066449,
+    "transaction_cost_annual_pct": 0.0,
+    "turnover_per_day": 0.0,
+    "windows": [
+      {
+        "end_day_ms": 1632614400000,
+        "net_annual_pct": -9.378752550034084,
+        "start_day_ms": 1621814400000
+      },
+      {
+        "end_day_ms": 1643500800000,
+        "net_annual_pct": 11.223286472071393,
+        "start_day_ms": 1632700800000
+      },
+      {
+        "end_day_ms": 1654387200000,
+        "net_annual_pct": 21.177064125484968,
+        "start_day_ms": 1643587200000
+      },
+      {
+        "end_day_ms": 1665273600000,
+        "net_annual_pct": 5.4731644248442395,
+        "start_day_ms": 1654473600000
+      },
+      {
+        "end_day_ms": 1676160000000,
+        "net_annual_pct": 10.385439906567173,
+        "start_day_ms": 1665360000000
+      },
+      {
+        "end_day_ms": 1687046400000,
+        "net_annual_pct": -5.368591097309165,
+        "start_day_ms": 1676246400000
+      },
+      {
+        "end_day_ms": 1697932800000,
+        "net_annual_pct": -2.5298777188151282,
+        "start_day_ms": 1687132800000
+      },
+      {
+        "end_day_ms": 1708819200000,
+        "net_annual_pct": 49.63628739217382,
+        "start_day_ms": 1698019200000
+      },
+      {
+        "end_day_ms": 1719705600000,
+        "net_annual_pct": 4.925872785609723,
+        "start_day_ms": 1708905600000
+      },
+      {
+        "end_day_ms": 1730592000000,
+        "net_annual_pct": -16.42789149698962,
+        "start_day_ms": 1719792000000
+      },
+      {
+        "end_day_ms": 1735430400000,
+        "net_annual_pct": 53.367605021833796,
+        "start_day_ms": 1730678400000
+      }
+    ],
+    "worst_day_pct": -2.460761305242714
+  },
+  "champion_identical_window": {
+    "all_windows_positive": false,
+    "bootstrap_ruin_probability": 0.0,
+    "capacity_breaches": 0,
+    "days": 1318,
+    "es95_daily_pct": -1.0748836904540058,
+    "first_half_annual_pct": 2.112184325903476,
+    "geometric_annual_pct": 6.751791920171746,
+    "gross_annual_pct": 6.972572130585725,
+    "max_dd_pct": 9.12680356951654,
+    "net_annual_pct": 6.972572130585725,
+    "ruined_50pct": false,
+    "second_half_annual_pct": 11.832959935267978,
+    "sharpe": 0.7441036924975091,
+    "top_symbol_share": 0.08092319237088288,
+    "transaction_cost_annual_pct": 0.0,
+    "turnover_per_day": 0.0,
+    "windows": [
+      {
+        "end_day_ms": 1632614400000,
+        "net_annual_pct": -14.107239860572998,
+        "start_day_ms": 1621814400000
+      },
+      {
+        "end_day_ms": 1643500800000,
+        "net_annual_pct": 13.441206535252132,
+        "start_day_ms": 1632700800000
+      },
+      {
+        "end_day_ms": 1654387200000,
+        "net_annual_pct": 8.117097676137753,
+        "start_day_ms": 1643587200000
+      },
+      {
+        "end_day_ms": 1665273600000,
+        "net_annual_pct": -0.18092286155675857,
+        "start_day_ms": 1654473600000
+      },
+      {
+        "end_day_ms": 1676160000000,
+        "net_annual_pct": 10.385439906567177,
+        "start_day_ms": 1665360000000
+      },
+      {
+        "end_day_ms": 1687046400000,
+        "net_annual_pct": -9.813077117742155,
+        "start_day_ms": 1676246400000
+      },
+      {
+        "end_day_ms": 1697932800000,
+        "net_annual_pct": -3.523496391496897,
+        "start_day_ms": 1687132800000
+      },
+      {
+        "end_day_ms": 1708819200000,
+        "net_annual_pct": 50.660291155617934,
+        "start_day_ms": 1698019200000
+      },
+      {
+        "end_day_ms": 1719705600000,
+        "net_annual_pct": 2.2515004299358448,
+        "start_day_ms": 1708905600000
+      },
+      {
+        "end_day_ms": 1730592000000,
+        "net_annual_pct": -9.96747686073219,
+        "start_day_ms": 1719792000000
+      },
+      {
+        "end_day_ms": 1735430400000,
+        "net_annual_pct": 54.57649622665471,
+        "start_day_ms": 1730678400000
+      }
+    ],
+    "worst_day_pct": -2.460761305242714
+  },
+  "checks": {
+    "both_half_deltas_positive": false,
+    "drawdown_no_worse": true,
+    "eight_of_eleven_windows": false,
+    "es95_no_worse": true,
+    "return_plus_2pp": false,
+    "sharpe_plus_015": true,
+    "zero_bootstrap_ruin": true,
+    "zero_capacity_breaches": true
+  },
+  "contract": "artifacts/freezes/g011_utility_flat_gate_contract.json",
+  "evidence_class": "TRAIN_INFORMED_PSEUDO_OUT_OF_SAMPLE_SELECTION_CANNOT_PROMOTE",
+  "half_deltas_annual_pct": [
+    4.838805438663464,
+    -1.0340222887321626
+  ],
+  "id": "G011-UTILITY-FLAT-GATE",
+  "mission": "MISSION-12",
+  "paired_block_bootstrap": {
+    "ci95_high_pct": 5.560821002164227,
+    "ci95_low_pct": -1.011018085235803,
+    "observed_delta_annual_pct": 1.9023915749656506,
+    "probability_delta_positive": 0.8995
+  },
+  "paired_windows": [
+    {
+      "delta_annual_pct": 4.728487310538912,
+      "start_day_ms": 1621814400000
+    },
+    {
+      "delta_annual_pct": -2.2179200631807414,
+      "start_day_ms": 1632700800000
+    },
+    {
+      "delta_annual_pct": 13.059966449347202,
+      "start_day_ms": 1643587200000
+    },
+    {
+      "delta_annual_pct": 5.654087286400993,
+      "start_day_ms": 1654473600000
+    },
+    {
+      "delta_annual_pct": -2.2024470024701817e-15,
+      "start_day_ms": 1665360000000
+    },
+    {
+      "delta_annual_pct": 4.4444860204329855,
+      "start_day_ms": 1676246400000
+    },
+    {
+      "delta_annual_pct": 0.9936186726817687,
+      "start_day_ms": 1687132800000
+    },
+    {
+      "delta_annual_pct": -1.0240037634441055,
+      "start_day_ms": 1698019200000
+    },
+    {
+      "delta_annual_pct": 2.6743723556738805,
+      "start_day_ms": 1708905600000
+    },
+    {
+      "delta_annual_pct": -6.460414636257427,
+      "start_day_ms": 1719792000000
+    },
+    {
+      "delta_annual_pct": -1.2088912048209155,
+      "start_day_ms": 1730678400000
+    }
+  ],
+  "positive_windows": 6,
+  "verdict": "NO_PASS"
+}

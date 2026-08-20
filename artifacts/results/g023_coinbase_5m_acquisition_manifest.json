@@ -1,0 +1,128 @@
+{
+  "access": "public read-only unauthenticated; no account, credentials or orders",
+  "chunk_candles": 250,
+  "contract": "artifacts/freezes/g023_intraday_cash_perp_dislocation_contract.json",
+  "granularity_seconds": 300,
+  "host": "api.exchange.coinbase.com",
+  "objects": {
+    "ADA-USD": {
+      "coverage_fraction": 0.9999086257309941,
+      "errors": [],
+      "expected_rows": 54720,
+      "first_bar_ms": 1687651200000,
+      "last_bar_ms": 1704066900000,
+      "path": "data\\derived\\g023_coinbase_5m\\ADAUSD_5m.npz",
+      "requests_failed": 0,
+      "requests_succeeded": 219,
+      "rows": 54715,
+      "sha256": "cfbef7c7c6568b60b4845f3258f45b1622d77bdac29449db6f9c46eab583d813",
+      "status": "ACQUIRED"
+    },
+    "AVAX-USD": {
+      "coverage_fraction": 0.9776681286549708,
+      "errors": [],
+      "expected_rows": 54720,
+      "first_bar_ms": 1687651200000,
+      "last_bar_ms": 1704066900000,
+      "path": "data\\derived\\g023_coinbase_5m\\AVAXUSD_5m.npz",
+      "requests_failed": 0,
+      "requests_succeeded": 219,
+      "rows": 53498,
+      "sha256": "6d731b55f6c9d2e2170b8d8416dc65755a3489c997e39c2aa0cc626bc1134f9c",
+      "status": "ACQUIRED"
+    },
+    "BTC-USD": {
+      "coverage_fraction": 1.0,
+      "errors": [],
+      "expected_rows": 54720,
+      "first_bar_ms": 1687651200000,
+      "last_bar_ms": 1704066900000,
+      "path": "data\\derived\\g023_coinbase_5m\\BTCUSD_5m.npz",
+      "requests_failed": 0,
+      "requests_succeeded": 219,
+      "rows": 54720,
+      "sha256": "66c46a2062306c0b8b0193f632be01455906190026e6bc954767e3a2de982819",
+      "status": "ACQUIRED"
+    },
+    "DOGE-USD": {
+      "coverage_fraction": 0.9999269005847953,
+      "errors": [],
+      "expected_rows": 54720,
+      "first_bar_ms": 1687651200000,
+      "last_bar_ms": 1704066900000,
+      "path": "data\\derived\\g023_coinbase_5m\\DOGEUSD_5m.npz",
+      "requests_failed": 0,
+      "requests_succeeded": 219,
+      "rows": 54716,
+      "sha256": "94394f4a04631d2545da636a742c90ba48d3eb9577813f377ac554e73cdbd55d",
+      "status": "ACQUIRED"
+    },
+    "ETH-USD": {
+      "coverage_fraction": 0.9999817251461989,
+      "errors": [],
+      "expected_rows": 54720,
+      "first_bar_ms": 1687651200000,
+      "last_bar_ms": 1704066900000,
+      "path": "data\\derived\\g023_coinbase_5m\\ETHUSD_5m.npz",
+      "requests_failed": 0,
+      "requests_succeeded": 219,
+      "rows": 54719,
+      "sha256": "b76c406c53aa5a7468102eee28e8b1f36d1dafaad706e9eb6b00a561ca1baf4c",
+      "status": "ACQUIRED"
+    },
+    "LINK-USD": {
+      "coverage_fraction": 0.9998355263157894,
+      "errors": [],
+      "expected_rows": 54720,
+      "first_bar_ms": 1687651200000,
+      "last_bar_ms": 1704066900000,
+      "path": "data\\derived\\g023_coinbase_5m\\LINKUSD_5m.npz",
+      "requests_failed": 0,
+      "requests_succeeded": 219,
+      "rows": 54711,
+      "sha256": "8ba6b1440466fdbd186f37f58895ebf258a4dc1705ae11a5f49321d7cacf268e",
+      "status": "ACQUIRED"
+    },
+    "LTC-USD": {
+      "coverage_fraction": 0.9999634502923976,
+      "errors": [],
+      "expected_rows": 54720,
+      "first_bar_ms": 1687651200000,
+      "last_bar_ms": 1704066900000,
+      "path": "data\\derived\\g023_coinbase_5m\\LTCUSD_5m.npz",
+      "requests_failed": 0,
+      "requests_succeeded": 219,
+      "rows": 54718,
+      "sha256": "b579409a25f605fc28125ae5fae75fc7d374cc4d90ce05da25a3b80eefc52490",
+      "status": "ACQUIRED"
+    },
+    "SOL-USD": {
+      "coverage_fraction": 1.0,
+      "errors": [],
+      "expected_rows": 54720,
+      "first_bar_ms": 1687651200000,
+      "last_bar_ms": 1704066900000,
+      "path": "data\\derived\\g023_coinbase_5m\\SOLUSD_5m.npz",
+      "requests_failed": 0,
+      "requests_succeeded": 219,
+      "rows": 54720,
+      "sha256": "fa244dc56f79b812a46c9d1c10ca193b9cf9ea9b9bedc436cac521bb1bb849dd",
+      "status": "ACQUIRED"
+    }
+  },
+  "products_fixed": [
+    "BTC-USD",
+    "ETH-USD",
+    "SOL-USD",
+    "ADA-USD",
+    "DOGE-USD",
+    "LINK-USD",
+    "AVAX-USD",
+    "LTC-USD"
+  ],
+  "selection_opened": false,
+  "window": {
+    "first": "2023-06-25T00:00:00+00:00",
+    "last_exclusive": "2024-01-01T00:00:00+00:00"
+  }
+}

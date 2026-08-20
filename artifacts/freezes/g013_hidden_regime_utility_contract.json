@@ -1,0 +1,20 @@
+{
+  "id": "G013-HIDDEN-REGIME-UTILITY-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_FIRST_RESULT",
+  "evidence_class": "TRAIN_INFORMED_PSEUDO_OUT_OF_SAMPLE_SELECTION_CANNOT_PROMOTE",
+  "question": "Can a low-dimensional persistent hidden market state identify when the unchanged L035 mechanism has negative expected utility?",
+  "model": {
+    "type": "two-state Gaussian HMM with diagonal covariance, NumPy EM",
+    "observations": ["market median 1d return", "20d market volatility", "cross-sectional dispersion", "breadth", "median funding", "median premium"],
+    "fit": "50 deterministic EM iterations, variance floor 1e-4 after training standardization, transition pseudocount 1e-3",
+    "filtering": "forward probabilities only; no smoothed future state",
+    "refit": "504d minimum, 1008d cap, five-day purge, frozen for each 126d test window"
+  },
+  "state_action": "estimate each state's next-five-day L035 utility from resolved training observations weighted by filtered state probability; FLAT if expected utility <=0 or effective observations <100, otherwise canonical L035 gross 0.50",
+  "execution": "canonical L035 engine; no upsize, leverage, threshold search or alternate state count",
+  "superiority_gate": "net >= identical-window L035 +2pp; Sharpe +0.15; DD/ES no worse; >=70% paired windows improve with minimum five; both half-deltas positive; zero ruin/capacity breaches",
+  "next_if_fail": "close learned regime gating on current data and stop adaptive overlays without genuinely new information",
+  "next_if_pass": "freeze candidate and stop at clean-evidence gate",
+  "seed": 20260807
+}

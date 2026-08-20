@@ -47,9 +47,10 @@ import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from alpha_engine.shared_data import binance_um_path  # noqa: E402
+
 CORE = ROOT / "data" / "derived" / "intraday" / "train_15m_panel.npz"
 THIN = ROOT / "data" / "derived" / "intraday" / "train_15m_thin_stratum.npz"
-FUND = ROOT / "data" / "derived" / "funding"
 OUT = ROOT / "artifacts" / "results" / "g006_batch.json"
 
 BARS = 96
@@ -61,6 +62,10 @@ MIN_NAMES = 10
 PLACEBO_MARGIN = 2.0          # net must exceed the placebo by this multiple to survive
 MAX_TOP_SYMBOL = 0.25
 SEED = 20260806
+
+
+def funding_root() -> pathlib.Path:
+    return binance_um_path("fundingRate", "native", "normalized_numpy")
 
 
 def daily_panel() -> dict:
@@ -98,7 +103,7 @@ def funding_panel(syms: list, day: np.ndarray) -> np.ndarray:
     F = np.full((day.size, len(syms)), np.nan)
     pos = {d: i for i, d in enumerate(day)}
     for j, s in enumerate(syms):
-        f = FUND / f"{s}.npy"
+        f = funding_root() / f"{s}.npy"
         if not f.exists():
             continue
         a = np.load(f)

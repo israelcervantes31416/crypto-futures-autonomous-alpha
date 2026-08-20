@@ -1,0 +1,50 @@
+{
+  "id": "G020-DIRECTIONAL-REGIME-BETA-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_FIRST_RESULT",
+  "authority": "D-071; G019 permits continuation only through a genuinely new payoff/data domain",
+  "question": "Can a causal hidden market state route unlevered capital LONG/SHORT/FLAT through full crypto beta cycles, preserving uncapped regime payoff and producing a material geometric-growth challenger?",
+  "why_distinct": "G013 mapped two HMM states to L035 exposure and both actions were positive. G020 maps three states to directional high-beta LONG, SHORT or FLAT; its payoff, portfolio and target are different.",
+  "evidence_class": "DEVELOPMENT_TRAIN_ONLY_PSEUDO_OUT_OF_SAMPLE; CANNOT PROMOTE",
+  "data": {
+    "path": "data/derived/universe/usdm_daily_full_universe.npz",
+    "checksum": "5e460b42b66abf2d53b8f0d673b7d4683450b89c4d697dfe673600ab7204cf30",
+    "window": "2020-01-01 through 2024-12-31 only",
+    "universe": "age>=90 and trailing 20d median volume>=5m; point-in-time, no future survival",
+    "sealed_data": "none"
+  },
+  "directional_book": {
+    "beta": "rolling 60d covariance with BTC open-to-open return divided by BTC variance, using only past returns",
+    "basket": "ten highest positive-beta eligible names, then equal weight; selection refreshed every 7d",
+    "actions": "LONG gross +0.90, SHORT gross -0.90, or FLAT",
+    "timing": "state through close t; action and basket execute open t+1; PnL open-to-open",
+    "exit": "only HMM action transition, weekly beta refresh or 60d hard maximum campaign; no profit target",
+    "catastrophic_guard": "portfolio marked gross <=1 and individual missing next open loses its allocated slice",
+    "cost": "42bp one-way turnover plus adverse 2bp funding/gross-day; stress 70bp plus 3bp/day",
+    "leverage": "forbidden"
+  },
+  "state_model": {
+    "observations": [
+      "BTC return 1/7/30d", "cross-sectional median return 1/7d", "breadth",
+      "cross-sectional dispersion", "BTC and market realized volatility 20d", "liquidity breadth"
+    ],
+    "normalization": "training mean/std only",
+    "model": "three-state diagonal-Gaussian HMM, deterministic quantile initialization, 50 EM iterations",
+    "walk_forward": "730d minimum train, 91d frozen test, 1095d max train, 31d purge",
+    "filter": "forward probability only; never smoothed test states",
+    "action_mapping": "posterior-weighted training net log utility of the frozen LONG and SHORT books; state maps to the better action only if daily utility>=ln(10)/365 and Beta(1,1) P(+10% net within a non-overlapping 30d state campaign)>=0.50, otherwise FLAT"
+  },
+  "controls": [
+    "same high-beta basket always LONG", "same basket always SHORT", "BTC 60d-sign LONG/SHORT",
+    "two-state HMM under identical action mapping", "state-label permutation invariant"
+  ],
+  "serious_gate": [
+    "geometric annual growth >=50%", "Sharpe>=1.25", "DD<=25%", "both halves and >=75% windows positive",
+    ">=12 resolved regime campaigns/year", "top symbol<=20% and top five<=60% absolute PnL",
+    "bootstrap ruin probability=0", "stress positive", "beats every control on geometric growth and at least three on Sharpe/DD/ES"
+  ],
+  "frontier_gate": ["geometric annual and median rolling-365 multiple>=10", "no rolling year below 1", "all serious gates pass"],
+  "next_if_serious": "freeze and install immutable shadow; sealed validation requires human authorization",
+  "next_if_fail": "close historical DEVELOPMENT search under current price/volume/sensor domains; continue only with genuinely prospective evidence or an explicitly authorized sealed split, never by lowering 10x hurdles",
+  "not_claimed": ["beta timing is not market neutrality", "TRAIN cannot demonstrate profitability", "no leverage, orders or capital"]
+}

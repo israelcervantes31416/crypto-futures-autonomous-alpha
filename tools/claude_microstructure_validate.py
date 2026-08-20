@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import zipfile
 from collections import defaultdict
 from pathlib import Path
@@ -25,7 +26,13 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
-DEPTH_DIR = REPO / "data" / "microstructure" / "bookDepth"
+sys.path.insert(0, str(REPO))
+
+from alpha_engine.shared_data import binance_um_path  # noqa: E402
+
+
+def depth_dir() -> Path:
+    return binance_um_path("bookDepth", "daily", "vendor_zip")
 
 # Engine sizing: capital * gross / (hold * legs_per_side * 2).
 GROSS, HOLD, LEGS = 0.5, 5, 4
@@ -36,7 +43,7 @@ EXEC_END_MIN = 4 * 60 + 15   # 04:15 UTC
 def load_symbol(symbol: str) -> dict[int, list[float]]:
     """Notional resting within each percentage band, restricted to the execution window."""
     out: dict[int, list[float]] = defaultdict(list)
-    folder = DEPTH_DIR / symbol
+    folder = depth_dir() / symbol
     if not folder.exists():
         return out
     for zf in sorted(folder.glob("*.zip")):
@@ -65,7 +72,8 @@ def main() -> None:
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
-    symbols = sorted(p.name for p in DEPTH_DIR.iterdir() if p.is_dir()) if DEPTH_DIR.exists() else []
+    root = depth_dir()
+    symbols = sorted(p.name for p in root.iterdir() if p.is_dir()) if root.exists() else []
     if not symbols:
         raise SystemExit("no bookDepth data; run claude_microstructure_acquire.py first")
 

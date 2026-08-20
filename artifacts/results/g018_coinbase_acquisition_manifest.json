@@ -1,0 +1,110 @@
+{
+  "access": "public read-only unauthenticated; no account, credentials or orders",
+  "contract": "artifacts/freezes/g018_cross_venue_spot_leadership_contract.json",
+  "host": "api.exchange.coinbase.com",
+  "objects": {
+    "ADA": {
+      "first_day_ms": 1638316800000,
+      "last_day_ms": 1703980800000,
+      "path": "data\\derived\\g018_coinbase_spot\\ADAUSD.npz",
+      "requests": 4,
+      "rows": 761,
+      "sha256": "dbda05b6ad632e9f053343fb5810568882b0b3523175cd3af45ac85df1b459ed",
+      "status": "ACQUIRED"
+    },
+    "AVAX": {
+      "first_day_ms": 1638316800000,
+      "last_day_ms": 1703980800000,
+      "path": "data\\derived\\g018_coinbase_spot\\AVAXUSD.npz",
+      "requests": 4,
+      "rows": 761,
+      "sha256": "066bc1f35129743f0570f2174c0f922e67b7688c97985a781a3db376207544a6",
+      "status": "ACQUIRED"
+    },
+    "BNB": {
+      "requests": 4,
+      "rows": 0,
+      "status": "EMPTY"
+    },
+    "BTC": {
+      "first_day_ms": 1638316800000,
+      "last_day_ms": 1703980800000,
+      "path": "data\\derived\\g018_coinbase_spot\\BTCUSD.npz",
+      "requests": 4,
+      "rows": 761,
+      "sha256": "15068d4faeccb0762f1c0afcb2b88de8b11a4c1cc180896da8210bae38daf756",
+      "status": "ACQUIRED"
+    },
+    "DOGE": {
+      "first_day_ms": 1638316800000,
+      "last_day_ms": 1703980800000,
+      "path": "data\\derived\\g018_coinbase_spot\\DOGEUSD.npz",
+      "requests": 4,
+      "rows": 761,
+      "sha256": "07e60ce788c845a03ca7de9485ade85003dad395e4fd21b0929fa8b7549eac0f",
+      "status": "ACQUIRED"
+    },
+    "ETH": {
+      "first_day_ms": 1638316800000,
+      "last_day_ms": 1703980800000,
+      "path": "data\\derived\\g018_coinbase_spot\\ETHUSD.npz",
+      "requests": 4,
+      "rows": 761,
+      "sha256": "0c518488e9cec98509abac1263d80a4b97f1a25e3eefdd08820616652854778b",
+      "status": "ACQUIRED"
+    },
+    "LINK": {
+      "first_day_ms": 1638316800000,
+      "last_day_ms": 1703980800000,
+      "path": "data\\derived\\g018_coinbase_spot\\LINKUSD.npz",
+      "requests": 4,
+      "rows": 761,
+      "sha256": "6c3197cc674b120e7f47d98560e9c7623046aad1a85aed1ff43fccb68411b72c",
+      "status": "ACQUIRED"
+    },
+    "LTC": {
+      "first_day_ms": 1638316800000,
+      "last_day_ms": 1703980800000,
+      "path": "data\\derived\\g018_coinbase_spot\\LTCUSD.npz",
+      "requests": 4,
+      "rows": 761,
+      "sha256": "6cb75542b32d23b48bfbc0cf7c92908cc92c0cabff2398393e1f45dd9cd7b68f",
+      "status": "ACQUIRED"
+    },
+    "SOL": {
+      "first_day_ms": 1638316800000,
+      "last_day_ms": 1703980800000,
+      "path": "data\\derived\\g018_coinbase_spot\\SOLUSD.npz",
+      "requests": 4,
+      "rows": 761,
+      "sha256": "b42762684575ae8de0c656dec065e18ae8c8594cc779a7be278e067aedc8cb9b",
+      "status": "ACQUIRED"
+    },
+    "XRP": {
+      "first_day_ms": 1689206400000,
+      "last_day_ms": 1703980800000,
+      "path": "data\\derived\\g018_coinbase_spot\\XRPUSD.npz",
+      "requests": 4,
+      "rows": 172,
+      "sha256": "4742e75be724170f0e4e71e525d63fe6a8bf484248674aa5996442ba690b2755",
+      "status": "ACQUIRED"
+    }
+  },
+  "products_fixed": [
+    "BTC",
+    "ETH",
+    "BNB",
+    "SOL",
+    "XRP",
+    "ADA",
+    "DOGE",
+    "LINK",
+    "AVAX",
+    "LTC"
+  ],
+  "selection_opened": false,
+  "window": {
+    "first": "2021-12-01T00:00:00+00:00",
+    "last_exclusive": "2024-01-01T00:00:00+00:00"
+  }
+}

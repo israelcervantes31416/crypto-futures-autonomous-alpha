@@ -1,0 +1,68 @@
+{
+  "id": "G025-G021B-POSTSEAL-PROSPECTIVE-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_POSTSEAL_ACQUISITION",
+  "authority": "PROJECT_STATE and Splits and Gates declare 2026-07-03 onward legitimately post-seal while 2026-01-01 through 2026-07-01 remains untouched; G021B is the only new mechanism in this campaign with material DEVELOPMENT portfolio contribution and genuine active-day independence",
+  "question": "Does the immutable final G021B direct-liquidation policy generate any resolved, economically relevant evidence in genuinely later post-seal time without using 2026H1 as warmup?",
+  "evidence_class": "PROSPECTIVE_POSTSEAL_READ_ONLY_REPLAY; engineering/execution and economic observation, not confirmation",
+  "time": {
+    "first_inclusive": "2026-07-03T00:00:00Z",
+    "last_exclusive": "2026-08-07T00:00:00Z",
+    "reason": "full UTC days legally post-seal and complete before the current 2026-08-07 day",
+    "forbidden": "every timestamp before 2026-07-03 or on/after 2026-08-07; especially all 2026H1 and B33 SELECTION",
+    "warmup": "only bars acquired inside this post-seal interval; inherited 30d rolling thresholds require 70% = 21 full days before any event can exist",
+    "resolution": "only positions whose fixed 72h horizon resolves before last available bar enter realized economic metrics; later signals remain pending and are reported separately, never force-closed"
+  },
+  "universe": {
+    "symbols": ["AAVEUSDT", "ADAUSDT", "ALGOUSDT", "APEUSDT", "APTUSDT", "ATOMUSDT", "AVAXUSDT", "AXSUSDT", "BCHUSDT", "BNBUSDT", "BTCUSDT", "DOGEUSDT", "DOTUSDT", "EGLDUSDT", "EOSUSDT", "ETCUSDT", "ETHUSDT", "FILUSDT", "FTMUSDT", "GMTUSDT", "LINKUSDT", "LTCUSDT", "MANAUSDT", "MATICUSDT", "NEARUSDT", "OPUSDT", "ROSEUSDT", "RUNEUSDT", "SANDUSDT", "SOLUSDT", "UNIUSDT", "XLMUSDT", "XRPUSDT"],
+    "rule": "exact G021B universe; delisted or unavailable products remain missing/FLAT and are not replaced",
+    "coinm_mapping": "replace terminal USDT with USD_PERP for the direct-liquidation sensor"
+  },
+  "acquisition": {
+    "source": "data.binance.vision public archives only",
+    "host_guard": "exact parsed hostname data.binance.vision over HTTPS",
+    "objects": ["COIN-M daily liquidationSnapshot", "USD-M daily metrics", "USD-M daily 5m klines", "USD-M daily fundingRate"],
+    "integrity": "download published checksum when present, verify every stored object, record unavailable objects as missing and never as zero",
+    "storage": "data/forward/g025_g021b_postseal outside Git; checksum manifest in artifacts/results and DATA_CATALOG",
+    "access": "public, read-only, unauthenticated; no account, credentials, endpoint orders or mainnet action"
+  },
+  "immutable_mechanism": {
+    "event": "unchanged G021B expanding past-only 30d q99 direct liquidation + q95 same-direction price + q90 volume + q20 OI destruction, one-hour impulse, cross-symbol synchronization, absorption after one counter bar and 12h per-symbol/direction cooldown",
+    "policy": "only SYSTEMIC_ABSORB is accepted; action FADE; holding 72h; SYSTEMIC_FLOW, IDIO_ABSORB and IDIO_FLOW are always FLAT",
+    "origin": "the final 2023 G021B walk-forward mapping frozen before any 2026 post-seal value",
+    "entry": "open of the bar after the inherited counter bar, exactly t+2",
+    "aggressive": "2023 expanding-training per-symbol 90th-percentile inherited intensity recomputed deterministically from frozen 2023 DEVELOPMENT; no 2026 quantile or result changes eligibility"
+  },
+  "execution_and_risk": {
+    "portfolio": "10% current-equity slice per accepted event, max 0.4 G025 gross, same-symbol overlap refused; no leverage",
+    "costs": "42bp round trip plus realized funding; separate 84bp stress",
+    "payoff": "uncapped favorable return with 15% catastrophic stop and gap-aware fill",
+    "missing": "missing entry is counted miss; missing active mark/exit realizes total notional loss; unknown liquidation day remains unknown, not zero",
+    "orders": "none; read-only replay only"
+  },
+  "reporting": {
+    "primary": [
+      "coverage and post-warmup opportunities",
+      "accepted, pending, missed and resolved signals",
+      "nonannualized equity multiple",
+      "net realized mean/median and complete trade distribution",
+      "drawdown, ES95 and worst day",
+      "same fixed-policy 84bp stress",
+      "aggressive full-distribution mean if any"
+    ],
+    "forbidden": "no annualization, no 10x extrapolation, no promotion, no claim that Demo/public archives prove executable alpha",
+    "decision_changing": "positive or negative resolved evidence updates the posterior on G021B; zero resolved signals updates only frequency/operability, not expectancy"
+  },
+  "decision": {
+    "if_positive_relevant": "preserve immutable prospective shadow and integrate only after enough resolved evidence; sealed confirmation remains human gate",
+    "if_negative_relevant": "deprioritize G021B despite DEVELOPMENT contribution and continue new information research",
+    "if_underpowered": "keep accumulating prospectively without waiting; continue parallel DEVELOPMENT",
+    "prohibited": "no date extension backward, 2026H1 warmup, universe substitution, threshold/policy/horizon/cost change, force-closing pending signals or result-dependent gate"
+  },
+  "not_claimed": [
+    "post-seal public replay equals live fills",
+    "a short positive interval demonstrates profitability",
+    "absence of events refutes expectancy",
+    "orders, leverage or sealed data are authorized"
+  ]
+}

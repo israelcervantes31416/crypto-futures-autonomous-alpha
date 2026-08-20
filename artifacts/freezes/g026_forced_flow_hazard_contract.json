@@ -1,0 +1,111 @@
+{
+  "id": "G026-FORCED-FLOW-HAZARD-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_FIRST_G026_MODEL_OR_RESULT",
+  "authority": "G021B proved direct forced-order information has incremental portfolio value after the event; G015-G020 did not use a direct liquidation event as the predictive target; G025A now collects the same target prospectively",
+  "question": "Can causal leverage buildup and market state predict the direction of a direct forced-flow cascade early enough to capture its natural payoff before the liquidation print?",
+  "novelty": "The target is a six-hour first-arrival hazard of a causally defined direct liquidation event, not return direction, generic +10% first passage, event response, or another estimator on the prior return target.",
+  "evidence_class": "DEVELOPMENT_ONLY_PSEUDO_OUT_OF_SAMPLE; CANNOT_PROMOTE",
+  "data": {
+    "universe": "exact 33-symbol G021B availability-selected universe",
+    "window": "2023-06-25 through 2023-12-31 inclusive only",
+    "inputs": "checksum-verified G021B direct COIN-M liquidations and contemporaneous USD-M five-minute OHLCV, OI and realized funding",
+    "sealed": "B33 SELECTION, 2024+, 2025 consumed selection and 2026H1 remain unopened"
+  },
+  "target": {
+    "decision_grid": "each exact UTC hour, using information through the preceding five-minute close and entering at the next five-minute open",
+    "event": "unchanged G021B direct liquidation event after expanding q99 liquidation, q95 same-direction one-hour price, q90 one-hour quote volume and q20 OI destruction thresholds; labels use event impulse bar, not its later absorption classification",
+    "horizon": "first eligible event for the same symbol inside the next six hours",
+    "classes": "UP for forced_direction +1, DOWN for forced_direction -1, NONE otherwise; if opposite directions both arrive, the first arrival governs; an exact-time tie is NONE",
+    "availability": "training/calibration labels are usable only after their full six-hour horizon resolves before the relevant cutoff",
+    "economic_action": "take the predicted UP/DOWN forced direction before the cascade; NONE or insufficient confidence is FLAT"
+  },
+  "features": {
+    "symbol": [
+      "log returns 1h, 6h, 24h",
+      "log OI changes 1h, 6h, 24h",
+      "quote-volume log shock versus past 24h",
+      "realized volatility 1h and 24h",
+      "volatility compression log(rv1h/rv24h)",
+      "distance from past-only 24h high and low",
+      "current realized funding",
+      "hour-of-day sine and cosine"
+    ],
+    "cross_sectional": [
+      "median 1h and 6h return",
+      "median 1h and 6h OI change",
+      "cross-sectional return dispersion 1h",
+      "fraction of symbols with positive 1h OI change"
+    ],
+    "causality": "every rolling statistic excludes the decision bar's future and uses no liquidation quantity or event label from the next six hours",
+    "missing": "nonfinite row is ineligible; no imputation, survivor substitution or symbol identity feature"
+  },
+  "model": {
+    "family": "two fixed binary HistGradientBoostingClassifier hazards, UP versus not-UP and DOWN versus not-DOWN",
+    "parameters": "learning_rate=0.05, max_iter=100, max_leaf_nodes=15, min_samples_leaf=100, l2_regularization=10, early_stopping=false, random_state=20260807",
+    "imbalance": "within each fit, positive rows receive min(20, negatives/max(positives,1)) weight and negative rows weight 1; no test-dependent weighting",
+    "score": "max(P_UP,P_DOWN); predicted direction is the larger probability; exact equality is FLAT",
+    "price_volume_ablation": "refit the exact models after removing every OI and funding feature; all other rules identical"
+  },
+  "walk_forward": {
+    "minimum_history": "60d before first test",
+    "windows": "sequential 30d test windows with a six-hour purge",
+    "fit_calibration": "for each window, reserve the final 14d before purge for calibration and fit on expanding earlier rows; the first fit therefore has at least 45d after target resolution",
+    "calibration_grid": "score quantiles 0.990, 0.995 and 0.999 crossed with fixed holding horizons 6h, 12h and 24h",
+    "calibration_replay": "chronological 10% current-equity signals, 12h same-symbol cooldown, max 0.4 gross, full costs/funding/stops; direction always from the hazard model",
+    "eligibility": "at least 20 resolved calibration signals and one-sided 80% moving-block-bootstrap lower bound of mean net log signal return above zero",
+    "choice": "highest calibration mean net log return among eligible cells; otherwise full next window is FLAT",
+    "aggressive": "OOS signal score at or above the expanding calibration 99.9th percentile; every accepted loss, missed signal, cost and tail remains in the mean"
+  },
+  "execution_and_risk": {
+    "entry": "next five-minute open after the hourly decision",
+    "portfolio": "10% current-equity slice, same-symbol overlap refused, max 0.4 G026 gross; L035 0.5 and combined max 0.9; no leverage",
+    "costs": "42bp round trip plus realized funding; 84bp stress",
+    "payoff": "uncapped fixed-horizon return with 15% catastrophic stop and gap-aware fill",
+    "missing": "missing entry is counted miss; missing active data realizes total notional loss",
+    "capital_recycling": "capital releases only on time exit or actual stop"
+  },
+  "controls": {
+    "price_volume_ablation": "tests whether OI/funding supply incremental hazard information",
+    "sign_inversion": "invert every accepted OOS position without refit",
+    "delay": "delay every accepted entry 30 minutes without rescoring",
+    "event_prevalence": "report class prevalence, precision and recall for description only; never promote on classification metrics",
+    "portfolio_reference": "L035 immutable DEVELOPMENT daily returns on identical OOS days"
+  },
+  "reporting": {
+    "primary": [
+      "nonannualized final equity multiple",
+      "net geometric growth",
+      "accepted and missed OOS signals",
+      "mean/median net return and win rate",
+      "drawdown, ES95, worst day and profit factor",
+      "both halves and positive walk-forward windows",
+      "base versus price-volume ablation",
+      "L035 marginal log growth and active-day correlation"
+    ],
+    "aggressive": "approximately +10% full-distribution net realized mean for at least ten aggressive signals is an exceptional aspiration, not a selection hurdle",
+    "system_10x": "evaluate only for L035+G026 complete equity; never as a local model/signal hurdle",
+    "annualization_warning": "127 OOS days cannot demonstrate a twelve-month multiple"
+  },
+  "serious_gate": {
+    "standalone": "positive base and stress mean signal return; geometric annual rate >=30%; Sharpe >=1.5; max drawdown <=15%; ES95 >-3%; both halves positive; at least 30 OOS signals; at least 60% positive windows",
+    "information": "candidate geometric growth exceeds price-volume ablation by >=10pp and candidate ES95 is no worse; sign inversion negative; 30m delay preserves positive mean expectancy",
+    "portfolio": "annualized marginal log growth versus L035 >=15pp; combined drawdown within 2pp of L035; combined ES95 no worse; absolute active-day return correlation <=0.5",
+    "aggressive_exceptional": "at least ten aggressive signals and full-distribution mean net realized return >=10%",
+    "system_frontier": "L035+G026 annualized geometric rate >=900% is descriptive DEVELOPMENT only"
+  },
+  "decision": {
+    "if_serious": "freeze immutable prospective scoring against G025A and preserve as system challenger; sealed evaluation remains a human gate",
+    "if_material_but_underpowered": "preserve only with material portfolio geometry and accumulate prospectively without a profit claim",
+    "if_not_material": "close this direct-hazard representation without feature/threshold/horizon retuning and move to a different participant/information domain",
+    "prohibited": "no feature subset after results, symbol subset, class-horizon change, probability calibration variant, model parameter change, threshold grid change, cost change or result-dependent gate"
+  },
+  "seed": 20260807,
+  "not_claimed": [
+    "direct liquidation labels are complete; archive snapshots may omit events",
+    "classification quality equals trade profitability",
+    "DEVELOPMENT proves alpha",
+    "127-day annualization demonstrates 10x",
+    "orders, leverage or sealed data are authorized"
+  ]
+}

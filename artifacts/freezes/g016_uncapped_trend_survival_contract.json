@@ -1,0 +1,77 @@
+{
+  "id": "G016-UNCAPPED-TREND-SURVIVAL-CONTRACT",
+  "mission": "MISSION-12",
+  "status": "FROZEN_BEFORE_FIRST_RESULT",
+  "authority": "D-066, D-067 and MISSION-12; distinct lineage after G015 closed without retuning",
+  "question": "Can calibrated large-move probability plus expected net log return identify persistent 14/30-day trend episodes whose favourable tail should be left uncapped, producing material unlevered compounded growth?",
+  "evidence_class": "DEVELOPMENT_TRAIN_ONLY_PSEUDO_OUT_OF_SAMPLE; CANNOT PROMOTE",
+  "data": {
+    "path": "data/derived/universe/usdm_daily_full_universe.npz",
+    "checksum": "5e460b42b66abf2d53b8f0d673b7d4683450b89c4d697dfe673600ab7204cf30",
+    "window": "2020-01-01 through 2024-12-31 DEVELOPMENT only; no sealed data",
+    "eligibility": "the unchanged G015 point-in-time rule: finite OHLCV, >=90 observed days, trailing 20d median quote volume >=5m USDT"
+  },
+  "timing_and_targets": {
+    "decision": "features through close t; entry or exit at open t+1",
+    "horizons_days": [14, 30],
+    "regression": "side-specific net log return from open t+1 to open t+h+1 after 42bp round trip and 1bp adverse funding per held day",
+    "probability": "P(simple net return >=+10%) at each horizon and side",
+    "sides": "one shared LONG/SHORT model representation; FLAT is explicit",
+    "payoff_policy": "the +10% threshold is learned and reported but is never a profit-taking exit"
+  },
+  "features": "exactly the 28 causal G015 state features; no feature was selected from G015 outcomes",
+  "walk_forward": {
+    "minimum_training_days": 730,
+    "test_days_per_freeze": 91,
+    "maximum_training_days": 1095,
+    "purge_days": 31,
+    "calibration_days": 182,
+    "maximum_training_side_rows": 180000,
+    "refit": "frozen throughout each test window",
+    "seed": 20260807
+  },
+  "models": {
+    "per_horizon_probability": "scikit-learn 1.9.0 HistGradientBoostingClassifier; max_iter=80, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=50, l2=1, early_stopping=false, random_state=20260807; trailing calibration-block PAVA",
+    "per_horizon_utility": "HistGradientBoostingRegressor with identical controls and max_iter=100 on net log return",
+    "uncertainty": "subtract 0.25 calibration residual MAD from predicted log return",
+    "score": "maximum across 14/30d of conservative predicted log return divided by horizon",
+    "entry_hurdles": "score >=ln(10)/365 and calibrated P(+10% net) >=0.50; both fixed"
+  },
+  "exit_and_risk": {
+    "minimum_hold_days": 7,
+    "adaptive_exit": "after minimum hold, close next open if updated same-side score <=0 or the opposite side clears the entry hurdles with a higher score",
+    "maximum_hold_days": 60,
+    "profit_target": "NONE; favourable tails are never capped",
+    "catastrophic_invalidation": "25% adverse move from entry, resolved on daily open/high/low with gap-aware adverse execution; this is protection, not a fitted profit-shaping stop",
+    "costs": "42bp each completed round trip plus adverse 1bp per held day; stress 84bp plus 2bp/day",
+    "insolvency": "per-slice payoff floored at -100%; counted",
+    "same_symbol": "one position, one side; no same-open reversal"
+  },
+  "portfolio": {
+    "starting_equity": 1.0,
+    "slice": "up to 10% current marked equity",
+    "maximum_positions": 10,
+    "entry_gross_cap": 0.90,
+    "maximum_marked_gross": 1.0,
+    "marked_gross_guard": "close lowest-score position at close with cost until gross <=1",
+    "capital_recycling": "released collateral compounds; no leverage"
+  },
+  "gates": {
+    "serious_all_required": [
+      "geometric annual growth >=50%", "Sharpe >=1.25", "maximum drawdown <=25%",
+      "both halves and >=75% walk-forward windows positive", ">=100 resolved bets per year",
+      "top symbol <=15% and top five <=40% absolute PnL", "bootstrap 50% ruin probability=0",
+      "stress remains net positive", "selected P(+10%) reliability is monotone by quintile"
+    ],
+    "frontier_all_required": [
+      "geometric annual equity multiple >=10", "median rolling-365 multiple >=10",
+      "no rolling-365 multiple below 1", "all serious gates pass"
+    ],
+    "promotion": "forbidden from TRAIN; pass freezes code/result for immutable shadow or a separately authorized clean split"
+  },
+  "next_if_fail": "close without changing horizon, thresholds, models or exits; continue MISSION-12 with genuinely new information or a portfolio mechanism, not another OHLCV model",
+  "not_claimed": [
+    "TRAIN pseudo-OOS does not demonstrate profitability", "a calibrated +10% probability is not PnL",
+    "no Demo, order, mainnet, capital or credentials", "no guarantee of 10x"
+  ]
+}

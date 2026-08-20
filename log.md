@@ -1686,3 +1686,154 @@ fusionar de forma autonoma antes de abrir MISSION-09.
 - Checkpoint prospectivo: ledger verificado con 20 entradas (8 reconciliaciones, 8 health, 4
   decisiones de cascada), todas las decisiones `FLAT`, cero settlements y cero PnL prospectivo.
   L035 continúa en warmup; no cambia `profitable_strategy_demonstrated=false`.
+## 2026-08-07 — synthesis | G009 no aprende gross edge y G010 conserva el prior
+
+- G009 ejecutó cinco modelos causales bajo un único walk-forward sobre TRAIN. Ridge, logística,
+  boosting, cuantiles y ensemble quedaron entre −3.46% y −6.56% neto; ninguno sobrevivió.
+- El diagnóstico previo a cualquier nueva especificación separó gross y coste: gross anual entre
+  −0.28% y +0.70%, coste entre 3.54% y 6.31%. No era una señal rentable cara; era ausencia de señal
+  y turnover adicional. La corrida inicial fallida por schema del champion quedó `VOID` y no produjo
+  artefacto; el adaptador se corrigió sin cambiar modelos ni gates.
+- G010 formula una pregunta distinta y congelada: mantener intacto L035 y aprender sólo una
+  meta-política causal de exposición, replayada en el motor económico completo.
+
+## 2026-08-07 — synthesis | G010 produce un survivor limitado, no un challenger
+
+- La meta-política boosted elevó neto de 6.97% a 8.36% y crecimiento geométrico de 6.75% a 8.10%
+  sobre fechas walk-forward idénticas. Fue el único modelo que pasó el screen.
+- No pasó superioridad: delta de retorno +1.38pp < +2pp, delta Sharpe +0.043 < +0.15, DD 11.23%
+  contra 9.13%, ES peor y cuatro de once ventanas negativas. G010b congela la auditoría pareada de
+  la diferencia; no se cambian thresholds, features ni modelo.
+
+## 2026-08-07 — synthesis | G010b cierra upsize y aísla abstención
+
+- Bootstrap pareado del delta: +1.38pp, CI95 −0.89…+4.66, P(delta>0)=0.92; 6/11 ventanas positivas.
+  Causalidad por truncamiento `PASS`; estabilidad, monotonicidad y riesgo `FAIL`.
+- Los estados adversos realizan −9.07% anual a 0.5×; normal 13.74% a 1×; supuesto high 7.37% a
+  1.5×. G011 queda congelado antes de medir: `FLAT` en forecast negativo, 1× en otro caso.
+
+## 2026-08-07 — synthesis | G011 mejora la economía pero falla estabilidad
+
+- G011: 8.87% neto, 8.88% geométrico, Sharpe 1.035, DD 9.03%, ES95 −0.943% contra L035 6.97%,
+  6.75%, 0.744, 9.13% y −1.075% en fechas iguales.
+- Falla por contrato: +1.90pp <2pp, 6/11 ventanas, segunda mitad −1.03pp y CI95 −1.01…+5.56pp.
+  G012 congela adquisición pública TRAIN-only de OI/posicionamiento y su prueba incremental.
+
+## 2026-08-07 — update | posicionamiento cerrado por coste operativo; G013 congelado
+
+- G012/G012c no produjeron panel: 58,440 ZIPs diarios excedieron stops de 2 y 10 minutos. Ningún
+  parcial se modeló. G012b quedó `VOID` antes de evaluar al detectar que B33 entra en SELECTION en
+  2024; esos valores permanecen excluidos.
+- G013 congela una pregunta distinta con datos existentes: HMM gaussiano causal de dos estados,
+  acción `FLAT`/L035 según utilidad resuelta en training y replay económico completo.
+
+## 2026-08-07 — synthesis | G013 cerrado y G014 detenido en gate humano
+
+- G013: 8.90% neto contra L035 9.15% en fechas iguales; delta −0.25pp, ambas mitades negativas.
+  Ambos estados tuvieron utilidad positiva, así que el HMM no identificó régimen de abstención.
+- G014 congela DEVELOPMENT 2021-12..2023-12 y una evaluación incremental de sensores en B33
+  SELECTION 2024. No se abrió ningún objeto SELECTION.
+
+## 2026-08-07 — decision | 10× sin leverage reorienta MISSION-12
+
+- D-066 fija la frontera como equity final ≥10× en ~12 meses, neta, con gross ≤1; L035 continúa
+  prospectivo pero ya no gobierna la prioridad por su techo de un dígito anual.
+- G015 queda congelado antes del primer resultado sobre DEVELOPMENT: first-passage de movimientos
+  +10% netos, distribución, duración, LONG/SHORT/FLAT y capital recycling en el universo causal 396.
+  G014/B33 permanece sin abrir y no bloquea.
+
+## 2026-08-07 — synthesis | G015 cierra barreras fijas; G016 preserva la cola
+
+- G015 produjo −29.74% geométrico anual, Sharpe −1.325, DD 77.49% y ruina bootstrap 87.75%; el
+  target rate seleccionado (28.2%) no alcanzó el ~35% económico aunque el oracle confirmó magnitud.
+- Sin retuning, G016 queda congelado para aprender P(+10%) y utilidad 14/30d con payoff sin target
+  de salida, invalidación adaptativa y gross ≤1. Es una pregunta de persistencia de cola, no otro
+  estimador de la misma barrera.
+
+## 2026-08-07 — synthesis | G016 corrige payoff; G017 añade participación real
+
+- G016: +2.16% geométrico, DD 12.49%, sin ruina; 13 trades a +7.23% medio y 97.46% FLAT. Preservar
+  la cola corrigió el signo, pero OHLCV no genera identificación/frecuencia compatible con 10×.
+- G017 queda congelado para comparar BASE vs OI/mark/funding/intraday sobre B33 DEVELOPMENT. B33
+  SELECTION 2024 no se toca.
+
+## 2026-08-07 — synthesis | G017 cierra sensores internos; G018 congela spot externo
+
+- G017 SENSORS: −5.48% geométrico, Sharpe −0.882 y P(delta>0)=15.35%; BASE estuvo FLAT. OI,
+  mark y funding del mismo perp no discriminan episodios suficientes.
+- G018 congela adquisición y comparación Coinbase spot vs Binance perp sólo en 2021-12..2023;
+  B33 SELECTION/CONFIRMATION permanecen cerrados.
+
+## 2026-08-07 — synthesis | G018 débil; G019 cambia a portfolio lifecycle
+
+- G018 CROSS_VENUE: +1.01% geométrico contra −0.22% BASE, pero seis trades, 2/6 ventanas y
+  P(delta>0)=64.8%; información incremental real pero económicamente insuficiente.
+- G019 congela un asignador online de sleeves, con cohortes post-listing 7–30 y 31–90d separadas de
+  nombres establecidos y costes 84bp; no modifica L035 ni su gate de 90d.
+
+## 2026-08-07 — synthesis | G019 cierra listings; G020 congela beta de régimen
+
+- G019 quedó FLAT bajo los hurdles 10×; early/discovery long y short fueron destructivos y ningún
+  primitivo ofreció economía/riesgo material.
+- G020 congela HMM causal de tres estados con acciones LONG/SHORT/FLAT sobre high-beta, gross 0.9 y
+  salida por transición, un payoff distinto de L035 y de los eventos anteriores.
+
+## 2026-08-07 — checkpoint | G020 cierra el dominio histórico actual
+
+- G020 quedó `FLAT` en 973 días scored: ningún estado LONG/SHORT estimado exclusivamente en training
+  alcanzó utilidad `ln(10)/365` y P(campaña +10%)≥0.5. El control HMM de dos estados también quedó
+  plano.
+- Forzar exposición destruyó geometría: always-long −20.92% anual, DD 77.86% y ruina 65.25%;
+  always-short −69.93%; BTC60-sign −63.70%. El +17.84% aritmético de always-long era una lectura
+  engañosa frente a equity final 0.535×.
+- D-072 cierra nuevas búsquedas sobre los dominios históricos OHLCV/listing/OI-funding/spot diario.
+  La frontera 10× no se rebaja. Sólo sigue evidencia prospectiva genuina o un split sellado con
+  autorización humana explícita; G014/B33 permanece cerrado y abrirlo sigue desaconsejado.
+- Rama publicada y PR #13 abierto contra `main` con autoría exclusiva del usuario:
+  `https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/pull/13`.
+
+## 2026-08-07 — correction | 10× no es hurdle local; DEVELOPMENT reabierto
+
+- Mandato humano D-073 corrige la inferencia global, no los contratos ni resultados de G015–G020:
+  10× pertenece al sistema completo; cada componente se juzga por contribución marginal e independencia.
+- El conjunto de señales agresivas aspira a ≥+10% neto medio realizado sobre la distribución completa,
+  no a un target artificial por trade. `PROSPECTIVE_ONLY` queda retirado; L035 sigue inmutable y B33
+  permanece sellado mientras DEVELOPMENT busca información causal nueva.
+
+## 2026-08-07 — error/retraction | primer run G021B VOID por unidad temporal
+
+- El primer replay broad cargó timestamps `datetime64[us]` de pandas 3 como si fueran nanosegundos;
+  los 23 OI incrementales quedaron vacíos y los 280 eventos coincidieron exactamente con G021 narrow.
+- Resultado y trades se conservan como `_void_timestamp_unit` (SHA256 resultado `3f4fb955...`, trades
+  `d9f13435...`) y **no son evidencia económica**. Se corrige sólo ingestión `us→ms`; contrato,
+  thresholds, universo, costes, policy y splits permanecen congelados antes de repetir.
+
+## 2026-08-07 — checkpoint | forced flow directo crea componente material y shadow operativo
+
+- G021B válido amplió la fuente directa COIN-M a 33 mercados: 571 eventos, 45 trades, equity
+  1.03945× en 127 días, +11.76% geométrico anualizado, Sharpe 1.480, DD 1.60%, ES95 −0.958%,
+  +0.922% medio/trade y +0.415% bajo 84bp. Aportó +11.12pp/año de log-growth a L035 con correlación
+  activa −0.033. No promociona por primera mitad, 2/5 ventanas, ES combinado y muestra agresiva.
+- G022 cluster quedó FLAT; G023 Coinbase 5m seleccionó cero OOS; G024 beta-neutral perdió mientras
+  el control alt unhedged fue positivo; G026 hazard previo a la liquidación perdió 28.0% geométrico
+  con 162 señales y OI/funding empeoró la ablación. D-074 conserva únicamente la respuesta
+  post-evento absoluta G021B; no se retunea ninguna especificación consumida.
+- G025 probó disponibilidad post-sello sin abrir valores: 9/9 `liquidationSnapshot` COIN-M dieron
+  404 y el control kline dio 200. No se sustituyó el input. G025A congeló y arrancó el stream oficial
+  merged UM/CM `!forceOrder@arr`, read-only y sin órdenes.
+- La documentación mostraba `st` a nivel evento, pero el payload live lo entregó dentro de `o`.
+  Antes de aceptar un evento se detuvo el collector, se añadió compatibilidad cerrada para ambas
+  ubicaciones y regresión. Tras reinicio: `CONNECTED`, cero reconnects/malformed y primer snapshot
+  in-universe ETCUSDT SELL recibido `2026-08-08T01:10:27.498864Z`; economía aún no resuelta.
+
+## 2026-08-09 — infrastructure | downloaded data consolidated under TRADING_DATA_ROOT
+
+- D-075 establece el resolver único `TRADING_DATA_ROOT/Downloaded`, sin fallback local, con layout
+  venue/market/type/resolution/representation y adquisición incremental de cobertura ausente.
+- Inventario SHA-256: 22,979 archivos, 2,399,203,445 bytes y cero exact duplicates contra el
+  `TradingData` existente. Copia global verificada completa; después se retiraron 22,882 archivos y
+  2,380,932,856 bytes exclusivamente bajo `data/`.
+- Paneles, features, freezes, manifests, resultados, ledgers, G025A vivo y B33 quedaron intactos.
+  Once adquisiciones históricas (97 archivos) se copiaron a la raíz activa pero conservaron su path
+  anterior por reproducibilidad. Un árbol rotulado `duplicate-safe` quedó preservado: los NPZ
+  coinciden, su manifest no.

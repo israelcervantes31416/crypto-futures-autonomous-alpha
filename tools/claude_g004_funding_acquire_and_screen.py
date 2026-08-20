@@ -32,7 +32,8 @@ import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-STORE = ROOT / "data" / "derived" / "funding"
+from alpha_engine.shared_data import binance_um_path  # noqa: E402
+
 OUT = ROOT / "artifacts" / "results" / "g004_funding_screen.json"
 ENDPOINT = "https://fapi.binance.com/fapi/v1/fundingRate"
 CORE = ROOT / "data" / "derived" / "intraday" / "train_15m_panel.npz"
@@ -43,6 +44,10 @@ PER_CALL = 500        # the endpoint's real maximum. Asking for 1000 returns 500
                       # patchwork of about 9 symbols per day.
 SLEEP_S = 0.15
 FIRST_TIME_MS = 1_567_000_000_000     # walk forward from 2019-08, before USD-M funding began
+
+
+def store_root() -> pathlib.Path:
+    return binance_um_path("fundingRate", "native", "normalized_numpy")
 COST_BP_ONE_WAY = 21.0        # half of the conservative 42bp round trip
 
 
@@ -69,10 +74,11 @@ def fetch_symbol(symbol: str) -> np.ndarray:
 
 
 def acquire(symbols: list) -> dict:
-    STORE.mkdir(parents=True, exist_ok=True)
+    store = store_root()
+    store.mkdir(parents=True, exist_ok=True)
     out = {}
     for i, s in enumerate(symbols, 1):
-        f = STORE / f"{s}.npy"
+        f = store / f"{s}.npy"
         if f.exists():
             out[s] = np.load(f)
             continue

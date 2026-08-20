@@ -3,9 +3,17 @@
   "catalog_role": "MASTER",
   "authority": "pointer_and_checksum_only",
   "note": "Master catalog of every active dataset. Its role changed, its filename did not: EXPERIMENT_PROTOCOL.md and immutable historical missions reference DATA_CATALOG.json for the B33 ten-symbol inventory, which is preserved verbatim as the first entry. Raw values, credentials, fills, large logs and ledgers stay outside the wiki and, except for the two forward artifacts flagged in_git, outside Git. Current project state lives in PROJECT_STATE.md, never here.",
-  "updated": "2026-08-05",
+  "updated": "2026-08-09",
   "datasets_in_git": false,
   "confirmation_opened": false,
+  "downloaded_data_policy": {
+    "environment_variable": "TRADING_DATA_ROOT",
+    "namespace": "${TRADING_DATA_ROOT}/Downloaded",
+    "resolver": "alpha_engine/shared_data.py",
+    "migration_manifest": "${TRADING_DATA_ROOT}/Downloaded/_manifests/autonomous-alpha-shared-downloaded-data.json",
+    "rule": "inspect canonical coverage first, append or fetch only missing source objects, and never create a repository-local reusable market-history copy by default",
+    "project_local_exclusions": "derived panels, features, splits, ledgers, models, reports, manifests and scientific/frozen evidence"
+  },
   "sealed_windows_never_to_acquire": [
     {
       "window": "2026-01-01..2026-07-01",
@@ -126,6 +134,7 @@
       "dataset_id": "intraday_15m_panel_40",
       "purpose": "15-minute panel for order flow, realised variance, jump separation and first-passage labels",
       "path": "data/derived/intraday/train_15m_panel.npz",
+      "source_cache_path": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/klines/15m/normalized_numpy",
       "in_git": false,
       "timezone": "UTC",
       "resolution_minutes": 15,
@@ -157,6 +166,7 @@
       "dataset_id": "intraday_15m_panel_80_extended",
       "purpose": "Lineage-037 universe-scaling test: the frozen 40 plus the 40 most liquid USDT perps with at least 900 live TRAIN days",
       "path": "data/derived/intraday/train_15m_panel_extended.npz",
+      "source_cache_path": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/klines/15m/normalized_numpy",
       "in_git": false,
       "timezone": "UTC",
       "resolution_minutes": 15,
@@ -235,7 +245,11 @@
     {
       "dataset_id": "microstructure_bookdepth_bookticker_2023_06",
       "purpose": "validate the assumed half-spread cost model and the liquidity bound against real quoted books",
-      "path": "data/microstructure",
+      "path": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um",
+      "source_paths": {
+        "bookDepth": "bookDepth/daily/vendor_zip",
+        "bookTicker": "bookTicker/daily/vendor_zip"
+      },
       "in_git": false,
       "timezone": "UTC",
       "window": {
@@ -261,6 +275,11 @@
       "dataset_id": "btc_sensors_oi_positioning_basis_funding",
       "purpose": "single-instrument sensors: open interest, top-trader positioning ratios, perpetual basis and realised funding",
       "path": "data/derived/btc_sensors",
+      "source_paths": {
+        "metrics": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/metrics/5m/normalized_csv",
+        "fundingRate": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/fundingRate/native/normalized_csv",
+        "premiumIndexKlines": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/premiumIndexKlines/1h/normalized_csv"
+      },
       "in_git": false,
       "timezone": "UTC",
       "manifest": "data/derived/btc_sensors/acquisition.manifest.json",
@@ -280,7 +299,7 @@
     {
       "dataset_id": "binance_public_funding_2021_2024",
       "purpose": "public realised funding for DEVELOPMENT carry and cost accounting",
-      "path": "external, see manifest",
+      "path": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/fundingRate/native/normalized_numpy",
       "in_git": false,
       "manifest_sha256": "d598009aa0a060865be7d0b9a31b01a9e1888ab87051dc9ae0cdf25a75b83a6b",
       "acquisition": {
@@ -299,11 +318,11 @@
     {
       "dataset_id": "forward_runtime_market_store",
       "purpose": "post-seal market data the shadow runtime acquires and caches on every tick",
-      "path": "data/forward",
+      "path": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/klines",
       "in_git": false,
       "cached_objects": {
-        "1d": 148,
-        "15m": 148
+        "1d": 333,
+        "15m": 333
       },
       "seal_floor": "2026-07-01",
       "seal_compliance": "marketdata.guard raises SealViolation for any date before the floor; enforced in code, not by convention",
@@ -417,6 +436,7 @@
       "dataset_id": "intraday_15m_thin_stratum_166",
       "purpose": "point-in-time liquidity stratum BELOW the majors, acquired to test whether the cascade mechanism generalises off the frozen forty and to raise the positive count that clause F3 of the economic floor is blocked by",
       "path": "data/derived/intraday/train_15m_thin_stratum.npz",
+      "source_cache_path": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/klines/15m/vendor_zip",
       "in_git": false,
       "timezone": "UTC",
       "resolution_minutes": 15,
@@ -463,6 +483,149 @@
         "ranks 21-60 is the SECOND TIER OF MAJORS, not a thin-name stratum. The liquidity-scaled cost model built for it never bound: the 42bp floor applied to 94.5 percent of symbol-days.",
         "for symbols listed before 2020-01-01 the first observed print is the panel start, so the age gate is censored from below and therefore conservative",
         "quote volume is not depth"
+      ]
+    },
+    {
+      "dataset_id": "g018_coinbase_spot_daily_development",
+      "purpose": "external cash-market price and volume leadership versus Binance USD-M participation",
+      "path": "${TRADING_DATA_ROOT}/Downloaded/Coinbase/spot/candles/1d/normalized_npz",
+      "in_git": false,
+      "timezone": "UTC",
+      "interval": "1d",
+      "window": {
+        "first": "2021-12-01",
+        "last_exclusive": "2024-01-01"
+      },
+      "products_fixed": ["BTC", "ETH", "BNB", "SOL", "XRP", "ADA", "DOGE", "LINK", "AVAX", "LTC"],
+      "coverage": {
+        "full_761_days": ["BTC", "ETH", "SOL", "ADA", "DOGE", "LINK", "AVAX", "LTC"],
+        "partial": {"XRP": 172},
+        "empty": ["BNB"]
+      },
+      "manifest": "artifacts/results/g018_coinbase_acquisition_manifest.json",
+      "manifest_sha256": "b44970246542648c2b16f6759fad6b9b2ca5b2acb4b0c0d8ef3b21ffe8eb5014",
+      "source": "api.exchange.coinbase.com public product candles",
+      "access": "public, read-only, unauthenticated; no credentials, account or orders",
+      "split": "DEVELOPMENT only; every timestamp >=2024-01-01 excluded before storage",
+      "known_limitations": [
+        "USD spot and USDT-margined perpetual prices use different numeraires",
+        "Coinbase product availability is not uniform; missing BNB and partial XRP were fixed to remain missing",
+        "daily candles identify cash participation but not intraday lead-lag or executable cross-venue arbitrage"
+      ]
+    },
+    {
+      "dataset_id": "g021_coinm_liquidation_snapshots_development",
+      "purpose": "direct forced-order sensor from Binance COIN-M for causal transmission into USD-M event trades",
+      "path": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_cm/liquidationSnapshot/event/normalized_csv",
+      "in_git": false,
+      "timezone": "UTC",
+      "resolution": "event milliseconds aggregated causally to five minutes",
+      "window": {
+        "first": "2023-06-25",
+        "last_inclusive": "2023-12-31"
+      },
+      "symbols_fixed": ["BTCUSD_PERP", "ETHUSD_PERP", "BNBUSD_PERP", "SOLUSD_PERP", "XRPUSD_PERP", "ADAUSD_PERP", "DOGEUSD_PERP", "LINKUSD_PERP", "AVAXUSD_PERP", "LTCUSD_PERP"],
+      "acquisition": {
+        "requested_objects": 1900,
+        "verified_objects": 1596,
+        "missing_objects": 304,
+        "verified_csv_bytes": 6245938,
+        "checksum": "published per-object SHA256 .CHECKSUM, all stored objects verified"
+      },
+      "manifest": "artifacts/results/g021_coinm_acquisition_manifest.json",
+      "manifest_sha256": "a16c6fecee3c6068baa037d76129eed1ff6c1a647ec57cc4c7d45facf55fa1db",
+      "source": "data.binance.vision futures/cm daily liquidationSnapshot",
+      "access": "public, read-only, unauthenticated; no credentials, account or orders",
+      "split": "DEVELOPMENT only; every 2024+ object forbidden by code and contract",
+      "known_limitations": [
+        "COIN-M is a distinct book from the USD-M execution market",
+        "304 absent daily objects remain unknown rather than zero",
+        "provider files contain exact duplicate rows; schema amendment freezes exact-row deduplication and last_fill_quantity",
+        "six months of DEVELOPMENT limits statistical power"
+      ]
+    },
+    {
+      "dataset_id": "g021b_broad_cross_market_forced_flow_development",
+      "purpose": "availability-selected 33-symbol replication of direct COIN-M liquidation transmission into USD-M",
+      "source_paths": {
+        "liquidation": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_cm/liquidationSnapshot/event/normalized_csv",
+        "metrics": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/metrics/5m/normalized_csv",
+        "klines": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/klines/5m/normalized_csv",
+        "funding": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um/fundingRate/native/normalized_csv"
+      },
+      "in_git": false,
+      "timezone": "UTC",
+      "resolution": "five minutes plus event timestamps",
+      "window": {"first": "2023-06-25", "last_inclusive": "2023-12-31"},
+      "universe": "33 COIN-M perpetual / USD-M USDT pairs with >=120 liquidation days, >=120 metrics days and >=6 monthly 5m archives in 2023; availability only, fixed before values",
+      "reuse": "ten G021/B33 symbols reused; 23 incremental symbols acquired here",
+      "acquisition": {
+        "liquidation": {"verified": 3202, "missing": 1168, "csv_bytes": 3397650},
+        "metrics": {"verified": 4364, "missing": 6, "csv_bytes": 138396488},
+        "klines": {"verified": 161, "missing": 0, "csv_bytes": 146645985},
+        "funding": {"verified": 161, "missing": 0, "csv_bytes": 410034}
+      },
+      "manifest": "artifacts/results/g021b_acquisition_manifest.json",
+      "manifest_sha256": "d8a16b4e04d92798f045ff38633875f7082f5e0eaed521bf10ce557fb18ed52c",
+      "source": "data.binance.vision public COIN-M liquidation and USD-M metrics/klines/funding",
+      "access": "public, read-only, unauthenticated; no credentials, account or orders",
+      "split": "DEVELOPMENT only; every 2024+ object refused",
+      "known_limitations": [
+        "COIN-M and USD-M are distinct order books",
+        "liquidation-day absences are unknown, not zero",
+        "availability selection does not remove survivorship conditioning",
+        "six months remains a short economic window"
+      ]
+    },
+    {
+      "dataset_id": "g023_coinbase_spot_5m_development",
+      "purpose": "external cash-market participation and lead-lag inside direct COIN-M forced-flow events",
+      "path": "${TRADING_DATA_ROOT}/Downloaded/Coinbase/spot/candles/5m/normalized_npz",
+      "in_git": false,
+      "timezone": "UTC",
+      "resolution": "five minutes",
+      "window": {"first": "2023-06-25", "last_exclusive": "2024-01-01"},
+      "products_fixed": ["BTC-USD", "ETH-USD", "SOL-USD", "ADA-USD", "DOGE-USD", "LINK-USD", "AVAX-USD", "LTC-USD"],
+      "selection_basis": "the eight G018 products with complete daily coverage, fixed before any G023 request or intraday value",
+      "acquisition": {
+        "requests": 1752,
+        "requests_failed": 0,
+        "expected_rows_per_product": 54720,
+        "coverage_fraction_min": 0.9776681286549708,
+        "coverage_fraction_max": 1.0
+      },
+      "manifest": "artifacts/results/g023_coinbase_5m_acquisition_manifest.json",
+      "manifest_sha256": "686f5cb32c30039f767b80c11e0c7ddc6a1f3b04045cde2d50c76f02609e2f42",
+      "source": "api.exchange.coinbase.com public product candles",
+      "access": "public, read-only, unauthenticated; no credentials, account or orders",
+      "split": "DEVELOPMENT only; every timestamp >=2024-01-01 rejected by code and contract",
+      "known_limitations": [
+        "Coinbase USD and Binance USDT use different numeraires and distinct market microstructure",
+        "AVAX coverage is 97.77%; every missing candle remains missing and causes FLAT at affected events",
+        "public candles do not expose spot order-book queues, signed aggressor flow or executable cross-venue arbitrage",
+        "six months remains a short economic window"
+      ]
+    },
+    {
+      "dataset_id": "g025a_live_force_orders_forward",
+      "purpose": "prospective direct USD-M/COIN-M forced-order snapshots for immutable G021B shadow evidence",
+      "path": "data/forward/g025_force_orders",
+      "in_git": false,
+      "timezone": "UTC receipt time plus provider event/trade milliseconds",
+      "resolution": "latest liquidation snapshot per symbol per 1000ms when one occurs",
+      "window": {"first_receipt": "2026-08-08T01:10:27.498864Z", "last_exclusive": null},
+      "universe": "exact 33-symbol G021B USD-M symbols and corresponding COIN-M pairs; unavailable/delisted names remain absent",
+      "source": "wss://dstream.binance.com/ws/!forceOrder@arr official public merged UM/CM stream",
+      "access": "public, read-only, unauthenticated; no credentials, account, orders or capital",
+      "contract": "artifacts/freezes/g025a_live_force_order_collection_contract.json",
+      "checkpoint": "artifacts/results/g025a_force_order_checkpoint.json",
+      "split": "genuinely prospective from receipt time; no event before process start is reconstructed",
+      "status": "OPERATING; first in-universe event captured; no resolved economic outcome",
+      "known_limitations": [
+        "provider emits only the latest liquidation order per symbol inside each 1000ms interval",
+        "stream is merged after UM/CM migration and st identifies book type",
+        "receipt availability can lag provider event time and disconnects can create irrecoverable gaps",
+        "raw daily JSONL is append-only outside Git and collection alone does not demonstrate alpha or fills"
       ]
     }
   ]

@@ -1,0 +1,3317 @@
+{
+  "candidate": {
+    "arithmetic_annual_pct": 0.0,
+    "es95_daily_pct": 0.0,
+    "final_equity_multiple": 1.0,
+    "first_half_multiple": 1.0,
+    "geometric_annual_equity_multiple": 1.0,
+    "geometric_annual_pct": 0.0,
+    "max_drawdown_pct": 0.0,
+    "mean_daily_gross": 0.0,
+    "median_rolling_365_multiple": 1.0,
+    "minimum_rolling_365_multiple": 1.0,
+    "positive_window_fraction": 0.0,
+    "regime_campaigns_per_year": 0.0,
+    "ruin_50pct_probability": 0.0,
+    "scored_days": 973,
+    "second_half_multiple": 1.0,
+    "sharpe": 0.0,
+    "top_five_symbol_absolute_pnl_share": 1.0,
+    "top_symbol_absolute_pnl_share": 1.0,
+    "turnover_per_day": 0.0,
+    "walk_forward_windows": [
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1659225600000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1651449600000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.35714285714285715,
+            "long_utility": -0.0015295200685521723,
+            "short_target_probability": 0.21428571428571427,
+            "short_utility": -0.009001475333682271,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.3333333333333333,
+            "long_utility": 0.0014418180319722988,
+            "short_target_probability": 0.1111111111111111,
+            "short_utility": -0.003951986592339818,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.5714285714285714,
+            "long_utility": 0.003094403005715653,
+            "short_target_probability": 0.2857142857142857,
+            "short_utility": -0.007098372230372112,
+            "state": 2
+          }
+        ],
+        "train_days": 732
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1667088000000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1659312000000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.4,
+            "long_utility": 0.0015008120619845542,
+            "short_target_probability": 0.2,
+            "short_utility": -0.010554584671613913,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.2727272727272727,
+            "long_utility": -0.007678055348278622,
+            "short_target_probability": 0.2727272727272727,
+            "short_utility": 0.0020156694917643336,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.4166666666666667,
+            "long_utility": 0.0047015569799903605,
+            "short_target_probability": 0.16666666666666666,
+            "short_utility": -0.008295498703158932,
+            "state": 2
+          }
+        ],
+        "train_days": 823
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1674950400000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1667174400000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.45454545454545453,
+            "long_utility": 0.0023888448825132936,
+            "short_target_probability": 0.18181818181818182,
+            "short_utility": -0.01131962434805234,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.25,
+            "long_utility": -0.0064684239267886155,
+            "short_target_probability": 0.25,
+            "short_utility": 0.0011740948429922271,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.38461538461538464,
+            "long_utility": 0.003998736637197783,
+            "short_target_probability": 0.15384615384615385,
+            "short_utility": -0.007530771381180326,
+            "state": 2
+          }
+        ],
+        "train_days": 914
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1682812800000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1675036800000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.46153846153846156,
+            "long_utility": 0.002552203104381656,
+            "short_target_probability": 0.15384615384615385,
+            "short_utility": -0.011194703935181205,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.15384615384615385,
+            "long_utility": -0.00909787153750385,
+            "short_target_probability": 0.3076923076923077,
+            "short_utility": 0.004466252972557773,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.38461538461538464,
+            "long_utility": 0.003940921859865592,
+            "short_target_probability": 0.15384615384615385,
+            "short_utility": -0.007448273127160446,
+            "state": 2
+          }
+        ],
+        "train_days": 1005
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1690675200000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1682899200000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.38461538461538464,
+            "long_utility": 0.002298885685388255,
+            "short_target_probability": 0.23076923076923078,
+            "short_utility": -0.010795301615921243,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.2,
+            "long_utility": -0.0073021214879382575,
+            "short_target_probability": 0.26666666666666666,
+            "short_utility": 0.002647006678061185,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.42857142857142855,
+            "long_utility": 0.003810122801890851,
+            "short_target_probability": 0.07142857142857142,
+            "short_utility": -0.007410698732628062,
+            "state": 2
+          }
+        ],
+        "train_days": 1095
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1698537600000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1690761600000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.3125,
+            "long_utility": 0.001720791662518099,
+            "short_target_probability": 0.25,
+            "short_utility": -0.01006038857739132,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.3076923076923077,
+            "long_utility": -0.007107134305066112,
+            "short_target_probability": 0.46153846153846156,
+            "short_utility": 0.0025561102305516163,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.38461538461538464,
+            "long_utility": 0.0035519823256563066,
+            "short_target_probability": 0.07692307692307693,
+            "short_utility": -0.007228501554344536,
+            "state": 2
+          }
+        ],
+        "train_days": 1095
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1706400000000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1698624000000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.25,
+            "long_utility": 0.00026349264782202117,
+            "short_target_probability": 0.25,
+            "short_utility": -0.009013760087045294,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.2,
+            "long_utility": -0.00571750077708578,
+            "short_target_probability": 0.5,
+            "short_utility": 0.0016185438125361404,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.4375,
+            "long_utility": 0.0021593753124674185,
+            "short_target_probability": 0.1875,
+            "short_utility": -0.005902281058813071,
+            "state": 2
+          }
+        ],
+        "train_days": 1095
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1714262400000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1706486400000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.2857142857142857,
+            "long_utility": -0.0004637942002328839,
+            "short_target_probability": 0.2857142857142857,
+            "short_utility": -0.009190647638890657,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.3076923076923077,
+            "long_utility": -0.0032713206323562003,
+            "short_target_probability": 0.38461538461538464,
+            "short_utility": 0.00020641157494177614,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.4666666666666667,
+            "long_utility": 0.002580257239675367,
+            "short_target_probability": 0.13333333333333333,
+            "short_utility": -0.006352485537256111,
+            "state": 2
+          }
+        ],
+        "train_days": 1095
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1722124800000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1714348800000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.2,
+            "long_utility": -0.0029243270017187866,
+            "short_target_probability": 0.26666666666666666,
+            "short_utility": -0.00505821310320471,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.2727272727272727,
+            "long_utility": -0.0059815027682282125,
+            "short_target_probability": 0.45454545454545453,
+            "short_utility": 0.002990976725197596,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.4375,
+            "long_utility": 0.00436054679877169,
+            "short_target_probability": 0.0625,
+            "short_utility": -0.007923685984493641,
+            "state": 2
+          }
+        ],
+        "train_days": 1095
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1729987200000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1722211200000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.14285714285714285,
+            "long_utility": -0.0015954820438073974,
+            "short_target_probability": 0.21428571428571427,
+            "short_utility": -0.005854658438673822,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.21428571428571427,
+            "long_utility": -0.0051137724413067185,
+            "short_target_probability": 0.2857142857142857,
+            "short_utility": 0.0020680469608111074,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.5,
+            "long_utility": 0.0034375065077934808,
+            "short_target_probability": 0.21428571428571427,
+            "short_utility": -0.00704898197600431,
+            "state": 2
+          }
+        ],
+        "train_days": 1095
+      },
+      {
+        "action_counts": {
+          "FLAT": 63,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1735430400000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1730073600000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.35714285714285715,
+            "long_utility": 0.0016513838704641716,
+            "short_target_probability": 0.2857142857142857,
+            "short_utility": -0.008904176221426693,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.25,
+            "long_utility": -0.005650422750490812,
+            "short_target_probability": 0.25,
+            "short_utility": 0.00249259634642116,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.3125,
+            "long_utility": 0.0015620725015621558,
+            "short_target_probability": 0.1875,
+            "short_utility": -0.004955098874901818,
+            "state": 2
+          }
+        ],
+        "train_days": 1095
+      }
+    ],
+    "worst_day_pct": 0.0
+  },
+  "controls": {
+    "ALWAYS_LONG": {
+      "arithmetic_annual_pct": 17.836048195709516,
+      "es95_daily_pct": -10.801469408998857,
+      "final_equity_multiple": 0.5348866440826517,
+      "first_half_multiple": 0.24642968103128823,
+      "geometric_annual_equity_multiple": 0.7907937857282358,
+      "geometric_annual_pct": -20.92062142717642,
+      "max_drawdown_pct": 77.86187680427513,
+      "mean_daily_gross": 0.8855633290247117,
+      "median_rolling_365_multiple": 1.3116638763048434,
+      "minimum_rolling_365_multiple": 0.3690188188249889,
+      "positive_window_fraction": 0.36363636363636365,
+      "regime_campaigns_per_year": 6.002055498458376,
+      "ruin_50pct_probability": 0.6525,
+      "scored_days": 973,
+      "second_half_multiple": 2.1705447243375673,
+      "sharpe": 0.19687997892210643,
+      "top_five_symbol_absolute_pnl_share": 0.14518855276345247,
+      "top_symbol_absolute_pnl_share": 0.03627511921404627,
+      "turnover_per_day": 0.11262550450541212,
+      "walk_forward_windows": [
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1659225600000,
+          "equity_multiple": 0.6574421686249742,
+          "positive": false,
+          "start_day_ms": 1651449600000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.35714285714285715,
+              "long_utility": -0.0015295200685521723,
+              "short_target_probability": 0.21428571428571427,
+              "short_utility": -0.009001475333682271,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.3333333333333333,
+              "long_utility": 0.0014418180319722988,
+              "short_target_probability": 0.1111111111111111,
+              "short_utility": -0.003951986592339818,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.5714285714285714,
+              "long_utility": 0.003094403005715653,
+              "short_target_probability": 0.2857142857142857,
+              "short_utility": -0.007098372230372112,
+              "state": 2
+            }
+          ],
+          "train_days": 732
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1667088000000,
+          "equity_multiple": 0.6618344726899094,
+          "positive": false,
+          "start_day_ms": 1659312000000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.4,
+              "long_utility": 0.0015008120619845542,
+              "short_target_probability": 0.2,
+              "short_utility": -0.010554584671613913,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.2727272727272727,
+              "long_utility": -0.007678055348278622,
+              "short_target_probability": 0.2727272727272727,
+              "short_utility": 0.0020156694917643336,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.4166666666666667,
+              "long_utility": 0.0047015569799903605,
+              "short_target_probability": 0.16666666666666666,
+              "short_utility": -0.008295498703158932,
+              "state": 2
+            }
+          ],
+          "train_days": 823
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1674950400000,
+          "equity_multiple": 1.1806938396548923,
+          "positive": true,
+          "start_day_ms": 1667174400000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.45454545454545453,
+              "long_utility": 0.0023888448825132936,
+              "short_target_probability": 0.18181818181818182,
+              "short_utility": -0.01131962434805234,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.25,
+              "long_utility": -0.0064684239267886155,
+              "short_target_probability": 0.25,
+              "short_utility": 0.0011740948429922271,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.38461538461538464,
+              "long_utility": 0.003998736637197783,
+              "short_target_probability": 0.15384615384615385,
+              "short_utility": -0.007530771381180326,
+              "state": 2
+            }
+          ],
+          "train_days": 914
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1682812800000,
+          "equity_multiple": 0.974016559895975,
+          "positive": false,
+          "start_day_ms": 1675036800000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.46153846153846156,
+              "long_utility": 0.002552203104381656,
+              "short_target_probability": 0.15384615384615385,
+              "short_utility": -0.011194703935181205,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.15384615384615385,
+              "long_utility": -0.00909787153750385,
+              "short_target_probability": 0.3076923076923077,
+              "short_utility": 0.004466252972557773,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.38461538461538464,
+              "long_utility": 0.003940921859865592,
+              "short_target_probability": 0.15384615384615385,
+              "short_utility": -0.007448273127160446,
+              "state": 2
+            }
+          ],
+          "train_days": 1005
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1690675200000,
+          "equity_multiple": 0.6168924018817953,
+          "positive": false,
+          "start_day_ms": 1682899200000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.38461538461538464,
+              "long_utility": 0.002298885685388255,
+              "short_target_probability": 0.23076923076923078,
+              "short_utility": -0.010795301615921243,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.2,
+              "long_utility": -0.0073021214879382575,
+              "short_target_probability": 0.26666666666666666,
+              "short_utility": 0.002647006678061185,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.42857142857142855,
+              "long_utility": 0.003810122801890851,
+              "short_target_probability": 0.07142857142857142,
+              "short_utility": -0.007410698732628062,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1698537600000,
+          "equity_multiple": 1.1332595471295774,
+          "positive": true,
+          "start_day_ms": 1690761600000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.3125,
+              "long_utility": 0.001720791662518099,
+              "short_target_probability": 0.25,
+              "short_utility": -0.01006038857739132,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.3076923076923077,
+              "long_utility": -0.007107134305066112,
+              "short_target_probability": 0.46153846153846156,
+              "short_utility": 0.0025561102305516163,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.38461538461538464,
+              "long_utility": 0.0035519823256563066,
+              "short_target_probability": 0.07692307692307693,
+              "short_utility": -0.007228501554344536,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1706400000000,
+          "equity_multiple": 1.2965043688558553,
+          "positive": true,
+          "start_day_ms": 1698624000000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.25,
+              "long_utility": 0.00026349264782202117,
+              "short_target_probability": 0.25,
+              "short_utility": -0.009013760087045294,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.2,
+              "long_utility": -0.00571750077708578,
+              "short_target_probability": 0.5,
+              "short_utility": 0.0016185438125361404,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.4375,
+              "long_utility": 0.0021593753124674185,
+              "short_target_probability": 0.1875,
+              "short_utility": -0.005902281058813071,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1714262400000,
+          "equity_multiple": 1.4795651827944347,
+          "positive": true,
+          "start_day_ms": 1706486400000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.2857142857142857,
+              "long_utility": -0.0004637942002328839,
+              "short_target_probability": 0.2857142857142857,
+              "short_utility": -0.009190647638890657,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.3076923076923077,
+              "long_utility": -0.0032713206323562003,
+              "short_target_probability": 0.38461538461538464,
+              "short_utility": 0.00020641157494177614,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.4666666666666667,
+              "long_utility": 0.002580257239675367,
+              "short_target_probability": 0.13333333333333333,
+              "short_utility": -0.006352485537256111,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1722124800000,
+          "equity_multiple": 0.8833179051064555,
+          "positive": false,
+          "start_day_ms": 1714348800000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.2,
+              "long_utility": -0.0029243270017187866,
+              "short_target_probability": 0.26666666666666666,
+              "short_utility": -0.00505821310320471,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.2727272727272727,
+              "long_utility": -0.0059815027682282125,
+              "short_target_probability": 0.45454545454545453,
+              "short_utility": 0.002990976725197596,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.4375,
+              "long_utility": 0.00436054679877169,
+              "short_target_probability": 0.0625,
+              "short_utility": -0.007923685984493641,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1729987200000,
+          "equity_multiple": 0.9093875901557161,
+          "positive": false,
+          "start_day_ms": 1722211200000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.14285714285714285,
+              "long_utility": -0.0015954820438073974,
+              "short_target_probability": 0.21428571428571427,
+              "short_utility": -0.005854658438673822,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.21428571428571427,
+              "long_utility": -0.0051137724413067185,
+              "short_target_probability": 0.2857142857142857,
+              "short_utility": 0.0020680469608111074,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.5,
+              "long_utility": 0.0034375065077934808,
+              "short_target_probability": 0.21428571428571427,
+              "short_utility": -0.00704898197600431,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 63,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1735430400000,
+          "equity_multiple": 0.9922891046806535,
+          "positive": false,
+          "start_day_ms": 1730073600000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.35714285714285715,
+              "long_utility": 0.0016513838704641716,
+              "short_target_probability": 0.2857142857142857,
+              "short_utility": -0.008904176221426693,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.25,
+              "long_utility": -0.005650422750490812,
+              "short_target_probability": 0.25,
+              "short_utility": 0.00249259634642116,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.3125,
+              "long_utility": 0.0015620725015621558,
+              "short_target_probability": 0.1875,
+              "short_utility": -0.004955098874901818,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        }
+      ],
+      "worst_day_pct": -26.774167382481068
+    },
+    "ALWAYS_SHORT": {
+      "arithmetic_annual_pct": -78.53219644699159,
+      "es95_daily_pct": -10.83364467166005,
+      "final_equity_multiple": 0.040625882565444346,
+      "first_half_multiple": 0.5201619593743305,
+      "geometric_annual_equity_multiple": 0.3006923145766539,
+      "geometric_annual_pct": -69.9307685423346,
+      "max_drawdown_pct": 98.14370471922066,
+      "mean_daily_gross": 0.8841844255924612,
+      "median_rolling_365_multiple": 0.23969059790915553,
+      "minimum_rolling_365_multiple": 0.11775505828011784,
+      "positive_window_fraction": 0.18181818181818182,
+      "regime_campaigns_per_year": 6.002055498458376,
+      "ruin_50pct_probability": 0.991,
+      "scored_days": 973,
+      "second_half_multiple": 0.0781023714504432,
+      "sharpe": -0.867331559812132,
+      "top_five_symbol_absolute_pnl_share": 0.14518855276345247,
+      "top_symbol_absolute_pnl_share": 0.03627511921404627,
+      "turnover_per_day": 0.14679294837808146,
+      "walk_forward_windows": [
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1659225600000,
+          "equity_multiple": 0.7089019630553937,
+          "positive": false,
+          "start_day_ms": 1651449600000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.35714285714285715,
+              "long_utility": -0.0015295200685521723,
+              "short_target_probability": 0.21428571428571427,
+              "short_utility": -0.009001475333682271,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.3333333333333333,
+              "long_utility": 0.0014418180319722988,
+              "short_target_probability": 0.1111111111111111,
+              "short_utility": -0.003951986592339818,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.5714285714285714,
+              "long_utility": 0.003094403005715653,
+              "short_target_probability": 0.2857142857142857,
+              "short_utility": -0.007098372230372112,
+              "state": 2
+            }
+          ],
+          "train_days": 732
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1667088000000,
+          "equity_multiple": 1.2169888532365152,
+          "positive": true,
+          "start_day_ms": 1659312000000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.4,
+              "long_utility": 0.0015008120619845542,
+              "short_target_probability": 0.2,
+              "short_utility": -0.010554584671613913,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.2727272727272727,
+              "long_utility": -0.007678055348278622,
+              "short_target_probability": 0.2727272727272727,
+              "short_utility": 0.0020156694917643336,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.4166666666666667,
+              "long_utility": 0.0047015569799903605,
+              "short_target_probability": 0.16666666666666666,
+              "short_utility": -0.008295498703158932,
+              "state": 2
+            }
+          ],
+          "train_days": 823
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1674950400000,
+          "equity_multiple": 0.533879522823165,
+          "positive": false,
+          "start_day_ms": 1667174400000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.45454545454545453,
+              "long_utility": 0.0023888448825132936,
+              "short_target_probability": 0.18181818181818182,
+              "short_utility": -0.01131962434805234,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.25,
+              "long_utility": -0.0064684239267886155,
+              "short_target_probability": 0.25,
+              "short_utility": 0.0011740948429922271,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.38461538461538464,
+              "long_utility": 0.003998736637197783,
+              "short_target_probability": 0.15384615384615385,
+              "short_utility": -0.007530771381180326,
+              "state": 2
+            }
+          ],
+          "train_days": 914
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1682812800000,
+          "equity_multiple": 0.7631809949727631,
+          "positive": false,
+          "start_day_ms": 1675036800000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.46153846153846156,
+              "long_utility": 0.002552203104381656,
+              "short_target_probability": 0.15384615384615385,
+              "short_utility": -0.011194703935181205,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.15384615384615385,
+              "long_utility": -0.00909787153750385,
+              "short_target_probability": 0.3076923076923077,
+              "short_utility": 0.004466252972557773,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.38461538461538464,
+              "long_utility": 0.003940921859865592,
+              "short_target_probability": 0.15384615384615385,
+              "short_utility": -0.007448273127160446,
+              "state": 2
+            }
+          ],
+          "train_days": 1005
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1690675200000,
+          "equity_multiple": 1.259204410693113,
+          "positive": true,
+          "start_day_ms": 1682899200000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.38461538461538464,
+              "long_utility": 0.002298885685388255,
+              "short_target_probability": 0.23076923076923078,
+              "short_utility": -0.010795301615921243,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.2,
+              "long_utility": -0.0073021214879382575,
+              "short_target_probability": 0.26666666666666666,
+              "short_utility": 0.002647006678061185,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.42857142857142855,
+              "long_utility": 0.003810122801890851,
+              "short_target_probability": 0.07142857142857142,
+              "short_utility": -0.007410698732628062,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1698537600000,
+          "equity_multiple": 0.7159059259219064,
+          "positive": false,
+          "start_day_ms": 1690761600000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.3125,
+              "long_utility": 0.001720791662518099,
+              "short_target_probability": 0.25,
+              "short_utility": -0.01006038857739132,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.3076923076923077,
+              "long_utility": -0.007107134305066112,
+              "short_target_probability": 0.46153846153846156,
+              "short_utility": 0.0025561102305516163,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.38461538461538464,
+              "long_utility": 0.0035519823256563066,
+              "short_target_probability": 0.07692307692307693,
+              "short_utility": -0.007228501554344536,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1706400000000,
+          "equity_multiple": 0.5817605665359586,
+          "positive": false,
+          "start_day_ms": 1698624000000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.25,
+              "long_utility": 0.00026349264782202117,
+              "short_target_probability": 0.25,
+              "short_utility": -0.009013760087045294,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.2,
+              "long_utility": -0.00571750077708578,
+              "short_target_probability": 0.5,
+              "short_utility": 0.0016185438125361404,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.4375,
+              "long_utility": 0.0021593753124674185,
+              "short_target_probability": 0.1875,
+              "short_utility": -0.005902281058813071,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1714262400000,
+          "equity_multiple": 0.4605996837415227,
+          "positive": false,
+          "start_day_ms": 1706486400000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.2857142857142857,
+              "long_utility": -0.0004637942002328839,
+              "short_target_probability": 0.2857142857142857,
+              "short_utility": -0.009190647638890657,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.3076923076923077,
+              "long_utility": -0.0032713206323562003,
+              "short_target_probability": 0.38461538461538464,
+              "short_utility": 0.00020641157494177614,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.4666666666666667,
+              "long_utility": 0.002580257239675367,
+              "short_target_probability": 0.13333333333333333,
+              "short_utility": -0.006352485537256111,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1722124800000,
+          "equity_multiple": 0.8141956558811958,
+          "positive": false,
+          "start_day_ms": 1714348800000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.2,
+              "long_utility": -0.0029243270017187866,
+              "short_target_probability": 0.26666666666666666,
+              "short_utility": -0.00505821310320471,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.2727272727272727,
+              "long_utility": -0.0059815027682282125,
+              "short_target_probability": 0.45454545454545453,
+              "short_utility": 0.002990976725197596,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.4375,
+              "long_utility": 0.00436054679877169,
+              "short_target_probability": 0.0625,
+              "short_utility": -0.007923685984493641,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1729987200000,
+          "equity_multiple": 0.7531017899435443,
+          "positive": false,
+          "start_day_ms": 1722211200000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.14285714285714285,
+              "long_utility": -0.0015954820438073974,
+              "short_target_probability": 0.21428571428571427,
+              "short_utility": -0.005854658438673822,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.21428571428571427,
+              "long_utility": -0.0051137724413067185,
+              "short_target_probability": 0.2857142857142857,
+              "short_utility": 0.0020680469608111074,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.5,
+              "long_utility": 0.0034375065077934808,
+              "short_target_probability": 0.21428571428571427,
+              "short_utility": -0.00704898197600431,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 63,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1735430400000,
+          "equity_multiple": 0.7802910922812233,
+          "positive": false,
+          "start_day_ms": 1730073600000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.35714285714285715,
+              "long_utility": 0.0016513838704641716,
+              "short_target_probability": 0.2857142857142857,
+              "short_utility": -0.008904176221426693,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.25,
+              "long_utility": -0.005650422750490812,
+              "short_target_probability": 0.25,
+              "short_utility": 0.00249259634642116,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.3125,
+              "long_utility": 0.0015620725015621558,
+              "short_target_probability": 0.1875,
+              "short_utility": -0.004955098874901818,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        }
+      ],
+      "worst_day_pct": -31.28906907299735
+    },
+    "BTC60_SIGN": {
+      "arithmetic_annual_pct": -59.69387709479902,
+      "es95_daily_pct": -10.755449816731645,
+      "final_equity_multiple": 0.06709279557221529,
+      "first_half_multiple": 0.20786748629882526,
+      "geometric_annual_equity_multiple": 0.36295494913062043,
+      "geometric_annual_pct": -63.70450508693796,
+      "max_drawdown_pct": 95.94865466558463,
+      "mean_daily_gross": 0.8924632615888808,
+      "median_rolling_365_multiple": 0.5096943646147424,
+      "minimum_rolling_365_multiple": 0.22027884179589494,
+      "positive_window_fraction": 0.2727272727272727,
+      "regime_campaigns_per_year": 22.50770811921891,
+      "ruin_50pct_probability": 0.9755,
+      "scored_days": 973,
+      "second_half_multiple": 0.32276714731501716,
+      "sharpe": -0.6587120514152752,
+      "top_five_symbol_absolute_pnl_share": 0.14683752816337256,
+      "top_symbol_absolute_pnl_share": 0.03677735456940423,
+      "turnover_per_day": 0.20504974836231737,
+      "walk_forward_windows": [
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1659225600000,
+          "equity_multiple": 0.5258640871710032,
+          "positive": false,
+          "start_day_ms": 1651449600000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.35714285714285715,
+              "long_utility": -0.0015295200685521723,
+              "short_target_probability": 0.21428571428571427,
+              "short_utility": -0.009001475333682271,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.3333333333333333,
+              "long_utility": 0.0014418180319722988,
+              "short_target_probability": 0.1111111111111111,
+              "short_utility": -0.003951986592339818,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.5714285714285714,
+              "long_utility": 0.003094403005715653,
+              "short_target_probability": 0.2857142857142857,
+              "short_utility": -0.007098372230372112,
+              "state": 2
+            }
+          ],
+          "train_days": 732
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1667088000000,
+          "equity_multiple": 0.6175163601589377,
+          "positive": false,
+          "start_day_ms": 1659312000000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.4,
+              "long_utility": 0.0015008120619845542,
+              "short_target_probability": 0.2,
+              "short_utility": -0.010554584671613913,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.2727272727272727,
+              "long_utility": -0.007678055348278622,
+              "short_target_probability": 0.2727272727272727,
+              "short_utility": 0.0020156694917643336,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.4166666666666667,
+              "long_utility": 0.0047015569799903605,
+              "short_target_probability": 0.16666666666666666,
+              "short_utility": -0.008295498703158932,
+              "state": 2
+            }
+          ],
+          "train_days": 823
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1674950400000,
+          "equity_multiple": 1.249049011479279,
+          "positive": true,
+          "start_day_ms": 1667174400000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.45454545454545453,
+              "long_utility": 0.0023888448825132936,
+              "short_target_probability": 0.18181818181818182,
+              "short_utility": -0.01131962434805234,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.25,
+              "long_utility": -0.0064684239267886155,
+              "short_target_probability": 0.25,
+              "short_utility": 0.0011740948429922271,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.38461538461538464,
+              "long_utility": 0.003998736637197783,
+              "short_target_probability": 0.15384615384615385,
+              "short_utility": -0.007530771381180326,
+              "state": 2
+            }
+          ],
+          "train_days": 914
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1682812800000,
+          "equity_multiple": 0.805179076254842,
+          "positive": false,
+          "start_day_ms": 1675036800000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.46153846153846156,
+              "long_utility": 0.002552203104381656,
+              "short_target_probability": 0.15384615384615385,
+              "short_utility": -0.011194703935181205,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.15384615384615385,
+              "long_utility": -0.00909787153750385,
+              "short_target_probability": 0.3076923076923077,
+              "short_utility": 0.004466252972557773,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.38461538461538464,
+              "long_utility": 0.003940921859865592,
+              "short_target_probability": 0.15384615384615385,
+              "short_utility": -0.007448273127160446,
+              "state": 2
+            }
+          ],
+          "train_days": 1005
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1690675200000,
+          "equity_multiple": 0.8093141363533646,
+          "positive": false,
+          "start_day_ms": 1682899200000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.38461538461538464,
+              "long_utility": 0.002298885685388255,
+              "short_target_probability": 0.23076923076923078,
+              "short_utility": -0.010795301615921243,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.2,
+              "long_utility": -0.0073021214879382575,
+              "short_target_probability": 0.26666666666666666,
+              "short_utility": 0.002647006678061185,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.42857142857142855,
+              "long_utility": 0.003810122801890851,
+              "short_target_probability": 0.07142857142857142,
+              "short_utility": -0.007410698732628062,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1698537600000,
+          "equity_multiple": 0.7179208623877624,
+          "positive": false,
+          "start_day_ms": 1690761600000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.3125,
+              "long_utility": 0.001720791662518099,
+              "short_target_probability": 0.25,
+              "short_utility": -0.01006038857739132,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.3076923076923077,
+              "long_utility": -0.007107134305066112,
+              "short_target_probability": 0.46153846153846156,
+              "short_utility": 0.0025561102305516163,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.38461538461538464,
+              "long_utility": 0.0035519823256563066,
+              "short_target_probability": 0.07692307692307693,
+              "short_utility": -0.007228501554344536,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1706400000000,
+          "equity_multiple": 1.1694608864831124,
+          "positive": true,
+          "start_day_ms": 1698624000000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.25,
+              "long_utility": 0.00026349264782202117,
+              "short_target_probability": 0.25,
+              "short_utility": -0.009013760087045294,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.2,
+              "long_utility": -0.00571750077708578,
+              "short_target_probability": 0.5,
+              "short_utility": 0.0016185438125361404,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.4375,
+              "long_utility": 0.0021593753124674185,
+              "short_target_probability": 0.1875,
+              "short_utility": -0.005902281058813071,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1714262400000,
+          "equity_multiple": 1.3825508139234586,
+          "positive": true,
+          "start_day_ms": 1706486400000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.2857142857142857,
+              "long_utility": -0.0004637942002328839,
+              "short_target_probability": 0.2857142857142857,
+              "short_utility": -0.009190647638890657,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.3076923076923077,
+              "long_utility": -0.0032713206323562003,
+              "short_target_probability": 0.38461538461538464,
+              "short_utility": 0.00020641157494177614,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.4666666666666667,
+              "long_utility": 0.002580257239675367,
+              "short_target_probability": 0.13333333333333333,
+              "short_utility": -0.006352485537256111,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1722124800000,
+          "equity_multiple": 0.33064941450068114,
+          "positive": false,
+          "start_day_ms": 1714348800000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.2,
+              "long_utility": -0.0029243270017187866,
+              "short_target_probability": 0.26666666666666666,
+              "short_utility": -0.00505821310320471,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.2727272727272727,
+              "long_utility": -0.0059815027682282125,
+              "short_target_probability": 0.45454545454545453,
+              "short_utility": 0.002990976725197596,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.4375,
+              "long_utility": 0.00436054679877169,
+              "short_target_probability": 0.0625,
+              "short_utility": -0.007923685984493641,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1729987200000,
+          "equity_multiple": 0.6642695290385646,
+          "positive": false,
+          "start_day_ms": 1722211200000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.14285714285714285,
+              "long_utility": -0.0015954820438073974,
+              "short_target_probability": 0.21428571428571427,
+              "short_utility": -0.005854658438673822,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.21428571428571427,
+              "long_utility": -0.0051137724413067185,
+              "short_target_probability": 0.2857142857142857,
+              "short_utility": 0.0020680469608111074,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.5,
+              "long_utility": 0.0034375065077934808,
+              "short_target_probability": 0.21428571428571427,
+              "short_utility": -0.00704898197600431,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 63,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1735430400000,
+          "equity_multiple": 0.9956560893273858,
+          "positive": false,
+          "start_day_ms": 1730073600000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.35714285714285715,
+              "long_utility": 0.0016513838704641716,
+              "short_target_probability": 0.2857142857142857,
+              "short_utility": -0.008904176221426693,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.25,
+              "long_utility": -0.005650422750490812,
+              "short_target_probability": 0.25,
+              "short_utility": 0.00249259634642116,
+              "state": 1
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.3125,
+              "long_utility": 0.0015620725015621558,
+              "short_target_probability": 0.1875,
+              "short_utility": -0.004955098874901818,
+              "state": 2
+            }
+          ],
+          "train_days": 1095
+        }
+      ],
+      "worst_day_pct": -31.28906907299735
+    },
+    "HMM_TWO_STATE": {
+      "arithmetic_annual_pct": 0.0,
+      "es95_daily_pct": 0.0,
+      "final_equity_multiple": 1.0,
+      "first_half_multiple": 1.0,
+      "geometric_annual_equity_multiple": 1.0,
+      "geometric_annual_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "mean_daily_gross": 0.0,
+      "median_rolling_365_multiple": 1.0,
+      "minimum_rolling_365_multiple": 1.0,
+      "positive_window_fraction": 0.0,
+      "regime_campaigns_per_year": 0.0,
+      "ruin_50pct_probability": 0.0,
+      "scored_days": 973,
+      "second_half_multiple": 1.0,
+      "sharpe": 0.0,
+      "top_five_symbol_absolute_pnl_share": 1.0,
+      "top_symbol_absolute_pnl_share": 1.0,
+      "turnover_per_day": 0.0,
+      "walk_forward_windows": [
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1659225600000,
+          "equity_multiple": 1.0,
+          "positive": false,
+          "start_day_ms": 1651449600000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.38461538461538464,
+              "long_utility": -0.0009613624065644502,
+              "short_target_probability": 0.15384615384615385,
+              "short_utility": -0.008846250497888855,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.4,
+              "long_utility": 0.0023710549579513966,
+              "short_target_probability": 0.2,
+              "short_utility": -0.005693956619819992,
+              "state": 1
+            }
+          ],
+          "train_days": 732
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1667088000000,
+          "equity_multiple": 1.0,
+          "positive": false,
+          "start_day_ms": 1659312000000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.35714285714285715,
+              "long_utility": -0.0017245637800181147,
+              "short_target_probability": 0.14285714285714285,
+              "short_utility": -0.007883264860300653,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.35294117647058826,
+              "long_utility": 0.0007414711575568895,
+              "short_target_probability": 0.23529411764705882,
+              "short_utility": -0.00408437720592614,
+              "state": 1
+            }
+          ],
+          "train_days": 823
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1674950400000,
+          "equity_multiple": 1.0,
+          "positive": false,
+          "start_day_ms": 1667174400000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.42857142857142855,
+              "long_utility": 0.0015630286896560562,
+              "short_target_probability": 0.14285714285714285,
+              "short_utility": -0.010555582806653061,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.3,
+              "long_utility": -0.0012646454816268755,
+              "short_target_probability": 0.2,
+              "short_utility": -0.0022781430280567182,
+              "state": 1
+            }
+          ],
+          "train_days": 914
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1682812800000,
+          "equity_multiple": 1.0,
+          "positive": false,
+          "start_day_ms": 1675036800000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.46153846153846156,
+              "long_utility": 0.0019937309304041586,
+              "short_target_probability": 0.15384615384615385,
+              "short_utility": -0.00986101013073861,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.25,
+              "long_utility": -0.0023840650107039784,
+              "short_target_probability": 0.20833333333333334,
+              "short_utility": -0.0015221481195549927,
+              "state": 1
+            }
+          ],
+          "train_days": 1005
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1690675200000,
+          "equity_multiple": 1.0,
+          "positive": false,
+          "start_day_ms": 1682899200000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.4,
+              "long_utility": 0.0017954940984902714,
+              "short_target_probability": 0.2,
+              "short_utility": -0.009509581458056344,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.28,
+              "long_utility": -0.0012859544771945384,
+              "short_target_probability": 0.16,
+              "short_utility": -0.0026972616333771245,
+              "state": 1
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1698537600000,
+          "equity_multiple": 1.0,
+          "positive": false,
+          "start_day_ms": 1690761600000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.375,
+              "long_utility": 0.002115923144528054,
+              "short_target_probability": 0.25,
+              "short_utility": -0.009478267271593514,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.2916666666666667,
+              "long_utility": -0.002326906866850845,
+              "short_target_probability": 0.25,
+              "short_utility": -0.0017915323407692316,
+              "state": 1
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1706400000000,
+          "equity_multiple": 1.0,
+          "positive": false,
+          "start_day_ms": 1698624000000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.3333333333333333,
+              "long_utility": 0.0015262636280071466,
+              "short_target_probability": 0.16666666666666666,
+              "short_utility": -0.008523329226655598,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.2727272727272727,
+              "long_utility": -0.0026933471561741053,
+              "short_target_probability": 0.36363636363636365,
+              "short_utility": -0.001304235615081427,
+              "state": 1
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1714262400000,
+          "equity_multiple": 1.0,
+          "positive": false,
+          "start_day_ms": 1706486400000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.4444444444444444,
+              "long_utility": 0.0017005155371931202,
+              "short_target_probability": 0.16666666666666666,
+              "short_utility": -0.008817751437080013,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.2727272727272727,
+              "long_utility": -0.0018497631786367034,
+              "short_target_probability": 0.3181818181818182,
+              "short_utility": -0.001999242561016724,
+              "state": 1
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1722124800000,
+          "equity_multiple": 1.0,
+          "positive": false,
+          "start_day_ms": 1714348800000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.15384615384615385,
+              "long_utility": -0.002298804916578284,
+              "short_target_probability": 0.23076923076923078,
+              "short_utility": -0.00568395077680742,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.37037037037037035,
+              "long_utility": -0.0005618024164273499,
+              "short_target_probability": 0.2222222222222222,
+              "short_utility": -0.0029987256858164937,
+              "state": 1
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 91,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1729987200000,
+          "equity_multiple": 1.0,
+          "positive": false,
+          "start_day_ms": 1722211200000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.21052631578947367,
+              "long_utility": -0.0002005089706865096,
+              "short_target_probability": 0.21052631578947367,
+              "short_utility": -0.006306304228624463,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.3333333333333333,
+              "long_utility": -0.0015308873358902285,
+              "short_target_probability": 0.23809523809523808,
+              "short_utility": -0.0015978686564691422,
+              "state": 1
+            }
+          ],
+          "train_days": 1095
+        },
+        {
+          "action_counts": {
+            "FLAT": 63,
+            "LONG": 0,
+            "SHORT": 0
+          },
+          "end_day_ms": 1735430400000,
+          "equity_multiple": 1.0,
+          "positive": false,
+          "start_day_ms": 1730073600000,
+          "state_mapping": [
+            {
+              "action": 0,
+              "long_target_probability": 0.2857142857142857,
+              "long_utility": 9.651261154240966e-05,
+              "short_target_probability": 0.2857142857142857,
+              "short_utility": -0.006374634116555674,
+              "state": 0
+            },
+            {
+              "action": 0,
+              "long_target_probability": 0.3157894736842105,
+              "long_utility": -0.001994965995019187,
+              "short_target_probability": 0.15789473684210525,
+              "short_utility": -0.0011183958228618797,
+              "state": 1
+            }
+          ],
+          "train_days": 1095
+        }
+      ],
+      "worst_day_pct": 0.0
+    }
+  },
+  "cost_stress": {
+    "arithmetic_annual_pct": 0.0,
+    "es95_daily_pct": 0.0,
+    "final_equity_multiple": 1.0,
+    "first_half_multiple": 1.0,
+    "geometric_annual_equity_multiple": 1.0,
+    "geometric_annual_pct": 0.0,
+    "max_drawdown_pct": 0.0,
+    "mean_daily_gross": 0.0,
+    "median_rolling_365_multiple": 1.0,
+    "minimum_rolling_365_multiple": 1.0,
+    "positive_window_fraction": 0.0,
+    "regime_campaigns_per_year": 0.0,
+    "ruin_50pct_probability": 0.0,
+    "scored_days": 973,
+    "second_half_multiple": 1.0,
+    "sharpe": 0.0,
+    "top_five_symbol_absolute_pnl_share": 1.0,
+    "top_symbol_absolute_pnl_share": 1.0,
+    "turnover_per_day": 0.0,
+    "walk_forward_windows": [
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1659225600000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1651449600000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.35714285714285715,
+            "long_utility": -0.0015295200685521723,
+            "short_target_probability": 0.21428571428571427,
+            "short_utility": -0.009001475333682271,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.3333333333333333,
+            "long_utility": 0.0014418180319722988,
+            "short_target_probability": 0.1111111111111111,
+            "short_utility": -0.003951986592339818,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.5714285714285714,
+            "long_utility": 0.003094403005715653,
+            "short_target_probability": 0.2857142857142857,
+            "short_utility": -0.007098372230372112,
+            "state": 2
+          }
+        ],
+        "train_days": 732
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1667088000000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1659312000000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.4,
+            "long_utility": 0.0015008120619845542,
+            "short_target_probability": 0.2,
+            "short_utility": -0.010554584671613913,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.2727272727272727,
+            "long_utility": -0.007678055348278622,
+            "short_target_probability": 0.2727272727272727,
+            "short_utility": 0.0020156694917643336,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.4166666666666667,
+            "long_utility": 0.0047015569799903605,
+            "short_target_probability": 0.16666666666666666,
+            "short_utility": -0.008295498703158932,
+            "state": 2
+          }
+        ],
+        "train_days": 823
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1674950400000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1667174400000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.45454545454545453,
+            "long_utility": 0.0023888448825132936,
+            "short_target_probability": 0.18181818181818182,
+            "short_utility": -0.01131962434805234,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.25,
+            "long_utility": -0.0064684239267886155,
+            "short_target_probability": 0.25,
+            "short_utility": 0.0011740948429922271,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.38461538461538464,
+            "long_utility": 0.003998736637197783,
+            "short_target_probability": 0.15384615384615385,
+            "short_utility": -0.007530771381180326,
+            "state": 2
+          }
+        ],
+        "train_days": 914
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1682812800000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1675036800000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.46153846153846156,
+            "long_utility": 0.002552203104381656,
+            "short_target_probability": 0.15384615384615385,
+            "short_utility": -0.011194703935181205,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.15384615384615385,
+            "long_utility": -0.00909787153750385,
+            "short_target_probability": 0.3076923076923077,
+            "short_utility": 0.004466252972557773,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.38461538461538464,
+            "long_utility": 0.003940921859865592,
+            "short_target_probability": 0.15384615384615385,
+            "short_utility": -0.007448273127160446,
+            "state": 2
+          }
+        ],
+        "train_days": 1005
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1690675200000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1682899200000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.38461538461538464,
+            "long_utility": 0.002298885685388255,
+            "short_target_probability": 0.23076923076923078,
+            "short_utility": -0.010795301615921243,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.2,
+            "long_utility": -0.0073021214879382575,
+            "short_target_probability": 0.26666666666666666,
+            "short_utility": 0.002647006678061185,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.42857142857142855,
+            "long_utility": 0.003810122801890851,
+            "short_target_probability": 0.07142857142857142,
+            "short_utility": -0.007410698732628062,
+            "state": 2
+          }
+        ],
+        "train_days": 1095
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1698537600000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1690761600000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.3125,
+            "long_utility": 0.001720791662518099,
+            "short_target_probability": 0.25,
+            "short_utility": -0.01006038857739132,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.3076923076923077,
+            "long_utility": -0.007107134305066112,
+            "short_target_probability": 0.46153846153846156,
+            "short_utility": 0.0025561102305516163,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.38461538461538464,
+            "long_utility": 0.0035519823256563066,
+            "short_target_probability": 0.07692307692307693,
+            "short_utility": -0.007228501554344536,
+            "state": 2
+          }
+        ],
+        "train_days": 1095
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1706400000000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1698624000000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.25,
+            "long_utility": 0.00026349264782202117,
+            "short_target_probability": 0.25,
+            "short_utility": -0.009013760087045294,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.2,
+            "long_utility": -0.00571750077708578,
+            "short_target_probability": 0.5,
+            "short_utility": 0.0016185438125361404,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.4375,
+            "long_utility": 0.0021593753124674185,
+            "short_target_probability": 0.1875,
+            "short_utility": -0.005902281058813071,
+            "state": 2
+          }
+        ],
+        "train_days": 1095
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1714262400000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1706486400000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.2857142857142857,
+            "long_utility": -0.0004637942002328839,
+            "short_target_probability": 0.2857142857142857,
+            "short_utility": -0.009190647638890657,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.3076923076923077,
+            "long_utility": -0.0032713206323562003,
+            "short_target_probability": 0.38461538461538464,
+            "short_utility": 0.00020641157494177614,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.4666666666666667,
+            "long_utility": 0.002580257239675367,
+            "short_target_probability": 0.13333333333333333,
+            "short_utility": -0.006352485537256111,
+            "state": 2
+          }
+        ],
+        "train_days": 1095
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1722124800000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1714348800000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.2,
+            "long_utility": -0.0029243270017187866,
+            "short_target_probability": 0.26666666666666666,
+            "short_utility": -0.00505821310320471,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.2727272727272727,
+            "long_utility": -0.0059815027682282125,
+            "short_target_probability": 0.45454545454545453,
+            "short_utility": 0.002990976725197596,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.4375,
+            "long_utility": 0.00436054679877169,
+            "short_target_probability": 0.0625,
+            "short_utility": -0.007923685984493641,
+            "state": 2
+          }
+        ],
+        "train_days": 1095
+      },
+      {
+        "action_counts": {
+          "FLAT": 91,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1729987200000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1722211200000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.14285714285714285,
+            "long_utility": -0.0015954820438073974,
+            "short_target_probability": 0.21428571428571427,
+            "short_utility": -0.005854658438673822,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.21428571428571427,
+            "long_utility": -0.0051137724413067185,
+            "short_target_probability": 0.2857142857142857,
+            "short_utility": 0.0020680469608111074,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.5,
+            "long_utility": 0.0034375065077934808,
+            "short_target_probability": 0.21428571428571427,
+            "short_utility": -0.00704898197600431,
+            "state": 2
+          }
+        ],
+        "train_days": 1095
+      },
+      {
+        "action_counts": {
+          "FLAT": 63,
+          "LONG": 0,
+          "SHORT": 0
+        },
+        "end_day_ms": 1735430400000,
+        "equity_multiple": 1.0,
+        "positive": false,
+        "start_day_ms": 1730073600000,
+        "state_mapping": [
+          {
+            "action": 0,
+            "long_target_probability": 0.35714285714285715,
+            "long_utility": 0.0016513838704641716,
+            "short_target_probability": 0.2857142857142857,
+            "short_utility": -0.008904176221426693,
+            "state": 0
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.25,
+            "long_utility": -0.005650422750490812,
+            "short_target_probability": 0.25,
+            "short_utility": 0.00249259634642116,
+            "state": 1
+          },
+          {
+            "action": 0,
+            "long_target_probability": 0.3125,
+            "long_utility": 0.0015620725015621558,
+            "short_target_probability": 0.1875,
+            "short_utility": -0.004955098874901818,
+            "state": 2
+          }
+        ],
+        "train_days": 1095
+      }
+    ],
+    "worst_day_pct": 0.0
+  },
+  "gates": {
+    "frontier": {
+      "annual_multiple_at_least_10": false,
+      "median_rolling_365_at_least_10": false,
+      "minimum_rolling_365_at_least_1": true,
+      "serious_pass": false
+    },
+    "frontier_pass": false,
+    "serious": {
+      "beats_every_control_growth": false,
+      "beats_three_controls_on_full_risk_set": false,
+      "both_halves_positive": false,
+      "campaigns_per_year_at_least_12": false,
+      "drawdown_at_most_25pct": true,
+      "growth_at_least_50pct": false,
+      "positive_windows_at_least_75pct": false,
+      "ruin_probability_zero": true,
+      "sharpe_at_least_1_25": false,
+      "stress_positive": false,
+      "top_five_at_most_60pct": false,
+      "top_symbol_at_most_20pct": false
+    },
+    "serious_pass": false
+  },
+  "model_windows": [
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1659225600000,
+      "start_day_ms": 1651449600000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.35714285714285715,
+          "long_utility": -0.0015295200685521723,
+          "short_target_probability": 0.21428571428571427,
+          "short_utility": -0.009001475333682271,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.3333333333333333,
+          "long_utility": 0.0014418180319722988,
+          "short_target_probability": 0.1111111111111111,
+          "short_utility": -0.003951986592339818,
+          "state": 1
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.5714285714285714,
+          "long_utility": 0.003094403005715653,
+          "short_target_probability": 0.2857142857142857,
+          "short_utility": -0.007098372230372112,
+          "state": 2
+        }
+      ],
+      "train_days": 732
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1667088000000,
+      "start_day_ms": 1659312000000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.4,
+          "long_utility": 0.0015008120619845542,
+          "short_target_probability": 0.2,
+          "short_utility": -0.010554584671613913,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.2727272727272727,
+          "long_utility": -0.007678055348278622,
+          "short_target_probability": 0.2727272727272727,
+          "short_utility": 0.0020156694917643336,
+          "state": 1
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.4166666666666667,
+          "long_utility": 0.0047015569799903605,
+          "short_target_probability": 0.16666666666666666,
+          "short_utility": -0.008295498703158932,
+          "state": 2
+        }
+      ],
+      "train_days": 823
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1674950400000,
+      "start_day_ms": 1667174400000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.45454545454545453,
+          "long_utility": 0.0023888448825132936,
+          "short_target_probability": 0.18181818181818182,
+          "short_utility": -0.01131962434805234,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.25,
+          "long_utility": -0.0064684239267886155,
+          "short_target_probability": 0.25,
+          "short_utility": 0.0011740948429922271,
+          "state": 1
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.38461538461538464,
+          "long_utility": 0.003998736637197783,
+          "short_target_probability": 0.15384615384615385,
+          "short_utility": -0.007530771381180326,
+          "state": 2
+        }
+      ],
+      "train_days": 914
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1682812800000,
+      "start_day_ms": 1675036800000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.46153846153846156,
+          "long_utility": 0.002552203104381656,
+          "short_target_probability": 0.15384615384615385,
+          "short_utility": -0.011194703935181205,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.15384615384615385,
+          "long_utility": -0.00909787153750385,
+          "short_target_probability": 0.3076923076923077,
+          "short_utility": 0.004466252972557773,
+          "state": 1
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.38461538461538464,
+          "long_utility": 0.003940921859865592,
+          "short_target_probability": 0.15384615384615385,
+          "short_utility": -0.007448273127160446,
+          "state": 2
+        }
+      ],
+      "train_days": 1005
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1690675200000,
+      "start_day_ms": 1682899200000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.38461538461538464,
+          "long_utility": 0.002298885685388255,
+          "short_target_probability": 0.23076923076923078,
+          "short_utility": -0.010795301615921243,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.2,
+          "long_utility": -0.0073021214879382575,
+          "short_target_probability": 0.26666666666666666,
+          "short_utility": 0.002647006678061185,
+          "state": 1
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.42857142857142855,
+          "long_utility": 0.003810122801890851,
+          "short_target_probability": 0.07142857142857142,
+          "short_utility": -0.007410698732628062,
+          "state": 2
+        }
+      ],
+      "train_days": 1095
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1698537600000,
+      "start_day_ms": 1690761600000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.3125,
+          "long_utility": 0.001720791662518099,
+          "short_target_probability": 0.25,
+          "short_utility": -0.01006038857739132,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.3076923076923077,
+          "long_utility": -0.007107134305066112,
+          "short_target_probability": 0.46153846153846156,
+          "short_utility": 0.0025561102305516163,
+          "state": 1
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.38461538461538464,
+          "long_utility": 0.0035519823256563066,
+          "short_target_probability": 0.07692307692307693,
+          "short_utility": -0.007228501554344536,
+          "state": 2
+        }
+      ],
+      "train_days": 1095
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1706400000000,
+      "start_day_ms": 1698624000000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.25,
+          "long_utility": 0.00026349264782202117,
+          "short_target_probability": 0.25,
+          "short_utility": -0.009013760087045294,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.2,
+          "long_utility": -0.00571750077708578,
+          "short_target_probability": 0.5,
+          "short_utility": 0.0016185438125361404,
+          "state": 1
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.4375,
+          "long_utility": 0.0021593753124674185,
+          "short_target_probability": 0.1875,
+          "short_utility": -0.005902281058813071,
+          "state": 2
+        }
+      ],
+      "train_days": 1095
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1714262400000,
+      "start_day_ms": 1706486400000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.2857142857142857,
+          "long_utility": -0.0004637942002328839,
+          "short_target_probability": 0.2857142857142857,
+          "short_utility": -0.009190647638890657,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.3076923076923077,
+          "long_utility": -0.0032713206323562003,
+          "short_target_probability": 0.38461538461538464,
+          "short_utility": 0.00020641157494177614,
+          "state": 1
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.4666666666666667,
+          "long_utility": 0.002580257239675367,
+          "short_target_probability": 0.13333333333333333,
+          "short_utility": -0.006352485537256111,
+          "state": 2
+        }
+      ],
+      "train_days": 1095
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1722124800000,
+      "start_day_ms": 1714348800000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.2,
+          "long_utility": -0.0029243270017187866,
+          "short_target_probability": 0.26666666666666666,
+          "short_utility": -0.00505821310320471,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.2727272727272727,
+          "long_utility": -0.0059815027682282125,
+          "short_target_probability": 0.45454545454545453,
+          "short_utility": 0.002990976725197596,
+          "state": 1
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.4375,
+          "long_utility": 0.00436054679877169,
+          "short_target_probability": 0.0625,
+          "short_utility": -0.007923685984493641,
+          "state": 2
+        }
+      ],
+      "train_days": 1095
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1729987200000,
+      "start_day_ms": 1722211200000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.14285714285714285,
+          "long_utility": -0.0015954820438073974,
+          "short_target_probability": 0.21428571428571427,
+          "short_utility": -0.005854658438673822,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.21428571428571427,
+          "long_utility": -0.0051137724413067185,
+          "short_target_probability": 0.2857142857142857,
+          "short_utility": 0.0020680469608111074,
+          "state": 1
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.5,
+          "long_utility": 0.0034375065077934808,
+          "short_target_probability": 0.21428571428571427,
+          "short_utility": -0.00704898197600431,
+          "state": 2
+        }
+      ],
+      "train_days": 1095
+    },
+    {
+      "action_counts": {
+        "FLAT": 63,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1735430400000,
+      "start_day_ms": 1730073600000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.35714285714285715,
+          "long_utility": 0.0016513838704641716,
+          "short_target_probability": 0.2857142857142857,
+          "short_utility": -0.008904176221426693,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.25,
+          "long_utility": -0.005650422750490812,
+          "short_target_probability": 0.25,
+          "short_utility": 0.00249259634642116,
+          "state": 1
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.3125,
+          "long_utility": 0.0015620725015621558,
+          "short_target_probability": 0.1875,
+          "short_utility": -0.004955098874901818,
+          "state": 2
+        }
+      ],
+      "train_days": 1095
+    }
+  ],
+  "observation_names": [
+    "btc_return_1d",
+    "btc_return_7d",
+    "btc_return_30d",
+    "market_median_return_1d",
+    "market_median_return_7d",
+    "breadth",
+    "dispersion",
+    "btc_volatility_20d",
+    "market_volatility_20d",
+    "liquidity_breadth"
+  ],
+  "provenance": {
+    "contract": "artifacts/freezes/g020_directional_regime_beta_contract.json",
+    "data_sha256": "5e460b42b66abf2d53b8f0d673b7d4683450b89c4d697dfe673600ab7204cf30",
+    "evidence_class": "DEVELOPMENT_TRAIN_ONLY_PSEUDO_OUT_OF_SAMPLE"
+  },
+  "two_state_windows": [
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1659225600000,
+      "start_day_ms": 1651449600000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.38461538461538464,
+          "long_utility": -0.0009613624065644502,
+          "short_target_probability": 0.15384615384615385,
+          "short_utility": -0.008846250497888855,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.4,
+          "long_utility": 0.0023710549579513966,
+          "short_target_probability": 0.2,
+          "short_utility": -0.005693956619819992,
+          "state": 1
+        }
+      ],
+      "train_days": 732
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1667088000000,
+      "start_day_ms": 1659312000000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.35714285714285715,
+          "long_utility": -0.0017245637800181147,
+          "short_target_probability": 0.14285714285714285,
+          "short_utility": -0.007883264860300653,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.35294117647058826,
+          "long_utility": 0.0007414711575568895,
+          "short_target_probability": 0.23529411764705882,
+          "short_utility": -0.00408437720592614,
+          "state": 1
+        }
+      ],
+      "train_days": 823
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1674950400000,
+      "start_day_ms": 1667174400000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.42857142857142855,
+          "long_utility": 0.0015630286896560562,
+          "short_target_probability": 0.14285714285714285,
+          "short_utility": -0.010555582806653061,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.3,
+          "long_utility": -0.0012646454816268755,
+          "short_target_probability": 0.2,
+          "short_utility": -0.0022781430280567182,
+          "state": 1
+        }
+      ],
+      "train_days": 914
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1682812800000,
+      "start_day_ms": 1675036800000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.46153846153846156,
+          "long_utility": 0.0019937309304041586,
+          "short_target_probability": 0.15384615384615385,
+          "short_utility": -0.00986101013073861,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.25,
+          "long_utility": -0.0023840650107039784,
+          "short_target_probability": 0.20833333333333334,
+          "short_utility": -0.0015221481195549927,
+          "state": 1
+        }
+      ],
+      "train_days": 1005
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1690675200000,
+      "start_day_ms": 1682899200000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.4,
+          "long_utility": 0.0017954940984902714,
+          "short_target_probability": 0.2,
+          "short_utility": -0.009509581458056344,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.28,
+          "long_utility": -0.0012859544771945384,
+          "short_target_probability": 0.16,
+          "short_utility": -0.0026972616333771245,
+          "state": 1
+        }
+      ],
+      "train_days": 1095
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1698537600000,
+      "start_day_ms": 1690761600000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.375,
+          "long_utility": 0.002115923144528054,
+          "short_target_probability": 0.25,
+          "short_utility": -0.009478267271593514,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.2916666666666667,
+          "long_utility": -0.002326906866850845,
+          "short_target_probability": 0.25,
+          "short_utility": -0.0017915323407692316,
+          "state": 1
+        }
+      ],
+      "train_days": 1095
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1706400000000,
+      "start_day_ms": 1698624000000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.3333333333333333,
+          "long_utility": 0.0015262636280071466,
+          "short_target_probability": 0.16666666666666666,
+          "short_utility": -0.008523329226655598,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.2727272727272727,
+          "long_utility": -0.0026933471561741053,
+          "short_target_probability": 0.36363636363636365,
+          "short_utility": -0.001304235615081427,
+          "state": 1
+        }
+      ],
+      "train_days": 1095
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1714262400000,
+      "start_day_ms": 1706486400000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.4444444444444444,
+          "long_utility": 0.0017005155371931202,
+          "short_target_probability": 0.16666666666666666,
+          "short_utility": -0.008817751437080013,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.2727272727272727,
+          "long_utility": -0.0018497631786367034,
+          "short_target_probability": 0.3181818181818182,
+          "short_utility": -0.001999242561016724,
+          "state": 1
+        }
+      ],
+      "train_days": 1095
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1722124800000,
+      "start_day_ms": 1714348800000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.15384615384615385,
+          "long_utility": -0.002298804916578284,
+          "short_target_probability": 0.23076923076923078,
+          "short_utility": -0.00568395077680742,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.37037037037037035,
+          "long_utility": -0.0005618024164273499,
+          "short_target_probability": 0.2222222222222222,
+          "short_utility": -0.0029987256858164937,
+          "state": 1
+        }
+      ],
+      "train_days": 1095
+    },
+    {
+      "action_counts": {
+        "FLAT": 91,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1729987200000,
+      "start_day_ms": 1722211200000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.21052631578947367,
+          "long_utility": -0.0002005089706865096,
+          "short_target_probability": 0.21052631578947367,
+          "short_utility": -0.006306304228624463,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.3333333333333333,
+          "long_utility": -0.0015308873358902285,
+          "short_target_probability": 0.23809523809523808,
+          "short_utility": -0.0015978686564691422,
+          "state": 1
+        }
+      ],
+      "train_days": 1095
+    },
+    {
+      "action_counts": {
+        "FLAT": 63,
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "end_day_ms": 1735430400000,
+      "start_day_ms": 1730073600000,
+      "state_mapping": [
+        {
+          "action": 0,
+          "long_target_probability": 0.2857142857142857,
+          "long_utility": 9.651261154240966e-05,
+          "short_target_probability": 0.2857142857142857,
+          "short_utility": -0.006374634116555674,
+          "state": 0
+        },
+        {
+          "action": 0,
+          "long_target_probability": 0.3157894736842105,
+          "long_utility": -0.001994965995019187,
+          "short_target_probability": 0.15789473684210525,
+          "short_utility": -0.0011183958228618797,
+          "state": 1
+        }
+      ],
+      "train_days": 1095
+    }
+  ]
+}

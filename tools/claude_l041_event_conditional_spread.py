@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import io
 import json
+import sys
 import zipfile
 from pathlib import Path
 
@@ -42,9 +43,19 @@ import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]
-BOOK_TICKER = REPO / "data" / "microstructure" / "bookTicker"
-BOOK_DEPTH = REPO / "data" / "microstructure" / "bookDepth"
+sys.path.insert(0, str(REPO))
+
+from alpha_engine.shared_data import binance_um_path  # noqa: E402
+
 OUT = REPO / "artifacts" / "results" / "m09_lineage_041_event_conditional_spread.json"
+
+
+def book_ticker_root() -> Path:
+    return binance_um_path("bookTicker", "daily", "vendor_zip")
+
+
+def book_depth_root() -> Path:
+    return binance_um_path("bookDepth", "daily", "vendor_zip")
 
 BUCKET_MS = 900_000        # 15 minutes
 
@@ -121,7 +132,7 @@ def fit_elasticity(move: np.ndarray, half: np.ndarray) -> dict:
 
 def depth_summary(symbol: str) -> dict:
     """Notional resting within one and two percent of mid, from archived depth snapshots."""
-    paths = sorted((BOOK_DEPTH / symbol).glob("*.zip"))
+    paths = sorted((book_depth_root() / symbol).glob("*.zip"))
     if not paths:
         return {}
     values: dict[int, list[float]] = {1: [], 2: []}
@@ -142,13 +153,14 @@ def depth_summary(symbol: str) -> dict:
 
 
 def main() -> None:
-    symbols = sorted(p.name for p in BOOK_TICKER.iterdir() if p.is_dir())
+    symbols = sorted(p.name for p in book_ticker_root().iterdir() if p.is_dir())
     per_symbol: dict[str, dict] = {}
     pooled_move: list[np.ndarray] = []
     pooled_half: list[np.ndarray] = []
     print("=== quoted half-spread against price move, real books, 2023-06 ===")
     for symbol in symbols:
-        frames = [bar_quotes(path) for path in sorted((BOOK_TICKER / symbol).glob("*.zip"))]
+        frames = [bar_quotes(path) for path in
+                  sorted((book_ticker_root() / symbol).glob("*.zip"))]
         frame = pd.concat(frames, ignore_index=True)
         typical = float(np.median(np.abs(frame["ret"].to_numpy())))
         if typical <= 0:
@@ -294,7 +306,7 @@ def main() -> None:
         "lineage": "M09-LINEAGE-041-CASCADE-REVERSION",
         "stage": "1d_event_conditional_execution_cost_measured_not_assumed",
         "source": {
-            "dataset": "data/microstructure bookTicker and bookDepth",
+            "dataset": "${TRADING_DATA_ROOT}/Downloaded/Binance/futures_um bookTicker and bookDepth",
             "venue": "Binance USD-M futures, public archive, checksum verified",
             "window": "2023-06-01..2023-06-03",
             "symbols": symbols,
