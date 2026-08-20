@@ -9,6 +9,8 @@
   "unique_commits_integrated": 77,
   "archive_branch": "archive/final-knowledge-canon",
   "archive_tag": "archive-final-20260820",
+  "global_memory_maintenance_tag": "archive-final-20260820-global-memory",
+  "global_prior_art_gate_installed": true,
   "final_commit_resolution": "refs/tags/archive-final-20260820^{}",
   "scientific_changes": false,
   "profitability_demonstrated": false,

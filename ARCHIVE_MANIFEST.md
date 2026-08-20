@@ -11,9 +11,15 @@
 | MISSION-12 branch commits unique at entry | 77 |
 | Archive metadata commit | resolve `refs/tags/archive-final-20260820^{}` |
 | Archive tag | `archive-final-20260820` |
+| Global-memory maintenance tag | `archive-final-20260820-global-memory` |
 
 The peeled annotated tag is authoritative because a commit cannot contain its own hash. The global
 archive registry records the literal final commit after tag creation.
+
+The maintenance tag adds only the permanent global prior-art retrieval gate and
+corrects the Trading-vault routing description. It changes no scientific result,
+runtime, ledger, secret, data, holdout or economic authority. The original archive
+tag remains the immutable scientific archive baseline.
 
 ## Scientific and operational verdict
 

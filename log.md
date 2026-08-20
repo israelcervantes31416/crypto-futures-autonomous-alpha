@@ -1837,3 +1837,12 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   Once adquisiciones históricas (97 archivos) se copiaron a la raíz activa pero conservaron su path
   anterior por reproducibilidad. Un árbol rotulado `duplicate-safe` quedó preservado: los NPZ
   coinciden, su manifest no.
+
+## 2026-08-20 — archive maintenance | global prior-art gate
+
+- Installed the mandatory `Trading` global retrieval/PREWORK gate in both agent
+  contracts and corrected the stale statement that called the vault a legacy lab.
+- No scientific result, runtime, forward-ledger entry, data, secret, holdout or
+  economic status changed. The sensitive local ledger remains untouched/unpublished.
+- Maintenance tag: `archive-final-20260820-global-memory`; the original archive tag
+  remains the immutable scientific baseline.
