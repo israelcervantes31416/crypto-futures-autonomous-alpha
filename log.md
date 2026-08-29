@@ -1846,3 +1846,21 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   economic status changed. The sensitive local ledger remains untouched/unpublished.
 - Maintenance tag: `archive-final-20260820-global-memory`; the original archive tag
   remains the immutable scientific baseline.
+
+## 2026-08-29 — archive maintenance | portable credential path and canonical root correction
+
+- `runtime/venue.py` no longer hard-codes an author-machine credential path. The authorised
+  Demo `.env` now resolves through `runtime.venue.secrets_path()`: `CRYPTO_FUTURES_DEMO_ENV`,
+  then `TRADING_SECRETS_ROOT\binance-demo.env`, then `~/.crypto-futures/binance-demo.env`.
+  Behaviour on a machine without the file is unchanged — `VenueUnavailable`, no signed call —
+  and the secrets discipline (memory only, never logged) is untouched. Anyone re-enabling the
+  retired shadow runtime must now set one of those variables.
+- The canonical repository/vault root recorded in `PROJECT_STATE.md` §2, `AGENTS.md` and
+  `CLAUDE.md` was stale: the archive lives under
+  `Desktop\TradingArchive\repositories\crypto-futures-autonomous-alpha`. Vault id
+  `d9259a688e9cf941` is unchanged.
+- No scientific result, verdict, split, freeze, holdout, ledger entry, artifact hash or
+  economic status changed. `profitable_strategy_demonstrated=false` remains the canon. The
+  40-entry local forward ledger remains uncommitted and unpublished.
+- Historical mission specs, decisions and checkpoints keep their original paths: they are
+  append-only provenance describing where the work happened at the time.

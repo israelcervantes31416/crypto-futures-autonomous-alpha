@@ -21,6 +21,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import os
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -30,7 +31,27 @@ from urllib.parse import urlencode, urlsplit
 from . import ORDER_SUBMISSION_ENABLED
 
 REPO = Path(__file__).resolve().parents[1]
-SECRETS = Path(r"C:\Users\israe\TradingSecrets\crypto-futures-quant-lab\binance-demo.env")
+
+# The credential file lives outside the repository by contract, so where it lives is a
+# machine fact and must not be a committed one. It resolves from CRYPTO_FUTURES_DEMO_ENV
+# first, then from TRADING_SECRETS_ROOT, and finally from a per-user default under the
+# home directory. An absent file is not a crash: `_load_credentials` raises
+# `VenueUnavailable` and every signed call refuses cleanly, which is the same behaviour
+# the hard-coded path produced on any machine that was not the author's.
+DEMO_ENV_VARIABLE = "CRYPTO_FUTURES_DEMO_ENV"
+SECRETS_ROOT_VARIABLE = "TRADING_SECRETS_ROOT"
+DEMO_ENV_FILENAME = "binance-demo.env"
+
+
+def secrets_path() -> Path:
+    """Resolve the authorised Demo credential file without hard-coding a machine path."""
+    configured = os.environ.get(DEMO_ENV_VARIABLE, "").strip()
+    if configured:
+        return Path(configured).expanduser()
+    root = os.environ.get(SECRETS_ROOT_VARIABLE, "").strip()
+    if root:
+        return Path(root).expanduser() / DEMO_ENV_FILENAME
+    return Path.home() / ".crypto-futures" / DEMO_ENV_FILENAME
 
 DEMO_FAPI_BASE = "https://demo-fapi.binance.com"
 ALLOWED_BASES = frozenset({DEMO_FAPI_BASE})
@@ -86,10 +107,11 @@ class SymbolFilters:
 
 def _load_credentials() -> tuple[str, str]:
     """Read the two values into memory. Never returned to a caller that logs."""
-    if not SECRETS.exists():
+    secrets = secrets_path()
+    if not secrets.exists():
         raise VenueUnavailable("authorised Demo credential file is not present")
     parsed: dict[str, str] = {}
-    for raw in SECRETS.read_text(encoding="utf-8-sig").splitlines():
+    for raw in secrets.read_text(encoding="utf-8-sig").splitlines():
         line = raw.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue

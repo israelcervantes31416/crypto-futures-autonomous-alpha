@@ -63,8 +63,8 @@ su resultado histórico bajo aquellos contratos, pero ya no son el gate global d
 
 ## 2. Raíz y bóveda canónicas
 
-- Repo y bóveda Obsidian comparten raíz: `C:\Users\israe\Desktop\crypto-futures-autonomous-alpha`; vault id `d9259a688e9cf941`.
-- `C:\Users\israe\Desktop\Trading` es laboratorio legado, nunca router de este proyecto.
+- Raíz de repo y bóveda: `C:\Users\israe\Desktop\TradingArchive\repositories\crypto-futures-autonomous-alpha`; vault `d9259a688e9cf941`.
+- `C:\Users\israe\Desktop\Trading` es el router global de prior art, no de este archivo.
 - `.obsidian/` es local e ignorada por Git. Datasets, credenciales, fills y ledgers grandes quedan
   fuera de Git.
 - **D-075:** las descargas reutilizables se resuelven sólo desde

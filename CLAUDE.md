@@ -74,7 +74,7 @@ sigue archivado: el gate no autoriza investigación, runtime, Demo ni holdouts a
 - Usa `rg`, índices, manifests, allowlists, checksums y rutas explícitas. No releas por
   defecto el repo, la bóveda, el legado, los logs ni los trials.
 - Raíz canónica del repositorio y de la bóveda Obsidian:
-  `C:\Users\israe\Desktop\crypto-futures-autonomous-alpha`; vault id `d9259a688e9cf941`.
+  `C:\Users\israe\Desktop\TradingArchive\repositories\crypto-futures-autonomous-alpha`; vault id `d9259a688e9cf941`.
   `C:\Users\israe\Desktop\Trading` es el router global de prior art; esta Wiki local
   conserva el detalle del precursor. `.obsidian/` es configuración local ignorada por Git.
 - Los datos de mercado descargados y reutilizables viven bajo
@@ -150,8 +150,10 @@ Además:
 
 ## 6. Secretos, Demo y capital
 
-- Los secretos se leen a memoria desde el archivo externo autorizado
-  (`C:\Users\israe\TradingSecrets\crypto-futures-quant-lab\binance-demo.env`), se usan para
+- Los secretos se leen a memoria desde el archivo externo autorizado, cuya ruta se
+  resuelve por entorno y **nunca** se versiona: `$env:CRYPTO_FUTURES_DEMO_ENV`, luego
+  `$env:TRADING_SECRETS_ROOT\binance-demo.env`, y en último término
+  `~/.crypto-futures/binance-demo.env` (`runtime.venue.secrets_path`). Se usan para
   firmar, y **jamás** se muestran, copian, imprimen, registran, versionan ni escriben en
   prompts, terminal, artefactos, ledgers, mensajes de excepción ni wiki. Los cuerpos de
   error HTTP se descartan porque pueden reflejar el query firmado.
