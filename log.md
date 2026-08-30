@@ -1864,3 +1864,24 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   40-entry local forward ledger remains uncommitted and unpublished.
 - Historical mission specs, decisions and checkpoints keep their original paths: they are
   append-only provenance describing where the work happened at the time.
+
+## 2026-08-29 — archive maintenance | wiki reconciliation against the AF-0015 canonical re-audit
+
+- Cross-checked this archive's wiki against
+  `GlobalKnowledge/20_CROSS_REPO_AUDITS/Repo_02_Crypto_Futures_Autonomous_Alpha/AUDITORIA_02_CRYPTO_FUTURES_AUTONOMOUS_ALPHA_CANONICA.md`
+  and verified its material data correction directly against `TRADING_DATA_ROOT`: the G021B
+  33-market forced-flow corpus no longer resolves on disk. Only `BTCUSD_PERP` liquidation data
+  survives (472 files, 37,055 events, through 2024-10-14); Binance still publishes no USD-M
+  liquidation tape. `[[DATA_ASSETS]]` and `[[UNDERUSED_ASSETS]]` corrected accordingly; the 127-day
+  G021B result itself is unchanged and remains preserved as historical, non-reproducible evidence.
+- Recorded two further confirmed forensic corrections in `[[ENGINEERING_LINEAGE]]`: entry-bar
+  execution-volume leakage in `alpha_engine/multi_horizon.py:519`, and an Expected Shortfall
+  metric in `tools/claude_l041_cascade_engine.py:477` diluted by inactive days. Neither changes a
+  terminal verdict.
+- Recorded that B33-09 and B33-10 are one executed policy, not two, because `exit_on_state_flip`
+  never reached the execution path (`[[ECONOMIC_LINEAGE]]`, `[[FINAL_OVERVIEW]]`). `NO_PASS`
+  unchanged.
+- Added a `[[PROVENANCE]]` pointer to the external canonical re-audit. Ran `tools/wiki_lint.py`:
+  157 Markdown files, 64 wiki pages, 558 wikilinks, zero errors, zero orphans found by manual
+  inbound-link check. No orphan pages, broken links or semantic duplicates found requiring repair.
+  No scientific result, split, freeze, holdout, ledger entry or economic status changed.

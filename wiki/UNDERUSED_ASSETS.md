@@ -2,7 +2,7 @@
 id: precursor-underused-assets
 type: opportunity-inventory
 status: archived-canonical
-updated: 2026-08-20
+updated: 2026-08-29
 sources:
   - wiki/Open Questions.md
   - artifacts/results/g021b_broad_forced_flow.json
@@ -16,6 +16,10 @@ These assets are reusable clues or tools, not latent promotions.
 1. **Direct forced-flow response.** G021B is the only new-information component with a material
    modeled marginal contribution and near-zero active correlation. The immutable event definition,
    point-in-time mapping and forward collector are reusable; the 127-day result is not portable PnL.
+   **Corrected 2026-08-29:** the underlying 33-market raw corpus itself is no longer present under
+   `TRADING_DATA_ROOT` (see [[DATA_ASSETS]]), so "reusable" here means the code/definition, not an
+   acquirable dataset — reopening this route requires re-acquisition from a single-symbol
+   (`BTCUSD_PERP`) starting point, not a resumed 33-market panel.
 2. **Causal universe diagnostics.** Listing-age, delisting preservation, eligibility headroom and
    demand-ratio diagnostics prevent survivorship/composition mistakes in cross-sectional systems.
 3. **Symbol/size execution maps.** Measured depth revealed a counterintuitive capacity law: larger

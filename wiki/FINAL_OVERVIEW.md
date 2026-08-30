@@ -2,7 +2,7 @@
 id: precursor-final-overview
 type: terminal-synthesis
 status: archived-canonical
-updated: 2026-08-20
+updated: 2026-08-29
 sources:
   - PROJECT_STATE.md
   - artifacts/results/mission_01_summary.json
@@ -33,7 +33,8 @@ TRAIN-informed. Demo facts prove connectivity, filters and fee observations; the
   combined expected-shortfall gates and therefore was not promoted.
 - B33-09/10 retained positive adverse-cost expectation in SELECTION, but immutable monthly
   concentration and exit-capacity gates failed. The terminal result is `NO_PASS`; CONFIRMATION was
-  never opened.
+  never opened. **Correction 2026-08-29:** `exit_on_state_flip` never reached the execution path, so
+  B33-09 and B33-10 are one executed policy, not two — see [[ECONOMIC_LINEAGE]].
 
 ## Boundary that matters
 

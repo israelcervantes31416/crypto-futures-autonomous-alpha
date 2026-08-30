@@ -2,7 +2,7 @@
 id: precursor-economic-lineage
 type: experiment-map
 status: archived-canonical
-updated: 2026-08-20
+updated: 2026-08-29
 sources:
   - DECISIONS.md
   - artifacts/results
@@ -40,3 +40,13 @@ sources:
 
 `B21.3.x` does not occur in this repository's refs or tracked files; it cannot be claimed as a
 precursor asset. Its provenance must be sought in the Quant Lab during the global audit.
+
+## Correction recorded 2026-08-29 (AF-0015 canonical re-audit)
+
+B33's `exit_on_state_flip` parameter, specified in `EXPERIMENT_PROTOCOL.md`, never reaches the
+execution path: the string occurs zero times in `alpha_engine/b33.py` and in no tracked `.py` file.
+**B33-09 and B33-10 are therefore one executed policy, not two distinct candidates.** Any reading of
+B33 SELECTION as having evaluated two independently-configured flip behaviours overstates the
+candidate count and the apparent ranking spread. The terminal verdict is unaffected —
+`NO_PASS`, immutable monthly concentration and exit-capacity gates failed, CONFIRMATION never
+opened — but the *number of things that failed* is one, not two.

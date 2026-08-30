@@ -2,7 +2,7 @@
 id: precursor-engineering-lineage
 type: capability-genealogy
 status: archived-canonical
-updated: 2026-08-20
+updated: 2026-08-29
 sources:
   - runtime
   - tests/test_claude_runtime.py
@@ -40,6 +40,23 @@ The last local ledger audit on 2026-08-20 found 40 valid entries: 14 RECONCILIAT
 12 CASCADE_DECISION, all shadow-only. The scheduled task is disabled and preserved for provenance.
 The 20 newer entries remain local because publishing exact Demo account metadata would violate the
 current security contract.
+
+## Additional forensic defects confirmed 2026-08-29 (AF-0015 canonical re-audit)
+
+Two further confirmed, scoped defects, independent of the order-path findings above:
+
+- **Execution-bar leakage in `alpha_engine/multi_horizon.py`.** Line 519 sizes entry-bar notional
+  from `execution_quote_volume[entry_day, column]` — the entry bar's *completed* volume — rather
+  than the causal helper already present at line 299 (`history[... : decision+1, column]`). This is
+  a future-completed-bar leakage defect in that sizing path specifically; it does not retroactively
+  reopen any closed lineage that did not use this exact sizing call.
+- **L042's Expected Shortfall metric is diluted by inactive days.** `tools/claude_l041_cascade_engine.py:477`
+  averages the tail quantile over the full ~1,827-day series (52 active trading days), producing a
+  reported ES near `-$12`/day against a mean losing day near `-$1,057`. This is a metric-construction
+  defect, not evidence that the tail is small; it does not change L042's `REJECTED FOR PROMOTION`
+  verdict (search multiplicity and edge decay remain the binding reasons — see [[Cascade Exhaustion]]
+  and [[Alpha Memory]]), but any future reuse of that ES helper must fix the day-count denominator
+  first.
 
 ## Durable engineering lessons
 

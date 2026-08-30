@@ -2,7 +2,7 @@
 id: precursor-provenance
 type: provenance
 status: archived-canonical
-updated: 2026-08-20
+updated: 2026-08-29
 sources:
   - ../ARCHIVE_MANIFEST.md
   - artifacts/branch_provenance.json
@@ -35,6 +35,15 @@ The working ledger was verified read-only before archive: 40 entries and SHA-256
 `8ef6319310710e2d07f29e2a9b40157997314d82bd7b808948f1acd2707b7565`. It was not rewritten or
 published because its newer lines contain exact account metadata. The remote archive therefore
 contains only the last already-committed compliant prefix.
+
+## External canonical re-audit
+
+`GlobalKnowledge/20_CROSS_REPO_AUDITS/Repo_02_Crypto_Futures_Autonomous_Alpha/AUDITORIA_02_CRYPTO_FUTURES_AUTONOMOUS_ALPHA_CANONICA.md`
+(AF-0015, 2026-08-29) independently re-verified the forensic findings referenced in
+[[ENGINEERING_LINEAGE]] and [[ECONOMIC_LINEAGE]] and recorded the material data correction now in
+[[DATA_ASSETS]]: the G021B 33-market corpus no longer resolves under `TRADING_DATA_ROOT`. It
+supersedes `20_CROSS_REPO_AUDITS/Legacy_Versions/AUDITORIA_02_CRYPTO_FUTURES_AUTONOMOUS_ALPHA.md`
+(2026-08-27), which remains preserved for provenance.
 
 ## Authority order
 
