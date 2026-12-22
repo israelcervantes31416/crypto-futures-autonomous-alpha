@@ -9,7 +9,7 @@ The public edition adds a route that anyone can run, and separates it from the r
 - Added: the README, guides, two examples, their tests, a generated figure, CI, the license and the third-party notices.
 - Rewritten: the rules for coding assistants and the status section, so that permissions from August 2026 cannot be read as current ones.
 - Marked as historical: the notes that describe the runtime, the missions and the open tasks.
-- Shortened: a page about later work, which no longer describes a separate private project.
+- Shortened: the five pages that described a separate private project.
 - Repaired: `tools/wiki_lint.py` rejected every branch whose name was not in the status page. In an archived project it no longer does.
 
 No strategy, result, frozen protocol, fixture or data record changed. `alpha_engine/core.py` and `alpha_engine/fixture_runner.py` are the files used in the research, byte for byte.
@@ -23,7 +23,9 @@ The history was not rewritten, so commit IDs and checksums in the records still 
 - **Test account.** Some records show the virtual balance, fee tier and permission flags of an exchange Demo account. They contain no account ID, key or signature. The money was never real.
 - **Local paths.** Documents and artifacts mention folders on the author's Windows computer.
 - **Commit details.** Commits carry the author's name and contact addresses, and some name an assistant as co-author.
-- **A later project.** Earlier versions of a few notes mention a separate private project.
+- **Other private projects.** The current files and the history differ here:
+  - *Current files.* A [mission about shared market data](missions/MISSION_AUTONOMOUS_ALPHA_SHARED_DOWNLOADED_DATA_MIGRATION.md) and its [migration record](../artifacts/data_migration/autonomous_alpha_shared_downloaded_data_migration.json) name one private project. They say only that this work must not change it, and did not. Both are kept as records.
+  - *History only.* Until 22 December 2026, the README, the index and three wiki pages referred to another private project and outlined its approach, data sources and runtime. The current versions no longer name or describe it.
 
 Market datasets, credentials and the complete forward ledger are not in the history.
 
