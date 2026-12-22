@@ -1,0 +1,4 @@
+# Reviewed false positives, one exact fingerprint per line.
+# SHA-256 digest of an input manifest, and the name of a parameter set. Neither is a credential.
+4b976450f6463829b0a9b76a467c364a97ad3a3d:artifacts/results/g023_intraday_cash_perp_dislocation.json:coinbase-access-token:332
+7252e0e7ec390246e025d8e5ff69aa3fa748b378:artifacts/results/m09_lineage_041_selection_and_entry_stress.json:generic-api-key:244

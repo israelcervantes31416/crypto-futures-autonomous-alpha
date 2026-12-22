@@ -12,6 +12,10 @@ sources:
 
 # Splits and Gates
 
+> **Historical page.** The research closed on 20 August 2026. No candidate, runtime or order is
+> active, and the operational commands and permissions below are not current instructions. See
+> [[FINAL_OVERVIEW]] for the terminal status.
+
 El **estado** de cada split lo declara [[PROJECT_STATE]] §9. Esta página explica *por qué* los
 gates están donde están y qué mide cada uno.
 

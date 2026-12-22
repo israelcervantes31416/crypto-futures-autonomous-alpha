@@ -2,7 +2,7 @@
 id: precursor-engineering-lineage
 type: capability-genealogy
 status: archived-canonical
-updated: 2026-08-29
+updated: 2026-12-22
 sources:
   - runtime
   - tests/test_claude_runtime.py
@@ -31,8 +31,8 @@ was derived from reconciliation. The JSONL ledger was hash-chained but did not p
 transactional durability.
 
 Therefore the historical “canary ready” language is superseded. No orders were sent, so no unsafe
-write occurred. The flagship V2 later implemented durable intent state, ambiguity resolution,
-exact venue proof, intermediate FLAT proof on flips, and external supervision.
+write occurred. Later operational work belongs to a separate private project and is not described
+in this archive.
 
 ## Operational retirement
 

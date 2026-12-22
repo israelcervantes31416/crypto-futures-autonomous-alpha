@@ -9,12 +9,8 @@
     "Apply with:",
     "  gh api -X PUT repos/<owner>/<repo>/branches/main/protection --input .github/main-protection.json",
     "",
-    "required_status_checks is null on purpose. There is no CI in this repository, and requiring",
-    "a check that never runs would leave main permanently unmergeable. Add a workflow first, then",
-    "set required_status_checks.contexts to its job name. Note that the full test suite cannot run",
-    "in CI as-is: it loads panels from data/, which is deliberately outside Git. The data-free",
-    "subset that can run is tools/wiki_lint.py plus tests/test_wiki_lint.py and",
-    "tests/test_research_os_contract.py.",
+    "required_status_checks names the jobs of .github/workflows/offline-checks.yml. Compare the names",
+    "with a real run before applying this file: a check that never reports leaves main unmergeable.",
     "",
     "required_approving_review_count is 0 deliberately. GitHub does not let an author approve",
     "their own pull request, so on a single-maintainer repository any value above 0 would deadlock",
@@ -24,7 +20,18 @@
     "enforce_admins is false so that a genuine emergency remains recoverable by the owner without",
     "having to dismantle the protection first. Set it to true if you want the rule to bind you too."
   ],
-  "required_status_checks": null,
+  "required_status_checks": {
+    "strict": false,
+    "contexts": [
+      "offline (ubuntu-latest, 3.12)",
+      "offline (ubuntu-latest, 3.13)",
+      "offline (ubuntu-latest, 3.14)",
+      "offline (windows-latest, 3.12)",
+      "offline (windows-latest, 3.13)",
+      "offline (windows-latest, 3.14)",
+      "secrets"
+    ]
+  },
   "enforce_admins": false,
   "required_pull_request_reviews": {
     "dismiss_stale_reviews": true,

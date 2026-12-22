@@ -11,6 +11,10 @@ sources:
 
 # Economic State
 
+> **Historical page.** The research closed on 20 August 2026. No candidate, runtime or order is
+> active, and the operational commands and permissions below are not current instructions. See
+> [[FINAL_OVERVIEW]] for the terminal status.
+
 `PROJECT_STATE.md` is the sole authority for changing state. This page is a compact query view;
 when values conflict, follow [[PROJECT_STATE]].
 

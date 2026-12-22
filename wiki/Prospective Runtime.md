@@ -18,6 +18,10 @@ sources:
 
 # Prospective runtime
 
+> **Historical page.** The research closed on 20 August 2026. No candidate, runtime or order is
+> active, and the operational commands and permissions below are not current instructions. See
+> [[FINAL_OVERVIEW]] for the terminal status.
+
 MISSION-07 Track A. The research side has produced what a backtest can produce, and
 the binding constraint is now evidence only forward time supplies. This operates the
 best live-eligible candidate continuously against real post-seal data.

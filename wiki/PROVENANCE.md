@@ -2,7 +2,7 @@
 id: precursor-provenance
 type: provenance
 status: archived-canonical
-updated: 2026-08-29
+updated: 2026-12-22
 sources:
   - ../ARCHIVE_MANIFEST.md
   - artifacts/branch_provenance.json
@@ -37,6 +37,9 @@ published because its newer lines contain exact account metadata. The remote arc
 contains only the last already-committed compliant prefix.
 
 ## External canonical re-audit
+
+The audit files named here belong to the maintainer's private workspace and are not distributed.
+Their material findings are recorded in the pages linked below.
 
 `GlobalKnowledge/20_CROSS_REPO_AUDITS/Repo_02_Crypto_Futures_Autonomous_Alpha/AUDITORIA_02_CRYPTO_FUTURES_AUTONOMOUS_ALPHA_CANONICA.md`
 (AF-0015, 2026-08-29) independently re-verified the forensic findings referenced in

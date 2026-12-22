@@ -2,7 +2,7 @@
 id: crypto-futures-autonomous-alpha-project-state
 type: project-state
 status: ARCHIVED_ENGINEERING_AND_ECONOMIC_PRECURSOR
-updated: 2026-08-20
+updated: 2026-12-22
 authority: sole-authority-for-current-state
 canonical_vault_root: .
 operational_candidate: null
@@ -23,15 +23,18 @@ sources:
 
 Única autoridad actual; `index.md` sólo enruta.
 
-## 0. Cierre GLOBAL-01 — autoridad vigente
+## 0. Estado vigente
 
-Archivo sin misión, candidato, runtime u órdenes activos; `profitable_strategy_demonstrated=false`.
-Task legado deshabilitado; ledger local de 40 entradas preservado fuera del commit por metadata
-exacta Demo. M11 supersede «canary listo»: faltaba recuperar writes ambiguos. Canon:
-[[FINAL_OVERVIEW]], [[ENGINEERING_LINEAGE]], [[ECONOMIC_LINEAGE]], [[CAPABILITY_TRANSFER]] y
-[[NEGATIVE_KNOWLEDGE]]. Lo siguiente es el snapshot `a955415`, no instrucción vigente.
+Archivo de investigación, con mantenimiento abierto sólo para código offline, pruebas y
+documentación. Sin misión científica, candidato, runtime ni órdenes activas;
+`profitable_strategy_demonstrated=false`. El ledger local de 40 entradas sigue fuera de Git porque
+contiene metadata exacta de Demo. Canon: [[FINAL_OVERVIEW]], [[ENGINEERING_LINEAGE]],
+[[ECONOMIC_LINEAGE]], [[CAPABILITY_TRANSFER]] y [[NEGATIVE_KNOWLEDGE]].
 
-## 1. Objetivo actual
+> **Todo lo que sigue es histórico**: snapshot `a955415`, agosto de 2026. «Vigente», «activa» y
+> los permisos de Demo describen aquel momento; no son instrucciones ni autorizaciones.
+
+## 1. Objetivo actual (histórico)
 
 Llevar el proyecto a un bot de futuros cripto **netamente rentable, robusto y operable**.
 
@@ -52,7 +55,7 @@ cada sleeve o estado. Las señales agresivas aspiran a ≥+10% neto medio realiz
 distribución; un componente menor puede conservarse si mejora materialmente la geometría o aporta
 independencia. G019/G020 conservan sus resultados contractuales, pero no cierran DEVELOPMENT.
 
-## 1bis. Criterio económico de promoción
+## 1bis. Criterio económico de promoción (histórico)
 
 **Mandato humano vigente, D-073.** El sistema completo persigue equity ≥10× en ~12 meses sin
 leverage. El conjunto de señales agresivas aspira a ≥+10% neto medio realizado sobre winners,
@@ -61,17 +64,16 @@ componente debe tener expectativa neta positiva o utilidad portfolio demostrable
 medidos, y no usar leverage para maquillar una señal débil. Los audits F1/F3 de D-043–D-049 conservan
 su resultado histórico bajo aquellos contratos, pero ya no son el gate global de componentes.
 
-## 2. Raíz y bóveda canónicas
+## 2. Raíz y bóveda canónicas (histórico)
 
-- Raíz de repo y bóveda: `C:\Users\israe\Desktop\TradingArchive\repositories\crypto-futures-autonomous-alpha`; vault `d9259a688e9cf941`.
-- `C:\Users\israe\Desktop\Trading` es el router global de prior art, no de este archivo.
+- La raíz del repositorio es también la bóveda Obsidian del mantenedor (vault `d9259a688e9cf941`).
 - `.obsidian/` es local e ignorada por Git. Datasets, credenciales, fills y ledgers grandes quedan
   fuera de Git.
 - **D-075:** las descargas reutilizables se resuelven sólo desde
   `$env:TRADING_DATA_ROOT\Downloaded`; `data/` conserva exclusivamente derivados y evidencia
   proyecto-local. Inventario y verificación: `artifacts/data_migration/`.
 
-## 3. Misiones vigentes
+## 3. Misiones vigentes (histórico)
 
 Activa: **`docs/missions/MISSION_12_GREENFIELD_PROFITABLE_CRYPTO_FUTURES_BOT.md`** — mandato directo
 del usuario, `mode: GREENFIELD_ECONOMIC_RESET`. Construcción económica desde primeros principios: sin
@@ -93,7 +95,7 @@ Router: [[Missions]].
   [[Leverage Cannot Buy The Floor]]): el floor exige **m\*(L) = 0.10/L + c**, que tiende al **coste**.
   **0 de 32 celdas positivas.** Ninguna estrategia se rescata subiendo `L`.
 
-## 4. Rama, commit y PR autoritativos
+## 4. Rama, commit y PR autoritativos (histórico)
 
 | Campo | Valor |
 | --- | --- |
@@ -110,7 +112,7 @@ metadato se atribuye **exclusivamente al usuario**, con su identidad configurada
 El commit **no se fija aquí** a propósito: un hash a mano caduca al siguiente commit. Se lee con
 `git rev-parse --short HEAD`.
 
-## 5. Candidato operativo actual
+## 5. Candidato operativo actual (histórico)
 
 **Lineage-035 — concentración de legs.** Un solo entero cambiado sobre L024
 (`legs_per_side` 4→8) más el gross que ese cambio permite (0.30→0.50).
@@ -131,7 +133,7 @@ del libro forward**. **Riesgo de primer orden:** los nombres elegibles/día gobi
 un **defecto material ya corregido** (D-036). Detalle y las dos retractaciones en
 [[Forward Universe Operability]], [[Universe Composition]], D-035 y D-036.
 
-## 6. Benchmark científico actual
+## 6. Benchmark científico actual (histórico)
 
 **Lineage-028 — hold dependiente del estado**: 9.24% a riesgo igualado, Sharpe 1.534,
 walk-forward 1.419/1.720. Es el mejor libro medido y **no es live-eligible**: exige 281 días
@@ -141,7 +143,7 @@ un mecanismo más simple; tampoco es live-eligible. Ver [[Lineage 028 - State De
 
 L035 **no** bate a L028. Lo que entrega es el mejor libro que **sí puede operarse hoy**.
 
-## 6bis. Mecanismo ortogonal nuevo — agotamiento de cascadas (MISSION-09)
+## 6bis. Mecanismo ortogonal nuevo — agotamiento de cascadas (MISSION-09) (histórico)
 
 **Primer mecanismo del proyecto que no decide una vez al día y no es transversal.** Decide sobre un
 **evento** a 15 minutos, por símbolo, por primer paso. Detalle en [[Cascade Exhaustion]]; decisiones
@@ -160,7 +162,7 @@ durables D-038…D-042.
   que la lectura honesta es **mecanismo real y probablemente en vías de arbitraje** (D-042).
   **Riesgo abierto:** quinta pasada sobre TRAIN gastado.
 
-## 6ter. Componente nuevo — transmisión de liquidación directa COIN-M → USD-M
+## 6ter. Componente nuevo — transmisión de liquidación directa COIN-M → USD-M (histórico)
 
 **G021B es componente material, no promoción:** en 127 días pseudo-OOS, 45 trades, equity 1.03945×,
 +0.922% medio (+0.415% a 84bp), DD 1.60% y ES95 −0.958%. Añadió +11.12pp/año de log-growth a L035
@@ -169,7 +171,7 @@ con correlación −0.033. Falla estabilidad, ES combinado y muestra agresiva; n
 G022–G024/G026 ubican el valor **post-evento**, sin hedge. G025A `OPERATING`: evento UM/CM
 capturado; sin órdenes ni PnL. D-074.
 
-## 7. Evidencia prospectiva disponible
+## 7. Evidencia prospectiva disponible (histórico)
 
 - Ledger `artifacts/forward/runtime_ledger.jsonl`: **20 entradas** (8 `RECONCILIATION`, 8 `HEALTH`,
   **4 `CASCADE_DECISION`**), cadena **verificada**. El head no se fija aquí: se lee con
@@ -189,7 +191,7 @@ capturado; sin órdenes ni PnL. D-074.
   persistido; resultado económico `PENDING` porque todavía no existe warmup/resolución G021B. Estado
   vivo: `data/forward/g025_force_orders/state.json`; raw append-only fuera de Git.
 
-## 8. Runtime y canary
+## 8. Runtime y canary (histórico)
 
 - `runtime/` opera contra datos públicos post-sello y comparte el motor del backtest
   (`tools/claude_l021_independent_replay.py`) en vez de reimplementarlo. Tarea programada
@@ -204,12 +206,11 @@ capturado; sin órdenes ni PnL. D-074.
   venue rehusaba operar quedó **retirada** (D-029).
 - **$80,000 es el requisito del routing de 16 slices, no un piso de validación.** El canary mínimo
   —un símbolo, ~$100, cap duro de $200, allowlist de tres, cierre `reduceOnly`— pasa los filtros al
-  saldo actual y está listo. El agente **no lo ejecuta**: enviar órdenes es acción humana. Comando:
-  `python tools/claude_canary_execute.py --i-authorize-demo-orders`.
+  saldo actual. Nunca se ejecutó; M11 halló después que la ruta de órdenes no era segura.
 - **Demo valida plumbing y ejecución, no rentabilidad.** Su PnL no es evidencia económica. Detalle
   en [[Prospective Runtime]].
 
-## 9. Splits consumidos y sellados
+## 9. Splits consumidos y sellados (histórico)
 
 | Split | Estado |
 | --- | --- |
@@ -225,7 +226,7 @@ El freeze `cb5fe635…` nombra los parámetros de **L021** y **no** se redirige 
 posterior. Gastarlo sigue **desaconsejado**: su poder medido es 13.6–13.7%, así que devolvería
 `NO_PASS` el ~86% de las veces aunque nada esté mal. Ver [[Splits and Gates]].
 
-## 10. Gates humanos abiertos
+## 10. Gates humanos abiertos (histórico)
 
 1. **G014 — abrir B33 SELECTION 2024.** Contrato congelado; consumiría sensores OI/posicionamiento
    para una prueba incremental, no confirmación económica. Sin autorización permanece cerrado.
@@ -251,7 +252,7 @@ posterior. Gastarlo sigue **desaconsejado**: su poder medido es 13.6–13.7%, as
 Mainnet, capital real y cualquier acción irreversible siguen requiriendo autorización humana
 explícita.
 
-## 11. Riesgos y limitaciones vigentes
+## 11. Riesgos y limitaciones vigentes (histórico)
 
 - **Ventaja de composición del universo: en gran parte efecto de TAMAÑO, y aún abierta en la
   configuración operativa** (riesgo durable). L039 halló que una regla causal —rank promedio de
@@ -295,7 +296,7 @@ explícita.
 - **Riesgos operativos no demostrados**: cola de libro, ADL, outages y reconciliación real no los
   prueba un backtest de barras. Ver [[Risks]], [[Liquidation Risk]], [[Capacity and Execution]].
 
-## 12. Siguiente prioridad exacta
+## 12. Siguiente prioridad exacta (histórico)
 
 1. **Frontera humana activa: equity final ≥10× en ~12 meses, neta y sin leverage.** L035 conserva
    su runtime prospectivo inmutable como benchmark, pero su 7.49% anual modelado está dos órdenes de
@@ -320,21 +321,9 @@ explícita.
 8. **Vigilar la holgura de elegibilidad** en cada `HEALTH`: variable dominante (r = +0.919), ya
    instrumentada; forward hay ~4 nombres de margen y 13 delistings de colchón.
 
-Reanudación focal:
+Los comandos de reanudación se retiraron: pertenecían al runtime ya cerrado.
 
-```bash
-python tools/claude_runtime_tick.py --status
-```
-
-```bash
-python tools/claude_cascade_shadow_tick.py --status
-```
-
-```powershell
-Get-Content data/forward/g025_force_orders/state.json -Raw
-```
-
-## 13. Páginas focales y evidencia primaria
+## 13. Páginas focales y evidencia primaria (histórico)
 
 - Router: [[index]] · [[log]] · [[Decisions]] · [[Missions]] · [[Schema]]
 - Operación: [[Prospective Runtime]] · [[Forward Universe Operability]] ·

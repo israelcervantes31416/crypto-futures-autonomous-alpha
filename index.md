@@ -2,28 +2,32 @@
 id: wiki-index
 type: router
 status: active
-updated: 2026-08-07
+updated: 2026-12-22
 sources:
   - PROJECT_STATE.md
 ---
 
 # LLM Wiki — archive router
 
-This repository is `ARCHIVED_ENGINEERING_AND_ECONOMIC_PRECURSOR`. Cold start:
-global [Trading router](C:/Users/israe/Desktop/Trading/00_HOME.md) → contract →
-[[PROJECT_STATE]] → [[FINAL_OVERVIEW]] → the focal archive pages below.
+This repository is `ARCHIVED_ENGINEERING_AND_ECONOMIC_PRECURSOR`. New here? Start with the
+[README](README.md) and the [repository map](docs/REPOSITORY_MAP.md). For the research record, read
+[[PROJECT_STATE]] §0 → [[FINAL_OVERVIEW]] → the focal archive pages below.
+
+Links in double brackets are Obsidian wikilinks. GitHub does not open them: look for a file with
+that name in [`wiki/`](wiki/) or in the root folder.
 
 | Read first | Contains |
 |---|---|
 | [[FINAL_OVERVIEW]] | Terminal verdict and evidence boundaries |
 | [[ENGINEERING_LINEAGE]] | Runtime/order/accounting genealogy and corrected safety status |
 | [[ECONOMIC_LINEAGE]] | Strategy families, near-misses and terminal verdicts |
-| [[CAPABILITY_TRANSFER]] | Flagship transfer classification |
+| [[CAPABILITY_TRANSFER]] | Which ideas were carried into later work |
 | [[NEGATIVE_KNOWLEDGE]] | Failures and reopening conditions |
 | [[DATA_ASSETS]] / [[UNDERUSED_ASSETS]] | Reusable data and assets |
 | [[PROVENANCE]] | Git, artifact and forward-evidence identities |
 
-The historical router remains below. It never overrides terminal archive pages.
+The historical router remains below. It never overrides terminal archive pages, and words such as
+"resuming" or "latest" describe August 2026.
 
 | Read | Contains | Read when |
 |---|---|---|

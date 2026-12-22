@@ -1885,3 +1885,13 @@ fusionar de forma autonoma antes de abrir MISSION-09.
   157 Markdown files, 64 wiki pages, 558 wikilinks, zero errors, zero orphans found by manual
   inbound-link check. No orphan pages, broken links or semantic duplicates found requiring repair.
   No scientific result, split, freeze, holdout, ledger entry or economic status changed.
+
+## 2026-12-22 — archive maintenance | public offline edition
+
+- Added a supported offline route: two synthetic examples, their tests, a generated figure, public
+  guides, an Apache-2.0 license, third-party notices and a CI workflow (D-076).
+- Replaced the assistant contracts and section 0 of `PROJECT_STATE.md` with archive maintenance
+  rules, and marked the runtime, mission, split and dataset pages as historical.
+- `tools/wiki_lint.py` no longer requires `PROJECT_STATE.md` to name the current branch when the
+  project status is archived. A regression test covers both cases.
+- No scientific result, verdict, split, freeze, fixture, ledger entry or economic status changed.

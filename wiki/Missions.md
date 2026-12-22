@@ -9,6 +9,10 @@ sources:
 
 # Missions
 
+> **Historical page.** The research closed on 20 August 2026. No candidate, runtime or order is
+> active, and the operational commands and permissions below are not current instructions. See
+> [[FINAL_OVERVIEW]] for the terminal status.
+
 Esta página enruta misiones. **Cuál está activa lo declara [[PROJECT_STATE]] §3**, no esta
 página; una misión describe trabajo autorizado, no estado alcanzado.
 
