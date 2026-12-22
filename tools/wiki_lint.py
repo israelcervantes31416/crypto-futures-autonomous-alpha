@@ -469,8 +469,12 @@ def lint(root: Path) -> dict[str, object]:
     # nothing for a PR to describe -- demanding one would have forced a stale or invented
     # reference into the state, which is the exact drift these invariants exist to prevent. The
     # branch must always be named; a PR is required only once the branch is actually ahead.
+    #
+    # An archived project has no active branch. Maintenance and contributor branches come and
+    # go, and naming each one in the state would again record something that expires.
+    archived = re.search(r"(?m)^status\s*:\s*ARCHIVED_", state_frontmatter) is not None
     branch = _git(root, "rev-parse", "--abbrev-ref", "HEAD")
-    if branch and branch not in {"main", "HEAD"}:
+    if branch and branch not in {"main", "HEAD"} and not archived:
         if branch not in state_text:
             errors.append({"code": "ACTIVE_BRANCH_MISSING_FROM_STATE", "branch": branch})
         ahead = _git(root, "rev-list", "--count", f"main..{branch}")

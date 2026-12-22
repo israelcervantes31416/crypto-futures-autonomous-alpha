@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -217,6 +218,25 @@ class DriftInvariantTests(unittest.TestCase):
             codes = _codes(root)
             self.assertNotIn("ACTIVE_PR_MISSING_FROM_STATE", codes)
             self.assertNotIn("ACTIVE_BRANCH_MISSING_FROM_STATE", codes)
+
+    def test_branch_name_is_required_only_while_the_project_is_active(self) -> None:
+        """An archive has no active branch, so a contributor may work on any branch."""
+        for status, reported in (("ACTIVE", True), ("ARCHIVED_PRECURSOR", False)):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / "PROJECT_STATE.md").write_text(
+                    f"---\nstatus: {status}\n---\n\nno branch named here\n", encoding="utf-8"
+                )
+                subprocess.run(
+                    ["git", "init", "--quiet", "--initial-branch=fix/typo"], cwd=root, check=True
+                )
+                subprocess.run(
+                    ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                     "-c", "commit.gpgsign=false", "commit", "--quiet", "--allow-empty",
+                     "-m", "x"],
+                    cwd=root, check=True,
+                )
+                self.assertEqual("ACTIVE_BRANCH_MISSING_FROM_STATE" in _codes(root), reported)
 
     def test_catalogued_dataset_is_allowed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
