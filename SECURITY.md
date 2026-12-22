@@ -18,8 +18,10 @@ Everything else is kept as a record and does not receive security updates.
 
 These parts were written for a private test account and the author's own computer. Do not start them, schedule them or give them credentials:
 
-- `runtime/`, and the tools whose names contain `canary`, `runtime_tick`, `shadow_tick`, `demo` or `collector`;
+- `runtime/`, and any file in `tools/` or `alpha_engine/` whose name contains `canary`, `runtime_tick`, `shadow_tick`, `demo` or `collector`;
 - the `acquire` tools and the data modules in `alpha_engine/`, which download market data.
+
+A few other research tools also open network connections. Read a tool before you run it.
 
 The order code cannot tell a rejected order from one whose outcome is unknown, and it does not save each order before sending it. Its hash-chained ledger detects edits, but it does not guarantee that a record survives a crash. [Engineering lineage](wiki/ENGINEERING_LINEAGE.md) has the details.
 

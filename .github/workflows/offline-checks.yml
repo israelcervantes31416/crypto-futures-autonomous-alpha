@@ -37,7 +37,7 @@ jobs:
           python-version: '${{ matrix.python }}'
       - name: Record the tested revision
         run: |
-          git log -1 --format="%H %P"
+          git log -1 --format="commit %H tree %T"
           python -VV
       - run: python -m alpha_engine.fixture_runner
       - run: python -m examples.portfolio_accounting

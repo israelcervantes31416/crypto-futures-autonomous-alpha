@@ -38,7 +38,7 @@ This code records how each study worked. It is not maintained as a product, and 
 | Market data acquisition | `alpha_engine/*_data.py`, `tools/acquire_*.py`, `tools/*_acquire.py` |
 | Retired runtime | `runtime/`, `tools/claude_runtime_tick.py`, `tools/claude_cascade_shadow_tick.py`, `tools/claude_canary_execute.py`, `tools/run_g025a_force_order_collector.py` |
 
-The last two groups use the network. [SECURITY.md](../SECURITY.md#do-not-run-the-retired-runtime) explains why you should not start them.
+The last two groups use the network, and so do a few of the study tools. [SECURITY.md](../SECURITY.md#do-not-run-the-retired-runtime) explains which files you should not start.
 
 ## Evidence and notes
 
@@ -48,6 +48,8 @@ The last two groups use the network. [SECURITY.md](../SECURITY.md#do-not-run-the
 | `artifacts/results/` | Results, including failed and void runs |
 | `artifacts/forward/` | Decisions recorded without orders in August 2026 |
 | `artifacts/preflight/`, `artifacts/authorizations/`, `artifacts/data_migration/` | Readiness checks, permissions of that time and a data-move inventory |
+| `EXPERIMENT_PROTOCOL.md` | The economic rules fixed at the start, including those of the B33 study (in Spanish) |
+| `ARCHIVE_MANIFEST.md`, `archive_manifest.json` | What the archive contained when the research closed |
 | `DATA_CATALOG.json` | Where each dataset was, with its dates and checksums. The data itself is not here. |
 | `experiment_registry/` | Early list of experiments |
 | `docs/missions/`, `docs/research/` | Original work orders and specifications (mostly in Spanish) |
