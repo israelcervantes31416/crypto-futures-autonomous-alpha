@@ -31,8 +31,7 @@ was derived from reconciliation. The JSONL ledger was hash-chained but did not p
 transactional durability.
 
 Therefore the historical “canary ready” language is superseded. No orders were sent, so no unsafe
-write occurred. Later operational work belongs to a separate private project and is not described
-in this archive.
+write occurred.
 
 ## Operational retirement
 

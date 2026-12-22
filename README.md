@@ -70,7 +70,7 @@ Three limits matter if you go further:
 - The [archive index](index.md) leads into the research notes. Many are in Spanish.
 - [Release provenance](docs/PUBLIC_RELEASE_PROVENANCE.md) explains what the public history contains.
 
-This archive follows my first project, [Crypto Futures Quant Lab](https://github.com/israelcervantes31416/crypto-futures-quant-lab). My later work on live operation is a separate private project and is not part of this one.
+This archive follows my first project, [Crypto Futures Quant Lab](https://github.com/israelcervantes31416/crypto-futures-quant-lab).
 
 ## Contribute
 

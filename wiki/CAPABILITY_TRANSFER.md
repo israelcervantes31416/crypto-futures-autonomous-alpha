@@ -11,9 +11,8 @@ sources:
 
 # Capability Transfer Audit
 
-Which ideas from this archive were carried into later work. The later project is private, so this
-page classifies only what exists here. The classifications date from 2026-08-20; the descriptions
-of the other project were removed on 2026-12-22.
+How each capability in this archive was classified for reuse on 2026-08-20. The boundary column
+describes only what exists here and states its limits.
 
 | Capability in this archive | Classification | Boundary |
 |---|---|---|
