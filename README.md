@@ -8,9 +8,9 @@
 
 **An open archive of research on crypto-futures portfolios, event-driven strategies and execution costs, with small offline examples that you can run and check.**
 
-I set out to build a system that would find and trade its own edge in crypto futures. Over a few weeks in August 2026 I tested daily portfolios of many coins, funding and carry, price cascades and forced liquidations. Again and again, the useful question was not "does the backtest make money?" but "what is left after costs, luck and the number of things I tried?"
+I set out to build a system that would find and trade its own edge in crypto futures. Over a few weeks in August 2026 I tested daily portfolios of many coins, funding and carry, price cascades and forced liquidations. Then I looked at what was left after costs, luck and the number of things I had tried.
 
-**The answer did not justify trading any of it.** No strategy here showed a profit on clean, unseen data. What remains is worth sharing: a small accounting engine, hand-calculated test cases, and a detailed record of what failed and why. This is not a trading bot to deploy.
+**None of it justified trading.** No strategy here showed a profit on clean, unseen data. You can still use a small accounting engine, hand-calculated test cases, and a detailed record of what failed and why. This is not a trading bot to deploy.
 
 ## Try it
 
@@ -58,7 +58,7 @@ These use only the standard library, and their tests run on Ubuntu and Windows f
 
 The [final overview](wiki/FINAL_OVERVIEW.md) gives the figures with their limits. The [economic](wiki/ECONOMIC_LINEAGE.md) and [engineering](wiki/ENGINEERING_LINEAGE.md) histories explain each line of work, and [negative knowledge](wiki/NEGATIVE_KNOWLEDGE.md) collects the lessons.
 
-Three limits matter if you go further:
+What this archive does not give you:
 
 - **Data.** Market data is not included. A path in the data catalog says where a file once was, not that you can get it. [What can be reproduced](docs/PUBLIC_RELEASE_PROVENANCE.md#what-can-be-reproduced) separates the cases.
 - **Tests.** The public checks cover the examples and the parts listed above, not the whole historical suite.
@@ -74,6 +74,6 @@ This archive follows my first project, [Crypto Futures Quant Lab](https://github
 
 ## Contribute
 
-Good contributions include a synthetic case that breaks an assumption, a portability fix or a clearer link between a result and its evidence. Start with [CONTRIBUTING.md](CONTRIBUTING.md). For a security or privacy concern, follow [SECURITY.md](SECURITY.md).
+I welcome small synthetic cases that break an accounting assumption or the engine's intrabar rule, portability fixes, and clearer documentation of the evidence behind a result. The research is closed and its fixtures are frozen, so new cases go in the [public tests](tests/test_public_examples.py). Start with [CONTRIBUTING.md](CONTRIBUTING.md). For a security or privacy concern, follow [SECURITY.md](SECURITY.md).
 
 The project's own code is under the [Apache License 2.0](LICENSE). [Third-party notices](THIRD_PARTY_NOTICES.md) lists the exceptions.
