@@ -10,6 +10,10 @@ sources:
 
 # Open Questions
 
+> **Historical page.** The research closed on 20 August 2026. No candidate, runtime or order is
+> active, and the operational commands and permissions below are not current instructions. See
+> [[FINAL_OVERVIEW]] for the terminal status.
+
 Preguntas vivas, ordenadas por valor económico esperado de la respuesta. Cerrar o reformular
 cuando la evidencia cambie y registrarlo en [[log]].
 

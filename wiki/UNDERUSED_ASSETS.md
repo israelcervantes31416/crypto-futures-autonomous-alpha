@@ -2,7 +2,7 @@
 id: precursor-underused-assets
 type: opportunity-inventory
 status: archived-canonical
-updated: 2026-08-29
+updated: 2026-12-22
 sources:
   - wiki/Open Questions.md
   - artifacts/results/g021b_broad_forced_flow.json
@@ -33,7 +33,5 @@ These assets are reusable clues or tools, not latent promotions.
    later account netting/slicing could change that engineering layer. It still lacks a clean split
    and is low priority versus new information.
 
-The legitimate next information domains named by this archive were continuous L2/queue resilience,
-signed cross-venue derivatives aggression and options positioning. The flagship has since acquired
-receive-time Coinbase/Deribit/Binance streams, so any new proposal must first check the global prior
-art and current M18 preregistration.
+The next information domains named by this archive were continuous L2/queue resilience, signed
+cross-venue derivatives aggression and options positioning.

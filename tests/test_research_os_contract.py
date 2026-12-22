@@ -55,8 +55,9 @@ class ResearchOSContractTests(unittest.TestCase):
             ["git", "ls-files", "--", ".obsidian"], cwd=ROOT, text=True
         ).strip()
         self.assertEqual(tracked, "")
+        # A path inside the folder: the rule only matches a directory, and a fresh clone has none.
         ignored = subprocess.run(
-            ["git", "check-ignore", "-q", ".obsidian"], cwd=ROOT, check=False
+            ["git", "check-ignore", "-q", ".obsidian/app.json"], cwd=ROOT, check=False
         )
         self.assertEqual(ignored.returncode, 0)
 

@@ -1,0 +1,79 @@
+name: Offline checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offline-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONNOUSERSITE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      # v6.0.2
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      # v6.2.0
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '${{ matrix.python }}'
+      - name: Record the tested revision
+        run: |
+          git log -1 --format="commit %H tree %T"
+          python -VV
+      - run: python -m alpha_engine.fixture_runner
+      - run: python -m examples.portfolio_accounting
+      - run: python -m examples.intrabar_ambiguity
+      - run: python tools/wiki_lint.py
+      - run: python -m unittest discover -s tests -p test_economic_fixtures.py
+      - run: python -m unittest discover -s tests -p test_wiki_lint.py
+      - run: python -m unittest discover -s tests -p test_research_os_contract.py
+      - run: python -m unittest discover -s tests -p test_public_examples.py
+      - run: python -m unittest discover -s tests -p test_public_surface.py
+      - run: python tools/render_public_figure.py --check
+      - run: git diff --check
+      - name: Confirm that the checks left no files behind
+        shell: bash
+        run: |
+          left="$(git status --porcelain --ignored)"
+          printf '%s\n' "${left:-clean}"
+          test -z "$left"
+
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # v6.0.2
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan the history of the downloaded branches and tags
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=gitleaks_8.30.1_linux_x64.tar.gz
+          curl -fsSL --proto '=https' --tlsv1.2 \
+            "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/$archive" \
+            -o "$RUNNER_TEMP/$archive"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git . --log-opts="--all --full-history" --redact=100 --no-banner

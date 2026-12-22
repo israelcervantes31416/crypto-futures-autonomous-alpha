@@ -13,6 +13,10 @@ sources:
 
 # Forward universe operability
 
+> **Historical page.** The research closed on 20 August 2026. No candidate, runtime or order is
+> active, and the operational commands and permissions below are not current instructions. See
+> [[FINAL_OVERVIEW]] for the terminal status.
+
 Whether the hand-fixed list of forty names the bot trades **still exists**, how much economics
 the missing ones carried, and the first-order risk metric this turned up. Operability, not
 research: the composition science lives in [[Universe Composition]] and the running system in

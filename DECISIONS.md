@@ -1432,3 +1432,17 @@ comparó hashes fuertes contra el `TradingData` existente, copió y verificó 22
 (2,399,203,445 bytes), y sólo entonces retiró 22,882 copias bajo `data/`. Cero candidato, gate,
 coste, seed, floor, resultado o ventana cambió; B33/CONFIRMATION no se abrió. Evidencia:
 `artifacts/data_migration/autonomous_alpha_shared_downloaded_data_migration.json`.
+
+## D-076 — Edición pública del archivo: ruta offline, contratos de mantenimiento e historia intacta
+
+Fecha: 2026-12-22. Autoridad: encargo explícito del mantenedor. Estado: `ACTIVE`.
+
+El repositorio original se prepara para abrirse con toda su historia, sin reescribirla. La parte
+soportada es sólo la ruta offline de `docs/PUBLIC_QUICKSTART.md`, con biblioteca estándar y datos
+sintéticos. Los contratos de agentes pasan a autorizar mantenimiento, no investigación ni operación;
+las versiones anteriores quedan en Git y en el tag `archive-final-20260820`.
+
+Ningún resultado, veredicto, freeze, split, fixture ni parámetro económico cambia. Los defectos
+conocidos en código identificado por hash se documentan en `docs/REPOSITORY_MAP.md` y no se corrigen.
+`tools/wiki_lint.py` deja de exigir que `PROJECT_STATE.md` nombre la rama actual cuando el proyecto
+está archivado, porque esa regla rechazaba cualquier rama de contribución.

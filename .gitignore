@@ -16,6 +16,7 @@ runtime/
 !runtime/*.py
 logs/
 artifacts/ledgers/
+.venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/

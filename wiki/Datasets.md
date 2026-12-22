@@ -12,6 +12,10 @@ sources:
 
 # Datasets
 
+> **Historical page.** The research closed on 20 August 2026. No candidate, runtime or order is
+> active, and the operational commands and permissions below are not current instructions. See
+> [[FINAL_OVERVIEW]] for the terminal status.
+
 **El catálogo maestro es `DATA_CATALOG.json`.** Ahí viven punteros, ventanas, splits,
 checksums, estado y limitaciones de los datasets activos. Esta página sólo enruta y comenta
 lo que un checksum no puede decir. Los valores raw, credenciales, fills, logs grandes y
