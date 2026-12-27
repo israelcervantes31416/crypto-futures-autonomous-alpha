@@ -3,6 +3,7 @@
 # Crypto Futures Autonomous Alpha
 
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache_2.0-6B5BB5)](LICENSE)
+[![Release v0.1.0-offline-archive](https://img.shields.io/badge/release-v0.1.0--offline--archive-6B5BB5)](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/releases/tag/v0.1.0-offline-archive)
 [![Python 3.12–3.14](https://img.shields.io/badge/Python-3.12_to_3.14-1C537D)](docs/PUBLIC_QUICKSTART.md)
 [![Offline checks](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/actions/workflows/offline-checks.yml/badge.svg?branch=main)](https://github.com/israelcervantes31416/crypto-futures-autonomous-alpha/actions/workflows/offline-checks.yml)
 
@@ -76,4 +77,4 @@ This archive follows my first project, [Crypto Futures Quant Lab](https://github
 
 I welcome small synthetic cases that break an accounting assumption or the engine's intrabar rule, portability fixes, and clearer documentation of the evidence behind a result. The research is closed and its fixtures are frozen, so new cases go in the [public tests](tests/test_public_examples.py). Start with [CONTRIBUTING.md](CONTRIBUTING.md). For a security or privacy concern, follow [SECURITY.md](SECURITY.md).
 
-The project's own code is under the [Apache License 2.0](LICENSE). [Third-party notices](THIRD_PARTY_NOTICES.md) lists the exceptions.
+The project's own code is under the [Apache License 2.0](LICENSE). The [third-party notices](THIRD_PARTY_NOTICES.md) list the exceptions.
