@@ -1895,3 +1895,13 @@ fusionar de forma autonoma antes de abrir MISSION-09.
 - `tools/wiki_lint.py` no longer requires `PROJECT_STATE.md` to name the current branch when the
   project status is archived. A regression test covers both cases.
 - No scientific result, verdict, split, freeze, fixture, ledger entry or economic status changed.
+
+## 2026-12-26 — archive maintenance | release visibility and branch cleanup
+
+- Linked `v0.1.0-offline-archive` from the README and corrected the wording of the third-party notice link.
+- Confirmed that `opensource/prepare-archive` (`a4beb22a4117a97e120960019cece0383f2b71f9`)
+  and `docs/readme-wording` (`2fba94c5f7056e21527c9d2dbf8d2aabb6f54683`) were already
+  integrated by PRs #17 and #18. Their commits remain in `main` when the obsolete branch references
+  are removed. The temporary maintenance branch is retired after its PR is merged.
+- The banner and example figure remain current. Scientific records, frozen files, runtime code,
+  tags and the published release are unchanged.
